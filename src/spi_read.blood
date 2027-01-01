@@ -1,27 +1,167 @@
-// RED API scaffold. No executable register behavior yet.
+// Behavioral port of esptool-js 0.8.3 src/esploader.ts
+// (runSpiflashCommand, readFlashId, detectFlashSize), Apache-2.0.
+// Original copyright Espressif Systems and contributors. Mock-only read subset.
 namespace esp_proto.spi_read
+
 @derive(Copy)
 pub enum RegisterError { Io, Timeout, Disconnected }
+
 @derive(Copy)
 pub enum SpiError {
     ReadBits, WriteLength, UnknownProfile, Unsupported, InvalidRequest, BusyTimeout,
     PreRead(RegisterError), RecoveryRequired(RegisterError),
 }
+
+/// Explicit simulator capability. No real provider, wire implementation, or
+/// authorization is supplied. Register writes configure a modeled controller;
+/// this module never accepts a persistent SPI flash write/erase opcode.
 pub service Registers {
     fn read(address:u32)->u32 fails {RegisterError}
     fn write(address:u32,value:u32)->() fails {RegisterError}
 }
-pub fn execute(chip:i32,command:u32,input_length:u64,read_bits:u32,address:Option<u32>,address_len:u32,dummy_len:u32)->u32 needs {Registers} fails {SpiError} {
-    let _=chip
-    let _=command
-    let _=input_length
-    let _=read_bits
-    let _=address
-    let _=address_len
-    let _=dummy_len
-    fail .Unsupported
+
+@derive(Copy)
+pub struct RegisterWrite {
+    pub address:u32,
+    pub value:u32,
 }
+
+pub struct Plan {
+    pub usr:u32,
+    pub usr2:u32,
+    pub w0:u32,
+    pub cmd:u32,
+    pub setup:Vec<RegisterWrite>,
+}
+
+fn required(chip:esp_proto.security.Chip,field:u32)->u32 fails {SpiError} {
+    let candidate=esp_proto.chip_profile.field(chip,field)
+    if candidate is .Some(value) {return value}
+    fail .UnknownProfile
+}
+
+fn address_of(base:u32,offset:u32)->u32 fails {SpiError} {
+    if base.to_u64()+offset.to_u64()>4294967295u64 {fail .UnknownProfile}
+    base+offset
+}
+
+/// Pure, bounded register plan before any effect. Only JEDEC RDID and SFDP
+/// are admitted. The caller cannot pass arbitrary base addresses or opcodes.
+/// The SFDP zero address is explicitly written (hardened vs upstream).
+pub fn plan(chip_index:i32,command:u32,input_length:u64,read_bits:u32,address:Option<u32>,address_len:u32,dummy_len:u32)->Plan fails {SpiError} {
+    if read_bits>32u32 {fail .ReadBits}
+    if input_length>64u64 {fail .WriteLength}
+    let chip=esp_proto.chip_profile.chip_at(chip_index)
+    if chip is .Unknown {fail .UnknownProfile}
+    if command!=0x9fu32 && command!=0x5au32 {fail .Unsupported}
+    if input_length!=0u64 || read_bits==0u32 {fail .InvalidRequest}
+    let addr=0u32
+    if command==0x9fu32 {
+        if read_bits!=24u32 || address_len!=0u32 || dummy_len!=0u32 || address is .Some(_) {fail .InvalidRequest}
+    } else {
+        if address_len!=24u32 || dummy_len!=8u32 {fail .InvalidRequest}
+        if address is .Some(value) {addr=value} else {fail .InvalidRequest}
+        if addr>0xffffffu32 {fail .InvalidRequest}
+    }
+
+    let base=required(chip,4u32)?
+    let reg_addr=address_of(base,4u32)?
+    let usr=address_of(base,required(chip,5u32)?)?
+    let usr1=address_of(base,required(chip,6u32)?)?
+    let usr2=address_of(base,required(chip,7u32)?)?
+    let w0=address_of(base,required(chip,8u32)?)?
+    let mosi=esp_proto.chip_profile.field(chip,9u32)
+    let miso=esp_proto.chip_profile.field(chip,10u32)
+    let addr_msb=true
+    let msb_field=esp_proto.chip_profile.field(chip,11u32)
+    if msb_field is .Some(v) {
+        if v>1u32 {fail .UnknownProfile}
+        addr_msb=v==1u32
+    }
+    let lengths=0u32
+    if address_len>0u32 {lengths=lengths|((address_len-1u32)<<26u32)}
+    if dummy_len>0u32 {lengths=lengths|(dummy_len-1u32)}
+    let setup:Vec<RegisterWrite>=[]
+    if miso is .Some(offset) {
+        if mosi is .None {fail .UnknownProfile}
+        setup.push(RegisterWrite {address:address_of(base,offset)?,value:read_bits-1u32})
+        if lengths!=0u32 {setup.push(RegisterWrite {address:usr1,value:lengths})}
+    } else {
+        if mosi is .Some(_) {fail .UnknownProfile}
+        // ESP8266 packs MISO length into USR1.
+        setup.push(RegisterWrite {address:usr1,value:lengths|((read_bits-1u32)<<8u32)})
+    }
+    let flags=(1u32<<31u32)|(1u32<<28u32)
+    if address_len>0u32 {flags=flags|(1u32<<30u32)}
+    if dummy_len>0u32 {flags=flags|(1u32<<29u32)}
+    setup.push(RegisterWrite {address:usr,value:flags})
+    setup.push(RegisterWrite {address:usr2,value:(7u32<<28u32)|command})
+    if address_len>0u32 {
+        let wire_addr=if addr_msb {addr<<(32u32-address_len)} else {addr}
+        setup.push(RegisterWrite {address:reg_addr,value:wire_addr})
+    }
+    setup.push(RegisterWrite {address:w0,value:0u32})
+    setup.push(RegisterWrite {address:base,value:1u32<<18u32})
+    Plan {usr:usr,usr2:usr2,w0:w0,cmd:base,setup:move setup}
+}
+
+/// Execute the accepted read-only plan against an explicitly supplied simulator.
+/// Any error at/after a write attempt or the ten-poll timeout retires the
+/// session contractually: never retry or restore against uncertain state.
+/// A caller must supply its own exclusive epoch and retire on these outcomes.
+pub fn execute(chip:i32,command:u32,input_length:u64,read_bits:u32,address:Option<u32>,address_len:u32,dummy_len:u32)->u32 needs {Registers} fails {SpiError} {
+    let p=plan(chip,command,input_length,read_bits,address,address_len,dummy_len)?
+    let old_usr=Registers.read(p.usr) catch {e=>fail .PreRead(e)}
+    let old_usr2=Registers.read(p.usr2) catch {e=>fail .PreRead(e)}
+    for i in 0u64..p.setup.len() {
+        let operation=p.setup[i]
+        Registers.write(operation.address,operation.value) catch {e=>fail .RecoveryRequired(e)}
+    }
+    for _ in 0u64..10u64 {
+        let state=Registers.read(p.cmd) catch {e=>fail .RecoveryRequired(e)}
+        if (state&(1u32<<18u32))==0u32 {
+            let value=Registers.read(p.w0) catch {e=>fail .RecoveryRequired(e)}
+            Registers.write(p.usr,old_usr) catch {e=>fail .RecoveryRequired(e)}
+            Registers.write(p.usr2,old_usr2) catch {e=>fail .RecoveryRequired(e)}
+            return value
+        }
+    }
+    fail .BusyTimeout
+}
+
 pub fn read_flash_id(chip:i32)->u32 needs {Registers} fails {SpiError} {
     execute(chip,0x9fu32,0u64,24u32,.None,0u32,0u32)?
 }
-pub fn size_name(raw:u32)->Option<str> {let _=raw; .None}
+
+/// Pure exact DETECTED_FLASH_SIZES mapping, including aliases. Raw response
+/// uses its third byte; unknown is None, not a default or inferred capacity.
+pub fn size_name(raw:u32)->Option<str> {
+    let code=(raw>>16u32)&255u32
+    match code {
+        0x12u32=>.Some("256KB"), 0x32u32=>.Some("256KB"),
+        0x13u32=>.Some("512KB"), 0x33u32=>.Some("512KB"),
+        0x14u32=>.Some("1MB"), 0x34u32=>.Some("1MB"),
+        0x15u32=>.Some("2MB"), 0x35u32=>.Some("2MB"),
+        0x16u32=>.Some("4MB"), 0x36u32=>.Some("4MB"),
+        0x17u32=>.Some("8MB"), 0x37u32=>.Some("8MB"),
+        0x18u32=>.Some("16MB"), 0x38u32=>.Some("16MB"),
+        0x19u32=>.Some("32MB"), 0x39u32=>.Some("32MB"),
+        0x1au32=>.Some("64MB"), 0x20u32=>.Some("64MB"), 0x3au32=>.Some("64MB"),
+        0x1bu32=>.Some("128MB"), 0x21u32=>.Some("128MB"),
+        0x1cu32=>.Some("256MB"), 0x22u32=>.Some("256MB"),
+        _=>.None,
+    }
+}
+
+/// Caller must discard the active transport epoch on a failure for which a
+/// register modification may have been attempted or the command stays busy.
+pub fn requires_recovery(error:SpiError)->bool {
+    if error is .BusyTimeout {return true}
+    if error is .RecoveryRequired(_) {return true}
+    false
+}
+
+/// Compose the original size discovery using explicit simulated register I/O.
+pub fn detect_flash_size(chip:i32)->Option<str> needs {Registers} fails {SpiError} {
+    size_name(read_flash_id(chip)?)
+}

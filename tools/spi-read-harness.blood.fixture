@@ -1,0 +1,43 @@
+// Harness-only exports. Copied to a separate temporary build directory by the
+// scoped verifier. Not part of the production package or shared FFI.
+namespace esp_proto.spi_read_harness
+
+fn put32(mut out:[u8],at:u64,value:u32) {
+    for i in 0u64..4u64 {out[at+i]=((value>>(i.to_u32()*8u32))&255u32).to_u8()}
+}
+
+@export("spi_test_plan")
+pub fn plan_abi(chip:i32,command:u32,input_length:u32,read_bits:u32,address_present:u32,address:u32,address_len:u32,dummy_len:u32,mut output:[u8])->i32 {
+    if address_present>1u32 {return -5}
+    let p=esp_proto.spi_read.plan(chip,command,input_length.to_u64(),read_bits,if address_present==1u32 {.Some(address)} else {.None},address_len,dummy_len) catch {
+        esp_proto.spi_read.SpiError.ReadBits=>return -1,
+        esp_proto.spi_read.SpiError.WriteLength=>return -2,
+        esp_proto.spi_read.SpiError.UnknownProfile=>return -3,
+        esp_proto.spi_read.SpiError.Unsupported=>return -4,
+        _=>return -5,
+    }
+    let length=16u64+p.setup.len()*8u64
+    if output.len()<length {return -8}
+    put32(mut output,0u64,p.usr)
+    put32(mut output,4u64,p.usr2)
+    put32(mut output,8u64,p.w0)
+    put32(mut output,12u64,p.cmd)
+    for i in 0u64..p.setup.len() {
+        put32(mut output,16u64+i*8u64,p.setup[i].address)
+        put32(mut output,20u64+i*8u64,p.setup[i].value)
+    }
+    p.setup.len().to_i32()
+}
+
+@export("spi_test_size")
+pub fn size_abi(raw:u32,mut output:[u8])->i32 {
+    let value=esp_proto.spi_read.size_name(raw)
+    if value is .Some(name) {
+        let bytes=std.text.into_bytes(move name)
+        if bytes.len()>output.len() {return -8}
+        let view=bytes.view_of()
+        for i in 0u64..view.len(){output[i]=view[i]}
+        return bytes.len().to_i32()
+    }
+    -1
+}

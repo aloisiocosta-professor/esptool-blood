@@ -1,0 +1,3 @@
+query-v2 test scope=workspace
+refused request: --engine vm cannot capture output; host effects require native execution
+listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1

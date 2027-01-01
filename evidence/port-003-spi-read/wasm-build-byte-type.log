@@ -1,0 +1,5 @@
+[check] rejected type_mismatch: found `std.bytes.Bytes`; `std.bytes.Bytes` does not support `[]` indexing; read with `b.byte(i)`, write with `b.set(i, x)`, and take a part with `b.view_of()[a..b]` (esp_proto.spi_read_harness.size_abi) at src/spi-read-harness.blood:38:46 (expr 28)
+  --> src/spi-read-harness.blood:38:46
+   |
+38 |         for i in 0u64..bytes.len(){output[i]=bytes[i]}
+error: 1 definition(s) refused

@@ -171,9 +171,7 @@ test "SPI original size-known" {
     let addresses:Vec<u32> = [1610620952u32, 1610620960u32, 1610620968u32, 1610620952u32, 1610620960u32, 1610621016u32, 1610620928u32, 1610620928u32, 1610621016u32, 1610620952u32, 1610620960u32]
     let values:Vec<u32> = [2779096485u32, 305419896u32, 23u32, 2415919104u32, 1879048351u32, 0u32, 262144u32, 0u32, 1589487u32, 2779096485u32, 305419896u32]
     provide { Records(move kinds,move addresses,move values,11u64,-1), FakeRegisters } {
-        let outcome=esp_proto.spi_read.execute(4,159u32,0u64,24u32,.None,0u32,0u32)?
-        assert outcome==1589487u32
-        let size=esp_proto.spi_read.size_name(outcome)
+        let size=esp_proto.spi_read.detect_flash_size(4)?
         assert size is .Some(name) && name=="16MB"
         Trace.done()
     }
@@ -184,9 +182,7 @@ test "SPI original size-alias" {
     let addresses:Vec<u32> = [1072963612u32, 1072963620u32, 1072963628u32, 1072963612u32, 1072963620u32, 1072963712u32, 1072963584u32, 1072963584u32, 1072963712u32, 1072963612u32, 1072963620u32]
     let values:Vec<u32> = [2779096485u32, 305419896u32, 23u32, 2415919104u32, 1879048351u32, 0u32, 262144u32, 0u32, 3555567u32, 2779096485u32, 305419896u32]
     provide { Records(move kinds,move addresses,move values,11u64,-1), FakeRegisters } {
-        let outcome=esp_proto.spi_read.execute(2,159u32,0u64,24u32,.None,0u32,0u32)?
-        assert outcome==3555567u32
-        let size=esp_proto.spi_read.size_name(outcome)
+        let size=esp_proto.spi_read.detect_flash_size(2)?
         assert size is .Some(name) && name=="4MB"
         Trace.done()
     }
@@ -197,9 +193,7 @@ test "SPI original size-unknown" {
     let addresses:Vec<u32> = [1610620952u32, 1610620960u32, 1610620968u32, 1610620952u32, 1610620960u32, 1610621016u32, 1610620928u32, 1610620928u32, 1610621016u32, 1610620952u32, 1610620960u32]
     let values:Vec<u32> = [2779096485u32, 305419896u32, 23u32, 2415919104u32, 1879048351u32, 0u32, 262144u32, 0u32, 10043631u32, 2779096485u32, 305419896u32]
     provide { Records(move kinds,move addresses,move values,11u64,-1), FakeRegisters } {
-        let outcome=esp_proto.spi_read.execute(4,159u32,0u64,24u32,.None,0u32,0u32)?
-        assert outcome==10043631u32
-        let size=esp_proto.spi_read.size_name(outcome)
+        let size=esp_proto.spi_read.detect_flash_size(4)?
         assert size is .None
         Trace.done()
     }
@@ -210,9 +204,7 @@ test "SPI original all-ones" {
     let addresses:Vec<u32> = [1610620952u32, 1610620960u32, 1610620968u32, 1610620952u32, 1610620960u32, 1610621016u32, 1610620928u32, 1610620928u32, 1610621016u32, 1610620952u32, 1610620960u32]
     let values:Vec<u32> = [2779096485u32, 305419896u32, 23u32, 2415919104u32, 1879048351u32, 0u32, 262144u32, 0u32, 16777215u32, 2779096485u32, 305419896u32]
     provide { Records(move kinds,move addresses,move values,11u64,-1), FakeRegisters } {
-        let outcome=esp_proto.spi_read.execute(4,159u32,0u64,24u32,.None,0u32,0u32)?
-        assert outcome==16777215u32
-        let size=esp_proto.spi_read.size_name(outcome)
+        let size=esp_proto.spi_read.detect_flash_size(4)?
         assert size is .None
         Trace.done()
     }
@@ -223,9 +215,7 @@ test "SPI original all-zero" {
     let addresses:Vec<u32> = [1610620952u32, 1610620960u32, 1610620968u32, 1610620952u32, 1610620960u32, 1610621016u32, 1610620928u32, 1610620928u32, 1610621016u32, 1610620952u32, 1610620960u32]
     let values:Vec<u32> = [2779096485u32, 305419896u32, 23u32, 2415919104u32, 1879048351u32, 0u32, 262144u32, 0u32, 0u32, 2779096485u32, 305419896u32]
     provide { Records(move kinds,move addresses,move values,11u64,-1), FakeRegisters } {
-        let outcome=esp_proto.spi_read.execute(4,159u32,0u64,24u32,.None,0u32,0u32)?
-        assert outcome==0u32
-        let size=esp_proto.spi_read.size_name(outcome)
+        let size=esp_proto.spi_read.detect_flash_size(4)?
         assert size is .None
         Trace.done()
     }

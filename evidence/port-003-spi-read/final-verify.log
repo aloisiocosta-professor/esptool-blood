@@ -1,0 +1,24 @@
+55f79588b67ac86d809925e808601623bfbc518f287f1ae67dd00b827724ff70  /tmp/tmp.HRdOmqkd1T/original.json
+5998c743636259f075af7370e85cbe6f498227ec4a9725e501bbab85c4f78723  /tmp/tmp.HRdOmqkd1T/extra.json
+952aa4d8f5fe1759c6914c8165ebaeef5d696926380e1b2677388856b4ebaa35  /tmp/tmp.HRdOmqkd1T/generated.blood
+blood 0.0.30 (#b47e811c, store vintage #0a10e4f8)
+ok: check
+ok: 0 lint findings
+ok listed=0 picked=102 executed=102 passed=102 failed=0 skipped=0 refused=0
+ok listed=0 picked=605 executed=605 passed=605 failed=0 skipped=0 refused=0
+ok listed=0 picked=605 executed=605 passed=605 failed=0 skipped=0 refused=0
+ok listed=0 picked=18 executed=18 passed=18 failed=0 skipped=0 refused=0
+ok: built esp_proto -> spi-harness.wasm
+{
+  "originalCases": 70,
+  "seeded": 256,
+  "seed": "0x65022401",
+  "sizeCases": 256,
+  "zeroCorrections": 16,
+  "shortCanaries": 324,
+  "sizeShortCanaries": 23,
+  "invalidCanaries": 6,
+  "matchedPlanDigest": "c28f54fbcedc5011bf62e4324d852dc1277c5b4b055a30810b58bf800a465d69",
+  "wasmSha256": "a2ca3fc751edf757ade1bc17c5ed5beb6217f8409be00edb94820c0b191010ac",
+  "scope": "test-only WASM pure planning and size mapping; no production FFI or effects"
+}

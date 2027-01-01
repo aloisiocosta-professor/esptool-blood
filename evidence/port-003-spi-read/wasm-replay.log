@@ -1,0 +1,13 @@
+{
+  "originalCases": 70,
+  "seeded": 256,
+  "seed": "0x65022401",
+  "sizeCases": 256,
+  "zeroCorrections": 16,
+  "shortCanaries": 324,
+  "sizeShortCanaries": 23,
+  "invalidCanaries": 6,
+  "matchedPlanDigest": "c28f54fbcedc5011bf62e4324d852dc1277c5b4b055a30810b58bf800a465d69",
+  "wasmSha256": "a2ca3fc751edf757ade1bc17c5ed5beb6217f8409be00edb94820c0b191010ac",
+  "scope": "test-only WASM pure planning and size mapping; no production FFI or effects"
+}

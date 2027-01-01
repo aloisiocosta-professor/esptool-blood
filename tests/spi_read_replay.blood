@@ -46,3 +46,20 @@ test "SPI preflight rejects unsafe/invalid request without any effects" {
         Trace.done()
     }
 }
+
+test "SPI pure plan explicit zero address and legacy/non-MSB profile" {
+    let p=esp_proto.spi_read.plan(4,0x5au32,0u64,32u32,.Some(0u32),24u32,8u32)?
+    assert p.setup.len()==7u64 && p.setup[4u64].address==p.cmd+4u32 && p.setup[4u64].value==0u32
+    let msb=esp_proto.spi_read.plan(4,0x5au32,0u64,32u32,.Some(0x123456u32),24u32,8u32)?
+    assert msb.setup[4u64].value==0x12345600u32
+    let lsb=esp_proto.spi_read.plan(3,0x5au32,0u64,32u32,.Some(0x123456u32),24u32,8u32)?
+    assert lsb.setup[4u64].value==0x123456u32
+    let legacy=esp_proto.spi_read.plan(1,0x9fu32,0u64,24u32,.None,0u32,0u32)?
+    assert legacy.setup.len()==5u64 && legacy.setup[0u64].value==5888u32
+}
+test "SPI pure failure classification requires session recovery only after uncertain writes" {
+    assert esp_proto.spi_read.requires_recovery(esp_proto.spi_read.SpiError.BusyTimeout)
+    assert esp_proto.spi_read.requires_recovery(esp_proto.spi_read.SpiError.RecoveryRequired(esp_proto.spi_read.RegisterError.Timeout))
+    assert !esp_proto.spi_read.requires_recovery(esp_proto.spi_read.SpiError.PreRead(esp_proto.spi_read.RegisterError.Disconnected))
+    assert !esp_proto.spi_read.requires_recovery(esp_proto.spi_read.SpiError.InvalidRequest)
+}

@@ -1,0 +1,1022 @@
+query-v2 test scope=workspace sanitizer=asan
+esp_proto.tests.spi_read_replay.SPI mock fault event 0 (depth 0, Direct) native
+  fail cases=1: ==101==LeakSanitizer has encountered a fatal error.
+==101==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==101==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==101==LeakSanitizer has encountered a fatal error.
+==101==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==101==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI mock fault event 0' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI mock fault event 1 (depth 0, Direct) native
+  fail cases=1: ==103==LeakSanitizer has encountered a fatal error.
+==103==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==103==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==103==LeakSanitizer has encountered a fatal error.
+==103==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==103==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI mock fault event 1' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI mock fault event 10 (depth 0, Direct) native
+  fail cases=1: ==106==LeakSanitizer has encountered a fatal error.
+==106==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==106==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==106==LeakSanitizer has encountered a fatal error.
+==106==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==106==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI mock fault event 10' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI mock fault event 11 (depth 0, Direct) native
+  fail cases=1: ==107==LeakSanitizer has encountered a fatal error.
+==107==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==107==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==107==LeakSanitizer has encountered a fatal error.
+==107==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==107==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI mock fault event 11' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI mock fault event 12 (depth 0, Direct) native
+  fail cases=1: ==110==LeakSanitizer has encountered a fatal error.
+==110==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==110==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==110==LeakSanitizer has encountered a fatal error.
+==110==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==110==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI mock fault event 12' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI mock fault event 2 (depth 0, Direct) native
+  fail cases=1: ==81==LeakSanitizer has encountered a fatal error.
+==81==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==81==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==81==LeakSanitizer has encountered a fatal error.
+==81==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==81==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI mock fault event 2' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI mock fault event 3 (depth 0, Direct) native
+  fail cases=1: ==111==LeakSanitizer has encountered a fatal error.
+==111==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==111==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==111==LeakSanitizer has encountered a fatal error.
+==111==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==111==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI mock fault event 3' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI mock fault event 4 (depth 0, Direct) native
+  fail cases=1: ==114==LeakSanitizer has encountered a fatal error.
+==114==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==114==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==114==LeakSanitizer has encountered a fatal error.
+==114==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==114==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI mock fault event 4' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI mock fault event 5 (depth 0, Direct) native
+  fail cases=1: ==115==LeakSanitizer has encountered a fatal error.
+==115==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==115==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==115==LeakSanitizer has encountered a fatal error.
+==115==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==115==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI mock fault event 5' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI mock fault event 6 (depth 0, Direct) native
+  fail cases=1: ==83==LeakSanitizer has encountered a fatal error.
+==83==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==83==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==83==LeakSanitizer has encountered a fatal error.
+==83==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==83==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI mock fault event 6' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI mock fault event 7 (depth 0, Direct) native
+  fail cases=1: ==117==LeakSanitizer has encountered a fatal error.
+==117==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==117==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==117==LeakSanitizer has encountered a fatal error.
+==117==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==117==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI mock fault event 7' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI mock fault event 8 (depth 0, Direct) native
+  fail cases=1: ==119==LeakSanitizer has encountered a fatal error.
+==119==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==119==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==119==LeakSanitizer has encountered a fatal error.
+==119==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==119==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI mock fault event 8' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI mock fault event 9 (depth 0, Direct) native
+  fail cases=1: ==122==LeakSanitizer has encountered a fatal error.
+==122==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==122==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==122==LeakSanitizer has encountered a fatal error.
+==122==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==122==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI mock fault event 9' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI original all-ones (depth 0, Direct) native
+  fail cases=1: ==123==LeakSanitizer has encountered a fatal error.
+==123==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==123==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==123==LeakSanitizer has encountered a fatal error.
+==123==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==123==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI original all-ones' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI original all-zero (depth 0, Direct) native
+  fail cases=1: ==125==LeakSanitizer has encountered a fatal error.
+==125==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==125==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==125==LeakSanitizer has encountered a fatal error.
+==125==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==125==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI original all-zero' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI original busy-timeout (depth 0, Direct) native
+  fail cases=1: ==127==LeakSanitizer has encountered a fatal error.
+==127==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==127==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==127==LeakSanitizer has encountered a fatal error.
+==127==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==127==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI original busy-timeout' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32-0 (depth 0, Direct) native
+  fail cases=1: ==129==LeakSanitizer has encountered a fatal error.
+==129==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==129==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==129==LeakSanitizer has encountered a fatal error.
+==129==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==129==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32-0' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32-1193046 (depth 0, Direct) native
+  fail cases=1: ==131==LeakSanitizer has encountered a fatal error.
+==131==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==131==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==131==LeakSanitizer has encountered a fatal error.
+==131==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==131==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32-1193046' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32-16777215 (depth 0, Direct) native
+  fail cases=1: ==133==LeakSanitizer has encountered a fatal error.
+==133==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==133==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==133==LeakSanitizer has encountered a fatal error.
+==133==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==133==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32-16777215' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32c2-0 (depth 0, Direct) native
+  fail cases=1: ==135==LeakSanitizer has encountered a fatal error.
+==135==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==135==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==135==LeakSanitizer has encountered a fatal error.
+==135==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==135==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32c2-0' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32c2-1193046 (depth 0, Direct) native
+  fail cases=1: ==137==LeakSanitizer has encountered a fatal error.
+==137==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==137==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==137==LeakSanitizer has encountered a fatal error.
+==137==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==137==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32c2-1193046' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32c2-16777215 (depth 0, Direct) native
+  fail cases=1: ==86==LeakSanitizer has encountered a fatal error.
+==86==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==86==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==86==LeakSanitizer has encountered a fatal error.
+==86==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==86==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32c2-16777215' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32c3-0 (depth 0, Direct) native
+  fail cases=1: ==87==LeakSanitizer has encountered a fatal error.
+==87==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==87==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==87==LeakSanitizer has encountered a fatal error.
+==87==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==87==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32c3-0' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32c3-1193046 (depth 0, Direct) native
+  fail cases=1: ==89==LeakSanitizer has encountered a fatal error.
+==89==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==89==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==89==LeakSanitizer has encountered a fatal error.
+==89==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==89==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32c3-1193046' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32c3-16777215 (depth 0, Direct) native
+  fail cases=1: ==139==LeakSanitizer has encountered a fatal error.
+==139==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==139==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==139==LeakSanitizer has encountered a fatal error.
+==139==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==139==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32c3-16777215' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32c5-0 (depth 0, Direct) native
+  fail cases=1: ==141==LeakSanitizer has encountered a fatal error.
+==141==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==141==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==141==LeakSanitizer has encountered a fatal error.
+==141==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==141==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32c5-0' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32c5-1193046 (depth 0, Direct) native
+  fail cases=1: ==143==LeakSanitizer has encountered a fatal error.
+==143==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==143==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==143==LeakSanitizer has encountered a fatal error.
+==143==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==143==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32c5-1193046' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32c5-16777215 (depth 0, Direct) native
+  fail cases=1: ==145==LeakSanitizer has encountered a fatal error.
+==145==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==145==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==145==LeakSanitizer has encountered a fatal error.
+==145==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==145==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32c5-16777215' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32c6-0 (depth 0, Direct) native
+  fail cases=1: ==147==LeakSanitizer has encountered a fatal error.
+==147==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==147==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==147==LeakSanitizer has encountered a fatal error.
+==147==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==147==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32c6-0' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32c6-1193046 (depth 0, Direct) native
+  fail cases=1: ==149==LeakSanitizer has encountered a fatal error.
+==149==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==149==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==149==LeakSanitizer has encountered a fatal error.
+==149==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==149==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32c6-1193046' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32c6-16777215 (depth 0, Direct) native
+  fail cases=1: ==151==LeakSanitizer has encountered a fatal error.
+==151==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==151==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==151==LeakSanitizer has encountered a fatal error.
+==151==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==151==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32c6-16777215' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32c61-0 (depth 0, Direct) native
+  fail cases=1: ==154==LeakSanitizer has encountered a fatal error.
+==154==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==154==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==154==LeakSanitizer has encountered a fatal error.
+==154==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==154==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32c61-0' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32c61-1193046 (depth 0, Direct) native
+  fail cases=1: ==155==LeakSanitizer has encountered a fatal error.
+==155==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==155==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==155==LeakSanitizer has encountered a fatal error.
+==155==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==155==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32c61-1193046' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32c61-16777215 (depth 0, Direct) native
+  fail cases=1: ==158==LeakSanitizer has encountered a fatal error.
+==158==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==158==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==158==LeakSanitizer has encountered a fatal error.
+==158==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==158==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32c61-16777215' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32e22-0 (depth 0, Direct) native
+  fail cases=1: ==159==LeakSanitizer has encountered a fatal error.
+==159==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==159==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==159==LeakSanitizer has encountered a fatal error.
+==159==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==159==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32e22-0' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32e22-1193046 (depth 0, Direct) native
+  fail cases=1: ==161==LeakSanitizer has encountered a fatal error.
+==161==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==161==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==161==LeakSanitizer has encountered a fatal error.
+==161==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==161==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32e22-1193046' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32e22-16777215 (depth 0, Direct) native
+  fail cases=1: ==163==LeakSanitizer has encountered a fatal error.
+==163==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==163==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==163==LeakSanitizer has encountered a fatal error.
+==163==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==163==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32e22-16777215' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32h2-0 (depth 0, Direct) native
+  fail cases=1: ==166==LeakSanitizer has encountered a fatal error.
+==166==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==166==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==166==LeakSanitizer has encountered a fatal error.
+==166==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==166==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32h2-0' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32h2-1193046 (depth 0, Direct) native
+  fail cases=1: ==167==LeakSanitizer has encountered a fatal error.
+==167==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==167==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==167==LeakSanitizer has encountered a fatal error.
+==167==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==167==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32h2-1193046' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32h2-16777215 (depth 0, Direct) native
+  fail cases=1: ==170==LeakSanitizer has encountered a fatal error.
+==170==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==170==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==170==LeakSanitizer has encountered a fatal error.
+==170==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==170==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32h2-16777215' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32h21-0 (depth 0, Direct) native
+  fail cases=1: ==171==LeakSanitizer has encountered a fatal error.
+==171==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==171==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==171==LeakSanitizer has encountered a fatal error.
+==171==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==171==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32h21-0' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32h21-1193046 (depth 0, Direct) native
+  fail cases=1: ==173==LeakSanitizer has encountered a fatal error.
+==173==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==173==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==173==LeakSanitizer has encountered a fatal error.
+==173==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==173==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32h21-1193046' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32h21-16777215 (depth 0, Direct) native
+  fail cases=1: ==175==LeakSanitizer has encountered a fatal error.
+==175==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==175==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==175==LeakSanitizer has encountered a fatal error.
+==175==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==175==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32h21-16777215' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32h4-0 (depth 0, Direct) native
+  fail cases=1: ==178==LeakSanitizer has encountered a fatal error.
+==178==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==178==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==178==LeakSanitizer has encountered a fatal error.
+==178==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==178==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32h4-0' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32h4-1193046 (depth 0, Direct) native
+  fail cases=1: ==179==LeakSanitizer has encountered a fatal error.
+==179==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==179==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==179==LeakSanitizer has encountered a fatal error.
+==179==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==179==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32h4-1193046' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32h4-16777215 (depth 0, Direct) native
+  fail cases=1: ==182==LeakSanitizer has encountered a fatal error.
+==182==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==182==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==182==LeakSanitizer has encountered a fatal error.
+==182==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==182==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32h4-16777215' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32p4-0 (depth 0, Direct) native
+  fail cases=1: ==183==LeakSanitizer has encountered a fatal error.
+==183==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==183==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==183==LeakSanitizer has encountered a fatal error.
+==183==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==183==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32p4-0' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32p4-1193046 (depth 0, Direct) native
+  fail cases=1: ==186==LeakSanitizer has encountered a fatal error.
+==186==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==186==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==186==LeakSanitizer has encountered a fatal error.
+==186==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==186==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32p4-1193046' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32p4-16777215 (depth 0, Direct) native
+  fail cases=1: ==187==LeakSanitizer has encountered a fatal error.
+==187==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==187==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==187==LeakSanitizer has encountered a fatal error.
+==187==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==187==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32p4-16777215' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32s2-0 (depth 0, Direct) native
+  fail cases=1: ==189==LeakSanitizer has encountered a fatal error.
+==189==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==189==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==189==LeakSanitizer has encountered a fatal error.
+==189==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==189==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32s2-0' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32s2-1193046 (depth 0, Direct) native
+  fail cases=1: ==191==LeakSanitizer has encountered a fatal error.
+==191==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==191==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==191==LeakSanitizer has encountered a fatal error.
+==191==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==191==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32s2-1193046' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32s2-16777215 (depth 0, Direct) native
+  fail cases=1: ==193==LeakSanitizer has encountered a fatal error.
+==193==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==193==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==193==LeakSanitizer has encountered a fatal error.
+==193==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==193==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32s2-16777215' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32s3-0 (depth 0, Direct) native
+  fail cases=1: ==91==LeakSanitizer has encountered a fatal error.
+==91==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==91==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==91==LeakSanitizer has encountered a fatal error.
+==91==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==91==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32s3-0' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32s3-1193046 (depth 0, Direct) native
+  fail cases=1: ==195==LeakSanitizer has encountered a fatal error.
+==195==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==195==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==195==LeakSanitizer has encountered a fatal error.
+==195==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==195==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32s3-1193046' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32s3-16777215 (depth 0, Direct) native
+  fail cases=1: ==93==LeakSanitizer has encountered a fatal error.
+==93==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==93==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==93==LeakSanitizer has encountered a fatal error.
+==93==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==93==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32s3-16777215' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32s31-0 (depth 0, Direct) native
+  fail cases=1: ==197==LeakSanitizer has encountered a fatal error.
+==197==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==197==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==197==LeakSanitizer has encountered a fatal error.
+==197==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==197==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32s31-0' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32s31-1193046 (depth 0, Direct) native
+  fail cases=1: ==199==LeakSanitizer has encountered a fatal error.
+==199==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==199==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==199==LeakSanitizer has encountered a fatal error.
+==199==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==199==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32s31-1193046' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32s31-16777215 (depth 0, Direct) native
+  fail cases=1: ==201==LeakSanitizer has encountered a fatal error.
+==201==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==201==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==201==LeakSanitizer has encountered a fatal error.
+==201==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==201==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp32s31-16777215' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp8266-0 (depth 0, Direct) native
+  fail cases=1: ==203==LeakSanitizer has encountered a fatal error.
+==203==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==203==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==203==LeakSanitizer has encountered a fatal error.
+==203==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==203==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp8266-0' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp8266-1193046 (depth 0, Direct) native
+  fail cases=1: ==205==LeakSanitizer has encountered a fatal error.
+==205==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==205==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==205==LeakSanitizer has encountered a fatal error.
+==205==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==205==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp8266-1193046' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp8266-16777215 (depth 0, Direct) native
+  fail cases=1: ==208==LeakSanitizer has encountered a fatal error.
+==208==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==208==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==208==LeakSanitizer has encountered a fatal error.
+==208==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==208==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI original extra-sfdp-esp8266-16777215' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI original jedec-esp32 (depth 0, Direct) native
+  fail cases=1: ==95==LeakSanitizer has encountered a fatal error.
+==95==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==95==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==95==LeakSanitizer has encountered a fatal error.
+==95==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==95==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI original jedec-esp32' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI original jedec-esp32c2 (depth 0, Direct) native
+  fail cases=1: ==97==LeakSanitizer has encountered a fatal error.
+==97==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==97==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==97==LeakSanitizer has encountered a fatal error.
+==97==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==97==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI original jedec-esp32c2' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI original jedec-esp32c3 (depth 0, Direct) native
+  fail cases=1: ==209==LeakSanitizer has encountered a fatal error.
+==209==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==209==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==209==LeakSanitizer has encountered a fatal error.
+==209==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==209==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI original jedec-esp32c3' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI original jedec-esp32c5 (depth 0, Direct) native
+  fail cases=1: ==99==LeakSanitizer has encountered a fatal error.
+==99==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==99==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==99==LeakSanitizer has encountered a fatal error.
+==99==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==99==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI original jedec-esp32c5' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI original jedec-esp32c6 (depth 0, Direct) native
+  fail cases=1: ==211==LeakSanitizer has encountered a fatal error.
+==211==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==211==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==211==LeakSanitizer has encountered a fatal error.
+==211==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==211==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI original jedec-esp32c6' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI original jedec-esp32c61 (depth 0, Direct) native
+  fail cases=1: ==213==LeakSanitizer has encountered a fatal error.
+==213==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==213==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==213==LeakSanitizer has encountered a fatal error.
+==213==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==213==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI original jedec-esp32c61' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI original jedec-esp32e22 (depth 0, Direct) native
+  fail cases=1: ==215==LeakSanitizer has encountered a fatal error.
+==215==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==215==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==215==LeakSanitizer has encountered a fatal error.
+==215==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==215==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI original jedec-esp32e22' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI original jedec-esp32h2 (depth 0, Direct) native
+  fail cases=1: ==217==LeakSanitizer has encountered a fatal error.
+==217==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==217==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==217==LeakSanitizer has encountered a fatal error.
+==217==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==217==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI original jedec-esp32h2' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI original jedec-esp32h21 (depth 0, Direct) native
+  fail cases=1: ==219==LeakSanitizer has encountered a fatal error.
+==219==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==219==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==219==LeakSanitizer has encountered a fatal error.
+==219==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==219==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI original jedec-esp32h21' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI original jedec-esp32h4 (depth 0, Direct) native
+  fail cases=1: ==221==LeakSanitizer has encountered a fatal error.
+==221==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==221==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==221==LeakSanitizer has encountered a fatal error.
+==221==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==221==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI original jedec-esp32h4' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI original jedec-esp32p4 (depth 0, Direct) native
+  fail cases=1: ==223==LeakSanitizer has encountered a fatal error.
+==223==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==223==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==223==LeakSanitizer has encountered a fatal error.
+==223==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==223==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI original jedec-esp32p4' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI original jedec-esp32s2 (depth 0, Direct) native
+  fail cases=1: ==225==LeakSanitizer has encountered a fatal error.
+==225==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==225==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==225==LeakSanitizer has encountered a fatal error.
+==225==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==225==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI original jedec-esp32s2' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI original jedec-esp32s3 (depth 0, Direct) native
+  fail cases=1: ==227==LeakSanitizer has encountered a fatal error.
+==227==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==227==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==227==LeakSanitizer has encountered a fatal error.
+==227==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==227==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI original jedec-esp32s3' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI original jedec-esp32s31 (depth 0, Direct) native
+  fail cases=1: ==229==LeakSanitizer has encountered a fatal error.
+==229==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==229==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==229==LeakSanitizer has encountered a fatal error.
+==229==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==229==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI original jedec-esp32s31' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI original jedec-esp8266 (depth 0, Direct) native
+  fail cases=1: ==231==LeakSanitizer has encountered a fatal error.
+==231==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==231==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==231==LeakSanitizer has encountered a fatal error.
+==231==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==231==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI original jedec-esp8266' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI original read-too-many-bits (depth 0, Direct) native
+  fail cases=1: ==233==LeakSanitizer has encountered a fatal error.
+==233==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==233==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==233==LeakSanitizer has encountered a fatal error.
+==233==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==233==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI original read-too-many-bits' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI original sfdp (depth 0, Direct) native
+  fail cases=1: ==235==LeakSanitizer has encountered a fatal error.
+==235==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==235==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==235==LeakSanitizer has encountered a fatal error.
+==235==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==235==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI original sfdp' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI original sfdp-zero-address (depth 0, Direct) native
+  fail cases=1: ==237==LeakSanitizer has encountered a fatal error.
+==237==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==237==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==237==LeakSanitizer has encountered a fatal error.
+==237==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==237==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI original sfdp-zero-address' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI original size-alias (depth 0, Direct) native
+  fail cases=1: ==239==LeakSanitizer has encountered a fatal error.
+==239==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==239==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==239==LeakSanitizer has encountered a fatal error.
+==239==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==239==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI original size-alias' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI original size-known (depth 0, Direct) native
+  fail cases=1: ==241==LeakSanitizer has encountered a fatal error.
+==241==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==241==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==241==LeakSanitizer has encountered a fatal error.
+==241==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==241==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI original size-known' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI original size-unknown (depth 0, Direct) native
+  fail cases=1: ==243==LeakSanitizer has encountered a fatal error.
+==243==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==243==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==243==LeakSanitizer has encountered a fatal error.
+==243==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==243==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI original size-unknown' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI original write-length-preflight (depth 0, Direct) native
+  fail cases=1: ==245==LeakSanitizer has encountered a fatal error.
+==245==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==245==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==245==LeakSanitizer has encountered a fatal error.
+==245==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==245==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI original write-length-preflight' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI preflight rejects unsafe/invalid request without any effects (depth 0, Direct) native
+  fail cases=1: ==248==LeakSanitizer has encountered a fatal error.
+==248==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==248==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==248==LeakSanitizer has encountered a fatal error.
+==248==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==248==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI preflight rejects unsafe/invalid request without any effects' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI pure failure classification requires session recovery only after uncertain writes (depth 0, Direct) native
+  fail cases=1: ==50==LeakSanitizer has encountered a fatal error.
+==50==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==50==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==50==LeakSanitizer has encountered a fatal error.
+==50==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==50==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI pure failure classification requires session recovery only after uncertain writes' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI pure original size code group 0 (depth 0, Direct) native
+  fail cases=1: ==51==LeakSanitizer has encountered a fatal error.
+==51==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==51==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==51==LeakSanitizer has encountered a fatal error.
+==51==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==51==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI pure original size code group 0' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI pure original size code group 1 (depth 0, Direct) native
+  fail cases=1: ==58==LeakSanitizer has encountered a fatal error.
+==58==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==58==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==58==LeakSanitizer has encountered a fatal error.
+==58==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==58==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI pure original size code group 1' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI pure original size code group 10 (depth 0, Direct) native
+  fail cases=1: ==54==LeakSanitizer has encountered a fatal error.
+==54==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==54==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==54==LeakSanitizer has encountered a fatal error.
+==54==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==54==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI pure original size code group 10' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI pure original size code group 11 (depth 0, Direct) native
+  fail cases=1: ==63==LeakSanitizer has encountered a fatal error.
+==63==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==63==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==63==LeakSanitizer has encountered a fatal error.
+==63==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==63==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI pure original size code group 11' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI pure original size code group 12 (depth 0, Direct) native
+  fail cases=1: ==46==LeakSanitizer has encountered a fatal error.
+==46==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==46==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==46==LeakSanitizer has encountered a fatal error.
+==46==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==46==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI pure original size code group 12' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI pure original size code group 13 (depth 0, Direct) native
+  fail cases=1: ==65==LeakSanitizer has encountered a fatal error.
+==65==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==65==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==65==LeakSanitizer has encountered a fatal error.
+==65==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==65==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI pure original size code group 13' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI pure original size code group 14 (depth 0, Direct) native
+  fail cases=1: ==47==LeakSanitizer has encountered a fatal error.
+==47==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==47==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==47==LeakSanitizer has encountered a fatal error.
+==47==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==47==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI pure original size code group 14' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI pure original size code group 15 (depth 0, Direct) native
+  fail cases=1: ==67==LeakSanitizer has encountered a fatal error.
+==67==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==67==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==67==LeakSanitizer has encountered a fatal error.
+==67==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==67==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI pure original size code group 15' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI pure original size code group 2 (depth 0, Direct) native
+  fail cases=1: ==55==LeakSanitizer has encountered a fatal error.
+==55==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==55==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==55==LeakSanitizer has encountered a fatal error.
+==55==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==55==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI pure original size code group 2' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI pure original size code group 3 (depth 0, Direct) native
+  fail cases=1: ==59==LeakSanitizer has encountered a fatal error.
+==59==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==59==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==59==LeakSanitizer has encountered a fatal error.
+==59==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==59==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI pure original size code group 3' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI pure original size code group 4 (depth 0, Direct) native
+  fail cases=1: ==70==LeakSanitizer has encountered a fatal error.
+==70==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==70==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==70==LeakSanitizer has encountered a fatal error.
+==70==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==70==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI pure original size code group 4' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI pure original size code group 5 (depth 0, Direct) native
+  fail cases=1: ==71==LeakSanitizer has encountered a fatal error.
+==71==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==71==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==71==LeakSanitizer has encountered a fatal error.
+==71==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==71==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI pure original size code group 5' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI pure original size code group 6 (depth 0, Direct) native
+  fail cases=1: ==73==LeakSanitizer has encountered a fatal error.
+==73==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==73==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==73==LeakSanitizer has encountered a fatal error.
+==73==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==73==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI pure original size code group 6' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI pure original size code group 7 (depth 0, Direct) native
+  fail cases=1: ==75==LeakSanitizer has encountered a fatal error.
+==75==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==75==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==75==LeakSanitizer has encountered a fatal error.
+==75==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==75==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI pure original size code group 7' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI pure original size code group 8 (depth 0, Direct) native
+  fail cases=1: ==77==LeakSanitizer has encountered a fatal error.
+==77==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==77==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==77==LeakSanitizer has encountered a fatal error.
+==77==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==77==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI pure original size code group 8' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI pure original size code group 9 (depth 0, Direct) native
+  fail cases=1: ==80==LeakSanitizer has encountered a fatal error.
+==80==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==80==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==80==LeakSanitizer has encountered a fatal error.
+==80==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==80==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI pure original size code group 9' --engine native --asan
+esp_proto.tests.spi_read_replay.SPI pure plan explicit zero address and legacy/non-MSB profile (depth 0, Direct) native
+  fail cases=1: ==61==LeakSanitizer has encountered a fatal error.
+==61==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==61==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+==61==LeakSanitizer has encountered a fatal error.
+==61==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==61==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI pure plan explicit zero address and legacy/non-MSB profile' --engine native --asan
+listed=0 picked=102 executed=102 passed=0 failed=102 skipped=0 refused=0

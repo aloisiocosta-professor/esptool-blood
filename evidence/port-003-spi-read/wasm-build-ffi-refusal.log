@@ -1,0 +1,1 @@
+error: package.blood: ffi.symbols does not admit C symbol esp_base64_decode (named in src/base64.blood)

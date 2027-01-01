@@ -27,12 +27,12 @@ for(const c of [...source.spi,...extra.spi]){
  if(c.result.error){
    const error=c.id==='read-too-many-bits'?'ReadBits':c.id==='write-length-preflight'?'WriteLength':'BusyTimeout';
    cases+='        let outcome=try '+invocation+'\n        assert outcome is .Err(e) && e is .'+error+'\n';
+ }else if(c.method==='detectFlashSize'){
+   cases+='        let size=esp_proto.spi_read.detect_flash_size('+(chips.indexOf(c.chip)+1)+')?\n';
+   if(c.result.value===null)cases+='        assert size is .None\n';
+   else cases+='        assert size is .Some(name) && name=="'+c.result.value+'"\n';
  }else{
    cases+='        let outcome='+invocation+'?\n        assert outcome=='+(c.status>>>0)+'u32\n';
-   if(c.method==='detectFlashSize'){
-     if(c.result.value===null)cases+='        let size=esp_proto.spi_read.size_name(outcome)\n        assert size is .None\n';
-     else cases+='        let size=esp_proto.spi_read.size_name(outcome)\n        assert size is .Some(name) && name=="'+c.result.value+'"\n';
-   }
  }
  cases+='        Trace.done()\n    }\n}\n';
 }
