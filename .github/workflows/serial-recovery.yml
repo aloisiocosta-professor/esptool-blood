@@ -1,0 +1,48 @@
+name: Serial read recovery evidence
+on:
+  push:
+    branches: [main, develop, 'feature/**']
+    paths:
+      - 'web/read-stream-recovery.mjs'
+      - 'web/serial.mjs'
+      - 'tests/serial-recovery*'
+      - 'tools/serial-recovery-baseline.mjs'
+      - 'evidence/port-002-serial-recovery/**'
+      - '.github/workflows/serial-recovery.yml'
+  pull_request:
+    branches: [main, develop]
+    paths:
+      - 'web/read-stream-recovery.mjs'
+      - 'web/serial.mjs'
+      - 'tests/serial-recovery*'
+      - 'tools/serial-recovery-baseline.mjs'
+      - 'evidence/port-002-serial-recovery/**'
+      - '.github/workflows/serial-recovery.yml'
+permissions:
+  contents: read
+jobs:
+  read-recovery:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Pin and build actual upstream
+        run: |
+          git init "$RUNNER_TEMP/upstream"
+          git -C "$RUNNER_TEMP/upstream" fetch --depth=1 https://github.com/espressif/esptool-js.git a7d2f6ff48eafa1a51b13986d9ea4a975e565912
+          git -C "$RUNNER_TEMP/upstream" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/upstream" rev-parse HEAD)" = a7d2f6ff48eafa1a51b13986d9ea4a975e565912
+          (cd "$RUNNER_TEMP/upstream" && npm ci --ignore-scripts && npm run build)
+      - name: Exact upstream traces
+        run: bash tools/evidence-run.sh serial-recovery-baseline bash -c 'set -o pipefail; node tools/serial-recovery-baseline.mjs "$1" | diff -u evidence/port-002-serial-recovery/upstream.json -' bash "$RUNNER_TEMP/upstream"
+      - name: Isolated fake stream tests
+        run: bash tools/evidence-run.sh serial-recovery-node node --test tests/serial-recovery.test.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: serial-recovery-evidence
+          path: evidence/replay-current/
+          if-no-files-found: warn

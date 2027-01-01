@@ -1,0 +1,442 @@
+{
+  "upstream": "a7d2f6ff48eafa1a51b13986d9ea4a975e565912",
+  "scope": "actual upstream Transport with synthetic streams only",
+  "cases": [
+    {
+      "name": "BufferOverrunError",
+      "read": {
+        "value": [
+          1,
+          2
+        ]
+      },
+      "trace": [
+        [
+          "open"
+        ],
+        [
+          "acquire",
+          "first"
+        ],
+        [
+          "trace",
+          "Recoverable serial port error: synthetic transient"
+        ],
+        [
+          "release",
+          "first"
+        ],
+        [
+          "acquire",
+          "replacement"
+        ],
+        [
+          "cancel",
+          "replacement"
+        ],
+        [
+          "trace",
+          "Serial port done"
+        ],
+        [
+          "release",
+          "replacement"
+        ],
+        [
+          "trace",
+          "readLoop exited"
+        ],
+        [
+          "close",
+          false,
+          false
+        ]
+      ]
+    },
+    {
+      "name": "FramingError",
+      "read": {
+        "value": [
+          1,
+          2
+        ]
+      },
+      "trace": [
+        [
+          "open"
+        ],
+        [
+          "acquire",
+          "first"
+        ],
+        [
+          "trace",
+          "Recoverable serial port error: synthetic transient"
+        ],
+        [
+          "release",
+          "first"
+        ],
+        [
+          "acquire",
+          "replacement"
+        ],
+        [
+          "cancel",
+          "replacement"
+        ],
+        [
+          "trace",
+          "Serial port done"
+        ],
+        [
+          "release",
+          "replacement"
+        ],
+        [
+          "trace",
+          "readLoop exited"
+        ],
+        [
+          "close",
+          false,
+          false
+        ]
+      ]
+    },
+    {
+      "name": "BreakError",
+      "read": {
+        "value": [
+          1,
+          2
+        ]
+      },
+      "trace": [
+        [
+          "open"
+        ],
+        [
+          "acquire",
+          "first"
+        ],
+        [
+          "trace",
+          "Recoverable serial port error: synthetic transient"
+        ],
+        [
+          "release",
+          "first"
+        ],
+        [
+          "acquire",
+          "replacement"
+        ],
+        [
+          "cancel",
+          "replacement"
+        ],
+        [
+          "trace",
+          "Serial port done"
+        ],
+        [
+          "release",
+          "replacement"
+        ],
+        [
+          "trace",
+          "readLoop exited"
+        ],
+        [
+          "close",
+          false,
+          false
+        ]
+      ]
+    },
+    {
+      "name": "ParityError",
+      "read": {
+        "value": [
+          1,
+          2
+        ]
+      },
+      "trace": [
+        [
+          "open"
+        ],
+        [
+          "acquire",
+          "first"
+        ],
+        [
+          "trace",
+          "Recoverable serial port error: synthetic transient"
+        ],
+        [
+          "release",
+          "first"
+        ],
+        [
+          "acquire",
+          "replacement"
+        ],
+        [
+          "cancel",
+          "replacement"
+        ],
+        [
+          "trace",
+          "Serial port done"
+        ],
+        [
+          "release",
+          "replacement"
+        ],
+        [
+          "trace",
+          "readLoop exited"
+        ],
+        [
+          "close",
+          false,
+          false
+        ]
+      ]
+    },
+    {
+      "name": "NetworkError",
+      "read": {
+        "name": "ESPError",
+        "message": "No serial data received."
+      },
+      "trace": [
+        [
+          "open"
+        ],
+        [
+          "acquire",
+          "first"
+        ],
+        [
+          "trace",
+          "Unrecoverable serial port error: synthetic transient"
+        ],
+        [
+          "release",
+          "first"
+        ],
+        [
+          "trace",
+          "readLoop exited"
+        ],
+        [
+          "close",
+          false,
+          false
+        ]
+      ]
+    },
+    {
+      "name": "SecurityError",
+      "read": {
+        "name": "ESPError",
+        "message": "No serial data received."
+      },
+      "trace": [
+        [
+          "open"
+        ],
+        [
+          "acquire",
+          "first"
+        ],
+        [
+          "trace",
+          "Unrecoverable serial port error: synthetic transient"
+        ],
+        [
+          "release",
+          "first"
+        ],
+        [
+          "trace",
+          "readLoop exited"
+        ],
+        [
+          "close",
+          false,
+          false
+        ]
+      ]
+    },
+    {
+      "name": "clean-end",
+      "read": {
+        "value": [
+          9
+        ]
+      },
+      "trace": [
+        [
+          "open"
+        ],
+        [
+          "acquire",
+          "first"
+        ],
+        [
+          "trace",
+          "Serial port done"
+        ],
+        [
+          "release",
+          "first"
+        ],
+        [
+          "acquire",
+          "replacement"
+        ],
+        [
+          "cancel",
+          "replacement"
+        ],
+        [
+          "trace",
+          "Serial port done"
+        ],
+        [
+          "release",
+          "replacement"
+        ],
+        [
+          "trace",
+          "readLoop exited"
+        ],
+        [
+          "close",
+          false,
+          false
+        ]
+      ]
+    },
+    {
+      "name": "timeout",
+      "read": {
+        "name": "ESPError",
+        "message": "Serial data stream stopped: Possible serial noise or corruption."
+      },
+      "readAgain": {
+        "value": [
+          9
+        ]
+      },
+      "trace": [
+        [
+          "open"
+        ],
+        [
+          "acquire",
+          "first"
+        ],
+        [
+          "cancel",
+          "first"
+        ],
+        [
+          "trace",
+          "Serial port done"
+        ],
+        [
+          "release",
+          "first"
+        ],
+        [
+          "trace",
+          "readLoop exited"
+        ],
+        [
+          "close",
+          false,
+          false
+        ]
+      ]
+    },
+    {
+      "name": "pending-disconnect",
+      "read": {
+        "name": "ESPError",
+        "message": "Serial data stream stopped: Possible serial noise or corruption."
+      },
+      "trace": [
+        [
+          "open"
+        ],
+        [
+          "acquire",
+          "first"
+        ],
+        [
+          "cancel",
+          "first"
+        ],
+        [
+          "trace",
+          "Serial port done"
+        ],
+        [
+          "release",
+          "first"
+        ],
+        [
+          "trace",
+          "readLoop exited"
+        ],
+        [
+          "close",
+          false,
+          false
+        ]
+      ]
+    },
+    {
+      "name": "raw-network-error",
+      "received": [
+        [
+          9
+        ]
+      ],
+      "trace": [
+        [
+          "open"
+        ],
+        [
+          "acquire",
+          "first"
+        ],
+        [
+          "trace",
+          "Error reading from serial port: NetworkError: device has been lost"
+        ],
+        [
+          "trace",
+          "Device lost detected (NetworkError)"
+        ],
+        [
+          "device-lost"
+        ],
+        [
+          "release",
+          "first"
+        ],
+        [
+          "close",
+          false,
+          false
+        ]
+      ]
+    }
+  ]
+}
