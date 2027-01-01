@@ -1,0 +1,50 @@
+✔ explicit port selection rejection never opens another port (3.651086ms)
+✔ split escape, queued frames, native Blood encoded output (6.113889ms)
+✔ timeout then new packet (10.700205ms)
+✔ invalid bytes do not retire WASM or consume future chunks (0.615328ms)
+✔ disconnect cancels pending read and releases lock exactly once (0.503309ms)
+✔ closing stream rejects pending read (0.650581ms)
+✔ concurrent read rejected; abort signal affects only that read (0.617712ms)
+✔ queue limit fails closed and releases read lock (0.441927ms)
+✔ frame limit rejects oversized payload even split across chunks (0.920979ms)
+✔ flush discards queued frames without consuming future serial input (0.72955ms)
+✔ drain discards repeats arriving before quiet interval; abort and disconnect reject (101.464412ms)
+✖ flush discards pending pump deliveries without an intervening tick (1.50578ms)
+✖ drain discards excess traffic without poisoning bounded receive queue (2.538388ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 11
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 195.607317
+
+✖ failing tests:
+
+test at tests/serial-host.test.mjs:80:1
+✖ flush discards pending pump deliveries without an intervening tick (1.50578ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+    Uint8Array(1) [
+  +   4
+  -   5
+    ]
+
+      at TestContext.<anonymous> (file://<checkout>/tests/serial-host.test.mjs:87:10)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Uint8Array(1) [ 4 ],
+    expected: Uint8Array(1) [ 5 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/serial-host.test.mjs:89:1
+✖ drain discards excess traffic without poisoning bounded receive queue (2.538388ms)
+  RangeError [Error]: serial receive queue limit
+      at file://<checkout>/web/serial.mjs:43:56
+exit=1

@@ -22,15 +22,17 @@ function createHost(port,core) {
   const queue = [];
   let queued = 0, ended = false, closed = false, fault, activeRead = false, activeWriter, writeTask, closeTask;
   const waiters = new Set();
+  let discarding = false, lastArrival = 0;
+  const pumpBarrier = () => new Promise(resolve=>setTimeout(resolve,0));
   function wake() { for (const waiter of [...waiters]) waiter(); }
-  function wait(timeout,signal) {
+  function wait(timeout,signal,quiet=false) {
     return new Promise((resolve,reject)=>{
       let timer;
       function cleanup(){clearTimeout(timer);waiters.delete(onWake);signal?.removeEventListener('abort',onAbort);}
       function onWake(){cleanup();resolve();}
       function onAbort(){cleanup();reject(new Error('serial read aborted'));}
       waiters.add(onWake);signal?.addEventListener('abort',onAbort,{once:true});
-      timer=setTimeout(()=>{cleanup();reject(new Error('serial read timeout'));},timeout);
+      timer=setTimeout(()=>{cleanup();if(quiet)resolve();else reject(new Error('serial read timeout'));},timeout);
       if(signal?.aborted)onAbort();
     });
   }
@@ -40,6 +42,9 @@ function createHost(port,core) {
         const {value,done} = await reader.read();
         if (done || closed) break;
         if (!(value instanceof Uint8Array)) throw new TypeError('invalid serial chunk');
+        // During flush/drain, discard even single chunks larger than queue limit.
+        // Record receipt activity independently; no frame data is buffered.
+        if(discarding){if(value.length)lastArrival=performance.now();wake();continue;}
         if (queued + value.length > QUEUE_LIMIT) throw new RangeError('serial receive queue limit');
         for(let at=0;at<value.length;at+=CHUNK_LIMIT){const chunk=value.slice(at,at+CHUNK_LIMIT);queue.push(chunk);queued+=chunk.length;}
         wake();
@@ -47,7 +52,47 @@ function createHost(port,core) {
     } catch (error) { fault=error;queue.length=0;queued=0; }
     finally {reader.releaseLock();ended=true;wake();}
   })();
+  function ensureInput(signal) {
+    if(closed)throw new Error('serial disconnected');
+    if(signal?.aborted)throw new Error('serial read aborted');
+    if(fault)throw fault;
+    if(ended)throw new Error('serial stream ended');
+  }
   return Object.freeze({
+    async flush(signal) {
+      ensureInput(signal);
+      if(activeRead)throw new Error('read already active');
+      activeRead=true;discarding=true;
+      try {
+        queue.length=0;queued=0;
+        // Yield a task turn: pending reader.read() fulfillments and queued
+        // stream chunks can resume while discard mode is active.
+        // This is not a guarantee about unread OS/device buffers.
+        await pumpBarrier();
+        ensureInput(signal);
+      } finally {discarding=false;activeRead=false;}
+    },
+    async drain(signal) {
+      ensureInput(signal);
+      if(activeRead)throw new Error('read already active');
+      activeRead=true;discarding=true;
+      try {
+        queue.length=0;queued=0;
+        // Same nominal quiet/max windows as upstream, but discard arrival
+        // traffic immediately rather than growing the receive queue.
+        lastArrival=performance.now();
+        const deadline=lastArrival+400;
+        while(true) {
+          ensureInput(signal);
+          const remaining=Math.min(deadline,lastArrival+100)-performance.now();
+          if(remaining<=0)break;
+          await wait(remaining,signal,true);
+        }
+        // Also discard any already pending stream deliveries before returning.
+        await pumpBarrier();
+        ensureInput(signal);
+      } finally {discarding=false;activeRead=false;}
+    },
     async read(timeout, signal) {
       if (!Number.isFinite(timeout) || timeout <= 0 || timeout > 2147483647) throw new RangeError('invalid timeout');
       if (activeRead) throw new Error('read already active');

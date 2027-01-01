@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Blood async ROM session harness</title><pre id="result">RUNNING</pre><script type="module">
+import {runCases} from './session-host-cases.mjs';
+const result=document.querySelector('#result');
+try {
+  const wasm=await (await fetch('../protocol.wasm')).arrayBuffer();
+  const baseline=await (await fetch('../evidence/port-003-packets/baseline.json')).json();
+  const count=await runCases(wasm,baseline);
+  result.textContent='PASS: '+count+' async command checks; fake transport, Blood WASM, no hardware';
+} catch (e) {result.textContent='FAIL: '+e.message;}
+</script></html>

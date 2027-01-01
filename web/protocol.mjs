@@ -27,6 +27,33 @@ export async function loadProtocol(bytes) {
     }
   }
   return Object.freeze({
+    packetEncode(op, data, checksum = 0) {
+      if (!Number.isInteger(op) || op < 0 || op > 255) throw new RangeError('invalid opcode');
+      if (!Number.isInteger(checksum) || checksum < -2147483648 || checksum > 2147483647) throw new RangeError('invalid checksum');
+      return withBuffers(data, data.length+8, (i,o) => {
+        const n=e.esp_packet_encode(op,i,data.length,checksum,o,data.length+8);
+        if (n !== data.length+8) throw new Error('invalid packet encoding: '+n);
+        return view().slice(o,o+n);
+      });
+    },
+    sessionStep(action, op, wait, reads, packet) {
+      if (!Number.isInteger(action) || action < 0 || action > 4 ||
+          !Number.isInteger(op) || op < -1 || op > 255 || typeof wait !== 'boolean' ||
+          !Number.isInteger(reads) || reads < 0 || reads > 100) throw new RangeError('invalid session input');
+      return withBuffers(packet,11,(i,o)=>{
+        const next=e.esp_session_step(action,op,Number(wait),reads,i,packet.length,o,11);
+        if (next < 0) return {error:next};
+        if (next < 1 || next > 5) throw new Error('invalid action');
+        const m=new DataView(e.memory.buffer,o,11);
+        const result={action:next,reads:m.getUint8(0),value:m.getInt32(1,true),payloadLength:m.getUint32(5,true),declaredLength:m.getUint16(9,true)};
+        if (result.reads > 100 || (next === 5 && result.payloadLength > packet.length)) throw new Error('invalid session metadata');
+        return result;
+      });
+    },
+    packetStatus(data, responseLength) {
+      if (!Number.isSafeInteger(responseLength) || responseLength < 0) throw new RangeError('invalid response length');
+      return withBuffers(data,0,i=>e.esp_packet_status(i,data.length,BigInt(responseLength)));
+    },
     checksum(data, state = 0xef) {
       if (!Number.isInteger(state) || state < -2147483648 || state > 2147483647) throw new RangeError('signed 32-bit state required');
       return withBuffers(data, 0, (i) => e.esp_checksum(i, data.length, state));

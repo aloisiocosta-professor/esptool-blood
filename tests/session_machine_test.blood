@@ -1,0 +1,37 @@
+namespace esp_proto.tests.session_machine_test
+
+test "command state machine orders flush write read and reply" {
+    let start = esp_proto.session.begin(8, true)?
+    assert start.action == 1u8 && start.reads == 0u64
+    let filler = [0u8; 1]
+    let empty = filler[..0u64]
+    let write = esp_proto.session.advance(1u8, 8, true, 0u64, empty)?
+    assert write.action == 2u8
+    let read = esp_proto.session.advance(2u8, 8, true, 0u64, empty)?
+    assert read.action == 3u8
+    let packet = [1u8,8u8,2u8,0u8,255u8,255u8,255u8,255u8,0u8,0u8]
+    let done = esp_proto.session.advance(3u8, 8, true, 0u64, packet)?
+    assert done.action == 5u8 && done.reads == 1u64 && done.value == -1 && done.payload_length == 2u64
+}
+test "command state machine handles null no wait and drain" {
+    let filler = [0u8; 1]
+    let empty = filler[..0u64]
+    assert esp_proto.session.begin(-1, true)?.action == 3u8
+    assert esp_proto.session.begin(-1, false)?.action == 5u8
+    assert esp_proto.session.advance(2u8, 8, false, 0u64, empty)?.action == 5u8
+    let packet = [1u8,9u8,2u8,0u8,0u8,0u8,0u8,0u8,1u8,5u8]
+    let drain = esp_proto.session.advance(3u8,8,true,0u64,packet)?
+    assert drain.action == 4u8 && drain.reads == 1u64
+    let r = try esp_proto.session.advance(4u8,8,true,1u64,empty)
+    assert r is .Err(e) && e is .Unsupported
+}
+test "command state machine enforces read budget and rejects terminal transition" {
+    let filler = [0u8; 1]
+    let empty = filler[..0u64]
+    let last = esp_proto.session.advance(3u8,8,true,98u64,empty)?
+    assert last.action == 3u8 && last.reads == 99u64
+    let exhausted = try esp_proto.session.advance(3u8,8,true,99u64,empty)
+    assert exhausted is .Err(e) && e is .InvalidResponse
+    let invalid = try esp_proto.session.advance(5u8,8,true,0u64,empty)
+    assert invalid is .Err(e) && e is .InvalidResponse
+}

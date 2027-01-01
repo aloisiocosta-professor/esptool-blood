@@ -33,6 +33,9 @@ Port experimental, público e independente do [esptool-js](https://github.com/es
 ## Identificação ROM nativa
 - Seleção por ID, fallback magic, inferência explícita S2 e cache linear por sessão. [Evidência e divergências](evidence/port-003-identity/README.md). Ainda sem reset/conexão assíncrona ou validação física.
 
+## Sessão ROM assíncrona experimental
+- Máquina de estados Blood comum ao driver nativo e ao WASM; host JS executa I/O e Web Serial experimental com flush/drain. [Escopo e evidências](evidence/port-003-async/README.md). Ainda sem conexão/reset/identificação completa no navegador ou teste físico.
+
 ## Arquitetura pretendida
 ```mermaid
 flowchart LR
