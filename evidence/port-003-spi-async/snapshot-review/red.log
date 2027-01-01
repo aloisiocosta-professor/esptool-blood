@@ -1,0 +1,13 @@
+ok: built esp_proto -> spi-async.wasm
+{"redirected":1072963620,"expected":1610620960,"events":[{"kind":1,"address":1610620952,"value":0},{"kind":1,"address":1072963620,"value":0}],"writes":0}
+{"retired":1,"writes":0}
+file:///workspace/scratch/43789acd8537/esptool-blood-work/spi-async-exact/tools/spi-async-replay.mjs:106
+  if(address!==expected.address){console.log(JSON.stringify({redirected:address,expected:expected.address,events,writes:events.filter(x=>x.kind===2).length}));throw Error('redirected register');}
+                                                                                                                                                                     ^
+
+Error: redirected register
+    at Object.effect (file:///workspace/scratch/43789acd8537/esptool-blood-work/spi-async-exact/tools/spi-async-replay.mjs:106:166)
+    at Object.run (file:///workspace/scratch/43789acd8537/esptool-blood-work/spi-async-exact/tools/spi-async-adapter.mjs:32:31)
+    at async file:///workspace/scratch/43789acd8537/esptool-blood-work/spi-async-exact/tools/spi-async-replay.mjs:111:15
+
+Node.js v24.24.0

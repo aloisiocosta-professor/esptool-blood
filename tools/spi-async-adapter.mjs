@@ -8,12 +8,26 @@ export function createSpiMockSession(core,provider) {
  return Object.freeze({async run(args,signal){
   if(retired)throw Error('SPI epoch retired');
   if(busy)throw Error('SPI transaction active');
-  if(!Array.isArray(args)||args.length!==8||args.some(x=>!Number.isInteger(x)||x<0||x>0xffffffff))throw RangeError('invalid SPI ABI input');
-  const request=args.slice(); // immutable snapshot while awaiting provider
-  const verify=()=>{if(provider.generation!==epoch||signal?.aborted){retire();throw Error('SPI epoch changed or aborted');}};
+  // Acquire before *any* caller-owned property access or proxy trap. The
+  // finally below releases only this invocation's lock.
   busy=true;
   let effectIssued=false;
   try {
+   const badInput=()=>{throw RangeError('invalid SPI ABI input');};
+   if(!Array.isArray(args)||Object.getOwnPropertyDescriptor(args,'length')?.value!==8)badInput();
+   // Copy exactly eight own data properties into a fresh dense literal.
+   // No caller .some/.slice, iterator, species, inherited indices or getters.
+   // Validate each copied scalar, never the mutable source on a second pass.
+   const request=[0,0,0,0,0,0,0,0];
+   for(let i=0;i<8;i++){
+    const field=Object.getOwnPropertyDescriptor(args,String(i));
+    if(!field||!Object.hasOwn(field,'value'))badInput();
+    const value=field.value;
+    if(!Number.isInteger(value)||value<0||value>0xffffffff)badInput();
+    request[i]=value;
+   }
+   Object.freeze(request);
+   const verify=()=>{if(provider.generation!==epoch||signal?.aborted){retire();throw Error('SPI epoch changed or aborted');}};
    let state=[0,0,0,0,0,0],error=0,value=0;
    for(;;){
     verify();

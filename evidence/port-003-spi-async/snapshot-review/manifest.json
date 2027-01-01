@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "issue": 24,
+  "parent": "14f7d333bb76c6b23aca843e37c695bf3ce9d32a",
+  "red_exit": 1,
+  "red_reentrant_exit": 1,
+  "green_exit": 0,
+  "wasm_sha256": "114fd5219a23b3c68e57c2878623b861b9dfcb1672bef6ffa9fb0ce568a5fcd4",
+  "files": {
+    "tools/spi-async-adapter.mjs": "3d02eecc2dadc15ab5bfbac8e30ad1d8712e245003aadb1b1f0915f1d85ab83c",
+    "tools/spi-async-replay.mjs": "ad35b4ddf7e490e276a1b41fd11c6522d47ca15cb14d2213e3a96ec81d3b7aa5",
+    "evidence/port-003-spi-async/snapshot-review/README.md": "c887562f58f2bbb82cb25bbd9e8fc8b188d74ab51704affc831092f41bfd895e",
+    "evidence/port-003-spi-async/snapshot-review/green.log": "293e319d9edb69260716e42bf9e5f1c19c8183f7cf4e17c717515e95b2f94e71",
+    "evidence/port-003-spi-async/snapshot-review/red-reentrant.log": "ca92056ed647f4746885e4a7ad0896d11ef5b2cdd93cdcb2db9e26fffdd20057",
+    "evidence/port-003-spi-async/snapshot-review/red.log": "8813e90b4d5b4e870184cd63e0500bd2da95310618ec49623ebbbdcff7cd4cff"
+  }
+}

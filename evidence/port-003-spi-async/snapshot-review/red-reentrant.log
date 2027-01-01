@@ -1,0 +1,20 @@
+ok: built esp_proto -> spi-async.wasm
+{"reentrantAccessorEffects":2,"retired":0,"outerError":"Error: SPI failure -7","nestedError":"Error: SPI transaction active"}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+2 !== 0
+
+    at file:///workspace/scratch/43789acd8537/esptool-blood-work/spi-async-exact/tools/spi-async-replay.mjs:127:9 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 2,
+  expected: 0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

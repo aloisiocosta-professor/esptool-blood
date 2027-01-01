@@ -90,8 +90,65 @@ const slow=createSpiMockSession(core,{generation:1,retire(){assert.fail('unexpec
  return {error:0,value:kind===1?expected.value:0};
 }});
 const pending=slow.run(args);await seen;args[0]=0;await assert.rejects(slow.run(args),/active/);release();assert.equal((await pending).raw,sample.status>>>0);assert.equal(i,trace.length);
+// Adversarial array hooks cannot supply the original mutable array as the
+// request snapshot, skip validation, or invoke a user-defined species.
+// Run against the actual WASM and record redirected read BEFORE any write.
+{
+ const {trace,args}=fixture(sample);
+ const alternate=first.spi.find(c=>c.id==='jedec-esp32');
+ const alternateArgs=fixture(alternate).args;
+ let events=[],retired=0;
+ args.slice=()=>args;
+ const session=createSpiMockSession(core,{generation:1,retire(){retired++;},async effect(kind,address,value){
+  events.push({kind,address,value});
+  if(events.length===1){args[0]=alternateArgs[0];return {error:0,value:trace[0].value};}
+  const expected=trace[events.length-1];
+  if(address!==expected.address){console.log(JSON.stringify({redirected:address,expected:expected.address,events,writes:events.filter(x=>x.kind===2).length}));throw Error('redirected register');}
+  return {error:0,value:kind===1?expected.value:0};
+ }});
+  let result;
+  try {result=await session.run(args);} catch(e){console.log(JSON.stringify({retired,writes:events.filter(x=>x.kind===2).length}));throw e;}
+  assert.equal(result.raw,sample.status>>>0);assert.equal(events.length,trace.length);assert.equal(retired,0);
+}
+// Reentrant index accessor must never run a nested transaction before lock.
+{
+ const {args}=fixture(sample);let effects=0,retired=0,nested,allow;
+ const wait=new Promise(r=>allow=r);
+ const session=createSpiMockSession(core,{generation:1,retire(){retired++;},async effect(){effects++;await wait;return {error:1,value:0};}});
+ const input=args.slice();
+ Object.defineProperty(input,0,{get(){nested=session.run(args).catch(e=>e);return args[0];}});
+ const outer=session.run(input).catch(e=>e);await Promise.resolve();
+ const actualEffects=effects;allow();
+ const outerError=await outer;
+ const nestedError=await nested;
+ console.log(JSON.stringify({reentrantAccessorEffects:actualEffects,retired,outerError:String(outerError),nestedError:String(nestedError)}));
+ assert.equal(actualEffects,0);assert.match(String(outerError),/invalid SPI ABI input/);assert.equal(nested,undefined);
+}
+// Dense copy validation against malicious hooks, inherited indices and
+// proxies. Provider errors end at the first read; no writes allowed.
+{
+ const {args}=fixture(sample);let effects=0,retired=0;
+ const session=createSpiMockSession(core,{generation:1,retire(){retired++;},async effect(kind){assert.equal(kind,1);effects++;return {error:1,value:0};}});
+ const invalid=args.slice();invalid[0]=NaN;invalid.some=()=>false;
+ const hole=args.slice();delete hole[0];Object.setPrototypeOf(hole,Object.assign(Object.create(Array.prototype),{0:args[0]}));
+ for(const input of [invalid,hole,args.slice(0,7)]){
+  await assert.rejects(session.run(input),/invalid SPI ABI input/);assert.equal(effects,0);
+ }
+ class Hostile extends Array {static get [Symbol.species](){throw Error('species used');}}
+ const valid=new Hostile(...args);valid.some=()=>{throw Error('some used')};valid.slice=()=>{throw Error('slice used')};
+ await assert.rejects(session.run(valid),e=>e.code===-7&&e.detail===1);assert.equal(effects,1);assert.equal(retired,0);
+ // Proxy own-property descriptor trap can execute user code, so prove the
+ // wrapper is already locked before it runs and remains locked until exit.
+ let reentrant;
+ const proxy=new Proxy(args,{getOwnPropertyDescriptor(target,prop){
+  if(prop==='length')reentrant=session.run(args).catch(e=>e);
+  return Reflect.getOwnPropertyDescriptor(target,prop);
+ }});
+ await assert.rejects(session.run(proxy),e=>e.code===-7&&e.detail===1);
+ assert.match(String(await reentrant),/transaction active/);assert.equal(effects,2);assert.equal(retired,0);
+}
 // Corrupt continuation fields must never produce a register effect.
 for(const state of [[1,1,0,0,0,0],[4,0,0,0,0,0],[8,0,0,0,0,0],[0,0,0,0,1,0],[1,0,1,0,0,0]]){
  assert.equal(core.step(fixture(sample).args,state,0,0).code,-5);
 }
-console.log(JSON.stringify({cases,events,faults,disconnects,zeroCorrections,sizeCases,epochStale:1,exclusiveAndSnapshot:1,invalidStates:5,wasmSha256:createHash('sha256').update(bytes).digest('hex'),scope:'test-only compiled Blood async state and synthetic awaitable register provider'},null,2));
+console.log(JSON.stringify({cases,events,faults,disconnects,zeroCorrections,sizeCases,epochStale:1,exclusiveAndSnapshot:1,customSliceRedirect:1,reentrantAccessor:1,denseCopyAndProxy:5,invalidStates:5,wasmSha256:createHash('sha256').update(bytes).digest('hex'),scope:'test-only compiled Blood async state and synthetic awaitable register provider'},null,2));
