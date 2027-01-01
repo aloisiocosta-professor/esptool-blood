@@ -1,0 +1,16 @@
+query-v2 test scope=workspace
+refused request: [load] rejected unbound_name: esp_proto.intelhex.parse_hex (tests/intelhex_test.blood) at tests/intelhex_test.blood:4:18
+ --> tests/intelhex_test.blood:4:18
+  |
+4 |     let parsed = esp_proto.intelhex.parse_hex(b":01200000AA35\n:021000001122BB\n:02100200334475\n:00000001FF\n")?
+[load] rejected unbound_name: esp_proto.intelhex.parse_hex (tests/intelhex_test.blood) at tests/intelhex_test.blood:12:22
+  --> tests/intelhex_test.blood:12:22
+   |
+12 |     let parsed = try esp_proto.intelhex.parse_hex(b":0110000011DF\n:00000001FF\n")
+[load] rejected unbound_name: esp_proto.intelhex.parse_hex (tests/intelhex_test.blood) at tests/intelhex_test.blood:17:22
+  --> tests/intelhex_test.blood:17:22
+   |
+17 |     let parsed = try esp_proto.intelhex.parse_hex(b":0110000011DE\n:0110020022CB\n:00000001FF\n")
+
+listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1
+exit=2
