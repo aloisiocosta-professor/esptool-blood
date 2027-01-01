@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Blood baud transition harness</title><pre id="result">RUNNING</pre>
+<script type="module">
+import {runBaudCases} from './baud-cases.mjs';
+const result=document.querySelector('#result');
+try{
+ const baseline=await(await fetch('../evidence/port-003-baud/baseline.json')).json();
+ const connect=await(await fetch('../evidence/port-003-connect/baseline.json')).json();
+ const count=await runBaudCases(await(await fetch('../protocol.wasm')).arrayBuffer(),baseline,connect);
+ result.textContent='PASS: '+count+' baud checks; original traces, fake host, Blood WASM, no hardware';
+}catch(error){result.textContent='FAIL: '+error.message;}
+</script></html>

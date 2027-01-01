@@ -1,6 +1,7 @@
 import {createRomSession,IdentityError,StaleRomSessionError} from './rom.mjs';
 import {SessionError} from './session.mjs';
 import {openSelectedPort,SerialTimeoutError} from './serial.mjs';
+import {changeBaudOnHost} from './baud.mjs';
 
 const MODES=Object.freeze({default_reset:0,usb_reset:1,no_reset:2,no_reset_no_sync:3});
 const PROTOCOL_ERRORS=new Set([-3,-5,-6,-7,-8,-10]);
@@ -26,12 +27,12 @@ const normalizedId=id=>Number.isInteger(id)&&id>=0&&id<=65535?id:0xffffffff;
  *  over the same selected port when called after recovery disconnect.
  */
 export async function connectRom(core,planner,openTransport,{
-  mode='default_reset',attempts=7,detecting=true,baudRate=115200,serialOptions={},signal,wait
+  mode='default_reset',attempts=7,detecting=true,baudRate=115200,serialOptions={},signal,wait,baudPlanner
 }={}){
   if(typeof openTransport!=='function'||!Object.hasOwn(MODES,mode)||
     !Number.isInteger(attempts)||attempts<0||attempts>255||typeof detecting!=='boolean'||
     !Number.isSafeInteger(baudRate)||baudRate<=0||!serialOptions||typeof serialOptions!=='object'||Array.isArray(serialOptions)||
-    (wait!==undefined&&typeof wait!=='function'))throw new RangeError('invalid ROM connection options');
+    (wait!==undefined&&typeof wait!=='function')||(baudPlanner!==undefined&&(typeof baudPlanner?.step!=='function'||typeof baudPlanner?.profile!=='function')))throw new RangeError('invalid ROM connection options');
   const meta=new Uint8Array(18),m=new DataView(meta.buffer);
   meta[0]=MODES[mode];meta[1]=Number(detecting);meta[2]=attempts;
   m.setUint32(8,0xffffffff,true);m.setUint32(12,0xffffffff,true);
@@ -56,18 +57,42 @@ export async function connectRom(core,planner,openTransport,{
       if(action===8){
         // Ownership transfers to a guarded facade, never expose raw transport.
         const active=transport,loader=rom;
-        let closed=false,closing;
+        let closed=false,closing,busy=false,switching=false,effectiveBaud=baudRate;
         const requireOpen=()=>{if(closed)throw new Error('ROM connection closed');verifyGeneration();};
+        const close=()=>{
+          if(closing)return closing;
+          closed=true;effectiveBaud=null;closing=Promise.resolve().then(()=>active.disconnect());return closing;
+        };
+        async function operation(fn){
+          requireOpen();if(busy)throw new Error('ROM operation already active');busy=true;
+          try{return await fn();}finally{busy=false;}
+        }
         return Object.freeze({
           identity:identity?Object.freeze({...identity}):null,
           stubDetected:syncResult.stubDetected,
-          readReg(address,timeout,abort){requireOpen();return loader.readReg(address,timeout,abort);},
-          getSecurityInfo(useCache,abort){requireOpen();return loader.getSecurityInfo(useCache,abort);},
-          identifyChip(abort){requireOpen();return loader.identifyChip(abort);},
-          disconnect(){
-            if(closing)return closing;
-            closed=true;closing=Promise.resolve().then(()=>active.disconnect());return closing;
-          }
+          get effectiveBaud(){if(closed||switching)return null;verifyGeneration();return effectiveBaud;},
+          readReg(address,timeout,abort){return operation(()=>loader.readReg(address,timeout,abort));},
+          getSecurityInfo(useCache,abort){return operation(()=>loader.getSecurityInfo(useCache,abort));},
+          identifyChip(abort){return operation(()=>loader.identifyChip(abort));},
+          changeBaud(requested,{signal:abort,wait:settleWait}={}){
+            return operation(async()=>{
+              if(!baudPlanner)throw new Error('baud planner unavailable');switching=true;
+              try{
+                const result=await changeBaudOnHost(core,baudPlanner,active,loader,{
+                  requested,current:effectiveBaud,romBaud:baudRate,stub:syncResult.stubDetected,
+                  secure:identity?.secureDownloadMode??null,chipName:identity?.name,serialOptions,
+                  signal:abort,wait:settleWait??wait,verifyEpoch:verifyGeneration,
+                  adoptEpoch(){if(generation()!==expectedGeneration+1)throw new StaleRomSessionError();expectedGeneration++;},retire:close
+                });
+                if(!closed){try{abort?.throwIfAborted();verifyGeneration();}catch(error){
+                  if(result.status==='verified'||error instanceof StaleRomSessionError){try{await close();}catch(cleanup){throw new AggregateError([error,cleanup],'baud transition and cleanup failed',{cause:error});}}
+                  throw error;
+                }effectiveBaud=result.effectiveBaud;}
+                return result;
+              }finally{switching=false;}
+            });
+          },
+          disconnect:close
         });
       }
       meta[3]=o[0];meta[4]=o[1];meta[5]=o[2];meta[6]=o[3];

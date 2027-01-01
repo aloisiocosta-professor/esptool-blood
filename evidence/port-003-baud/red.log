@@ -1,0 +1,21 @@
+query-v2 test scope=workspace
+refused request: [load] rejected unbound_name: esp_proto.baud.profile_abi (tests/baud_test.blood) at tests/baud_test.blood:9:12
+ --> tests/baud_test.blood:9:12
+  |
+9 |     assert esp_proto.baud.profile_abi(3,0x303au32,2u32,0,0u32,mut o)==2
+[load] rejected unbound_name: esp_proto.baud.step_abi is not bound; did you mean esp_proto.connect.step_abi or esp_proto.rom_async.step_abi or esp_proto.session.step_abi? (tests/baud_test.blood) at tests/baud_test.blood:20:12
+  --> tests/baud_test.blood:20:12
+   |
+20 |     assert esp_proto.baud.step_abi(m,mut o)==1 && o[5]==15u8 && o[20]==0u8 && o[21]==8u8 && o[22]==7u8
+[load] rejected unbound_name: esp_proto.baud.step_abi is not bound; did you mean esp_proto.connect.step_abi or esp_proto.rom_async.step_abi or esp_proto.session.step_abi? (tests/baud_test.blood) at tests/baud_test.blood:30:30
+  --> tests/baud_test.blood:30:30
+   |
+30 |     m[0]=5u8;m[5]=1u8;assert esp_proto.baud.step_abi(m,mut o)==6
+[load] rejected unbound_name: esp_proto.baud.step_abi is not bound; did you mean esp_proto.connect.step_abi or esp_proto.rom_async.step_abi or esp_proto.session.step_abi? (tests/baud_test.blood) at tests/baud_test.blood:39:30
+  --> tests/baud_test.blood:39:30
+   |
+39 |     m[1]=2u8;m[2]=3u8;assert esp_proto.baud.step_abi(m,mut o)==9 && o[4]==1u8
+
+listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1
+
+exit=2

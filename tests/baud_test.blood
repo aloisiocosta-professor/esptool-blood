@@ -1,0 +1,45 @@
+namespace esp_proto.tests.baud_test
+fn base()->[u8;24] {
+    // secure=false, UART, stub=false; requested 460800, ROM/current 115200,
+    // probe 0x60000078.
+    [0u8,1u8,1u8,1u8,0u8,0u8,0u8,0u8,0u8,8u8,7u8,0u8,0u8,194u8,1u8,0u8,0u8,194u8,1u8,0u8,120u8,0u8,0u8,96u8]
+}
+test "profile chooses identified USB and pinned probe" {
+    let o=[0u8;9]
+    assert esp_proto.baud.profile_abi(3,0x303au32,2u32,0,0u32,mut o)==2
+    assert esp_proto.baud.profile_abi(3,0x303au32,9u32,0,0u32,mut o)==3
+    assert o[5]==0x14u8 && o[6]==0xfdu8 && o[7]==0xffu8 && o[8]==0x3fu8
+    assert esp_proto.baud.profile_abi(3,0xffffffffu32,0xffffffffu32,1,2u32,mut o)==2
+    assert esp_proto.baud.profile_abi(3,0xffffffffu32,0xffffffffu32,1,1u32,mut o)==1
+    assert esp_proto.baud.profile_abi(14,0x303au32,0x9999u32,0,0u32,mut o)==0
+    assert esp_proto.baud.profile_abi(1,0x10c4u32,0xea60u32,0,0u32,mut o)==1
+    assert o[1]==0u8 && o[2]==0x10u8 && o[3]==0u8 && o[4]==0x40u8
+}
+test "baud packet and transition progression only verifies after probe" {
+    let m=base();let o=[0u8;28]
+    assert esp_proto.baud.step_abi(m,mut o)==1 && o[5]==15u8 && o[20]==0u8 && o[21]==8u8 && o[22]==7u8
+    m[3]=2u8;assert esp_proto.baud.step_abi(m,mut o)==1 && o[25]==194u8 && o[26]==1u8
+    m[0]=1u8;assert esp_proto.baud.step_abi(m,mut o)==2 && o[12]==50u8
+    m[0]=2u8;assert esp_proto.baud.step_abi(m,mut o)==3
+    m[0]=3u8;assert esp_proto.baud.step_abi(m,mut o)==4
+    m[0]=4u8;assert esp_proto.baud.step_abi(m,mut o)==5 && o[5]==10u8 && o[12]==244u8 && o[13]==1u8 && o[16]==120u8
+    m[0]=5u8;assert esp_proto.baud.step_abi(m,mut o)==8 && o[8]==0u8 && o[9]==8u8 && o[10]==7u8
+}
+test "bounded two probes and explicit retirement after uncertain mutation" {
+    let m=base();let o=[0u8;28]
+    m[0]=5u8;m[5]=1u8;assert esp_proto.baud.step_abi(m,mut o)==6
+    m[0]=6u8;m[5]=0u8;assert esp_proto.baud.step_abi(m,mut o)==5 && o[1]==1u8
+    m[4]=1u8;m[0]=5u8;m[5]=1u8;assert esp_proto.baud.step_abi(m,mut o)==6
+    m[0]=6u8;m[5]=0u8;assert esp_proto.baud.step_abi(m,mut o)==7 && o[4]==9u8
+    m[0]=7u8;m[7]=9u8;assert esp_proto.baud.step_abi(m,mut o)==10 && o[3]==1u8 && o[8]==0u8 && o[9]==0u8
+    m[5]=1u8;assert esp_proto.baud.step_abi(m,mut o)==-3
+}
+test "secure and unknown skip, USB probe only with safe eligibility" {
+    let m=base();let o=[0u8;28]
+    m[1]=2u8;m[2]=3u8;assert esp_proto.baud.step_abi(m,mut o)==9 && o[4]==1u8
+    m[1]=0u8;assert esp_proto.baud.step_abi(m,mut o)==9 && o[4]==3u8
+    m[1]=1u8;assert esp_proto.baud.step_abi(m,mut o)==11
+    m[0]=11u8;m[2]=2u8;assert esp_proto.baud.step_abi(m,mut o)==9 && o[4]==2u8
+    m[0]=1u8;m[2]=1u8;m[5]=2u8;assert esp_proto.baud.step_abi(m,mut o)==7 && o[4]==11u8
+    m[0]=7u8;m[5]=0u8;m[7]=11u8;assert esp_proto.baud.step_abi(m,mut o)==-4
+}
