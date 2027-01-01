@@ -1,9 +1,13 @@
 /** Minimal browser host boundary: permission, streams, clock and cancellation.
  * Framing/escaping is performed by the compiled Blood module, never by JS.
  * Experimental, no loader/flash API and no automatic device selection. */
+import {createReadStreamPump} from './read-stream-recovery.mjs';
 const CHUNK_LIMIT = 65535;
 const QUEUE_LIMIT = 262144;
 const FRAME_LIMIT = 65535;
+export class SerialDiscontinuityError extends Error {
+  constructor(cause){super('serial stream changed',{cause});this.name='SerialDiscontinuityError';}
+}
 export class SerialTimeoutError extends Error {
   constructor(){super('serial read timeout');this.name='SerialTimeoutError';}
 }
@@ -32,8 +36,9 @@ export async function openSelectedPort(port,core,options) {
  * commands against lifecycle operations (only individual I/O calls are guarded).
  */
 function createLifecycle(port,core,initial) {
-  let inner=createHost(port,core), options={...initial}, baudRate=initial.baudRate;
   let terminal=false, transition, closing, active=0, generation=0, dtr=false, rts;
+  const invalidate=()=>{generation++;};
+  let inner=createHost(port,core,invalidate), options={...initial}, baudRate=initial.baudRate;
   const lifetime=new AbortController();
   function ensure(){if(terminal||!inner)throw Error('serial disconnected');if(transition)throw Error('serial lifecycle busy');}
   function io(method,...args){
@@ -41,7 +46,7 @@ function createLifecycle(port,core,initial) {
     return (async()=>{try{return await inner[method](...args);}finally{active--;}})();
   }
   function exclusive(fn){
-    try{ensure();if(active)throw Error('serial operation active');}catch(e){return Promise.reject(e);}
+    try{ensure();if(active||inner.busyWriting)throw Error('serial operation active');}catch(e){return Promise.reject(e);}
     // Assign the promise before running fn: synchronous capability methods cannot
     // race with a second lifecycle request, and callers see the transition guard.
     const task=Promise.resolve().then(()=>{
@@ -54,8 +59,17 @@ function createLifecycle(port,core,initial) {
     return task.finally(()=>{if(transition===task)transition=undefined;});
   }
   function flag(value){if(typeof value!=='boolean')throw TypeError('signal must be boolean');}
-  async function updateDTR(value){await port.setSignals({dataTerminalReady:value});dtr=value;}
-  async function updateRTS(value,signal){await port.setSignals({requestToSend:value});rts=value;if(terminal)throw Error('serial disconnected');signal?.throwIfAborted();await updateDTR(dtr);}
+  function verifyLifecycle(expected){
+    if(terminal)throw Error('serial disconnected');
+    if(expected!==undefined&&generation!==expected)throw new SerialDiscontinuityError();
+  }
+  async function updateDTR(value,expected){
+    verifyLifecycle(expected);await port.setSignals({dataTerminalReady:value});dtr=value;verifyLifecycle(expected);
+  }
+  async function updateRTS(value,signal,expected){
+    verifyLifecycle(expected);await port.setSignals({requestToSend:value});rts=value;
+    signal?.throwIfAborted();verifyLifecycle(expected);await updateDTR(dtr,expected);
+  }
   return Object.freeze({
     get generation(){return generation;},get baudRate(){return baudRate;},
     read:(...args)=>io('read',...args),write:(...args)=>io('write',...args),
@@ -63,11 +77,11 @@ function createLifecycle(port,core,initial) {
     rawRead:(...args)=>io('rawRead',...args),
     peek:(...args)=>io('peek',...args),
     getInfo(){ensure();const info=typeof port.getInfo==='function'?port.getInfo():{};return {usbVendorId:info?.usbVendorId,usbProductId:info?.usbProductId};},
-    async setDTR(value){flag(value);return exclusive(async()=>{generation++;await updateDTR(value);});},
-    async setRTS(value){flag(value);return exclusive(async()=>{generation++;await updateRTS(value);});},
+    async setDTR(value){flag(value);return exclusive(async()=>{const owned=++generation;await updateDTR(value,owned);});},
+    async setRTS(value){flag(value);return exclusive(async()=>{const owned=++generation;await updateRTS(value,undefined,owned);});},
     async setSignals(d,r,b){
       if(d!==undefined)flag(d);if(r!==undefined)flag(r);if(b!==undefined)flag(b);
-      return exclusive(async()=>{generation++;await port.setSignals({dataTerminalReady:d,requestToSend:r,break:b});if(d!==undefined)dtr=d;if(r!==undefined)rts=r;});
+      return exclusive(async()=>{const owned=++generation;verifyLifecycle(owned);await port.setSignals({dataTerminalReady:d,requestToSend:r,break:b});if(d!==undefined)dtr=d;if(r!==undefined)rts=r;verifyLifecycle(owned);});
     },
     /** Execute a caller-requested Blood reset plan, exclusively. The delay
      * capability can be injected for synthetic tests. No reset on open.
@@ -86,14 +100,14 @@ function createLifecycle(port,core,initial) {
       });
       const combined=signal?AbortSignal.any([signal,lifetime.signal]):lifetime.signal;
       return exclusive(async()=>{
-        combined.throwIfAborted();generation++;
+        combined.throwIfAborted();const owned=++generation;
         for(const [kind,value,other] of plan){
-          combined.throwIfAborted();
+          combined.throwIfAborted();verifyLifecycle(owned);
           if(kind==='both'){await port.setSignals({dataTerminalReady:value,requestToSend:other});dtr=value;rts=other;}
-          else if(kind==='dtr')await updateDTR(value);
-          else if(kind==='rts')await updateRTS(value,combined);
+          else if(kind==='dtr')await updateDTR(value,owned);
+          else if(kind==='rts')await updateRTS(value,combined,owned);
           else await wait(value,combined);
-          combined.throwIfAborted();
+          combined.throwIfAborted();verifyLifecycle(owned);
         }
       });
     },
@@ -102,11 +116,17 @@ function createLifecycle(port,core,initial) {
       if(overrides===undefined)overrides={};
       if(!overrides||typeof overrides!=='object'||Array.isArray(overrides)||typeof restoreSignals!=='boolean')throw TypeError('invalid baud options');
       return exclusive(async()=>{
-        generation++;
+        const owned=++generation;
         // Nonstandard capability used by some transports, not ordinary SerialPort.
         if(typeof port.setBaudRate==='function'){
-          try{await port.setBaudRate(baud);baudRate=baud;options={...options,baudRate:baud};return false;}
-          catch(error){await inner.disconnect();inner=undefined;baudRate=0;throw error;}
+          try{verifyLifecycle(owned);await port.setBaudRate(baud);verifyLifecycle(owned);baudRate=baud;options={...options,baudRate:baud};return false;}
+          catch(error){
+            // Do not publish a successful new baud or reuse an uncertain port,
+            // even when driver cleanup itself fails.
+            const failed=inner;inner=undefined;baudRate=0;
+            try{await failed.disconnect();}catch(cleanup){throw new AggregateError([error,cleanup],'serial baud change and cleanup failed',{cause:error});}
+            throw error;
+          }
         }
         const previous=inner;
         await previous.disconnect();
@@ -125,7 +145,7 @@ function createLifecycle(port,core,initial) {
             await updateDTR(dtr);
           }
           if(terminal)throw Error('serial disconnected');
-          inner=createHost(port,core);options=next;baudRate=baud;return true;
+          inner=createHost(port,core,invalidate);options=next;baudRate=baud;return true;
         }catch(error){if(opened)await port.close();throw error;}
       });
     },
@@ -149,12 +169,13 @@ function resetDelay(ms,signal){
   });
 }
 
-function createHost(port,core) {
+function createHost(port,core,invalidate) {
   if (!port.readable || !port.writable) throw new Error('serial streams unavailable');
-  const reader = port.readable.getReader();
+  if(port.readable.locked)throw Error('serial readable already locked');
   const queue = [];
   let queued = 0, ended = false, closed = false, fault, activeRead = false, activeWriter, writeTask, closeTask;
-  const waiters = new Set();
+  const waiters = new Set(), writeInvalidators=new Set();
+  let epoch=0, gap;
   let discarding = false, lastArrival = 0;
   const pumpBarrier = () => new Promise(resolve=>setTimeout(resolve,0));
   function wake() { for (const waiter of [...waiters]) waiter(); }
@@ -169,29 +190,37 @@ function createHost(port,core) {
       if(signal?.aborted)onAbort();
     });
   }
-  const pump = (async()=>{
-    try {
-      while (!closed) {
-        const {value,done} = await reader.read();
-        if (done || closed) break;
-        if (!(value instanceof Uint8Array)) throw new TypeError('invalid serial chunk');
-        // During flush/drain, discard even single chunks larger than queue limit.
-        // Record receipt activity independently; no frame data is buffered.
-        if(discarding){if(value.length)lastArrival=performance.now();wake();continue;}
-        if (queued + value.length > QUEUE_LIMIT) throw new RangeError('serial receive queue limit');
-        for(let at=0;at<value.length;at+=CHUNK_LIMIT){const chunk=value.slice(at,at+CHUNK_LIMIT);queue.push(chunk);queued+=chunk.length;}
-        wake();
-      }
-    } catch (error) { fault=error;queue.length=0;queued=0; }
-    finally {reader.releaseLock();ended=true;wake();}
-  })();
-  function ensureInput(signal) {
+  function clearQueue(){queue.length=0;queued=0;}
+  function invalidateWrites(error){for(const reject of [...writeInvalidators])reject(error);}
+  const pump=createReadStreamPump(port,{
+    onChunk(value){
+      if(closed)return;
+      // During flush/drain discard arrivals, including chunks exceeding the bound.
+      if(discarding){if(value.length)lastArrival=performance.now();wake();return;}
+      if(queued+value.length>QUEUE_LIMIT)throw new RangeError('serial receive queue limit');
+      for(let at=0;at<value.length;at+=CHUNK_LIMIT){const chunk=value.slice(at,at+CHUNK_LIMIT);queue.push(chunk);queued+=chunk.length;}
+      wake();
+    },
+    onDiscontinuity(reason){
+      if(closed)return;
+      gap=new SerialDiscontinuityError(reason);epoch++;invalidate();
+      clearQueue();invalidateWrites(gap);wake();
+    },
+    onEnd(error){
+      ended=true;
+      if(!closed){fault=error;clearQueue();invalidate();invalidateWrites(error??new Error('serial stream ended'));}
+      wake();
+    }
+  });
+  function ensureInput(signal,expected=epoch) {
     if(closed)throw new Error('serial disconnected');
     if(signal?.aborted)throw new Error('serial read aborted');
+    if(expected!==epoch)throw gap;
     if(fault)throw fault;
     if(ended)throw new Error('serial stream ended');
   }
   return Object.freeze({
+    get busyWriting(){return activeWriter!==undefined;},
     peek(signal) {
       ensureInput(signal);
       if(activeRead)throw new Error('read already active');
@@ -202,20 +231,20 @@ function createHost(port,core) {
     async flush(signal) {
       ensureInput(signal);
       if(activeRead)throw new Error('read already active');
-      activeRead=true;discarding=true;
+      activeRead=true;discarding=true;const expected=epoch;
       try {
         queue.length=0;queued=0;
         // Yield a task turn: pending reader.read() fulfillments and queued
         // stream chunks can resume while discard mode is active.
         // This is not a guarantee about unread OS/device buffers.
         await pumpBarrier();
-        ensureInput(signal);
+        ensureInput(signal,expected);
       } finally {discarding=false;activeRead=false;}
     },
     async drain(signal) {
       ensureInput(signal);
       if(activeRead)throw new Error('read already active');
-      activeRead=true;discarding=true;
+      activeRead=true;discarding=true;const expected=epoch;
       try {
         queue.length=0;queued=0;
         // Same nominal quiet/max windows as upstream, but discard arrival
@@ -223,26 +252,25 @@ function createHost(port,core) {
         lastArrival=performance.now();
         const deadline=lastArrival+400;
         while(true) {
-          ensureInput(signal);
+          ensureInput(signal,expected);
           const remaining=Math.min(deadline,lastArrival+100)-performance.now();
           if(remaining<=0)break;
           await wait(remaining,signal,true);
         }
         // Also discard any already pending stream deliveries before returning.
         await pumpBarrier();
-        ensureInput(signal);
+        ensureInput(signal,expected);
       } finally {discarding=false;activeRead=false;}
     },
     async rawRead(timeout,signal) {
       if (!Number.isFinite(timeout) || timeout <= 0 || timeout > 2147483647) throw new RangeError('invalid timeout');
       if(activeRead)throw Error('read already active');
-      activeRead=true;
+      activeRead=true;const expected=epoch;
       try{
         const deadline=performance.now()+timeout;
         for(;;){
-          if(closed)throw Error('serial disconnected');if(signal?.aborted)throw Error('serial read aborted');if(fault)throw fault;
+          ensureInput(signal,expected);
           if(queue.length){const chunk=queue.shift();queued-=chunk.length;return chunk;}
-          if(ended)throw Error('serial stream ended');
           const remaining=deadline-performance.now();if(remaining<=0)throw new SerialTimeoutError();
           await wait(remaining,signal);
         }
@@ -251,14 +279,12 @@ function createHost(port,core) {
     async read(timeout, signal) {
       if (!Number.isFinite(timeout) || timeout <= 0 || timeout > 2147483647) throw new RangeError('invalid timeout');
       if (activeRead) throw new Error('read already active');
-      activeRead=true;
+      activeRead=true;const expected=epoch;
       try {
         let state=0,total=0,parts=[];
         while(true){
-          if(closed)throw new Error('serial disconnected');
-          if(signal?.aborted)throw new Error('serial read aborted');
-          if(fault)throw fault;
-          if(queue.length===0){if(ended)throw new Error('serial stream ended');await wait(timeout,signal);continue;}
+          ensureInput(signal,expected);
+          if(queue.length===0){await wait(timeout,signal);continue;}
           const chunk=queue.shift();queued-=chunk.length;
           const result=core.slipDecodeChunk(chunk,state);
           if(result.error)throw new Error(result.error);
@@ -277,16 +303,20 @@ function createHost(port,core) {
       const encoded=core.slipEncode(data);
       const writer=port.writable.getWriter();activeWriter=writer;
       writeTask=(async()=>{try{await writer.write(encoded);}finally{writer.releaseLock();activeWriter=undefined;}})();
-      return writeTask;
+      // The driver write cannot be undone. Reject the caller immediately on gap,
+      // while retaining the lock/task until the actual browser write settles.
+      let rejectGap;
+      const discontinuity=new Promise((_,reject)=>{rejectGap=reject;writeInvalidators.add(reject);});
+      try{return await Promise.race([writeTask,discontinuity]);}
+      finally{writeInvalidators.delete(rejectGap);}
     },
     disconnect() {
       if(closeTask)return closeTask;
-      closed=true;queue.length=0;queued=0;wake();
+      closed=true;clearQueue();invalidateWrites(new Error('serial disconnected'));wake();
       closeTask=(async()=>{
         // Cancel the outstanding browser read, then wait for the lock release.
         // A write already handed to the device cannot be undone.
-        if(!ended){try{await reader.cancel();}catch(error){fault=error;}}
-        await pump;
+        await pump.stop();
         if(activeWriter){try{await activeWriter.abort();}catch(error){fault=error;}}
         if(writeTask){try{await writeTask;}catch{/* caller sees write rejection */}}
         await port.close();
