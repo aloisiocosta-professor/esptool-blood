@@ -49,9 +49,14 @@ jobs:
           sha256sum protocol.wasm
       - name: Fake USB Device replay in Node
         run: bash tools/evidence-run.sh webusb-node node tests/webusb.test.mjs
+      - name: Actual original descriptor and read policy, Blood host integration
+        run: bash tools/evidence-run.sh webusb-policy bash tools/webusb-policy-ci.sh "$RUNNER_TEMP/upstream"
       - name: Fake USB Device replay in Chrome
         run: |
           bash tools/evidence-run.sh webusb-browser bash tools/browser-test.sh webusb-browser.html "PASS: 23 WebUSB checks; fake device, Blood WASM, no hardware"
+      - name: Blood WebUSB policy in Chrome (fake device)
+        run: |
+          bash tools/evidence-run.sh webusb-policy-browser bash tools/browser-test.sh webusb-policy-host-browser.html "PASS: 140 original WebUSB policy outcomes; 11 intentional hardenings; 21 host guards; actual Blood WASM, fake USB only"
       - name: Prior Serial lifecycle and session regressions
         run: |
           bash tools/evidence-run.sh webusb-lifecycle node tests/serial-lifecycle.test.mjs

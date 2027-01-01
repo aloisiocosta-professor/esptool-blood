@@ -145,6 +145,40 @@ export async function runWebUSBPolicyHostCases(bytes,fixture){
     const port=newPort(f,planner);await port.open();const reader=port.readable.getReader();const r=await capture(()=>reader.read());
     check(r.error,'spoofed DataView rejected');reader.releaseLock();await port.close();guards++;
   }
+  {
+    const interfaces=nominal();interfaces[Symbol.iterator]=()=>{throw Error('iterator must not define descriptor order');};
+    const f=fake(interfaces),port=newPort(f,planner);await port.open();await port.close();
+    equal(f.control.filter(x=>x[0]==='claim'),[['claim',4]],'indexed configuration order');guards++;
+  }
+  {
+    let reads=0;const mutable=new Proxy(nominal(),{get(t,k,r){if(k==='length')return ++reads===1?1:2;return Reflect.get(t,k,r);}});
+    const f=fake(mutable),port=newPort(f,planner),r=await capture(()=>port.open());
+    check(r.error,'mutating descriptor group length rejected');equal(f.control,[['open'],['close']],'no claim on mutated group');guards++;
+  }
+  {
+    const f=fake(nominal()),wrapped={...planner,descriptorBounds(){return {bytes:0xffffffff,rows:256,endpoints:30};}},port=newPort(f,wrapped),r=await capture(()=>port.open());
+    check(r.error,'corrupt/bogus planner allocation bound rejected');equal(f.control,[['open'],['close']],'no claim on bogus bound');guards++;
+  }
+  {
+    const source=Uint8Array.of(4,0,0,255,0);structuredClone(source,{transfer:[source.buffer]});
+    const r=await capture(()=>planner.selectInterface(source));check(r.error,'detached normalized descriptor rejected');guards++;
+  }
+  {
+    const f=fake(nominal());let port;
+    const wrapped={...planner,selectInterface(b){const selected=planner.selectInterface(b);return {...selected,get interfaceNumber(){void port.close();return selected.interfaceNumber;}};}};
+    port=newPort(f,wrapped);const r=await capture(()=>port.open());
+    check(r.error,'stale target metadata getter cannot claim');equal(f.control,[['open'],['close']],'no claim after metadata close');guards++;
+  }
+  {
+    class Spoofed extends DataView{get byteLength(){return 0;}get byteOffset(){return 0;}get buffer(){return Uint8Array.of(7).buffer;}}
+    const f=fake(nominal());f.device.transferIn=async()=>({status:'ok',data:new Spoofed(Uint8Array.of(7,42,7).buffer,1,1)});
+    const port=newPort(f,planner);await port.open();const reader=port.readable.getReader();const r=await reader.read();
+    equal([...r.value],[42],'intrinsic DataView brand/offset/length used');await reader.cancel();reader.releaseLock();await port.close();guards++;
+  }
+  {
+    let requests=0;const r=await capture(()=>requestWebUSBSerialPort({async requestDevice(){requests++;return fake(nominal()).device;}},planner,null));
+    check(r.error&&requests===0,'invalid options rejected before permission');guards++;
+  }
   const missing=await capture(()=>loadWebUSBPlanner(Uint8Array.of(0,97,115,109,1,0,0,0)));
   check(missing.error,'missing compiled policy exports never fall back to JS');guards++;
   return {matched,deliberate,guards};

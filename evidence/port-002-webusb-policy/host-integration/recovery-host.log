@@ -1,0 +1,26 @@
+✔ raw pending read rejects discontinuity, replacement remains usable (5.907215ms)
+✔ idle queue cleared before replacement acquisition (8.659525ms)
+✔ fatal stream end invalidates generation and stale queue (5.955568ms)
+✔ gap during a pending write rejects before driver resolves, lock released only afterwards (3.531534ms)
+✔ gap while draining fails closed rather than silently completing (1.785642ms)
+✔ disconnect while reacquiring cancels replacement and does not add generation (0.412552ms)
+✔ default session generation guard rejects gap between awaited effects (0.328084ms)
+✔ session rejects gap after flush without replay (0.228605ms)
+✔ session rejects gap after write without replay (0.071758ms)
+✔ session rejects gap after read without replay (0.071668ms)
+✔ session rejects gap after drain without replay (0.139ms)
+✔ explicit connection guard still runs and preserves its error (0.125679ms)
+✔ a transaction cannot catch a stream gap and issue a second command (0.329317ms)
+✔ reset plan stops remaining DTR/RTS effects after observed gap (2.372306ms)
+✔ standalone RTS skips DTR workaround after observed stream gap (2.32851ms)
+✔ reset wait gap prevents next signal dispatch (2.756215ms)
+✔ direct baud capability rejects observed stream gap and retires uncertain host (1.894095ms)
+✔ uncertain direct baud host stays retired even when cleanup fails (2.805559ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 385.292215

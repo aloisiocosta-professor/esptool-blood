@@ -32,8 +32,11 @@ pub fn admit_device(vendor:u32, product:u32) -> bool fails {PolicyError} {
 /// Among well-formed rows choose original first vendor alt with both
 /// directions, last *distinct* bulk endpoint in each direction.
 /// Return explicit alternate/current so host can select setting if needed.
+pub fn descriptor_bytes() -> u32 { 24320u32 }
+pub fn descriptor_rows() -> u32 { 256u32 }
+pub fn descriptor_endpoints() -> u32 { 30u32 }
 pub fn select_interface(descriptors:[u8]) -> Target fails {PolicyError} {
-    if descriptors.len()>24320u64 { fail .DescriptorLimit }
+    if descriptors.len()>descriptor_bytes().to_u64() { fail .DescriptorLimit }
     let seen_alt=[0u32;2048]
     let seen_iface=[0u8;256]
     let current_settings=[0u8;256]
@@ -42,7 +45,7 @@ pub fn select_interface(descriptors:[u8]) -> Target fails {PolicyError} {
     let found=false
     let chosen=Target{interface_number:0u8,alternate:0u8,current_alternate:0u8,input:0u8,output:0u8}
     while cursor<descriptors.len() {
-        if rows==256u32 { fail .DescriptorLimit }
+        if rows==descriptor_rows() { fail .DescriptorLimit }
         if descriptors.len()-cursor<5u64 { fail .MalformedDescriptor }
         let iface=descriptors[cursor]
         let alternate=descriptors[cursor+1u64]
@@ -51,7 +54,7 @@ pub fn select_interface(descriptors:[u8]) -> Target fails {PolicyError} {
         let count=descriptors[cursor+4u64].to_u64()
         cursor=cursor+5u64
         rows=rows+1u32
-        if count>30u64 { fail .DescriptorLimit }
+        if count>descriptor_endpoints().to_u64() { fail .DescriptorLimit }
         if descriptors.len()-cursor<count*3u64 { fail .MalformedDescriptor }
         let iface_index=iface.to_u64()
         if seen_iface[iface_index]!=0u8 {
@@ -123,3 +126,43 @@ pub fn read_step(count:u32, status:u8, length:u32) -> ReadStep fails {PolicyErro
     }
     ReadStep{action:0u8,count:0u32}
 }
+
+// Stable boundary status: semantic errors never modify caller output.
+fn abi_code(error:PolicyError)->i32 {
+    match error {
+        .UnsupportedVendor=>-1, .Ch343=>-2, .InvalidDeviceId=>-3,
+        .MalformedDescriptor=>-4, .DescriptorLimit=>-5, .NoInterface=>-6,
+        .InvalidState=>-7, .RetryLimit=>-8, .TransferStatus=>-9, .TransferSize=>-10,
+    }
+}
+@export("esp_webusb_admit_device")
+pub fn admit_abi(vendor:u32, product:u32)->i32 {
+    let ok=admit_device(vendor,product) catch { e=>return abi_code(e) }
+    if ok {1} else {0}
+}
+/// Limits are authoritative in the Blood domain. The host can bound
+/// normalization before allocation/copy; unknown selector returns 0.
+@export("esp_webusb_descriptor_bound")
+pub fn descriptor_bound(index:i32)->u32 {
+    match index {0=>descriptor_bytes(),1=>descriptor_rows(),2=>descriptor_endpoints(),_=>0u32,}
+}
+@export("esp_webusb_select_interface")
+pub fn select_abi(input:[u8],mut out:[u8])->i32 {
+    if out.len()<5u64 {return -11}
+    let t=select_interface(input) catch { e=>return abi_code(e) }
+    out[0]=t.interface_number;out[1]=t.alternate;out[2]=t.current_alternate;out[3]=t.input;out[4]=t.output
+    5
+}
+@export("esp_webusb_read_step")
+pub fn read_abi(count:u32,status:i32,length:u32,mut out:[u8])->i32 {
+    if out.len()<1u64 {return -11}
+    if status<0 || status>255 {return -9}
+    let step=read_step(count,status.to_u8(),length) catch { e=>return abi_code(e) }
+    out[0]=step.count.to_u8()
+    step.action.to_i32()
+}
+
+@export("esp_webusb_request_vendor")
+pub fn request_vendor_abi()->u32 { request_vendor() }
+@export("esp_webusb_read_limit")
+pub fn read_limit_abi()->u32 { read_limit() }

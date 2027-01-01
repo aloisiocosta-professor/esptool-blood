@@ -1,4 +1,6 @@
 # #21 current-alternate membership correction
+
+Historical pure-only correction; see [actual host integration WIP](../host-integration/README.md) for later scope/evidence.
 Independent reviewer [comment 8292704282](https://github.com/aloisiocosta-professor/esptool-blood/issues/21#issuecomment-8292704282) reproduced impossible target metadata and late malformed interface bypass in prior pure policy WIP. Old source `edb132484dcfbd849129dea202b3e8e7129ffc7a` and initial 7 manifests remain historical; old results are not claims about corrected source.
 
 Exact RED `fceab4dd59f409b42afd3ceb242c281e289ccac1`: 156/161 native and VM passed, five failed. Actual isolated WASM returned 5 where -4 expected. Reviewer inputs [4,3,99,255,2,0,0,2,0,1,3] and [4,0,0,255,2,0,0,2,0,1,3,7,1,99,2,0] preserved; non-target-only malformed case also fails before NoInterface. Positive case confirms current alternate may be later in the same interface group. Explicit alternate metadata standalone fixture now includes actual current alt0.

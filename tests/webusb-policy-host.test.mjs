@@ -12,6 +12,6 @@ test('real production Blood policy exports, no fallback',async()=>{
 test('membership bypass rejected before claim on actual fake host',async()=>reproduceMembershipBypass(bytes));
 test('actual original fake traces, typed Blood policy and host guards',async()=>{
  const result=await runWebUSBPolicyHostCases(bytes,fixture);
- assert.deepEqual(result,{matched:140,deliberate:11,guards:14});
- console.log('PASS: 140 original WebUSB policy outcomes; 11 intentional hardenings; 14 host guards; actual Blood WASM, fake USB only');
+ assert.deepEqual(result,{matched:140,deliberate:11,guards:21});
+ console.log('PASS: 140 original WebUSB policy outcomes; 11 intentional hardenings; 21 host guards; actual Blood WASM, fake USB only');
 });

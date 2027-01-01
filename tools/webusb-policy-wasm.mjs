@@ -122,4 +122,4 @@ for(let i=0;i<256;i++){
 assert.equal(maximum.length,24320);
 const max=invoke(Uint8Array.from(maximum),5,(i,n,o,m)=>e.wp_select(i,n,o,m));
 assert.equal(max.rc,5);assert.deepEqual(max.result,[255,255,255,15,15]);additional++;
-console.log(JSON.stringify({scope:"isolated test-only WASM ABI; production package not changed, no host integration/hardware",matched,deliberate,shortOutputCanaries:short,additional,fuzz,fuzzCanaries,fuzzSeed:"0x21cafe5d"}));
+console.log(JSON.stringify({scope:"isolated test-only WASM ABI; not production-host integration or hardware",matched,deliberate,shortOutputCanaries:short,additional,fuzz,fuzzCanaries,fuzzSeed:"0x21cafe5d"}));
