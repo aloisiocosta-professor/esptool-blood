@@ -10,7 +10,7 @@ A referência de código auditada é `ca1afe604b5210477d65f09e19bdd362df4b98cd`,
 - Web Serial e CH340/CH341 WebUSB experimentais em mocks. Helper de recuperação de stream ainda não integrado ao host.
 - Intel HEX, imagem binária, Base64, transformação de cabeçalho, planejamento, transferência e progresso comprimido limitados, verificação MD5 e guarda de stub em Blood; composição de loader, SPI, flash readback, erase, multiparquivo e stub RAM ainda pendentes.
 - CI native/WASM, testes diferenciais do original fixado e artefatos experimentais; pacote ZIP testado por consumidor, sem lançamento desta fila. O PR #48 último da fila integrada passou 15 workflows de push do candidato e 14 pós-merge aplicáveis; duplicatas e exceções por SHA/evento estão no relatório. Uma execução cancelada anterior não é aprovação.
-- Consulte [estado verificável e próximas etapas](docs/PORT-STATUS.md), [grafo histórico de evidência](docs/port-work-graph.json), [inventário original e mapeamentos](docs/port-coverage.json), [Projeto 14](https://github.com/users/aloisiocosta-professor/projects/14/views/1). Sem porcentagem de paridade sem denominador completo.
+- Consulte [estado verificável e próximas etapas](docs/PORT-STATUS.md), [grafo histórico de evidência](docs/port-work-graph.json), [inventário original gerado](docs/port-coverage.json), [mapeamento observado](docs/port-stage2-coverage.json), [Projeto 14](https://github.com/users/aloisiocosta-professor/projects/14/views/1). Sem porcentagem de paridade sem denominador completo.
 
 ## Baseline de referência 0.1.0-dev.1 (histórico)
 - Upstream: esptool-js 0.8.3, commit `a7d2f6ff48eafa1a51b13986d9ea4a975e565912`; 42 testes originais aprovados (Node 24.24.0).
