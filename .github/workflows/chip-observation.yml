@@ -1,0 +1,47 @@
+name: Blood chip observation replay
+on:
+  push:
+    branches: [develop, main, 'feature/**']
+  pull_request:
+    branches: [develop, main]
+permissions:
+  contents: read
+jobs:
+  chip-observation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install pinned Blood compiler and LLVM
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang-19 lld-19
+          mkdir -p "$RUNNER_TEMP/blood"
+          curl --fail --location --retry 3 -o "$RUNNER_TEMP/blood.tar.gz" https://github.com/anomalyco/blood/releases/download/v0.0.30/blood-0.0.30-linux-x86_64.tar.gz
+          echo "634709a5df3dcea0b6922ad6d48c426cfe92987f1457c4a13e678ab4915cf1ab  $RUNNER_TEMP/blood.tar.gz" | sha256sum -c
+          tar -xzf "$RUNNER_TEMP/blood.tar.gz" -C "$RUNNER_TEMP/blood"
+          echo "$RUNNER_TEMP/blood" >> "$GITHUB_PATH"
+          echo "BLOOD_CC=$(command -v clang-19)" >> "$GITHUB_ENV"
+          echo "BLOOD_WASM_LD=$(command -v wasm-ld-19)" >> "$GITHUB_ENV"
+          echo "BLOOD_NO_VERDICT_CACHE=1" >> "$GITHUB_ENV"
+      - name: Fetch and build exact esptool-js 0.8.3
+        run: |
+          git init "$RUNNER_TEMP/upstream"
+          git -C "$RUNNER_TEMP/upstream" fetch --depth=1 https://github.com/espressif/esptool-js.git a7d2f6ff48eafa1a51b13986d9ea4a975e565912
+          git -C "$RUNNER_TEMP/upstream" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/upstream" rev-parse HEAD)" = a7d2f6ff48eafa1a51b13986d9ea4a975e565912
+          cd "$RUNNER_TEMP/upstream"
+          npm ci --ignore-scripts
+          npm run build
+      - name: Reproduce snapshot outcomes and run native/VM/WASM observation gates
+        run: bash tools/evidence-run.sh chip-observation bash tools/chip-observation-ci.sh "$RUNNER_TEMP/upstream"
+      - name: Upload replay evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: chip-observation-replay-evidence
+          path: evidence/replay-current/
+          if-no-files-found: warn
