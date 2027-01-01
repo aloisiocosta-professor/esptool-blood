@@ -1,0 +1,20 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: compiled effectful SPI dispatch missing
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+    at file:///workspace/scratch/43789acd8537/esptool-blood-work/spi-read-exact/tools/spi-read-effect-wasm-replay.mjs:11:8 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 'undefined',
+  expected: 'function',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0
