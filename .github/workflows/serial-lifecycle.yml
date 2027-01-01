@@ -41,6 +41,8 @@ jobs:
         run: python3 tools/verify-lifecycle-provenance.py
       - name: Verify retained lifecycle review corrections
         run: python3 tools/verify-lifecycle-review-provenance.py
+      - name: Verify retained lifecycle dispatch corrections
+        run: python3 tools/verify-lifecycle-dispatch-provenance.py
       - name: Pure Blood unit tests and compile
         run: |
           blood check
