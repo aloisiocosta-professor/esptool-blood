@@ -1,0 +1,14 @@
+b27d58464f9fd1035a1ab02548ddd2d9be73404c4ef9da4d2de95b47b1c6fc04  <candidate>/evidence/replay-current/chip-observation.bftIO1W4/esp32.json
+1796e4dd2e8e1e7e09ade428b7b22d4b8070cca1e8ea30aaa743df974cbe7479  <candidate>/evidence/replay-current/chip-observation.bftIO1W4/esp32s3.json
+21f6dd1bd68926c872cba43f4dc542ff8980947b091ae0300a8a2ffd5258c78e  <candidate>/evidence/replay-current/chip-observation.bftIO1W4/esp32c3.json
+2f54e4af8eb06bf0807cc97130bae03a2287d18a7e92ddf834aa53cb26c616bd  <candidate>/evidence/replay-current/chip-observation.bftIO1W4/cases.json
+ok: check
+ok: 0 lint findings
+ok listed=0 picked=6 executed=6 passed=6 failed=0 skipped=0 refused=0
+ok listed=0 picked=6 executed=6 passed=6 failed=0 skipped=0 refused=0
+ok: built esp_proto -> libprotocol.so
+ok: built esp_proto -> protocol.wasm
+{"runtime": "native", "cases": 1776, "shortOutputChecks": 1708, "unexpectedDivergences": 0, "noHardware": true}
+{"runtime":"wasm","cases":1776,"shortOutputChecks":1708,"unexpectedDivergences":0,"noHardware":true}
+a4ba9e569d24ff78c6a7bfbcb8fb176f363e423d71130aec908d762ff0c53046  libprotocol.so
+1bed4feb13528ce7f6bfad5545587222be4b6cf7284d03f9d3c25f42476a1492  protocol.wasm

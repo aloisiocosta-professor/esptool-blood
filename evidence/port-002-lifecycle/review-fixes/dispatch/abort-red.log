@@ -1,0 +1,11 @@
+file://<checkout>/tests/serial-lifecycle-cases.mjs:5
+function eq(a,b,what){if(JSON.stringify(comparable(a))!==JSON.stringify(comparable(b)))throw Error(what+': '+JSON.stringify(a)+' != '+JSON.stringify(b))}
+                                                                                             ^
+
+Error: no new DTR after reset abort: [["signals",{"dataTerminalReady":true}]] != []
+    at eq (file://<checkout>/tests/serial-lifecycle-cases.mjs:5:94)
+    at runAbortCase (file://<checkout>/tests/serial-lifecycle-cases.mjs:156:5)
+    at async file://<checkout>/[eval1]:1:119
+
+Node.js v24.24.0
+exit=1

@@ -140,15 +140,20 @@ pub fn command(op: i32, data: [u8], checksum: i32, wait_response: bool, timeout:
 
 fn abi_transition(action: i32, op: i32, wait_response: bool, reads: u64, packet: [u8]) -> Step fails { SessionError } {
     if action == 0 { return begin(op,wait_response)? }
+    if action == 6 {
+        if op < -1 || op > 255 { fail .InvalidOp }
+        return next(3u8,0u64)
+    }
     advance(action.to_u8(),op,wait_response,reads,packet)?
 }
 /// ABI metadata: reads u8, signed value i32 LE, payload u32 LE, declared u16 LE.
-/// Output is valid only on positive result. 0=begin, 1..4 completed action.
+/// Output is valid only on positive result. 0=begin, 1..4 completed action, 6=begin read-only.
 @export("esp_session_step")
 pub fn step_abi(action: i32, op: i32, wait_response: i32, reads: i32, packet: [u8], mut output: [u8]) -> i32 {
     if output.len() < 11u64 { return -4 }
-    if action < 0 || action > 4 || wait_response < 0 || wait_response > 1 || reads < 0 || reads > 100 || packet.len() > 65535u64 { return -7 }
-    if action == 0 && (reads != 0 || packet.len() != 0u64) { return -7 }
+    if action < 0 || action > 6 || action == 5 || wait_response < 0 || wait_response > 1 || reads < 0 || reads > 100 || packet.len() > 65535u64 { return -7 }
+    if (action == 0 || action == 6) && (reads != 0 || packet.len() != 0u64) { return -7 }
+    if action == 6 && wait_response != 1 { return -7 }
     let step = abi_transition(action,op,wait_response == 1,reads.to_u64(),packet) catch {
         SessionError.InvalidOp => return -1,
         SessionError.Oversize => return -2,

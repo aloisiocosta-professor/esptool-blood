@@ -1,0 +1,105 @@
+namespace esp_proto.flash_transfer
+
+/// Explicit capabilities, no default host or physical provider.
+pub service FlashHost {
+    fn sleep(ms:u64)->()
+    fn progress(written:u64,total:u64)->()
+}
+
+@derive(Copy)
+pub enum TransferError {
+    Plan(esp_proto.flash_plan.FlashError),
+    Session(esp_proto.session.SessionError),
+    ShortScratch, InvalidPreparedImage, InvalidTimeout,
+}
+
+@derive(Copy)
+pub struct EndMode {
+    pub compressed:bool,
+    pub reboot:bool,
+}
+
+@derive(Copy)
+pub struct Summary {
+    pub blocks:u64,
+    pub written:u64,
+    pub attempts:u64,
+}
+
+/// Session timeout is integer milliseconds; never round down the pure plan's
+/// microseconds. Upstream may pass fractional milliseconds instead.
+pub fn ceil_ms(us:u64)->u64 {
+    us/1000u64 + (if us%1000u64==0u64{0u64}else{1u64})
+}
+
+fn checked_command(op:u8, data:[u8], checksum:i32, timeout:u64, mut tx:[u8], mut rx:[u8])->() needs {esp_proto.session.Transport} fails {TransferError} {
+    if tx.len()<8u64+data.len() || rx.len()<10u64 {fail .ShortScratch}
+    if timeout==0u64 {fail .InvalidTimeout}
+    let _=esp_proto.session.check_command(op.to_i32(),data,checksum,0u64,timeout,mut tx,mut rx) catch {
+        e=>fail .Session(e),
+    }
+}
+
+/// Sends only a prepared begin payload through an explicitly supplied effect.
+/// This is not a chip-specific erase calculation or hardware authorization.
+pub fn start(size:u64,compressed_size:u64,offset:u64,block_size:u64,erase:u64,mode:esp_proto.flash_plan.BeginMode,mut payload:[u8],mut tx:[u8],mut rx:[u8])->esp_proto.flash_plan.BeginPlan needs {esp_proto.session.Transport} fails {TransferError} {
+    let plan=esp_proto.flash_plan.begin(size,compressed_size,offset,block_size,erase,mode,mut payload) catch {e=>fail .Plan(e)}
+    checked_command(plan.op,payload[..plan.length],0,ceil_ms(plan.timeout_us),mut tx,mut rx)?
+    plan
+}
+
+/// Same sequence and payload retried at most 3 times, 150ms requested
+/// between attempts, retaining final typed failure. No I/O fallback.
+pub fn send_block(data:[u8],seq:u64,block_size:u64,compressed:bool,timeout:u64,mut payload:[u8],mut tx:[u8],mut rx:[u8])->u64 needs {esp_proto.session.Transport,FlashHost} fails {TransferError} {
+    let plan=esp_proto.flash_plan.prepare_block(data,seq,block_size,compressed,mut payload) catch {e=>fail .Plan(e)}
+    // Validate scratch and timeout before retrying any effect.
+    if tx.len()<8u64+plan.length || rx.len()<10u64 {fail .ShortScratch}
+    if timeout==0u64 {fail .InvalidTimeout}
+    for attempt in 1u64..4u64 {
+        let result=try esp_proto.session.check_command(plan.op.to_i32(),payload[..plan.length],plan.checksum,0u64,timeout,mut tx,mut rx)
+        if result is .Ok(_) {return attempt}
+        if result is .Err(e) {
+            if attempt==3u64 {fail .Session(e)}
+            FlashHost.sleep(150u64)
+        }
+    }
+    // All paths either return at successful attempt or fail at attempt 3.
+    fail .Session(esp_proto.session.SessionError.InvalidResponse)
+}
+
+pub fn end(mode:EndMode,timeout:u64,mut payload:[u8],mut tx:[u8],mut rx:[u8])->() needs {esp_proto.session.Transport} fails {TransferError} {
+    let length=esp_proto.flash_plan.finish(mode.reboot,mut payload) catch {e=>fail .Plan(e)}
+    checked_command(if mode.compressed{18u8}else{4u8},payload[..length],0,timeout,mut tx,mut rx)?
+}
+
+/// Single uncompressed, already-prepared image. Caller must provide 4-byte
+/// alignment and chip-specific erase size; no image/header or MD5 work here.
+/// Progress uses prepared-image bytes, not final block padding or retry bytes.
+/// ROM leaves flash mode unchanged; stub sends END only after all blocks ACK.
+/// All known caller-buffer bounds checked before BEGIN.
+pub fn transfer_prepared(image:[u8],offset:u64,block_size:u64,erase:u64,stub:bool,mut payload:[u8],mut tx:[u8],mut rx:[u8])->Summary needs {esp_proto.session.Transport,FlashHost} fails {TransferError} {
+    if image.len()==0u64 {return Summary {blocks:0u64,written:0u64,attempts:0u64}}
+    if image.len()%4u64!=0u64 {fail .InvalidPreparedImage}
+    if block_size==0u64 || block_size>65519u64 {fail .Plan(esp_proto.flash_plan.FlashError.InvalidBlockSize)}
+    let need=if block_size+16u64<20u64 {20u64}else{block_size+16u64}
+    if payload.len()<need || tx.len()<need+8u64 || rx.len()<10u64 {fail .ShortScratch}
+    let plan=start(image.len(),0u64,offset,block_size,erase,esp_proto.flash_plan.BeginMode {stub:stub,compressed:false,extended:false},mut payload,mut tx,mut rx)?
+    let written=0u64
+    let attempts=0u64
+    let sequence=0u64
+    let timeout=5000u64
+    FlashHost.progress(0u64,image.len())
+    let block_timeout=ceil_ms(esp_proto.flash_plan.timeout_us(block_size,true) catch {e=>fail .Plan(e)})
+    while written<image.len() {
+        let length=if image.len()-written<block_size {image.len()-written}else{block_size}
+        if !stub {timeout=block_timeout}
+        attempts+=send_block(image[written..written+length],sequence,block_size,false,timeout,mut payload,mut tx,mut rx)?
+        if stub {timeout=block_timeout}
+        written+=length
+        sequence+=1u64
+        FlashHost.progress(written,image.len())
+    }
+    if stub {end(EndMode {compressed:false,reboot:false},timeout,mut payload,mut tx,mut rx)?}
+    assert sequence==plan.blocks
+    Summary {blocks:sequence,written:written,attempts:attempts}
+}
