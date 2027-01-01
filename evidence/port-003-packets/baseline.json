@@ -1,0 +1,1234 @@
+{
+  "upstream": "a7d2f6ff48eafa1a51b13986d9ea4a975e565912",
+  "scope": "actual ESPLoader methods, synthetic transport only",
+  "requests": [
+    {
+      "id": "empty",
+      "op": 8,
+      "checksum": 0,
+      "length": 0,
+      "payloadRule": "byte[i]=(i*37+0xc0)&255",
+      "events": [
+        "flush",
+        "write"
+      ],
+      "result": [
+        0,
+        []
+      ],
+      "packet": {
+        "length": 8,
+        "header": [
+          0,
+          8,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "sha256": "8191cd68605104a22123bf9c69bf764bd7afb3053626cdb1eec15185dc20f1d8"
+      }
+    },
+    {
+      "id": "reserved",
+      "op": 10,
+      "checksum": -1,
+      "length": 3,
+      "payloadRule": "byte[i]=(i*37+0xc0)&255",
+      "events": [
+        "flush",
+        "write"
+      ],
+      "result": [
+        0,
+        []
+      ],
+      "packet": {
+        "length": 11,
+        "header": [
+          0,
+          10,
+          3,
+          0,
+          255,
+          255,
+          255,
+          255
+        ],
+        "sha256": "9bcc53f910c2c6f7d5dc9d3ecc26d18d78046723ac61e9458814a446825be4ab"
+      }
+    },
+    {
+      "id": "sign-bit",
+      "op": 255,
+      "checksum": -2147483648,
+      "length": 1,
+      "payloadRule": "byte[i]=(i*37+0xc0)&255",
+      "events": [
+        "flush",
+        "write"
+      ],
+      "result": [
+        0,
+        []
+      ],
+      "packet": {
+        "length": 9,
+        "header": [
+          0,
+          255,
+          1,
+          0,
+          0,
+          0,
+          0,
+          128
+        ],
+        "sha256": "8fe02291bcd4b6bbfeaab5de91b2b20bc3d04d884088b665170ef89ed1c4933b"
+      }
+    },
+    {
+      "id": "len255",
+      "op": 8,
+      "checksum": 305419896,
+      "length": 255,
+      "payloadRule": "byte[i]=(i*37+0xc0)&255",
+      "events": [
+        "flush",
+        "write"
+      ],
+      "result": [
+        0,
+        []
+      ],
+      "packet": {
+        "length": 263,
+        "header": [
+          0,
+          8,
+          255,
+          0,
+          120,
+          86,
+          52,
+          18
+        ],
+        "sha256": "2a893075d8074ed0ef4544bfb004f7539b7d3987c309628c46038bf0debe78ec"
+      }
+    },
+    {
+      "id": "len256",
+      "op": 8,
+      "checksum": 305419896,
+      "length": 256,
+      "payloadRule": "byte[i]=(i*37+0xc0)&255",
+      "events": [
+        "flush",
+        "write"
+      ],
+      "result": [
+        0,
+        []
+      ],
+      "packet": {
+        "length": 264,
+        "header": [
+          0,
+          8,
+          0,
+          1,
+          120,
+          86,
+          52,
+          18
+        ],
+        "sha256": "0fb6aa84e6ee15930f9b52cc6c858325ed044c40be72ee15bf286e0cd2004e8a"
+      }
+    },
+    {
+      "id": "len65535",
+      "op": 8,
+      "checksum": 305419896,
+      "length": 65535,
+      "payloadRule": "byte[i]=(i*37+0xc0)&255",
+      "events": [
+        "flush",
+        "write"
+      ],
+      "result": [
+        0,
+        []
+      ],
+      "packet": {
+        "length": 65543,
+        "header": [
+          0,
+          8,
+          255,
+          255,
+          120,
+          86,
+          52,
+          18
+        ],
+        "sha256": "03c755973c2dd1b3c59f896b711d0602c3b4cf507624d2a9bfaa8908949145d8"
+      }
+    },
+    {
+      "id": "len65536",
+      "op": 8,
+      "checksum": 305419896,
+      "length": 65536,
+      "payloadRule": "byte[i]=(i*37+0xc0)&255",
+      "events": [
+        "flush",
+        "write"
+      ],
+      "result": [
+        0,
+        []
+      ],
+      "packet": {
+        "length": 65544,
+        "header": [
+          0,
+          8,
+          0,
+          0,
+          120,
+          86,
+          52,
+          18
+        ],
+        "sha256": "e86df158a3498ff41fe7e6d3464a1b24f1d16ff8b044490c3732750105a4b937"
+      }
+    },
+    {
+      "id": "null",
+      "op": null,
+      "checksum": 0,
+      "length": 2,
+      "payloadRule": "byte[i]=(i*37+0xc0)&255",
+      "events": [],
+      "result": [
+        0,
+        []
+      ],
+      "packet": null
+    },
+    {
+      "id": "op-truncation",
+      "op": 256,
+      "checksum": 0,
+      "length": 0,
+      "payloadRule": "byte[i]=(i*37+0xc0)&255",
+      "events": [
+        "flush",
+        "write"
+      ],
+      "result": [
+        0,
+        []
+      ],
+      "packet": {
+        "length": 8,
+        "header": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+      }
+    }
+  ],
+  "responses": [
+    {
+      "id": "negative-value",
+      "op": 8,
+      "packets": [
+        [
+          1,
+          8,
+          2,
+          0,
+          255,
+          255,
+          255,
+          255,
+          1,
+          2
+        ]
+      ],
+      "result": {
+        "value": -1,
+        "bytes": [
+          1,
+          2
+        ]
+      },
+      "reads": 1,
+      "drains": 0
+    },
+    {
+      "id": "minimum-signed",
+      "op": 8,
+      "packets": [
+        [
+          1,
+          8,
+          0,
+          0,
+          0,
+          0,
+          0,
+          128
+        ]
+      ],
+      "result": {
+        "value": -2147483648,
+        "bytes": []
+      },
+      "reads": 1,
+      "drains": 0
+    },
+    {
+      "id": "null-op",
+      "op": null,
+      "packets": [
+        [
+          1,
+          9,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          7
+        ]
+      ],
+      "result": {
+        "value": 0,
+        "bytes": [
+          7
+        ]
+      },
+      "reads": 1,
+      "drains": 0
+    },
+    {
+      "id": "skip-short-dir-op",
+      "op": 8,
+      "packets": [
+        [
+          1,
+          8
+        ],
+        [
+          0,
+          8,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          9,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          8,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          9
+        ]
+      ],
+      "result": {
+        "value": 0,
+        "bytes": [
+          9
+        ]
+      },
+      "reads": 4,
+      "drains": 0
+    },
+    {
+      "id": "mismatch-unsupported",
+      "op": 8,
+      "packets": [
+        [
+          1,
+          9,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          5
+        ]
+      ],
+      "result": {
+        "error": "UnsupportedCommandError",
+        "message": "unsupported command error"
+      },
+      "reads": 1,
+      "drains": 1
+    },
+    {
+      "id": "same-op-unsupported",
+      "op": 8,
+      "packets": [
+        [
+          1,
+          8,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          5
+        ]
+      ],
+      "result": {
+        "value": 0,
+        "bytes": [
+          1,
+          5
+        ]
+      },
+      "reads": 1,
+      "drains": 0
+    },
+    {
+      "id": "declared-length-small",
+      "op": 8,
+      "packets": [
+        [
+          1,
+          8,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "result": {
+        "value": 0,
+        "bytes": [
+          1,
+          2,
+          3
+        ]
+      },
+      "reads": 1,
+      "drains": 0
+    },
+    {
+      "id": "declared-length-large",
+      "op": 8,
+      "packets": [
+        [
+          1,
+          8,
+          255,
+          255,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "result": {
+        "value": 0,
+        "bytes": [
+          1
+        ]
+      },
+      "reads": 1,
+      "drains": 0
+    },
+    {
+      "id": "no-response",
+      "op": 8,
+      "packets": [],
+      "result": {
+        "error": "ESPError",
+        "message": "invalid response"
+      },
+      "reads": 100,
+      "drains": 0
+    },
+    {
+      "id": "hundredth-accepted",
+      "op": 8,
+      "packets": [
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1,
+          8,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          42
+        ]
+      ],
+      "result": {
+        "value": 0,
+        "bytes": [
+          42
+        ]
+      },
+      "reads": 100,
+      "drains": 0
+    },
+    {
+      "id": "101st-not-read",
+      "op": 8,
+      "packets": [
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1,
+          8,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          42
+        ]
+      ],
+      "result": {
+        "error": "ESPError",
+        "message": "invalid response"
+      },
+      "reads": 100,
+      "drains": 0
+    }
+  ],
+  "checks": [
+    {
+      "id": "value",
+      "n": 0,
+      "value": -1,
+      "bytes": [
+        0,
+        0
+      ],
+      "result": {
+        "value": -1
+      }
+    },
+    {
+      "id": "data",
+      "n": 2,
+      "value": 5,
+      "bytes": [
+        10,
+        20,
+        0,
+        0
+      ],
+      "result": {
+        "value": [
+          10,
+          20
+        ]
+      }
+    },
+    {
+      "id": "status-error",
+      "n": 2,
+      "value": 0,
+      "bytes": [
+        10,
+        20,
+        1,
+        5
+      ],
+      "result": {
+        "error": "ESPError",
+        "message": "Failed to test failed with status 1,5"
+      }
+    },
+    {
+      "id": "short-zero",
+      "n": 2,
+      "value": 0,
+      "bytes": [
+        0
+      ],
+      "result": {
+        "error": "ESPError",
+        "message": "Failed to test.\n Only got 1 bytes of data."
+      }
+    },
+    {
+      "id": "short-nonzero",
+      "n": 2,
+      "value": 0,
+      "bytes": [
+        1
+      ],
+      "result": {
+        "error": "ESPError",
+        "message": "Failed to test failed with status 1"
+      }
+    },
+    {
+      "id": "empty",
+      "n": 0,
+      "value": 0,
+      "bytes": [],
+      "result": {
+        "error": "ESPError",
+        "message": "Failed to test failed with status "
+      }
+    },
+    {
+      "id": "extra-data",
+      "n": 1,
+      "value": 2,
+      "bytes": [
+        10,
+        0,
+        0,
+        99
+      ],
+      "result": {
+        "value": [
+          10
+        ]
+      }
+    }
+  ]
+}
