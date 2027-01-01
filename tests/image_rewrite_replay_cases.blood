@@ -1,0 +1,159 @@
+namespace esp_proto.tests.image_rewrite_replay_cases
+// Representative direct Blood cases selected from 219 actual upstream rewrite traces.
+
+test "rewrite digest" {
+    let input = [233u8,1u8,2u8,32u8,0u8,0u8,8u8,64u8,238u8,33u8,67u8,101u8,0u8,2u8,52u8,18u8,120u8,86u8,0u8,0u8,0u8,0u8,0u8,1u8,0u8,0u8,251u8,63u8,4u8,0u8,0u8,0u8,1u8,2u8,3u8,4u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,235u8,151u8,59u8,100u8,49u8,118u8,48u8,2u8,3u8,170u8,132u8,156u8,131u8,152u8,179u8,177u8,31u8,107u8,126u8,112u8,84u8,116u8,33u8,150u8,96u8,39u8,113u8,178u8,195u8,145u8,197u8,170u8,68u8,222u8,173u8]
+    let original = [233u8,1u8,2u8,32u8,0u8,0u8,8u8,64u8,238u8,33u8,67u8,101u8,0u8,2u8,52u8,18u8,120u8,86u8,0u8,0u8,0u8,0u8,0u8,1u8,0u8,0u8,251u8,63u8,4u8,0u8,0u8,0u8,1u8,2u8,3u8,4u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,235u8,151u8,59u8,100u8,49u8,118u8,48u8,2u8,3u8,170u8,132u8,156u8,131u8,152u8,179u8,177u8,31u8,107u8,126u8,112u8,84u8,116u8,33u8,150u8,96u8,39u8,113u8,178u8,195u8,145u8,197u8,170u8,68u8,222u8,173u8]
+    let out = [0xabu8; 82]
+    let opts=esp_proto.image_rewrite.Options {family:1u8,address:4096u32,boot_offset:4096u32,mode:1,frequency:0,size:32}
+    let got=esp_proto.image_rewrite.rewrite(input,opts,mut out)?
+    assert got is .Changed
+    let expected = [233u8,1u8,1u8,32u8,0u8,0u8,8u8,64u8,238u8,33u8,67u8,101u8,0u8,2u8,52u8,18u8,120u8,86u8,0u8,0u8,0u8,0u8,0u8,1u8,0u8,0u8,251u8,63u8,4u8,0u8,0u8,0u8,1u8,2u8,3u8,4u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,235u8,161u8,98u8,13u8,65u8,62u8,6u8,58u8,39u8,255u8,135u8,172u8,126u8,43u8,240u8,224u8,50u8,164u8,255u8,220u8,37u8,118u8,14u8,212u8,187u8,245u8,20u8,30u8,239u8,155u8,227u8,74u8,169u8,222u8,173u8]
+    for j in 0u64..82u64 { assert out[j] == expected[j] }
+    let parsed=esp_proto.binary_image.parse_image(out,1u8)?
+    assert parsed.digest_state==1u8
+    for j in 0u64..82u64 { assert input[j] == original[j] }
+}
+
+test "rewrite legacy" {
+    let input = [233u8,1u8,2u8,32u8,0u8,0u8,8u8,64u8,0u8,0u8,251u8,63u8,4u8,0u8,0u8,0u8,1u8,2u8,3u8,4u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,235u8,222u8,173u8]
+    let original = [233u8,1u8,2u8,32u8,0u8,0u8,8u8,64u8,0u8,0u8,251u8,63u8,4u8,0u8,0u8,0u8,1u8,2u8,3u8,4u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,235u8,222u8,173u8]
+    let out = [0xabu8; 34]
+    let opts=esp_proto.image_rewrite.Options {family:0u8,address:0u32,boot_offset:0u32,mode:1,frequency:0,size:64}
+    let got=esp_proto.image_rewrite.rewrite(input,opts,mut out)?
+    assert got is .Changed
+    let expected = [233u8,1u8,1u8,64u8,0u8,0u8,8u8,64u8,0u8,0u8,251u8,63u8,4u8,0u8,0u8,0u8,1u8,2u8,3u8,4u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,235u8,222u8,173u8]
+    for j in 0u64..34u64 { assert out[j] == expected[j] }
+    for j in 0u64..34u64 { assert input[j] == original[j] }
+}
+
+test "rewrite without-digest" {
+    let input = [233u8,1u8,2u8,32u8,0u8,0u8,8u8,64u8,238u8,33u8,67u8,101u8,0u8,2u8,52u8,18u8,120u8,86u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,251u8,63u8,4u8,0u8,0u8,0u8,1u8,2u8,3u8,4u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,235u8,9u8,8u8,7u8]
+    let original = [233u8,1u8,2u8,32u8,0u8,0u8,8u8,64u8,238u8,33u8,67u8,101u8,0u8,2u8,52u8,18u8,120u8,86u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,251u8,63u8,4u8,0u8,0u8,0u8,1u8,2u8,3u8,4u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,235u8,9u8,8u8,7u8]
+    let out = [0xabu8; 51]
+    let opts=esp_proto.image_rewrite.Options {family:1u8,address:4096u32,boot_offset:4096u32,mode:1,frequency:0,size:32}
+    let got=esp_proto.image_rewrite.rewrite(input,opts,mut out)?
+    assert got is .Changed
+    let expected = [233u8,1u8,1u8,32u8,0u8,0u8,8u8,64u8,238u8,33u8,67u8,101u8,0u8,2u8,52u8,18u8,120u8,86u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,251u8,63u8,4u8,0u8,0u8,0u8,1u8,2u8,3u8,4u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,235u8,9u8,8u8,7u8]
+    for j in 0u64..51u64 { assert out[j] == expected[j] }
+    for j in 0u64..51u64 { assert input[j] == original[j] }
+}
+
+test "rewrite alignment0" {
+    let input = [233u8,1u8,2u8,32u8,0u8,0u8,8u8,64u8,238u8,33u8,67u8,101u8,0u8,2u8,52u8,18u8,120u8,86u8,0u8,0u8,0u8,0u8,0u8,1u8,0u8,0u8,251u8,63u8,16u8,0u8,0u8,0u8,0u8,1u8,2u8,3u8,4u8,5u8,6u8,7u8,8u8,9u8,10u8,11u8,12u8,13u8,14u8,15u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,239u8,73u8,124u8,120u8,73u8,153u8,24u8,112u8,8u8,236u8,48u8,201u8,196u8,225u8,221u8,49u8,119u8,242u8,68u8,144u8,223u8,109u8,54u8,216u8,165u8,62u8,8u8,255u8,185u8,64u8,151u8,53u8,101u8,250u8]
+    let original = [233u8,1u8,2u8,32u8,0u8,0u8,8u8,64u8,238u8,33u8,67u8,101u8,0u8,2u8,52u8,18u8,120u8,86u8,0u8,0u8,0u8,0u8,0u8,1u8,0u8,0u8,251u8,63u8,16u8,0u8,0u8,0u8,0u8,1u8,2u8,3u8,4u8,5u8,6u8,7u8,8u8,9u8,10u8,11u8,12u8,13u8,14u8,15u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,239u8,73u8,124u8,120u8,73u8,153u8,24u8,112u8,8u8,236u8,48u8,201u8,196u8,225u8,221u8,49u8,119u8,242u8,68u8,144u8,223u8,109u8,54u8,216u8,165u8,62u8,8u8,255u8,185u8,64u8,151u8,53u8,101u8,250u8]
+    let out = [0xabu8; 97]
+    let opts=esp_proto.image_rewrite.Options {family:1u8,address:4096u32,boot_offset:4096u32,mode:1,frequency:0,size:32}
+    let got=esp_proto.image_rewrite.rewrite(input,opts,mut out)?
+    assert got is .Changed
+    let expected = [233u8,1u8,1u8,32u8,0u8,0u8,8u8,64u8,238u8,33u8,67u8,101u8,0u8,2u8,52u8,18u8,120u8,86u8,0u8,0u8,0u8,0u8,0u8,1u8,0u8,0u8,251u8,63u8,16u8,0u8,0u8,0u8,0u8,1u8,2u8,3u8,4u8,5u8,6u8,7u8,8u8,9u8,10u8,11u8,12u8,13u8,14u8,15u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,239u8,183u8,200u8,251u8,33u8,221u8,64u8,129u8,156u8,146u8,68u8,156u8,233u8,21u8,232u8,162u8,129u8,124u8,103u8,4u8,3u8,144u8,20u8,32u8,246u8,174u8,116u8,3u8,95u8,155u8,233u8,111u8,16u8,250u8]
+    for j in 0u64..97u64 { assert out[j] == expected[j] }
+    let parsed=esp_proto.binary_image.parse_image(out,1u8)?
+    assert parsed.digest_state==1u8
+    for j in 0u64..97u64 { assert input[j] == original[j] }
+}
+
+test "rewrite alignment15" {
+    let input = [233u8,1u8,2u8,32u8,0u8,0u8,8u8,64u8,238u8,33u8,67u8,101u8,0u8,2u8,52u8,18u8,120u8,86u8,0u8,0u8,0u8,0u8,0u8,1u8,0u8,0u8,0u8,0u8,15u8,0u8,0u8,0u8,0u8,1u8,2u8,3u8,4u8,5u8,6u8,7u8,8u8,9u8,10u8,11u8,12u8,13u8,14u8,224u8,160u8,131u8,55u8,30u8,3u8,145u8,65u8,75u8,230u8,15u8,139u8,181u8,193u8,132u8,25u8,192u8,240u8,133u8,99u8,10u8,227u8,196u8,209u8,129u8,56u8,68u8,221u8,89u8,91u8,124u8,15u8,56u8,250u8]
+    let original = [233u8,1u8,2u8,32u8,0u8,0u8,8u8,64u8,238u8,33u8,67u8,101u8,0u8,2u8,52u8,18u8,120u8,86u8,0u8,0u8,0u8,0u8,0u8,1u8,0u8,0u8,0u8,0u8,15u8,0u8,0u8,0u8,0u8,1u8,2u8,3u8,4u8,5u8,6u8,7u8,8u8,9u8,10u8,11u8,12u8,13u8,14u8,224u8,160u8,131u8,55u8,30u8,3u8,145u8,65u8,75u8,230u8,15u8,139u8,181u8,193u8,132u8,25u8,192u8,240u8,133u8,99u8,10u8,227u8,196u8,209u8,129u8,56u8,68u8,221u8,89u8,91u8,124u8,15u8,56u8,250u8]
+    let out = [0xabu8; 81]
+    let opts=esp_proto.image_rewrite.Options {family:1u8,address:4096u32,boot_offset:4096u32,mode:1,frequency:0,size:32}
+    let got=esp_proto.image_rewrite.rewrite(input,opts,mut out)?
+    assert got is .Changed
+    let expected = [233u8,1u8,1u8,32u8,0u8,0u8,8u8,64u8,238u8,33u8,67u8,101u8,0u8,2u8,52u8,18u8,120u8,86u8,0u8,0u8,0u8,0u8,0u8,1u8,0u8,0u8,0u8,0u8,15u8,0u8,0u8,0u8,0u8,1u8,2u8,3u8,4u8,5u8,6u8,7u8,8u8,9u8,10u8,11u8,12u8,13u8,14u8,224u8,65u8,93u8,165u8,206u8,54u8,129u8,12u8,231u8,157u8,217u8,74u8,54u8,58u8,188u8,173u8,127u8,104u8,137u8,38u8,35u8,221u8,151u8,120u8,74u8,174u8,115u8,173u8,240u8,177u8,196u8,86u8,23u8,250u8]
+    for j in 0u64..81u64 { assert out[j] == expected[j] }
+    let parsed=esp_proto.binary_image.parse_image(out,1u8)?
+    assert parsed.digest_state==1u8
+    for j in 0u64..81u64 { assert input[j] == original[j] }
+}
+
+test "rewrite alignment4" {
+    let input = [233u8,1u8,2u8,32u8,0u8,0u8,8u8,64u8,238u8,33u8,67u8,101u8,0u8,2u8,52u8,18u8,120u8,86u8,0u8,0u8,0u8,0u8,0u8,1u8,0u8,0u8,251u8,63u8,4u8,0u8,0u8,0u8,0u8,1u8,2u8,3u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,239u8,121u8,169u8,134u8,117u8,163u8,3u8,215u8,1u8,16u8,210u8,183u8,174u8,47u8,90u8,36u8,228u8,68u8,177u8,111u8,145u8,37u8,83u8,82u8,34u8,159u8,231u8,66u8,254u8,64u8,248u8,5u8,44u8,250u8]
+    let original = [233u8,1u8,2u8,32u8,0u8,0u8,8u8,64u8,238u8,33u8,67u8,101u8,0u8,2u8,52u8,18u8,120u8,86u8,0u8,0u8,0u8,0u8,0u8,1u8,0u8,0u8,251u8,63u8,4u8,0u8,0u8,0u8,0u8,1u8,2u8,3u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,239u8,121u8,169u8,134u8,117u8,163u8,3u8,215u8,1u8,16u8,210u8,183u8,174u8,47u8,90u8,36u8,228u8,68u8,177u8,111u8,145u8,37u8,83u8,82u8,34u8,159u8,231u8,66u8,254u8,64u8,248u8,5u8,44u8,250u8]
+    let out = [0xabu8; 81]
+    let opts=esp_proto.image_rewrite.Options {family:1u8,address:4096u32,boot_offset:4096u32,mode:1,frequency:0,size:32}
+    let got=esp_proto.image_rewrite.rewrite(input,opts,mut out)?
+    assert got is .Changed
+    let expected = [233u8,1u8,1u8,32u8,0u8,0u8,8u8,64u8,238u8,33u8,67u8,101u8,0u8,2u8,52u8,18u8,120u8,86u8,0u8,0u8,0u8,0u8,0u8,1u8,0u8,0u8,251u8,63u8,4u8,0u8,0u8,0u8,0u8,1u8,2u8,3u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,239u8,112u8,51u8,35u8,167u8,235u8,33u8,219u8,254u8,169u8,160u8,35u8,167u8,188u8,44u8,82u8,101u8,99u8,103u8,58u8,108u8,31u8,3u8,137u8,123u8,11u8,227u8,242u8,208u8,193u8,204u8,24u8,221u8,250u8]
+    for j in 0u64..81u64 { assert out[j] == expected[j] }
+    let parsed=esp_proto.binary_image.parse_image(out,1u8)?
+    assert parsed.digest_state==1u8
+    for j in 0u64..81u64 { assert input[j] == original[j] }
+}
+
+test "rewrite digest-mismatch" {
+    let input = [233u8,1u8,2u8,32u8,0u8,0u8,8u8,64u8,238u8,33u8,67u8,101u8,0u8,2u8,52u8,18u8,120u8,86u8,0u8,0u8,0u8,0u8,0u8,1u8,0u8,0u8,251u8,63u8,4u8,0u8,0u8,0u8,1u8,2u8,3u8,4u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,235u8,104u8,59u8,100u8,49u8,118u8,48u8,2u8,3u8,170u8,132u8,156u8,131u8,152u8,179u8,177u8,31u8,107u8,126u8,112u8,84u8,116u8,33u8,150u8,96u8,39u8,113u8,178u8,195u8,145u8,197u8,170u8,68u8]
+    let original = [233u8,1u8,2u8,32u8,0u8,0u8,8u8,64u8,238u8,33u8,67u8,101u8,0u8,2u8,52u8,18u8,120u8,86u8,0u8,0u8,0u8,0u8,0u8,1u8,0u8,0u8,251u8,63u8,4u8,0u8,0u8,0u8,1u8,2u8,3u8,4u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,235u8,104u8,59u8,100u8,49u8,118u8,48u8,2u8,3u8,170u8,132u8,156u8,131u8,152u8,179u8,177u8,31u8,107u8,126u8,112u8,84u8,116u8,33u8,150u8,96u8,39u8,113u8,178u8,195u8,145u8,197u8,170u8,68u8]
+    let out = [0xabu8; 80]
+    let opts=esp_proto.image_rewrite.Options {family:1u8,address:4096u32,boot_offset:4096u32,mode:2,frequency:0,size:32}
+    let got=try esp_proto.image_rewrite.rewrite(input,opts,mut out)
+    assert got is .Err(e) && e is .DigestMismatch
+    for b in out {assert b==0xabu8}
+    for j in 0u64..80u64 { assert input[j] == original[j] }
+}
+
+test "rewrite unsupported-frequency" {
+    let input = [233u8,1u8,2u8,32u8,0u8,0u8,8u8,64u8,238u8,33u8,67u8,101u8,0u8,2u8,52u8,18u8,120u8,86u8,0u8,0u8,0u8,0u8,0u8,1u8,0u8,0u8,251u8,63u8,4u8,0u8,0u8,0u8,1u8,2u8,3u8,4u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,235u8,151u8,59u8,100u8,49u8,118u8,48u8,2u8,3u8,170u8,132u8,156u8,131u8,152u8,179u8,177u8,31u8,107u8,126u8,112u8,84u8,116u8,33u8,150u8,96u8,39u8,113u8,178u8,195u8,145u8,197u8,170u8,68u8,222u8,173u8]
+    let original = [233u8,1u8,2u8,32u8,0u8,0u8,8u8,64u8,238u8,33u8,67u8,101u8,0u8,2u8,52u8,18u8,120u8,86u8,0u8,0u8,0u8,0u8,0u8,1u8,0u8,0u8,251u8,63u8,4u8,0u8,0u8,0u8,1u8,2u8,3u8,4u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,235u8,151u8,59u8,100u8,49u8,118u8,48u8,2u8,3u8,170u8,132u8,156u8,131u8,152u8,179u8,177u8,31u8,107u8,126u8,112u8,84u8,116u8,33u8,150u8,96u8,39u8,113u8,178u8,195u8,145u8,197u8,170u8,68u8,222u8,173u8]
+    let out = [0xabu8; 82]
+    let opts=esp_proto.image_rewrite.Options {family:1u8,address:4096u32,boot_offset:4096u32,mode:0,frequency:-2,size:32}
+    let got=try esp_proto.image_rewrite.rewrite(input,opts,mut out)
+    assert got is .Err(e) && e is .InvalidParameters
+    for b in out {assert b==0xabu8}
+    for j in 0u64..82u64 { assert input[j] == original[j] }
+}
+
+test "rewrite invalid-truncated-digest" {
+    let input = [233u8,1u8,2u8,32u8,0u8,0u8,8u8,64u8,238u8,33u8,67u8,101u8,0u8,2u8,52u8,18u8,120u8,86u8,0u8,0u8,0u8,0u8,0u8,1u8,0u8,0u8,251u8,63u8,4u8,0u8,0u8,0u8,1u8,2u8,3u8,4u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,235u8,151u8,59u8,100u8,49u8,118u8,48u8,2u8,3u8,170u8,132u8,156u8,131u8,152u8,179u8,177u8,31u8,107u8,126u8,112u8,84u8,116u8,33u8,150u8,96u8,39u8,113u8,178u8,195u8,145u8,197u8,170u8]
+    let original = [233u8,1u8,2u8,32u8,0u8,0u8,8u8,64u8,238u8,33u8,67u8,101u8,0u8,2u8,52u8,18u8,120u8,86u8,0u8,0u8,0u8,0u8,0u8,1u8,0u8,0u8,251u8,63u8,4u8,0u8,0u8,0u8,1u8,2u8,3u8,4u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,235u8,151u8,59u8,100u8,49u8,118u8,48u8,2u8,3u8,170u8,132u8,156u8,131u8,152u8,179u8,177u8,31u8,107u8,126u8,112u8,84u8,116u8,33u8,150u8,96u8,39u8,113u8,178u8,195u8,145u8,197u8,170u8]
+    let out = [0xabu8; 79]
+    let opts=esp_proto.image_rewrite.Options {family:1u8,address:4096u32,boot_offset:4096u32,mode:0,frequency:15,size:32}
+    let got=try esp_proto.image_rewrite.rewrite(input,opts,mut out)
+    assert got is .Err(e) && e is .InvalidImage
+    for b in out {assert b==0xabu8}
+    for j in 0u64..79u64 { assert input[j] == original[j] }
+}
+
+test "rewrite bad-magic" {
+    let input = [170u8,1u8,2u8,32u8,0u8,0u8,8u8,64u8,238u8,33u8,67u8,101u8,0u8,2u8,52u8,18u8,120u8,86u8,0u8,0u8,0u8,0u8,0u8,1u8,0u8,0u8,251u8,63u8,4u8,0u8,0u8,0u8,1u8,2u8,3u8,4u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,235u8,151u8,59u8,100u8,49u8,118u8,48u8,2u8,3u8,170u8,132u8,156u8,131u8,152u8,179u8,177u8,31u8,107u8,126u8,112u8,84u8,116u8,33u8,150u8,96u8,39u8,113u8,178u8,195u8,145u8,197u8,170u8,68u8]
+    let original = [170u8,1u8,2u8,32u8,0u8,0u8,8u8,64u8,238u8,33u8,67u8,101u8,0u8,2u8,52u8,18u8,120u8,86u8,0u8,0u8,0u8,0u8,0u8,1u8,0u8,0u8,251u8,63u8,4u8,0u8,0u8,0u8,1u8,2u8,3u8,4u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,235u8,151u8,59u8,100u8,49u8,118u8,48u8,2u8,3u8,170u8,132u8,156u8,131u8,152u8,179u8,177u8,31u8,107u8,126u8,112u8,84u8,116u8,33u8,150u8,96u8,39u8,113u8,178u8,195u8,145u8,197u8,170u8,68u8]
+    let out = [0xabu8; 80]
+    let opts=esp_proto.image_rewrite.Options {family:1u8,address:4096u32,boot_offset:4096u32,mode:0,frequency:15,size:32}
+    let got=esp_proto.image_rewrite.rewrite(input,opts,mut out)?
+    assert got is .BadMagic
+    for b in out {assert b==0xabu8}
+    for j in 0u64..80u64 { assert input[j] == original[j] }
+}
+
+test "rewrite legacy-v2-skip" {
+    let input = [234u8,4u8,2u8,32u8,0u8,0u8,8u8,64u8,0u8,0u8,0u8,0u8,4u8,0u8,0u8,0u8,170u8,187u8,204u8,221u8,233u8,1u8,2u8,32u8,0u8,0u8,8u8,64u8,0u8,0u8,251u8,63u8,4u8,0u8,0u8,0u8,1u8,2u8,3u8,4u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,235u8]
+    let original = [234u8,4u8,2u8,32u8,0u8,0u8,8u8,64u8,0u8,0u8,0u8,0u8,4u8,0u8,0u8,0u8,170u8,187u8,204u8,221u8,233u8,1u8,2u8,32u8,0u8,0u8,8u8,64u8,0u8,0u8,251u8,63u8,4u8,0u8,0u8,0u8,1u8,2u8,3u8,4u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,235u8]
+    let out = [0xabu8; 48]
+    let opts=esp_proto.image_rewrite.Options {family:0u8,address:0u32,boot_offset:0u32,mode:0,frequency:15,size:64}
+    let got=esp_proto.image_rewrite.rewrite(input,opts,mut out)?
+    assert got is .BadMagic
+    for b in out {assert b==0xabu8}
+    for j in 0u64..48u64 { assert input[j] == original[j] }
+}
+
+test "rewrite unchanged" {
+    let input = [233u8,1u8,2u8,32u8,0u8,0u8,8u8,64u8,238u8,33u8,67u8,101u8,0u8,2u8,52u8,18u8,120u8,86u8,0u8,0u8,0u8,0u8,0u8,1u8,0u8,0u8,251u8,63u8,4u8,0u8,0u8,0u8,1u8,2u8,3u8,4u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,235u8,151u8,59u8,100u8,49u8,118u8,48u8,2u8,3u8,170u8,132u8,156u8,131u8,152u8,179u8,177u8,31u8,107u8,126u8,112u8,84u8,116u8,33u8,150u8,96u8,39u8,113u8,178u8,195u8,145u8,197u8,170u8,68u8,222u8,173u8]
+    let original = [233u8,1u8,2u8,32u8,0u8,0u8,8u8,64u8,238u8,33u8,67u8,101u8,0u8,2u8,52u8,18u8,120u8,86u8,0u8,0u8,0u8,0u8,0u8,1u8,0u8,0u8,251u8,63u8,4u8,0u8,0u8,0u8,1u8,2u8,3u8,4u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,235u8,151u8,59u8,100u8,49u8,118u8,48u8,2u8,3u8,170u8,132u8,156u8,131u8,152u8,179u8,177u8,31u8,107u8,126u8,112u8,84u8,116u8,33u8,150u8,96u8,39u8,113u8,178u8,195u8,145u8,197u8,170u8,68u8,222u8,173u8]
+    let out = [0xabu8; 82]
+    let opts=esp_proto.image_rewrite.Options {family:1u8,address:4096u32,boot_offset:4096u32,mode:2,frequency:0,size:32}
+    let got=esp_proto.image_rewrite.rewrite(input,opts,mut out)?
+    assert got is .Unchanged
+    for b in out {assert b==0xabu8}
+    for j in 0u64..82u64 { assert input[j] == original[j] }
+}
+
+test "rewrite all-keep" {
+    let input = [233u8,1u8,2u8,32u8,0u8,0u8,8u8,64u8,238u8,33u8,67u8,101u8,0u8,2u8,52u8,18u8,120u8,86u8,0u8,0u8,0u8,0u8,0u8,1u8,0u8,0u8,251u8,63u8,4u8,0u8,0u8,0u8,1u8,2u8,3u8,4u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,235u8,151u8,59u8,100u8,49u8,118u8,48u8,2u8,3u8,170u8,132u8,156u8,131u8,152u8,179u8,177u8,31u8,107u8,126u8,112u8,84u8,116u8,33u8,150u8,96u8,39u8,113u8,178u8,195u8,145u8,197u8,170u8,68u8,222u8,173u8]
+    let original = [233u8,1u8,2u8,32u8,0u8,0u8,8u8,64u8,238u8,33u8,67u8,101u8,0u8,2u8,52u8,18u8,120u8,86u8,0u8,0u8,0u8,0u8,0u8,1u8,0u8,0u8,251u8,63u8,4u8,0u8,0u8,0u8,1u8,2u8,3u8,4u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,235u8,151u8,59u8,100u8,49u8,118u8,48u8,2u8,3u8,170u8,132u8,156u8,131u8,152u8,179u8,177u8,31u8,107u8,126u8,112u8,84u8,116u8,33u8,150u8,96u8,39u8,113u8,178u8,195u8,145u8,197u8,170u8,68u8,222u8,173u8]
+    let out = [0xabu8; 82]
+    let opts=esp_proto.image_rewrite.Options {family:1u8,address:4096u32,boot_offset:4096u32,mode:-1,frequency:-1,size:-1}
+    let got=esp_proto.image_rewrite.rewrite(input,opts,mut out)?
+    assert got is .Keep
+    for b in out {assert b==0xabu8}
+    for j in 0u64..82u64 { assert input[j] == original[j] }
+}
