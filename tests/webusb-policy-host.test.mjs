@@ -1,5 +1,5 @@
 import {readFile} from 'node:fs/promises';
-import {runWebUSBPolicyHostCases,reproduceMembershipBypass} from './webusb-policy-host-cases.mjs';
+import {runWebUSBPolicyHostCases,reproduceMembershipBypass,outBoundaryChecks,sharedOutBoundary} from './webusb-policy-host-cases.mjs';
 import {loadWebUSBPlanner} from '../web/webusb.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -15,3 +15,7 @@ test('actual original fake traces, typed Blood policy and host guards',async()=>
  assert.deepEqual(result,{matched:140,deliberate:11,guards:21});
  console.log('PASS: 140 original WebUSB policy outcomes; 11 intentional hardenings; 21 host guards; actual Blood WASM, fake USB only');
 });
+
+const outPlanner=await loadWebUSBPlanner(bytes);
+for(const [name,fn] of outBoundaryChecks(outPlanner))test(name,fn);
+test('OUT shared storage rejected before effects (Node)',{skip:typeof SharedArrayBuffer!=='function'},()=>sharedOutBoundary(outPlanner));

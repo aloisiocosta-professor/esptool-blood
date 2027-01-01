@@ -1,4 +1,6 @@
 # #21 production WebUSB host policy integration (WIP)
+
+Historical initial host implementation result. See [independent review correction](ci-path-correction/README.md) for default hosted-path and OUT boundary failures and corrected evidence.
 Base still f18cf6e41e27308874c3c2da6c21774d24cd52d5; prior reviewed pure correction source c6f26219f6c40ec4a2a1bd23a88eae9a8632c88d, evidence-only WIP b4f41feea3d2b2398875fbfb69debd9cc9cc7dda. This is isolated wip/webusb-policy, not an integrated feature PR or release. No physical port or USB access.
 
 ## Scope

@@ -189,3 +189,62 @@ export async function reproduceMembershipBypass(bytes){
   check(result.error,'missing current alternate must never be claimed');
   equal(f.control,[['open'],['close']],'invalid current no effects');
 }
+
+/** Adversarial bulk OUT snapshots, fake only. Each independent Node RED/GREEN
+ * test also runs in the reusable real Chromium harness (except shared storage). */
+export function outBoundaryChecks(planner){
+  return [
+    ['OUT oversized subclass cannot bypass actual bytes cap',async()=>{
+      const f=fake(nominal()),port=newPort(f,planner);let effects=0;
+      f.device.transferOut=async(_ep,bytes)=>{effects++;return {status:'ok',bytesWritten:Reflect.get(Object.getPrototypeOf(Uint8Array.prototype),'byteLength',bytes)};};
+      class Oversized extends Uint8Array{get length(){return 1;}}
+      await port.open();const writer=port.writable.getWriter();
+      try{const r=await capture(()=>writer.write(new Oversized(131089)));check(r.error&&effects===0,'oversized actual input must fail before transferOut');}
+      finally{writer.releaseLock();await port.close();}
+    }],
+    ['OUT reentrant length getter is not invoked before transfer',async()=>{
+      const f=fake(nominal()),port=newPort(f,planner);let getters=0,staleEffects=0;
+      f.device.transferOut=async()=>{if(getters)staleEffects++;return {status:'ok',bytesWritten:1};};
+      class Reentrant extends Uint8Array{get length(){getters++;void port.close();return 1;}}
+      await port.open();const writer=port.writable.getWriter();
+      try{
+        const r=await capture(()=>writer.write(new Reentrant([1])));
+        check(!r.error&&getters===0&&staleEffects===0,'intrinsic snapshot must not invoke attacker getter or transfer after reentrant close');
+      }finally{writer.releaseLock();await port.close();}
+    }],
+    ['OUT transfer uses owned snapshot across async mutation',async()=>{
+      const f=fake(nominal()),port=newPort(f,planner);let entered,release,observed;
+      const start=new Promise(r=>entered=r),barrier=new Promise(r=>release=r);
+      f.device.transferOut=async(_ep,bytes)=>{entered();await barrier;observed=[...bytes];return {status:'ok',bytesWritten:bytes.length};};
+      await port.open();const writer=port.writable.getWriter(),source=Uint8Array.of(1,2,3);
+      try{const pending=writer.write(source);await start;source.fill(9);release();await pending;equal(observed,[1,2,3],'owned snapshot mutation isolation');}
+      finally{release();writer.releaseLock();await port.close();}
+    }],
+    ['OUT detached storage rejected before effects',async()=>{
+      const f=fake(nominal()),port=newPort(f,planner);let effects=0;f.device.transferOut=async()=>{effects++;return {status:'ok',bytesWritten:0};};
+      await port.open();const writer=port.writable.getWriter(),source=Uint8Array.of(1);structuredClone(source,{transfer:[source.buffer]});
+      try{const r=await capture(()=>writer.write(source));check(r.error&&effects===0,'detached storage must never reach transferOut');}
+      finally{writer.releaseLock();await port.close();}
+    }],
+    ['OUT method getter close fences stale effect',async()=>{
+      const f=fake(nominal()),port=newPort(f,planner);let effects=0;
+      Object.defineProperty(f.device,'transferOut',{get(){void port.close();return async()=>{effects++;return {status:'ok',bytesWritten:1};};}});
+      await port.open();const writer=port.writable.getWriter();
+      try{const r=await capture(()=>writer.write(Uint8Array.of(1)));check(r.error&&effects===0,'epoch must guard after method lookup, before actual call');}
+      finally{writer.releaseLock();await port.close();}
+    }],
+    ['OUT result getter close cannot publish stale success',async()=>{
+      const f=fake(nominal()),port=newPort(f,planner);let effects=0;
+      f.device.transferOut=async()=>{effects++;return {status:'ok',get bytesWritten(){void port.close();return 1;}};};
+      await port.open();const writer=port.writable.getWriter();
+      try{const r=await capture(()=>writer.write(Uint8Array.of(1)));check(r.error&&effects===1,'post-effect status observation cannot publish success after close');}
+      finally{writer.releaseLock();await port.close();}
+    }]
+  ];
+}
+export async function sharedOutBoundary(planner){
+  const f=fake(nominal()),port=newPort(f,planner);let effects=0;f.device.transferOut=async()=>{effects++;return {status:'ok',bytesWritten:1};};
+  await port.open();const writer=port.writable.getWriter();
+  try{const r=await capture(()=>writer.write(new Uint8Array(new SharedArrayBuffer(1))));check(r.error&&effects===0,'shared storage must never reach transferOut');}
+  finally{writer.releaseLock();await port.close();}
+}

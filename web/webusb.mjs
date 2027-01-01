@@ -35,14 +35,14 @@ function validatedBounds(bounds){
   if(!u32(bytes)||!bytes||bytes>1048576||!u32(rows)||!rows||rows>65536||!u8(endpoints)||!endpoints||bytes!==rows*(5+3*endpoints))throw Error('invalid Blood descriptor bounds');
   return Object.freeze({bytes,rows,endpoints});
 }
-function snapshotBytes(input,limit){
+function snapshotBytes(input,limit,purpose="descriptor"){
   try{
     if(typedTag.call(input)!=='Uint8Array')throw TypeError('expected Uint8Array');
     const buffer=typedBuffer.call(input),length=typedLength.call(input);
     arrayBufferLength.call(buffer);new Uint8Array(buffer,0,0); // ordinary, attached ArrayBuffer
-    if(length>limit)throw policyError(-5);
+    if(length>limit){if(purpose==='out')throw RangeError('invalid CH340 bulk OUT size');throw policyError(-5);}
     const copy=new Uint8Array(length);Uint8Array.prototype.set.call(copy,input);return copy;
-  }catch(error){if(error instanceof WebUSBPolicyError)throw error;throw TypeError('invalid USB descriptor bytes',{cause:error});}
+  }catch(error){if(purpose==='out')throw RangeError('invalid CH340 bulk OUT size or storage',{cause:error});if(error instanceof WebUSBPolicyError)throw error;throw TypeError('invalid USB descriptor bytes',{cause:error});}
 }
 function readView(data){
   try{
@@ -294,11 +294,18 @@ export class WebUSBSerialPort{
     this.writable=new WritableStream({
       write:async chunk=>{
         this.#guard(token);
-        if(!(chunk instanceof Uint8Array)||chunk.length>MAX_OUT)throw RangeError('invalid CH340 bulk OUT size');
-        const result=await d.transferOut(target.output,chunk);
+        // Validate intrinsic storage and actual bytes, never an overridable
+        // subclass length/iterator. Keep an owned snapshot until I/O settles.
+        const snapshot=snapshotBytes(chunk,MAX_OUT,'out'),length=typedLength.call(snapshot);
+        const send=d.transferOut;
+        if(typeof send!=='function')throw TypeError('missing CH340 bulk OUT capability');
+        this.#guard(token); // also covers reentrant method lookup
+        const result=await Reflect.apply(send,d,[target.output,snapshot]);
         this.#guard(token);
-        if(result?.status!=='ok')throw Error('CH340 bulk OUT failed: '+result?.status);
-        if(result.bytesWritten!==chunk.length)throw Error('CH340 short bulk OUT');
+        const status=result?.status,written=result?.bytesWritten;
+        this.#guard(token); // no stale successful publication after metadata getters
+        if(status!=='ok')throw Error('CH340 bulk OUT failed: '+status);
+        if(written!==length)throw Error('CH340 short bulk OUT');
       }
     });
   }
