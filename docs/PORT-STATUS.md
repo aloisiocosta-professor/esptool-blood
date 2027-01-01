@@ -37,6 +37,8 @@ Contagens observadas de workflows: P=push candidato, R=pull_request candidato, D
 
 Exceções: #33 primeiro protocolo pós-merge falhou na espera do navegador; artefato 18417754566 preservado, rerun 53182240230 aprovado. #44 pós-merge conta 11/12, [53190866826](https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53190866826) cancelado; rerun solicitado, não aprovado neste snapshot. #48 dois jobs duplicados de PR ainda instalando; todos os 15 push do candidato e 14 pós-merge aplicáveis passaram. Não confundir candidato com merge.
 
+**Verificação posterior:** a reexecução do mesmo run #44 53190866826 passou; todos os 12 pós-merge exatos agora aprovados, mantendo o cancelamento anterior no grafo. #48 duplicata 53191995537 passou e 53191995671 ainda em progresso; 13/14 nesta segunda observação (todos os 15 push exatos já aprovados).
+
 ## Próxima fila por entregas
 |Issue|Estado de evidência|Implementação observada|Obrigação restante|
 |---|---|---|---|

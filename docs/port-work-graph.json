@@ -3790,6 +3790,113 @@
         "baselineSha256": "302db98624fcb294abc13e6b51cd5e4bb274fad595affeab3ccb5f5ef5d69b2b",
         "scope": "Reconstruction of old local-only 18-case experiment after cloud reset; different serialization/new hashes, not a recovered artifact. Actual original twice identical, no candidate implementation."
       }
+    },
+    {
+      "kind": "workflow-followup",
+      "observed": "2027-01-01 approximately after first stage snapshot",
+      "notes": [
+        "#44 cancelled binary-image attempt retained in previous record; rerun of same run 53190866826 success, all 12 exact merge push workflows now succeeded.",
+        "#48 exact PR duplicate 53191995537 completed success, 53191995671 still in_progress at this observation. Previous 12/14 remains historical."
+      ],
+      "postmerge": {
+        "pr": 44,
+        "commit": "9d8d04453ef40a4b2465785e239f5048d608950d",
+        "run": 53190866826,
+        "previousConclusion": "cancelled",
+        "currentConclusion": "success",
+        "exactPushSucceeded": 12,
+        "exactPushReturned": 12
+      },
+      "candidatePr": {
+        "pr": 48,
+        "head": "a5dc42c33dc35c7b4a1a009ce648216b047330c0",
+        "runs": [
+          {
+            "run": 53191995563,
+            "name": "Serial lifecycle evidence",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "run": 53191995680,
+            "name": "Blood protocol evidence",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "run": 53191995529,
+            "name": "Compressed progress evidence",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "run": 53191995668,
+            "name": "Intel HEX evidence",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "run": 53191995651,
+            "name": "Experimental package evidence",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "run": 53191995671,
+            "name": "Flash transfer evidence",
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "run": 53191995693,
+            "name": "Flash planning evidence",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "run": 53191995592,
+            "name": "Binary image and Base64 evidence",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "run": 53191995654,
+            "name": "Image header rewrite evidence",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "run": 53191995806,
+            "name": "WebUSB evidence",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "run": 53191995755,
+            "name": "Flash read evidence",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "run": 53191995735,
+            "name": "Blood stub guard replay",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "run": 53191995574,
+            "name": "Blood chip observation replay",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "run": 53191995537,
+            "name": "Blood chip profile replay",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      }
     }
   ]
 }
