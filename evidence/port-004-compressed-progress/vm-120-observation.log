@@ -1,0 +1,21 @@
+query-v2 test scope=reaching
+esp_proto.tests.flash_progress_cases.pako progress bound-1MiB (depth 0, Direct) vm
+  timeout cases=1: case timed out after 120000 ms
+  rerun: blood test 'esp_proto.tests.flash_progress_cases.pako progress bound-1MiB' --engine vm --timeout='esp_proto.tests.flash_progress_cases.pako progress bound-1MiB=240'
+esp_proto.tests.flash_progress_transfer_cases.compressed native replay bound-1MiB (depth 1, TransitiveDef) unprepared
+esp_proto.tests.flash_progress_transfer_cases.compressed native replay mixed-4097 (depth 1, TransitiveDef) unprepared
+esp_proto.tests.flash_progress_transfer_cases.compressed native replay pattern-32KiB (depth 1, TransitiveDef) unprepared
+esp_proto.tests.flash_progress_transfer_cases.compressed native replay random-small-rom (depth 1, TransitiveDef) unprepared
+esp_proto.tests.flash_progress_transfer_cases.compressed native replay random-small-stub (depth 1, TransitiveDef) unprepared
+esp_proto.tests.flash_progress_transfer_cases.compressed native replay tiny-byte-splits (depth 1, TransitiveDef) unprepared
+esp_proto.tests.flash_progress_transfer_cases.compressed native replay zeros-large-rom (depth 1, TransitiveDef) unprepared
+esp_proto.tests.flash_progress_transfer_cases.compressed native replay zeros-large-stub (depth 1, TransitiveDef) unprepared
+refused esp_proto.tests.flash_progress_transfer_cases.compressed native replay bound-1MiB: host effects require native execution
+refused esp_proto.tests.flash_progress_transfer_cases.compressed native replay mixed-4097: host effects require native execution
+refused esp_proto.tests.flash_progress_transfer_cases.compressed native replay pattern-32KiB: host effects require native execution
+refused esp_proto.tests.flash_progress_transfer_cases.compressed native replay random-small-rom: host effects require native execution
+refused esp_proto.tests.flash_progress_transfer_cases.compressed native replay random-small-stub: host effects require native execution
+refused esp_proto.tests.flash_progress_transfer_cases.compressed native replay tiny-byte-splits: host effects require native execution
+refused esp_proto.tests.flash_progress_transfer_cases.compressed native replay zeros-large-rom: host effects require native execution
+refused esp_proto.tests.flash_progress_transfer_cases.compressed native replay zeros-large-stub: host effects require native execution
+listed=0 picked=18 executed=10 passed=9 failed=1 skipped=0 refused=8
