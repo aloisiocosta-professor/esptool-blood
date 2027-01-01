@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "candidate_commit": "b873666c905dccbcca29055e063dc6e3d026a95e",
+  "candidate_tree": "b631009137ca9fe8e37ed8b2b4cb18e9f01a75b9",
+  "baseline_commit": "a7d2f6ff48eafa1a51b13986d9ea4a975e565912",
+  "runner_sha256": "5dcc8b514a10ca2eb34f28938e577ad64792e003545c20f6960e331ea906a9e6",
+  "command_argv": [
+    "bash",
+    "-c",
+    "blood check"
+  ],
+  "cwd": "candidate checkout",
+  "started_utc": "2027-01-01T18:58:05.995251+00:00",
+  "system": "Linux",
+  "architecture": "x86_64",
+  "kernel": "6.18.64",
+  "tools": {
+    "blood": {
+      "version": "blood 0.0.30 (#b47e811c, store vintage #0a10e4f8)",
+      "sha256": "40aa10632fa7fbcbbbd40fef9c830db6f9e4e7b67546ec5d76a7f82db5a077d4"
+    },
+    "node": {
+      "version": "v24.24.0",
+      "sha256": "564f3d4289b0ce68b048c6ec3555e7b37154ff4419409c7f1319ab211609d9cd"
+    },
+    "python3": {
+      "version": "Python 3.12.16",
+      "sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796"
+    },
+    "clang": {
+      "version": "Debian clang version 19.1.7 (3+b1)",
+      "sha256": "0a3c55936ac43954fbe4914e6e73b577ca9e35e75d89ef13d3e28c187f41ca1a"
+    },
+    "wasm_ld": {
+      "version": "Debian LLD 19.1.7",
+      "sha256": "7a2fd87d82662beac4371a1a21067b37cd4b7d43777aa61c089d85c45f772f6e"
+    }
+  },
+  "verdict_cache_disabled": true,
+  "redactions": [
+    "candidate checkout",
+    "workspace parent",
+    "home",
+    "fallback cache"
+  ],
+  "clean_before": true,
+  "finished_utc": "2027-01-01T18:58:06.453177+00:00",
+  "duration_seconds": 0.24501,
+  "child_exit_status": 0,
+  "exit_status": 0,
+  "clean_after": true,
+  "log_sha256": "6df7c4d4ff013dba756ec601a2aac50f7db529170292416bc0225f84d008ad90"
+}

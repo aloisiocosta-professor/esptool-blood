@@ -1,0 +1,24 @@
+55f79588b67ac86d809925e808601623bfbc518f287f1ae67dd00b827724ff70  <candidate>/evidence/replay-current/flash-read.nyelPj6q/flash-read-original.json
+ok listed=0 picked=5 executed=5 passed=5 failed=0 skipped=0 refused=0
+ok listed=0 picked=5 executed=5 passed=5 failed=0 skipped=0 refused=0
+ok: built esp_proto -> protocol.wasm
+e0d9ab2630cff2ee76cad80840bd258406caaa599c7c1c2677cf62fb88dc2979  protocol.wasm
+{
+  "md5Cases": 9,
+  "readCases": 15,
+  "statusPending": 6,
+  "hostPending": 2,
+  "spiCasesNotImplemented": 25,
+  "documentedDifferences": [
+    "rom-fractional-timeout overflowing range rejected",
+    "rom-fractional-timeout independent valid range ceil fractional timeout",
+    "rom-nonhex invalid ASCII rejected",
+    "rom-negative-address host must reject signed negative before u32 ABI",
+    "oversize-tail rejected before ACK",
+    "oversize-block rejected before ACK"
+  ],
+  "randomProgressCases": 1024,
+  "seedInitial": 12345,
+  "largestVerifiedBytes": 16777216,
+  "scope": "pure Blood WASM projection, no ROM commands or physical hardware"
+}
