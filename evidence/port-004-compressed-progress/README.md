@@ -12,3 +12,6 @@ Native compressed transfer validates entire preflight before BEGIN, then reuses 
 Remaining open: multi-file preparation/overlap/fit, image header and digest parameter rewrite, policy for secure mode, real hardware, stub loader, MD5 readback #24, browser async flash workflow, larger streaming compression/progression. No physical access or device provider. Issue #26 remains open.
 
 Reproduction: bash tools/evidence-run.sh flash-progress bash tools/flash-progress-ci.sh ../upstream. TDD RED stored: unbound new progress module before implementation. Dedicated workflow does not change shared CI. Source slice native-only effects + pure helper, no package/FFI changes.
+
+## Exact candidate rerun
+Clean source commit 9143f01292451862f874afa468dd3e595a1f5858 tree 7d74a00288fa6a61e2616b4b2c90d604a525d9b5. Five manifests: check/lint 0 findings, full native + UBSan 173/173 each, exact native progression/transfer 19/19, scoped VM 9/9 no refusals (1 MiB VM remains resource-blocked), source and generated fixtures exact, YAML parsed. Prior ASan local environment LeakSanitizer limitation; existing protocol CI required after integration. Verify: python3 tools/flash-progress-verify-provenance.py. Draft stacked branch must not merge until #36 integrated and final current head gates pass.
