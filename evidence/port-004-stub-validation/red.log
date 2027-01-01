@@ -1,0 +1,27 @@
+query-v2 test scope=workspace
+refused request: [load] rejected unbound_name: esp_proto.stub_guard.metadata (tests/stub_guard_test.blood) at tests/stub_guard_test.blood:4:11
+ --> tests/stub_guard_test.blood:4:11
+  |
+4 |     let m=esp_proto.stub_guard.metadata(.Esp32S3,0u32)?
+[load] rejected unbound_name: esp_proto.stub_guard.metadata (tests/stub_guard_test.blood) at tests/stub_guard_test.blood:9:16
+ --> tests/stub_guard_test.blood:9:16
+  |
+9 |     let modern=esp_proto.stub_guard.metadata(.Esp32P4,0u32)?
+[load] rejected unbound_name: esp_proto.stub_guard.metadata (tests/stub_guard_test.blood) at tests/stub_guard_test.blood:14:20
+  --> tests/stub_guard_test.blood:14:20
+   |
+14 |     let result=try esp_proto.stub_guard.metadata(.Esp32E22,0u32)
+[load] rejected unbound_name: esp_proto.stub_guard.check_abi (tests/stub_guard_test.blood) at tests/stub_guard_test.blood:18:12
+  --> tests/stub_guard_test.blood:18:12
+   |
+18 |     assert esp_proto.stub_guard.check_abi(4,0u32,1,0x40377fffu64,1u64)==0
+[load] rejected unbound_name: esp_proto.stub_guard.check_abi (tests/stub_guard_test.blood) at tests/stub_guard_test.blood:25:12
+  --> tests/stub_guard_test.blood:25:12
+   |
+25 |     assert esp_proto.stub_guard.check_abi(4,0u32,0,0xffffffffu64,1u64)==0
+[load] rejected unbound_name: esp_proto.stub_guard.metadata (tests/stub_guard_test.blood) at tests/stub_guard_test.blood:31:11
+  --> tests/stub_guard_test.blood:31:11
+   |
+31 |     let m=esp_proto.stub_guard.metadata(.Esp32S3,0u32)?
+
+listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1

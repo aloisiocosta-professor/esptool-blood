@@ -1,0 +1,72 @@
+namespace esp_proto.stub_guard
+
+/// Structural metadata and resident loader overlap checks only. The caller must
+/// independently authenticate decoded payload data and obtain a real target
+/// identity/status. This namespace has no serial, memory write or load effect.
+@derive(Copy)
+pub enum StubGuardError { UnknownChip, MissingStub, AddressOverflow, OverlapData, OverlapText, InvalidMetadata, LengthMismatch, InvalidResidentState }
+@derive(Copy)
+pub struct Metadata {
+    pub entry: u32, pub text_start: u32, pub data_start: u32,
+    pub bss_start: u32, pub text_length: u32, pub data_length: u32,
+}
+fn required(chip: esp_proto.security.Chip,revision: u32,index: u32) -> u32 fails {StubGuardError} {
+    let value=esp_proto.chip_profile.stub_field(chip,revision,index)
+    if value is .Some(v) { return v }
+    fail .MissingStub
+}
+fn end_address(start: u64,length: u64) -> u64 fails {StubGuardError} {
+    if start>4294967295u64 || length>4294967295u64 { fail .AddressOverflow }
+    if length>4294967296u64-start { fail .AddressOverflow }
+    start+length
+}
+fn overlap(a: u64,b: u64,c: u64,d: u64) -> bool { a<d && b>c }
+/// Source generic getStubJsonByChipName policy is already encoded in profile.
+/// BSS fallback mirrors `stub.bss_start || stub.data_start`. No duplicate table.
+pub fn metadata(chip: esp_proto.security.Chip,revision: u32) -> Metadata fails {StubGuardError} {
+    if chip is .Unknown { fail .UnknownChip }
+    let entry=required(chip,revision,0u32)?
+    let text_start=required(chip,revision,1u32)?
+    let data_start=required(chip,revision,2u32)?
+    let text_length=required(chip,revision,4u32)?
+    let data_length=required(chip,revision,5u32)?
+    let bss_field=esp_proto.chip_profile.stub_field(chip,revision,3u32)
+    let bss_start=data_start
+    if bss_field is .Some(v) { if v!=0u32 { bss_start=v } }
+    let text_end=end_address(text_start.to_u64(),text_length.to_u64())?
+    let data_end=end_address(data_start.to_u64(),data_length.to_u64())?
+    if text_length==0u32 || bss_start>data_start || entry<text_start || entry.to_u64()>=text_end || overlap(bss_start.to_u64(),data_end,text_start.to_u64(),text_end) { fail .InvalidMetadata }
+    Metadata {entry:entry,text_start:text_start,data_start:data_start,bss_start:bss_start,text_length:text_length,data_length:data_length}
+}
+/// Checks length only. It does not authenticate bytes, cryptographic hashes,
+/// signatures or compatibility with a physically attached target.
+pub fn check_lengths(m: Metadata,text_length: u64,data_length: u64) -> () fails {StubGuardError} {
+    if text_length!=m.text_length.to_u64() || data_length!=m.data_length.to_u64() { fail .LengthMismatch }
+}
+/// Source memBegin uses `loadStart < stubEnd && loadEnd > stubStart` even
+/// for zero-size loads inside a resident region; preserve that boundary behavior.
+/// Intentionally fail closed on resident unknown/unpublished stub and address
+/// overflow rather than issuing a fake-success command as some JS cases do.
+pub fn check(chip: esp_proto.security.Chip,revision: u32,resident: bool,offset: u64,size: u64) -> () fails {StubGuardError} {
+    if chip is .Unknown { fail .UnknownChip }
+    let last=end_address(offset,size)?
+    if !resident { return }
+    let m=metadata(chip,revision)?
+    let data_end=end_address(m.data_start.to_u64(),m.data_length.to_u64())?
+    let text_end=end_address(m.text_start.to_u64(),m.text_length.to_u64())?
+    if overlap(offset,last,m.bss_start.to_u64(),data_end) { fail .OverlapData }
+    if overlap(offset,last,m.text_start.to_u64(),text_end) { fail .OverlapText }
+}
+@export("esp_stub_guard_check")
+pub fn check_abi(chip_index: i32,revision: u32,resident: i32,offset: u64,size: u64) -> i32 {
+    if resident!=0 && resident!=1 { return -8 }
+    let r=try check(esp_proto.chip_profile.chip_at(chip_index),revision,resident==1,offset,size)
+    match r {
+        .Ok(_) => 0,
+        .Err(e) => match e {
+            .UnknownChip => -1, .MissingStub => -2, .AddressOverflow => -3,
+            .OverlapData => -4,.OverlapText => -5,.InvalidMetadata => -6,
+            .LengthMismatch => -7,.InvalidResidentState => -8,
+        },
+    }
+}

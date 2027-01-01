@@ -1,0 +1,35 @@
+namespace esp_proto.tests.stub_guard_test
+
+test "resolve actual ESP32-S3 stub ranges and entry" {
+    let m=esp_proto.stub_guard.metadata(.Esp32S3,0u32)?
+    assert m.entry==0x40379590u32 && m.text_start==0x40378000u32 && m.text_length==8736u32
+    assert m.bss_start==0x3fca0000u32 && m.data_start==0x3fcb2dc4u32 && m.data_length==268u32
+}
+test "P4 resolver zero revision uses modern stub while legacy is nonzero below 300" {
+    let modern=esp_proto.stub_guard.metadata(.Esp32P4,0u32)?
+    let legacy=esp_proto.stub_guard.metadata(.Esp32P4,299u32)?
+    assert modern.text_start==0x4ff50000u32 && legacy.text_start==0x4ff10000u32
+}
+test "unpublished E22 stub is not invented" {
+    let result=try esp_proto.stub_guard.metadata(.Esp32E22,0u32)
+    assert result is .Err(e) && e is .MissingStub
+}
+test "resident text and BSS half-open boundaries preserve actual memBegin behavior" {
+    assert esp_proto.stub_guard.check_abi(4,0u32,1,0x40377fffu64,1u64)==0
+    assert esp_proto.stub_guard.check_abi(4,0u32,1,0x40378000u64,1u64)==-5
+    assert esp_proto.stub_guard.check_abi(4,0u32,1,0x3fca0000u64,1u64)==-4
+    assert esp_proto.stub_guard.check_abi(4,0u32,1,0x40378001u64,0u64)==-5
+    assert esp_proto.stub_guard.check_abi(4,0u32,0,0x40378001u64,1u64)==0
+}
+test "address overflow and unknown resident stub fail closed" {
+    assert esp_proto.stub_guard.check_abi(4,0u32,0,0xffffffffu64,1u64)==0
+    assert esp_proto.stub_guard.check_abi(4,0u32,0,0xffffffffu64,2u64)==-3
+    assert esp_proto.stub_guard.check_abi(11,0u32,1,0u64,1u64)==-2
+    assert esp_proto.stub_guard.check_abi(0,0u32,0,0u64,1u64)==-1
+}
+test "declared decoded segment lengths checked without claiming content authenticity" {
+    let m=esp_proto.stub_guard.metadata(.Esp32S3,0u32)?
+    esp_proto.stub_guard.check_lengths(m,8736u64,268u64)?
+    let result=try esp_proto.stub_guard.check_lengths(m,8735u64,268u64)
+    assert result is .Err(e) && e is .LengthMismatch
+}
