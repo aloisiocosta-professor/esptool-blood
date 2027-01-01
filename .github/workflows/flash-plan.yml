@@ -49,6 +49,8 @@ jobs:
           git -C "$RUNNER_TEMP/upstream" checkout --detach FETCH_HEAD
           test "$(git -C "$RUNNER_TEMP/upstream" rev-parse HEAD)" = a7d2f6ff48eafa1a51b13986d9ea4a975e565912
           (cd "$RUNNER_TEMP/upstream" && npm ci --ignore-scripts && npm run build)
+      - name: Verify committed candidate evidence
+        run: python3 tools/flash-plan-verify-provenance.py
       - name: Reproduce flash planning differential checks
         run: bash tools/evidence-run.sh flash-plan bash tools/flash-plan-ci.sh "$RUNNER_TEMP/upstream"
       - name: Upload flash planning evidence
