@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Blood WebUSB evidence</title><pre id="result">RUNNING</pre><script type="module">
+import {runWebUSBCases} from './webusb-cases.mjs';
+try {
+ const bytes=await (await fetch('../protocol.wasm')).arrayBuffer();
+ const baseline=await (await fetch('../evidence/port-002-webusb/baseline.json')).json();
+ const count=await runWebUSBCases(bytes,baseline);
+ if(count!==23)throw Error('unexpected WebUSB check count '+count);
+ document.querySelector('#result').textContent='PASS: 23 WebUSB checks; fake device, Blood WASM, no hardware';
+}catch(e){document.querySelector('#result').textContent='FAIL: '+e.message;}
+</script></html>
