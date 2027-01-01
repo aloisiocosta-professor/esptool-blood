@@ -37,6 +37,8 @@ jobs:
       - name: Re-record baseline and verify exact traces
         run: |
           bash tools/evidence-run.sh lifecycle-baseline bash -c 'node tools/serial-lifecycle-baseline.mjs "$1" | diff -u evidence/port-002-lifecycle/baseline.json -' bash "$RUNNER_TEMP/upstream"
+      - name: Verify retained lifecycle candidate evidence
+        run: python3 tools/verify-lifecycle-provenance.py
       - name: Pure Blood unit tests and compile
         run: |
           blood check
