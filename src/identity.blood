@@ -1,0 +1,55 @@
+namespace esp_proto.identity
+
+/// A cache belongs to one connected session; the caller must clear it on
+/// disconnect/reset or when handing a session to a different device.
+pub linear struct Cache { priv info: Option<esp_proto.security.SecurityInfo> }
+pub fn new_cache() -> Cache { Cache { info: .None } }
+pub fn clear_cache(mut cache: Cache) { cache.info = .None }
+pub fn close_cache(move cache: Cache) { let Cache { info } = cache; let _ = info }
+
+pub fn cached_security(mut cache: Cache, use_cache: bool, mut tx: [u8], mut rx: [u8]) -> esp_proto.security.SecurityInfo needs { esp_proto.session.Transport } fails { esp_proto.session.SessionError } {
+    if use_cache && cache.info is .Some(info) { return info }
+    let info = esp_proto.security.get_security_info(mut tx, mut rx)?
+    cache.info = .Some(info)
+    info
+}
+@derive(Copy)
+pub enum IdentifyMethod { ById, ByMagic, InferredS2 }
+@derive(Copy)
+pub enum IdentifyError { UnknownChipId(u32), UnknownMagic(u32), Session(esp_proto.session.SessionError) }
+@derive(Copy)
+pub struct Identity {
+    pub chip: esp_proto.security.Chip,
+    pub method: IdentifyMethod,
+    pub secure_download: Option<bool>,
+}
+priv fn secure(info: esp_proto.security.SecurityInfo) -> bool { esp_proto.security.flag_set(info.flags, 2u8) }
+
+/// Identify an already synchronized session. No reset, reconnect or live
+/// transport is supplied. A legacy fallback without flags is unknown, not false.
+/// The ESP32-S2 special fallback is explicitly marked inferred.
+pub fn identify(mut cache: Cache, mut tx: [u8], mut rx: [u8]) -> Identity needs { esp_proto.session.Transport } fails { IdentifyError } {
+    let initial = try cached_security(mut cache, true, mut tx, mut rx)
+    if initial is .Ok(info) {
+        if info.chip_id is .Some(id) {
+            let chip = esp_proto.security.by_id(id)
+            if chip is .Unknown { fail .UnknownChipId(id) }
+            return Identity { chip: chip, method: .ById, secure_download: .Some(secure(info)) }
+        }
+    } else if initial is .Err(error) {
+        if !(error is .Unsupported) { fail .Session(error) }
+    }
+    let read = try esp_proto.rom.read_register(0x40001000u32, 3000u64, mut tx, mut rx)
+    if read is .Ok(value) {
+        let magic = value.to_u32()
+        let chip = esp_proto.security.by_magic(magic)
+        if chip is .Unknown { fail .UnknownMagic(magic) }
+        let mode: Option<bool> = if cache.info is .Some(info) { Option.Some(secure(info)) } else { Option.None }
+        return Identity { chip: chip, method: .ByMagic, secure_download: mode }
+    }
+    if read is .Err(error) {
+        if !(error is .Unsupported) { fail .Session(error) }
+    }
+    let info = cached_security(mut cache, true, mut tx, mut rx) catch { e => fail .Session(e) }
+    Identity { chip: .Esp32S2, method: .InferredS2, secure_download: .Some(secure(info)) }
+}

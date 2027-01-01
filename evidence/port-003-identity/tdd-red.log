@@ -1,0 +1,53 @@
+blood: ignoring cache directory "<cache>" (parent directory is not writable); using "<fallback-cache>"
+query-v2 test scope=workspace
+refused request: [load] rejected unbound_name: esp_proto.identity.new_cache (tests/identity_replay_cases.blood) at tests/identity_replay_cases.blood:11:17
+  --> tests/identity_replay_cases.blood:11:17
+   |
+11 |     let cache = esp_proto.identity.new_cache()
+[load] rejected unbound_name: esp_proto.identity.new_cache (tests/identity_replay_cases.blood) at tests/identity_replay_cases.blood:29:17
+  --> tests/identity_replay_cases.blood:29:17
+   |
+29 |     let cache = esp_proto.identity.new_cache()
+[load] rejected unbound_name: esp_proto.identity.new_cache (tests/identity_replay_cases.blood) at tests/identity_replay_cases.blood:47:17
+  --> tests/identity_replay_cases.blood:47:17
+   |
+47 |     let cache = esp_proto.identity.new_cache()
+[load] rejected unbound_name: esp_proto.identity.new_cache (tests/identity_replay_cases.blood) at tests/identity_replay_cases.blood:64:17
+  --> tests/identity_replay_cases.blood:64:17
+   |
+64 |     let cache = esp_proto.identity.new_cache()
+[load] rejected unbound_name: esp_proto.identity.new_cache (tests/identity_replay_cases.blood) at tests/identity_replay_cases.blood:82:17
+  --> tests/identity_replay_cases.blood:82:17
+   |
+82 |     let cache = esp_proto.identity.new_cache()
+[load] rejected unbound_name: esp_proto.identity.new_cache (tests/identity_replay_cases.blood) at tests/identity_replay_cases.blood:99:17
+  --> tests/identity_replay_cases.blood:99:17
+   |
+99 |     let cache = esp_proto.identity.new_cache()
+[load] rejected unbound_name: esp_proto.identity.new_cache (tests/identity_replay_cases.blood) at tests/identity_replay_cases.blood:117:17
+   --> tests/identity_replay_cases.blood:117:17
+    |
+117 |     let cache = esp_proto.identity.new_cache()
+[load] rejected unbound_name: esp_proto.identity.new_cache (tests/identity_replay_cases.blood) at tests/identity_replay_cases.blood:135:17
+   --> tests/identity_replay_cases.blood:135:17
+    |
+135 |     let cache = esp_proto.identity.new_cache()
+[load] rejected unbound_name: esp_proto.identity.new_cache (tests/identity_replay_cases.blood) at tests/identity_replay_cases.blood:153:17
+   --> tests/identity_replay_cases.blood:153:17
+    |
+153 |     let cache = esp_proto.identity.new_cache()
+[load] rejected unbound_name: esp_proto.identity.new_cache (tests/identity_replay_cases.blood) at tests/identity_replay_cases.blood:170:17
+   --> tests/identity_replay_cases.blood:170:17
+    |
+170 |     let cache = esp_proto.identity.new_cache()
+[load] rejected unbound_name: esp_proto.identity.new_cache (tests/identity_replay_cases.blood) at tests/identity_replay_cases.blood:187:17
+   --> tests/identity_replay_cases.blood:187:17
+    |
+187 |     let cache = esp_proto.identity.new_cache()
+[load] rejected unbound_name: esp_proto.identity.new_cache (tests/identity_replay_cases.blood) at tests/identity_replay_cases.blood:210:17
+   --> tests/identity_replay_cases.blood:210:17
+    |
+210 |     let cache = esp_proto.identity.new_cache()
+
+listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1
+exit=2

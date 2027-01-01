@@ -1,0 +1,41 @@
+namespace esp_proto.tests.identity_replay
+
+pub layer Recorded(move events: Vec<u8>, move write_bytes: Vec<u8>, move write_sizes: Vec<u64>, move wire: Vec<u8>, move lengths: Vec<u64>, move fail_at: Vec<u64>): esp_proto.session.Transport {
+    let cursor: std.sync.Atomic<u64> = std.sync.Atomic.new(0u64)
+    let writes: std.sync.Atomic<u64> = std.sync.Atomic.new(0u64)
+    let reads: std.sync.Atomic<u64> = std.sync.Atomic.new(0u64)
+    fn flush() -> () fails { esp_proto.session.TransportError } {
+        let i = cursor.fetch_add(1u64, .SeqCst)
+        assert i < events.len() && events[i] == 1u8
+    }
+    fn write(data: [u8]) -> () fails { esp_proto.session.TransportError } {
+        let i = cursor.fetch_add(1u64, .SeqCst)
+        assert i < events.len() && events[i] == 2u8
+        let w = writes.fetch_add(1u64, .SeqCst)
+        assert w < write_sizes.len() && data.len() == write_sizes[w]
+        let offset = 0u64
+        for j in 0u64..w { offset += write_sizes[j] }
+        for j in 0u64..data.len() { assert data[j] == write_bytes[offset+j] }
+    }
+    fn read(timeout: u64, mut out: [u8]) -> u64 fails { esp_proto.session.TransportError } {
+        if timeout == 18446744073709551615u64 {
+            assert cursor.load(.SeqCst) == events.len()
+            return 0u64
+        }
+        let i = cursor.fetch_add(1u64, .SeqCst)
+        assert i < events.len() && events[i] == 3u8 && timeout == 3000u64
+        let r = reads.fetch_add(1u64, .SeqCst)
+        for index in fail_at { if index == r { fail .Timeout } }
+        assert r < lengths.len()
+        let n = lengths[r]
+        let offset = 0u64
+        for j in 0u64..r { offset += lengths[j] }
+        assert n <= out.len() && offset+n <= wire.len()
+        for j in 0u64..n { out[j] = wire[offset+j] }
+        n
+    }
+    fn drain() -> () fails { esp_proto.session.TransportError } {
+        let i = cursor.fetch_add(1u64, .SeqCst)
+        assert i < events.len() && events[i] == 4u8
+    }
+}
