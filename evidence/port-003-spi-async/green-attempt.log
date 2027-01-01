@@ -1,0 +1,10 @@
+ok: built esp_proto -> spi-async.wasm
+{
+  "cases": 70,
+  "events": 1040,
+  "faults": 39,
+  "disconnects": 26,
+  "zeroCorrections": 16,
+  "wasmSha256": "938269b30edad3f4b08c81523cb36c954bc562b45ae3c591b3d3f44e2828a950",
+  "scope": "test-only compiled Blood async state and synthetic awaitable register provider"
+}

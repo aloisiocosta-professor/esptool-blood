@@ -105,28 +105,98 @@ pub fn plan(chip_index:i32,command:u32,input_length:u64,read_bits:u32,address:Op
     Plan {usr:usr,usr2:usr2,w0:w0,cmd:base,setup:move setup}
 }
 
-/// Execute the accepted read-only plan against an explicitly supplied simulator.
-/// Any error at/after a write attempt or the ten-poll timeout retires the
-/// session contractually: never retry or restore against uncertain state.
-/// A caller must supply its own exclusive epoch and retire on these outcomes.
+/// Explicit continuation state shared by native and awaitable hosts. The
+/// caller must hold one exclusive transaction and use only the prior state;
+/// it is not an authorization token or persisted state.
+@derive(Copy)
+pub struct State {
+    pub phase:u32,
+    pub index:u32,
+    pub polls:u32,
+    pub old_usr:u32,
+    pub old_usr2:u32,
+    pub raw:u32,
+}
+@derive(Copy)
+pub struct Effect {
+    pub kind:u32,
+    pub address:u32,
+    pub value:u32,
+}
+pub fn initial()->State {State {phase:0u32,index:0u32,polls:0u32,old_usr:0u32,old_usr2:0u32,raw:0u32}}
+
+/// Consume one completed effect. Phase 0 has no previous effect. Phase 8
+/// is terminal and cannot be resumed. A failed write is uncertain even if
+/// the provider reports that no reply was received.
+pub fn advance(s:State,count:u32,value:u32,error:Option<RegisterError>)->State fails {SpiError} {
+    if count==0u32 || count>7u32 || s.phase>7u32 || s.polls>9u32 || s.index>=count {fail .InvalidRequest}
+    if s.phase<3u32 && s.index!=0u32 {fail .InvalidRequest}
+    if s.phase>3u32 && s.index+1u32!=count {fail .InvalidRequest}
+    if s.phase<4u32 && s.polls!=0u32 {fail .InvalidRequest}
+    if s.phase<2u32 && s.old_usr!=0u32 {fail .InvalidRequest}
+    if s.phase<3u32 && s.old_usr2!=0u32 {fail .InvalidRequest}
+    if s.phase<6u32 && s.raw!=0u32 {fail .InvalidRequest}
+    if error is .Some(e) {
+        if s.phase==0u32 {fail .InvalidRequest}
+        if s.phase<=2u32 {fail .PreRead(e)}
+        fail .RecoveryRequired(e)
+    }
+    let next=s
+    if s.phase==0u32 {
+        if s.index!=0u32 || s.polls!=0u32 || s.old_usr!=0u32 || s.old_usr2!=0u32 || s.raw!=0u32 || value!=0u32 {fail .InvalidRequest}
+        next.phase=1u32
+    } else if s.phase==1u32 {
+        next.old_usr=value
+        next.phase=2u32
+    } else if s.phase==2u32 {
+        next.old_usr2=value
+        next.phase=3u32
+    } else if s.phase==3u32 {
+        if s.index+1u32<count {next.index=s.index+1u32} else {next.phase=4u32}
+    } else if s.phase==4u32 {
+        if (value&(1u32<<18u32))==0u32 {next.phase=5u32}
+        else if s.polls==9u32 {fail .BusyTimeout}
+        else {next.polls=s.polls+1u32}
+    } else if s.phase==5u32 {
+        next.raw=value
+        next.phase=6u32
+    } else if s.phase==6u32 {
+        next.phase=7u32
+    } else {
+        next.phase=8u32
+    }
+    next
+}
+
+pub fn effect(s:State,usr:u32,usr2:u32,w0:u32,cmd:u32,setup:RegisterWrite)->Effect {
+    match s.phase {
+        1u32=>Effect {kind:1u32,address:usr,value:0u32},
+        2u32=>Effect {kind:1u32,address:usr2,value:0u32},
+        3u32=>Effect {kind:2u32,address:setup.address,value:setup.value},
+        4u32=>Effect {kind:1u32,address:cmd,value:0u32},
+        5u32=>Effect {kind:1u32,address:w0,value:0u32},
+        6u32=>Effect {kind:2u32,address:usr,value:s.old_usr},
+        7u32=>Effect {kind:2u32,address:usr2,value:s.old_usr2},
+        _=>Effect {kind:0u32,address:0u32,value:0u32},
+    }
+}
+
+/// Synchronous native adapter uses the SAME transition as async WASM. Any
+/// error at/after a write or exhausted polling is terminal, with no retries.
 pub fn execute(chip:i32,command:u32,input_length:u64,read_bits:u32,address:Option<u32>,address_len:u32,dummy_len:u32)->u32 needs {Registers} fails {SpiError} {
     let p=plan(chip,command,input_length,read_bits,address,address_len,dummy_len)?
-    let old_usr=Registers.read(p.usr) catch {e=>fail .PreRead(e)}
-    let old_usr2=Registers.read(p.usr2) catch {e=>fail .PreRead(e)}
-    for i in 0u64..p.setup.len() {
-        let operation=p.setup[i]
-        Registers.write(operation.address,operation.value) catch {e=>fail .RecoveryRequired(e)}
+    let count=p.setup.len().to_u32()
+    let s=advance(initial(),count,0u32,.None)?
+    while s.phase!=8u32 {
+        let op=effect(s,p.usr,p.usr2,p.w0,p.cmd,p.setup[s.index.to_u64()])
+        let value=0u32
+        let error:Option<RegisterError>=.None
+        if op.kind==1u32 {value=Registers.read(op.address) catch {e=>{error=.Some(e);0u32}}}
+        else if op.kind==2u32 {Registers.write(op.address,op.value) catch {e=>{error=.Some(e)}}}
+        else {fail .InvalidRequest}
+        s=advance(s,count,value,error)?
     }
-    for _ in 0u64..10u64 {
-        let state=Registers.read(p.cmd) catch {e=>fail .RecoveryRequired(e)}
-        if (state&(1u32<<18u32))==0u32 {
-            let value=Registers.read(p.w0) catch {e=>fail .RecoveryRequired(e)}
-            Registers.write(p.usr,old_usr) catch {e=>fail .RecoveryRequired(e)}
-            Registers.write(p.usr2,old_usr2) catch {e=>fail .RecoveryRequired(e)}
-            return value
-        }
-    }
-    fail .BusyTimeout
+    s.raw
 }
 
 pub fn read_flash_id(chip:i32)->u32 needs {Registers} fails {SpiError} {

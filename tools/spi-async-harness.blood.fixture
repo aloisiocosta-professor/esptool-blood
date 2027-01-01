@@ -1,0 +1,49 @@
+namespace esp_proto.spi_async_harness
+fn put32(mut out:[u8],at:u64,value:u32) {
+    for i in 0u64..4u64 {out[at+i]=((value>>(i.to_u32()*8u32))&255u32).to_u8()}
+}
+fn err(e:esp_proto.spi_read.SpiError)->i32 {
+    match e {
+        .ReadBits=>-1,.WriteLength=>-2,.UnknownProfile=>-3,.Unsupported=>-4,.InvalidRequest=>-5,
+        .BusyTimeout=>-6,.PreRead(_)=>-7,.RecoveryRequired(_)=>-8,
+    }
+}
+/// State wire uses 6 LE u32, op/address/value separate. On success output is
+/// zeroed and initialized. Plan/ABI failures leave output unchanged; state
+/// failure emits only byte 39 (retire epoch) and byte 40 (register reason).
+/// This test fixture is not a production ABI or authentication boundary.
+@export("spi_async_step")
+pub fn step(chip:i32,command:u32,input_length:u32,read_bits:u32,address_present:u32,address:u32,address_len:u32,dummy_len:u32,
+phase:u32,index:u32,polls:u32,old_usr:u32,old_usr2:u32,raw:u32,error:u32,value:u32,mut out:[u8])->i32 {
+    if out.len()<48u64 {return -9}
+    if address_present>1u32 || error>3u32 {return -5}
+    let p=esp_proto.spi_read.plan(chip,command,input_length.to_u64(),read_bits,if address_present==1u32 {.Some(address)} else {.None},address_len,dummy_len) catch {e=>return err(e)}
+    let s=esp_proto.spi_read.State {phase:phase,index:index,polls:polls,old_usr:old_usr,old_usr2:old_usr2,raw:raw}
+    let reason:Option<esp_proto.spi_read.RegisterError>=match error {1u32=>.Some(.Io),2u32=>.Some(.Timeout),3u32=>.Some(.Disconnected),_=>.None}
+    let next=esp_proto.spi_read.advance(s,p.setup.len().to_u32(),value,reason) catch {e=>{
+        out[39]=if esp_proto.spi_read.requires_recovery(e) || error==3u32 || phase>=3u32 {1u8} else {0u8}
+        out[40]=error.to_u8()
+        return err(e)
+    }}
+    let op=esp_proto.spi_read.effect(next,p.usr,p.usr2,p.w0,p.cmd,p.setup[next.index.to_u64()])
+    for i in 0u64..48u64{out[i]=0u8}
+    put32(mut out,0u64,next.phase)
+    put32(mut out,4u64,next.index)
+    put32(mut out,8u64,next.polls)
+    put32(mut out,12u64,next.old_usr)
+    put32(mut out,16u64,next.old_usr2)
+    put32(mut out,20u64,next.raw)
+    put32(mut out,24u64,op.address)
+    put32(mut out,28u64,op.value)
+    if next.phase==8u32 {
+        let size=esp_proto.spi_read.size_name(next.raw)
+        if size is .Some(name) {
+            let bytes=std.text.into_bytes(move name)
+            let view=bytes.view_of()
+            out[32]=view.len().to_u8()
+            for i in 0u64..view.len(){out[33u64+i]=view[i]}
+        }
+        return 3
+    }
+    op.kind.to_i32()
+}

@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "issue": 24,
+  "base": "9e4ae8919c028adb9535bf44b71244a406d5e412",
+  "upstream": "a7d2f6ff48eafa1a51b13986d9ea4a975e565912",
+  "timestamp": "2027-01-01T22:57:26.721167+00:00",
+  "scope": "isolated test-only async continuation; no physical",
+  "native": 605,
+  "ubsan": 605,
+  "vm": 18,
+  "wasm_async_cases": 70,
+  "async_size_cases": 256,
+  "async_faults": 39,
+  "async_generation_abort": 26,
+  "async_projected_events": 1040,
+  "files": {
+    "src/spi_read.blood": "99fc59fb83984467d7d184d55f75178e23309055696b1281a2e78485b9ec2b10",
+    "tools/spi-async-adapter.mjs": "462de98f159a17faab3c5f0ec17f2ee95f0a3a63fadbadeeb8611f382f12b98d",
+    "tools/spi-async-ci.sh": "c81f2532d5a6eab6d5c900a9a7b9a8b5870f958a456f42f5b58e1e128ee1dc89",
+    "tools/spi-async-harness.blood.fixture": "2c2ba9a1459231b48b896609c25a450ae0ec415fbe5e19da15aecf610883ec30",
+    "tools/spi-async-replay.mjs": "16ad176f90b1efa8a696614d69af92cbc06dfc2b18e3713a6d75d2dede033f6e",
+    "evidence/port-003-spi-async/README.md": "63aad5336944207d3e892633d4e475c6ac27042c18bb37b4fed94a6f7bf035f5",
+    "evidence/port-003-spi-async/green-attempt.log": "710481a34b980cab2ce155b37b5a599eef20013accc8dc7990f4dcacb756d4fc",
+    "evidence/port-003-spi-async/hardened-attempt.log": "c455f27522cf19e92ab9bf219dd0ba7928e42e1c449862e88a623862b8e4ff3a",
+    "evidence/port-003-spi-async/native.log": "ffb4eaab4392b8800bd7ea1a6e7227c9e0252e8af1283b4a71207201e5c9a746",
+    "evidence/port-003-spi-async/red.log": "bf559c607e6d027f9ea986fc2300e47cf05e9c51854b27eea5ed1b6a6096d8be",
+    "evidence/port-003-spi-async/regression.log": "a59eb5686a55201ed8eada4ca3de5f9a7e522029b37d6a2c5043c314a2307380",
+    "evidence/port-003-spi-async/synchronous-effect-wasm.log": "7e0241760aa668cb0c9dd2a5e0b030727f04a8bc93b1ed0468ba9bf9ce68f928"
+  }
+}
