@@ -1,0 +1,278 @@
+// Generated from recorded actual upstream simulated transfer events.
+namespace esp_proto.tests.flash_transfer_replay
+
+test "upstream flash transfer rom-single" {
+    let kinds: Vec<u8> = [1u8, 2u8, 3u8, 6u8, 1u8, 2u8, 3u8, 6u8]
+    let a: Vec<u64> = [0u64, 0u64, 3000u64, 0u64, 0u64, 0u64, 3000u64, 4u64]
+    let b: Vec<u64> = [0u64, 0u64, 0u64, 4u64, 0u64, 0u64, 0u64, 4u64]
+    let lengths: Vec<u64> = [0u64, 28u64, 10u64, 0u64, 0u64, 32u64, 10u64, 0u64]
+    let wire: Vec<u8> = [0u8, 2u8, 20u8, 0u8, 0u8, 0u8, 0u8, 0u8, 4u8, 0u8, 0u8, 0u8, 1u8, 0u8, 0u8, 0u8, 8u8, 0u8, 0u8, 0u8, 0u8, 32u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 1u8, 2u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 3u8, 24u8, 0u8, 17u8, 0u8, 0u8, 0u8, 8u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 1u8, 255u8, 255u8, 255u8, 255u8, 255u8, 255u8, 255u8, 1u8, 3u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8]
+    let input = [1u8, 255u8, 255u8, 255u8]
+    let payload = [0u8;64]
+    let tx = [0u8;72]
+    let rx = [0u8;64]
+    provide { Records(move kinds,move a,move b,move lengths,move wire,8u64), FakeTransport, FakeHost } {
+        let result = esp_proto.flash_transfer.transfer_prepared(input[..4u64],8192u64,8u64,4u64,false,mut payload,mut tx,mut rx)?
+        assert result.blocks==1u64 && result.written==4u64 && result.attempts==1u64
+        Trace.done()
+    }
+}
+
+test "upstream flash transfer stub-multiblock" {
+    let kinds: Vec<u8> = [1u8, 2u8, 3u8, 6u8, 1u8, 2u8, 3u8, 6u8, 1u8, 2u8, 3u8, 6u8, 1u8, 2u8, 3u8]
+    let a: Vec<u64> = [0u64, 0u64, 3000u64, 0u64, 0u64, 0u64, 5000u64, 8u64, 0u64, 0u64, 3000u64, 12u64, 0u64, 0u64, 3000u64]
+    let b: Vec<u64> = [0u64, 0u64, 0u64, 12u64, 0u64, 0u64, 0u64, 12u64, 0u64, 0u64, 0u64, 12u64, 0u64, 0u64, 0u64]
+    let lengths: Vec<u64> = [0u64, 24u64, 10u64, 0u64, 0u64, 32u64, 10u64, 0u64, 0u64, 32u64, 10u64, 0u64, 0u64, 12u64, 10u64]
+    let wire: Vec<u8> = [0u8, 2u8, 16u8, 0u8, 0u8, 0u8, 0u8, 0u8, 12u8, 0u8, 0u8, 0u8, 2u8, 0u8, 0u8, 0u8, 8u8, 0u8, 0u8, 0u8, 0u8, 32u8, 0u8, 0u8, 1u8, 2u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 3u8, 24u8, 0u8, 231u8, 0u8, 0u8, 0u8, 8u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 1u8, 2u8, 3u8, 4u8, 5u8, 6u8, 7u8, 8u8, 1u8, 3u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 3u8, 24u8, 0u8, 25u8, 0u8, 0u8, 0u8, 8u8, 0u8, 0u8, 0u8, 1u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 9u8, 255u8, 255u8, 255u8, 255u8, 255u8, 255u8, 255u8, 1u8, 3u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 4u8, 4u8, 0u8, 0u8, 0u8, 0u8, 0u8, 1u8, 0u8, 0u8, 0u8, 1u8, 4u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8]
+    let input = [1u8, 2u8, 3u8, 4u8, 5u8, 6u8, 7u8, 8u8, 9u8, 255u8, 255u8, 255u8]
+    let payload = [0u8;64]
+    let tx = [0u8;72]
+    let rx = [0u8;64]
+    provide { Records(move kinds,move a,move b,move lengths,move wire,15u64), FakeTransport, FakeHost } {
+        let result = esp_proto.flash_transfer.transfer_prepared(input[..12u64],8192u64,8u64,12u64,true,mut payload,mut tx,mut rx)?
+        assert result.blocks==2u64 && result.written==12u64 && result.attempts==2u64
+        Trace.done()
+    }
+}
+
+test "upstream flash transfer rom-retry-status" {
+    let kinds: Vec<u8> = [1u8, 2u8, 3u8, 6u8, 1u8, 2u8, 3u8, 5u8, 1u8, 2u8, 3u8, 6u8, 1u8, 2u8, 3u8, 6u8]
+    let a: Vec<u64> = [0u64, 0u64, 3000u64, 0u64, 0u64, 0u64, 3000u64, 150u64, 0u64, 0u64, 3000u64, 8u64, 0u64, 0u64, 3000u64, 12u64]
+    let b: Vec<u64> = [0u64, 0u64, 0u64, 12u64, 0u64, 0u64, 0u64, 0u64, 0u64, 0u64, 0u64, 12u64, 0u64, 0u64, 0u64, 12u64]
+    let lengths: Vec<u64> = [0u64, 28u64, 10u64, 0u64, 0u64, 32u64, 10u64, 0u64, 0u64, 32u64, 10u64, 0u64, 0u64, 32u64, 10u64, 0u64]
+    let wire: Vec<u8> = [0u8, 2u8, 20u8, 0u8, 0u8, 0u8, 0u8, 0u8, 12u8, 0u8, 0u8, 0u8, 2u8, 0u8, 0u8, 0u8, 8u8, 0u8, 0u8, 0u8, 0u8, 32u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 1u8, 2u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 3u8, 24u8, 0u8, 231u8, 0u8, 0u8, 0u8, 8u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 1u8, 2u8, 3u8, 4u8, 5u8, 6u8, 7u8, 8u8, 1u8, 3u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 1u8, 5u8, 0u8, 3u8, 24u8, 0u8, 231u8, 0u8, 0u8, 0u8, 8u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 1u8, 2u8, 3u8, 4u8, 5u8, 6u8, 7u8, 8u8, 1u8, 3u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 3u8, 24u8, 0u8, 25u8, 0u8, 0u8, 0u8, 8u8, 0u8, 0u8, 0u8, 1u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 9u8, 255u8, 255u8, 255u8, 255u8, 255u8, 255u8, 255u8, 1u8, 3u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8]
+    let input = [1u8, 2u8, 3u8, 4u8, 5u8, 6u8, 7u8, 8u8, 9u8, 255u8, 255u8, 255u8]
+    let payload = [0u8;64]
+    let tx = [0u8;72]
+    let rx = [0u8;64]
+    provide { Records(move kinds,move a,move b,move lengths,move wire,16u64), FakeTransport, FakeHost } {
+        let result = esp_proto.flash_transfer.transfer_prepared(input[..12u64],8192u64,8u64,12u64,false,mut payload,mut tx,mut rx)?
+        assert result.blocks==2u64 && result.written==12u64 && result.attempts==3u64
+        Trace.done()
+    }
+}
+
+test "upstream flash transfer stub-retry-two" {
+    let kinds: Vec<u8> = [1u8, 2u8, 3u8, 6u8, 1u8, 2u8, 3u8, 5u8, 1u8, 2u8, 3u8, 5u8, 1u8, 2u8, 3u8, 6u8, 1u8, 2u8, 3u8, 6u8, 1u8, 2u8, 3u8]
+    let a: Vec<u64> = [0u64, 0u64, 3000u64, 0u64, 0u64, 0u64, 5000u64, 150u64, 0u64, 0u64, 5000u64, 150u64, 0u64, 0u64, 5000u64, 8u64, 0u64, 0u64, 3000u64, 12u64, 0u64, 0u64, 3000u64]
+    let b: Vec<u64> = [0u64, 0u64, 0u64, 12u64, 0u64, 0u64, 1u64, 0u64, 0u64, 0u64, 0u64, 0u64, 0u64, 0u64, 0u64, 12u64, 0u64, 0u64, 0u64, 12u64, 0u64, 0u64, 0u64]
+    let lengths: Vec<u64> = [0u64, 24u64, 10u64, 0u64, 0u64, 32u64, 0u64, 0u64, 0u64, 32u64, 9u64, 0u64, 0u64, 32u64, 10u64, 0u64, 0u64, 32u64, 10u64, 0u64, 0u64, 12u64, 10u64]
+    let wire: Vec<u8> = [0u8, 2u8, 16u8, 0u8, 0u8, 0u8, 0u8, 0u8, 12u8, 0u8, 0u8, 0u8, 2u8, 0u8, 0u8, 0u8, 8u8, 0u8, 0u8, 0u8, 0u8, 32u8, 0u8, 0u8, 1u8, 2u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 3u8, 24u8, 0u8, 231u8, 0u8, 0u8, 0u8, 8u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 1u8, 2u8, 3u8, 4u8, 5u8, 6u8, 7u8, 8u8, 0u8, 3u8, 24u8, 0u8, 231u8, 0u8, 0u8, 0u8, 8u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 1u8, 2u8, 3u8, 4u8, 5u8, 6u8, 7u8, 8u8, 1u8, 3u8, 1u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 3u8, 24u8, 0u8, 231u8, 0u8, 0u8, 0u8, 8u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 1u8, 2u8, 3u8, 4u8, 5u8, 6u8, 7u8, 8u8, 1u8, 3u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 3u8, 24u8, 0u8, 25u8, 0u8, 0u8, 0u8, 8u8, 0u8, 0u8, 0u8, 1u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 9u8, 255u8, 255u8, 255u8, 255u8, 255u8, 255u8, 255u8, 1u8, 3u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 4u8, 4u8, 0u8, 0u8, 0u8, 0u8, 0u8, 1u8, 0u8, 0u8, 0u8, 1u8, 4u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8]
+    let input = [1u8, 2u8, 3u8, 4u8, 5u8, 6u8, 7u8, 8u8, 9u8, 255u8, 255u8, 255u8]
+    let payload = [0u8;64]
+    let tx = [0u8;72]
+    let rx = [0u8;64]
+    provide { Records(move kinds,move a,move b,move lengths,move wire,23u64), FakeTransport, FakeHost } {
+        let result = esp_proto.flash_transfer.transfer_prepared(input[..12u64],8192u64,8u64,12u64,true,mut payload,mut tx,mut rx)?
+        assert result.blocks==2u64 && result.written==12u64 && result.attempts==4u64
+        Trace.done()
+    }
+}
+
+test "upstream flash transfer rom-exhausted" {
+    let kinds: Vec<u8> = [1u8, 2u8, 3u8, 6u8, 1u8, 2u8, 3u8, 5u8, 1u8, 2u8, 3u8, 5u8, 1u8, 2u8, 3u8]
+    let a: Vec<u64> = [0u64, 0u64, 3000u64, 0u64, 0u64, 0u64, 3000u64, 150u64, 0u64, 0u64, 3000u64, 150u64, 0u64, 0u64, 3000u64]
+    let b: Vec<u64> = [0u64, 0u64, 0u64, 4u64, 0u64, 0u64, 0u64, 0u64, 0u64, 0u64, 0u64, 0u64, 0u64, 0u64, 1u64]
+    let lengths: Vec<u64> = [0u64, 28u64, 10u64, 0u64, 0u64, 32u64, 10u64, 0u64, 0u64, 32u64, 10u64, 0u64, 0u64, 32u64, 0u64]
+    let wire: Vec<u8> = [0u8, 2u8, 20u8, 0u8, 0u8, 0u8, 0u8, 0u8, 4u8, 0u8, 0u8, 0u8, 1u8, 0u8, 0u8, 0u8, 8u8, 0u8, 0u8, 0u8, 0u8, 32u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 1u8, 2u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 3u8, 24u8, 0u8, 235u8, 0u8, 0u8, 0u8, 8u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 1u8, 2u8, 3u8, 4u8, 255u8, 255u8, 255u8, 255u8, 1u8, 3u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 1u8, 5u8, 0u8, 3u8, 24u8, 0u8, 235u8, 0u8, 0u8, 0u8, 8u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 1u8, 2u8, 3u8, 4u8, 255u8, 255u8, 255u8, 255u8, 1u8, 3u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 1u8, 5u8, 0u8, 3u8, 24u8, 0u8, 235u8, 0u8, 0u8, 0u8, 8u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 1u8, 2u8, 3u8, 4u8, 255u8, 255u8, 255u8, 255u8]
+    let input = [1u8, 2u8, 3u8, 4u8]
+    let payload = [0u8;64]
+    let tx = [0u8;72]
+    let rx = [0u8;64]
+    provide { Records(move kinds,move a,move b,move lengths,move wire,15u64), FakeTransport, FakeHost } {
+        let result = try esp_proto.flash_transfer.transfer_prepared(input[..4u64],8192u64,8u64,4u64,false,mut payload,mut tx,mut rx)
+        assert result is .Err(e) && e is .Session(s) && s is .Timeout
+        Trace.done()
+    }
+}
+
+test "upstream flash transfer begin-fails" {
+    let kinds: Vec<u8> = [1u8, 2u8, 3u8]
+    let a: Vec<u64> = [0u64, 0u64, 3000u64]
+    let b: Vec<u64> = [0u64, 0u64, 0u64]
+    let lengths: Vec<u64> = [0u64, 24u64, 10u64]
+    let wire: Vec<u8> = [0u8, 2u8, 16u8, 0u8, 0u8, 0u8, 0u8, 0u8, 4u8, 0u8, 0u8, 0u8, 1u8, 0u8, 0u8, 0u8, 8u8, 0u8, 0u8, 0u8, 0u8, 32u8, 0u8, 0u8, 1u8, 2u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 1u8, 5u8]
+    let input = [1u8, 2u8, 3u8, 4u8]
+    let payload = [0u8;64]
+    let tx = [0u8;72]
+    let rx = [0u8;64]
+    provide { Records(move kinds,move a,move b,move lengths,move wire,3u64), FakeTransport, FakeHost } {
+        let result = try esp_proto.flash_transfer.transfer_prepared(input[..4u64],8192u64,8u64,4u64,true,mut payload,mut tx,mut rx)
+        assert result is .Err(e) && e is .Session(s) && s is .StatusFailed
+        Trace.done()
+    }
+}
+
+test "upstream flash transfer stub-finish-fails" {
+    let kinds: Vec<u8> = [1u8, 2u8, 3u8, 6u8, 1u8, 2u8, 3u8, 6u8, 1u8, 2u8, 3u8]
+    let a: Vec<u64> = [0u64, 0u64, 3000u64, 0u64, 0u64, 0u64, 5000u64, 4u64, 0u64, 0u64, 3000u64]
+    let b: Vec<u64> = [0u64, 0u64, 0u64, 4u64, 0u64, 0u64, 0u64, 4u64, 0u64, 0u64, 0u64]
+    let lengths: Vec<u64> = [0u64, 24u64, 10u64, 0u64, 0u64, 32u64, 10u64, 0u64, 0u64, 12u64, 10u64]
+    let wire: Vec<u8> = [0u8, 2u8, 16u8, 0u8, 0u8, 0u8, 0u8, 0u8, 4u8, 0u8, 0u8, 0u8, 1u8, 0u8, 0u8, 0u8, 8u8, 0u8, 0u8, 0u8, 0u8, 32u8, 0u8, 0u8, 1u8, 2u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 3u8, 24u8, 0u8, 235u8, 0u8, 0u8, 0u8, 8u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 1u8, 2u8, 3u8, 4u8, 255u8, 255u8, 255u8, 255u8, 1u8, 3u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 4u8, 4u8, 0u8, 0u8, 0u8, 0u8, 0u8, 1u8, 0u8, 0u8, 0u8, 1u8, 4u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 1u8, 5u8]
+    let input = [1u8, 2u8, 3u8, 4u8]
+    let payload = [0u8;64]
+    let tx = [0u8;72]
+    let rx = [0u8;64]
+    provide { Records(move kinds,move a,move b,move lengths,move wire,11u64), FakeTransport, FakeHost } {
+        let result = try esp_proto.flash_transfer.transfer_prepared(input[..4u64],8192u64,8u64,4u64,true,mut payload,mut tx,mut rx)
+        assert result is .Err(e) && e is .Session(s) && s is .StatusFailed
+        Trace.done()
+    }
+}
+
+test "upstream flash transfer empty-skipped" {
+    let kinds: Vec<u8> = [0u8]
+    let a: Vec<u64> = [0u64]
+    let b: Vec<u64> = [0u64]
+    let lengths: Vec<u64> = [0u64]
+    let wire: Vec<u8> = [0u8]
+    let input = [0u8]
+    let payload = [0u8;64]
+    let tx = [0u8;72]
+    let rx = [0u8;64]
+    provide { Records(move kinds,move a,move b,move lengths,move wire,0u64), FakeTransport, FakeHost } {
+        let result = esp_proto.flash_transfer.transfer_prepared(input[..0u64],8192u64,8u64,0u64,false,mut payload,mut tx,mut rx)?
+        assert result.blocks==0u64 && result.written==0u64 && result.attempts==0u64
+        Trace.done()
+    }
+}
+
+test "upstream flash transfer compressed-ok" {
+    let kinds: Vec<u8> = [1u8, 2u8, 3u8]
+    let a: Vec<u64> = [0u64, 0u64, 1234u64]
+    let b: Vec<u64> = [0u64, 0u64, 0u64]
+    let lengths: Vec<u64> = [0u64, 29u64, 10u64]
+    let wire: Vec<u8> = [0u8, 17u8, 21u8, 0u8, 77u8, 0u8, 0u8, 0u8, 5u8, 0u8, 0u8, 0u8, 7u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 120u8, 218u8, 1u8, 2u8, 3u8, 1u8, 17u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8]
+    let input = [120u8, 218u8, 1u8, 2u8, 3u8]
+    let payload = [0u8;64]
+    let tx = [0u8;72]
+    let rx = [0u8;64]
+    provide { Records(move kinds,move a,move b,move lengths,move wire,3u64), FakeTransport, FakeHost } {
+        let result = esp_proto.flash_transfer.send_block(input[..5u64],7u64,8u64,true,1234u64,mut payload,mut tx,mut rx)?
+        assert result==1u64
+        Trace.done()
+    }
+}
+
+test "upstream flash transfer compressed-retry" {
+    let kinds: Vec<u8> = [1u8, 2u8, 3u8, 5u8, 1u8, 2u8, 3u8, 5u8, 1u8, 2u8, 3u8]
+    let a: Vec<u64> = [0u64, 0u64, 1234u64, 150u64, 0u64, 0u64, 1234u64, 150u64, 0u64, 0u64, 1234u64]
+    let b: Vec<u64> = [0u64, 0u64, 0u64, 0u64, 0u64, 0u64, 0u64, 0u64, 0u64, 0u64, 0u64]
+    let lengths: Vec<u64> = [0u64, 29u64, 10u64, 0u64, 0u64, 29u64, 9u64, 0u64, 0u64, 29u64, 10u64]
+    let wire: Vec<u8> = [0u8, 17u8, 21u8, 0u8, 77u8, 0u8, 0u8, 0u8, 5u8, 0u8, 0u8, 0u8, 7u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 120u8, 218u8, 1u8, 2u8, 3u8, 1u8, 17u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 1u8, 5u8, 0u8, 17u8, 21u8, 0u8, 77u8, 0u8, 0u8, 0u8, 5u8, 0u8, 0u8, 0u8, 7u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 120u8, 218u8, 1u8, 2u8, 3u8, 1u8, 17u8, 1u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 17u8, 21u8, 0u8, 77u8, 0u8, 0u8, 0u8, 5u8, 0u8, 0u8, 0u8, 7u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 120u8, 218u8, 1u8, 2u8, 3u8, 1u8, 17u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8]
+    let input = [120u8, 218u8, 1u8, 2u8, 3u8]
+    let payload = [0u8;64]
+    let tx = [0u8;72]
+    let rx = [0u8;64]
+    provide { Records(move kinds,move a,move b,move lengths,move wire,11u64), FakeTransport, FakeHost } {
+        let result = esp_proto.flash_transfer.send_block(input[..5u64],7u64,8u64,true,1234u64,mut payload,mut tx,mut rx)?
+        assert result==3u64
+        Trace.done()
+    }
+}
+
+test "upstream flash transfer compressed-exhausted" {
+    let kinds: Vec<u8> = [1u8, 2u8, 3u8, 5u8, 1u8, 2u8, 3u8, 5u8, 1u8, 2u8, 3u8]
+    let a: Vec<u64> = [0u64, 0u64, 1234u64, 150u64, 0u64, 0u64, 1234u64, 150u64, 0u64, 0u64, 1234u64]
+    let b: Vec<u64> = [0u64, 0u64, 1u64, 0u64, 0u64, 0u64, 1u64, 0u64, 0u64, 0u64, 0u64]
+    let lengths: Vec<u64> = [0u64, 29u64, 0u64, 0u64, 0u64, 29u64, 0u64, 0u64, 0u64, 29u64, 10u64]
+    let wire: Vec<u8> = [0u8, 17u8, 21u8, 0u8, 77u8, 0u8, 0u8, 0u8, 5u8, 0u8, 0u8, 0u8, 7u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 120u8, 218u8, 1u8, 2u8, 3u8, 0u8, 17u8, 21u8, 0u8, 77u8, 0u8, 0u8, 0u8, 5u8, 0u8, 0u8, 0u8, 7u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 120u8, 218u8, 1u8, 2u8, 3u8, 0u8, 17u8, 21u8, 0u8, 77u8, 0u8, 0u8, 0u8, 5u8, 0u8, 0u8, 0u8, 7u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 120u8, 218u8, 1u8, 2u8, 3u8, 1u8, 17u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 1u8, 5u8]
+    let input = [120u8, 218u8, 1u8, 2u8, 3u8]
+    let payload = [0u8;64]
+    let tx = [0u8;72]
+    let rx = [0u8;64]
+    provide { Records(move kinds,move a,move b,move lengths,move wire,11u64), FakeTransport, FakeHost } {
+        let result = try esp_proto.flash_transfer.send_block(input[..5u64],7u64,8u64,true,1234u64,mut payload,mut tx,mut rx)
+        assert result is .Err(e) && e is .Session(s) && s is .StatusFailed
+        Trace.done()
+    }
+}
+
+test "upstream flash transfer compressed-mismatch-retry" {
+    let kinds: Vec<u8> = [1u8, 2u8, 3u8, 4u8, 5u8, 1u8, 2u8, 3u8]
+    let a: Vec<u64> = [0u64, 0u64, 1234u64, 0u64, 150u64, 0u64, 0u64, 1234u64]
+    let b: Vec<u64> = [0u64, 0u64, 0u64, 0u64, 0u64, 0u64, 0u64, 0u64]
+    let lengths: Vec<u64> = [0u64, 29u64, 10u64, 0u64, 0u64, 0u64, 29u64, 10u64]
+    let wire: Vec<u8> = [0u8, 17u8, 21u8, 0u8, 77u8, 0u8, 0u8, 0u8, 5u8, 0u8, 0u8, 0u8, 7u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 120u8, 218u8, 1u8, 2u8, 3u8, 1u8, 16u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 1u8, 5u8, 0u8, 17u8, 21u8, 0u8, 77u8, 0u8, 0u8, 0u8, 5u8, 0u8, 0u8, 0u8, 7u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 120u8, 218u8, 1u8, 2u8, 3u8, 1u8, 17u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8]
+    let input = [120u8, 218u8, 1u8, 2u8, 3u8]
+    let payload = [0u8;64]
+    let tx = [0u8;72]
+    let rx = [0u8;64]
+    provide { Records(move kinds,move a,move b,move lengths,move wire,8u64), FakeTransport, FakeHost } {
+        let result = esp_proto.flash_transfer.send_block(input[..5u64],7u64,8u64,true,1234u64,mut payload,mut tx,mut rx)?
+        assert result==2u64
+        Trace.done()
+    }
+}
+
+test "upstream flash transfer compressed-control-rom" {
+    let kinds: Vec<u8> = [1u8, 2u8, 3u8, 1u8, 2u8, 3u8]
+    let a: Vec<u64> = [0u64, 0u64, 3000u64, 0u64, 0u64, 1234u64]
+    let b: Vec<u64> = [0u64, 0u64, 0u64, 0u64, 0u64, 0u64]
+    let lengths: Vec<u64> = [0u64, 28u64, 10u64, 0u64, 12u64, 10u64]
+    let wire: Vec<u8> = [0u8, 16u8, 20u8, 0u8, 0u8, 0u8, 0u8, 0u8, 32u8, 0u8, 0u8, 0u8, 1u8, 0u8, 0u8, 0u8, 16u8, 0u8, 0u8, 0u8, 0u8, 32u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 1u8, 16u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 18u8, 4u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 1u8, 18u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8]
+    let _input = [0u8]
+    let payload = [0u8;64]
+    let tx = [0u8;72]
+    let rx = [0u8;64]
+    provide { Records(move kinds,move a,move b,move lengths,move wire,6u64), FakeTransport, FakeHost } {
+        let plan = esp_proto.flash_transfer.start(17u64,9u64,8192u64,16u64,0u64,esp_proto.flash_plan.BeginMode {stub:false,compressed:true,extended:true},mut payload,mut tx,mut rx)?
+        assert plan.blocks==1u64
+        esp_proto.flash_transfer.end(esp_proto.flash_transfer.EndMode {compressed:true,reboot:true},1234u64,mut payload,mut tx,mut rx)?
+        Trace.done()
+    }
+}
+
+test "upstream flash transfer compressed-control-stub" {
+    let kinds: Vec<u8> = [1u8, 2u8, 3u8, 1u8, 2u8, 3u8]
+    let a: Vec<u64> = [0u64, 0u64, 3000u64, 0u64, 0u64, 1234u64]
+    let b: Vec<u64> = [0u64, 0u64, 0u64, 0u64, 0u64, 0u64]
+    let lengths: Vec<u64> = [0u64, 24u64, 10u64, 0u64, 12u64, 10u64]
+    let wire: Vec<u8> = [0u8, 16u8, 16u8, 0u8, 0u8, 0u8, 0u8, 0u8, 17u8, 0u8, 0u8, 0u8, 2u8, 0u8, 0u8, 0u8, 8u8, 0u8, 0u8, 0u8, 0u8, 32u8, 0u8, 0u8, 1u8, 16u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 18u8, 4u8, 0u8, 0u8, 0u8, 0u8, 0u8, 1u8, 0u8, 0u8, 0u8, 1u8, 18u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8]
+    let _input = [0u8]
+    let payload = [0u8;64]
+    let tx = [0u8;72]
+    let rx = [0u8;64]
+    provide { Records(move kinds,move a,move b,move lengths,move wire,6u64), FakeTransport, FakeHost } {
+        let plan = esp_proto.flash_transfer.start(17u64,9u64,8192u64,8u64,0u64,esp_proto.flash_plan.BeginMode {stub:true,compressed:true,extended:true},mut payload,mut tx,mut rx)?
+        assert plan.blocks==2u64
+        esp_proto.flash_transfer.end(esp_proto.flash_transfer.EndMode {compressed:true,reboot:false},1234u64,mut payload,mut tx,mut rx)?
+        Trace.done()
+    }
+}
+
+test "upstream flash transfer compressed-control-begin-fails" {
+    let kinds: Vec<u8> = [1u8, 2u8, 3u8]
+    let a: Vec<u64> = [0u64, 0u64, 3000u64]
+    let b: Vec<u64> = [0u64, 0u64, 0u64]
+    let lengths: Vec<u64> = [0u64, 28u64, 10u64]
+    let wire: Vec<u8> = [0u8, 16u8, 20u8, 0u8, 0u8, 0u8, 0u8, 0u8, 32u8, 0u8, 0u8, 0u8, 1u8, 0u8, 0u8, 0u8, 16u8, 0u8, 0u8, 0u8, 0u8, 32u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 1u8, 16u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 1u8, 5u8]
+    let _input = [0u8]
+    let payload = [0u8;64]
+    let tx = [0u8;72]
+    let rx = [0u8;64]
+    provide { Records(move kinds,move a,move b,move lengths,move wire,3u64), FakeTransport, FakeHost } {
+        let result = try esp_proto.flash_transfer.start(17u64,9u64,8192u64,16u64,0u64,esp_proto.flash_plan.BeginMode {stub:false,compressed:true,extended:true},mut payload,mut tx,mut rx)
+        assert result is .Err(e) && e is .Session(s) && s is .StatusFailed
+        Trace.done()
+    }
+}
+
+test "upstream flash transfer compressed-control-end-fails" {
+    let kinds: Vec<u8> = [1u8, 2u8, 3u8, 1u8, 2u8, 3u8]
+    let a: Vec<u64> = [0u64, 0u64, 3000u64, 0u64, 0u64, 1234u64]
+    let b: Vec<u64> = [0u64, 0u64, 0u64, 0u64, 0u64, 0u64]
+    let lengths: Vec<u64> = [0u64, 24u64, 10u64, 0u64, 12u64, 9u64]
+    let wire: Vec<u8> = [0u8, 16u8, 16u8, 0u8, 0u8, 0u8, 0u8, 0u8, 17u8, 0u8, 0u8, 0u8, 1u8, 0u8, 0u8, 0u8, 16u8, 0u8, 0u8, 0u8, 0u8, 32u8, 0u8, 0u8, 1u8, 16u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 18u8, 4u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 1u8, 18u8, 1u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8]
+    let _input = [0u8]
+    let payload = [0u8;64]
+    let tx = [0u8;72]
+    let rx = [0u8;64]
+    provide { Records(move kinds,move a,move b,move lengths,move wire,6u64), FakeTransport, FakeHost } {
+        let plan = esp_proto.flash_transfer.start(17u64,9u64,8192u64,16u64,0u64,esp_proto.flash_plan.BeginMode {stub:true,compressed:true,extended:true},mut payload,mut tx,mut rx)?
+        assert plan.blocks==1u64
+        let result = try esp_proto.flash_transfer.end(esp_proto.flash_transfer.EndMode {compressed:true,reboot:true},1234u64,mut payload,mut tx,mut rx)
+        assert result is .Err(e) && e is .Session(s) && s is .ShortStatus
+        Trace.done()
+    }
+}

@@ -1,0 +1,62 @@
+namespace esp_proto.tests.flash_plan_test
+
+test "flash begin ROM rounds block count and writes safety extension" {
+    let out = [42u8;20]
+    let plan = esp_proto.flash_plan.begin(17u64,0u64,4096u64,16u64,17u64,esp_proto.flash_plan.BeginMode {stub:false,compressed:false,extended:false},mut out)?
+    assert plan.blocks == 2u64 && plan.length == 20u64 && plan.timeout_us == 3000000u64
+    assert out[0]==17u8 && out[4]==2u8 && out[8]==16u8 && out[13]==16u8 && out[16]==0u8
+}
+test "flash begin compressed stub keeps uncompressed size and no extension" {
+    let out=[42u8;20]
+    let plan=esp_proto.flash_plan.begin(17u64,9u64,4096u64,8u64,0u64,esp_proto.flash_plan.BeginMode {stub:true,compressed:true,extended:true},mut out)?
+    assert plan.blocks==2u64 && plan.length==16u64 && out[0]==17u8 && out[4]==2u8 && out[16]==42u8
+}
+test "flash plan rejects protocol and address overflow before mutation" {
+    let out=[42u8;20]
+    let bad=try esp_proto.flash_plan.begin(2u64,0u64,4294967295u64,16u64,2u64,esp_proto.flash_plan.BeginMode {stub:false,compressed:false,extended:false},mut out)
+    assert bad is .Err(e) && e is .AddressOverflow
+    let size=try esp_proto.flash_plan.begin(2u64,0u64,0u64,0u64,2u64,esp_proto.flash_plan.BeginMode {stub:false,compressed:false,extended:false},mut out)
+    assert size is .Err(e) && e is .InvalidBlockSize
+    assert out[0]==42u8 && out[19]==42u8
+}
+test "flash block payload pads only uncompressed final block" {
+    let data=[0xc0u8,0xdbu8]
+    let out=[42u8;20]
+    let block=esp_proto.flash_plan.prepare_block(data,7u64,4u64,false,mut out)?
+    assert block.length==20u64 && block.checksum==244 && out[0]==4u8 && out[4]==7u8
+    assert out[16]==0xc0u8 && out[17]==0xdbu8 && out[18]==255u8 && out[19]==255u8
+    let compressed=esp_proto.flash_plan.prepare_block(data,7u64,4u64,true,mut out)?
+    assert compressed.length==18u64 && out[0]==2u8 && compressed.checksum==244
+}
+test "flash finish reboots with zero and otherwise one" {
+    let out=[42u8;4]
+    assert esp_proto.flash_plan.finish(false,mut out)?==4u64 && out[0]==1u8 && out[3]==0u8
+    assert esp_proto.flash_plan.finish(true,mut out)?==4u64 && out[0]==0u8
+}
+test "zlib compressed data round trips with standard Blood inflate" {
+    let input=[1u8,2u8,3u8,1u8,2u8,3u8]
+    let output=[0u8;128]
+    let n=esp_proto.flash_plan.compress(input,mut output)?
+    let decoded=std.compress.deflate.inflate_zlib(output[..n],std.compress.deflate.Options.default())?
+    assert decoded.len()==input.len()
+    for i in 0u64..input.len() { assert decoded[i]==input[i] }
+}
+
+test "flash block and finish fail before mutating output" {
+    let data=[1u8,2u8,3u8]
+    let short=[42u8;18]
+    let r=try esp_proto.flash_plan.prepare_block(data,0u64,4u64,false,mut short)
+    assert r is .Err(e) && e is .ShortOutput
+    let invalid=try esp_proto.flash_plan.prepare_block(data,4294967296u64,3u64,true,mut short)
+    assert invalid is .Err(e) && e is .FieldOverflow
+    let oversize=try esp_proto.flash_plan.prepare_block(data,0u64,65520u64,true,mut short)
+    assert oversize is .Err(e) && e is .InvalidBlockSize
+    let end=try esp_proto.flash_plan.finish(false,mut short[..3])
+    assert end is .Err(e) && e is .ShortOutput
+    for b in short {assert b==42u8}
+}
+test "size-scaled timeouts preserve original fractional milliseconds as integer microseconds" {
+    assert esp_proto.flash_plan.timeout_us(100001u64,false)?==3000030u64
+    assert esp_proto.flash_plan.timeout_us(75001u64,true)?==3000040u64
+    assert esp_proto.flash_plan.timeout_us(1u64,true)?==3000000u64
+}

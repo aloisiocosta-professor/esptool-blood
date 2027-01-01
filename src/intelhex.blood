@@ -1,0 +1,161 @@
+// Independent implementation of esptool-js src/image/intelHex.ts behavior.
+// Original copyright Espressif Systems and contributors, Apache-2.0 (see LICENSE and NOTICE).
+// Upstream pinned a7d2f6ff48eafa1a51b13986d9ea4a975e565912.
+namespace esp_proto.intelhex
+
+/// Byte-array Intel HEX parser for file preparation; no device access.
+/// Sparse output consists only of bytes explicitly supplied in records.
+pub struct Region {
+    pub address: u32,
+    pub data: Vec<u8>,
+}
+
+@derive(Copy)
+pub enum HexError {
+    InputLimit, DataLimit, RegionLimit, RecordSyntax, RecordLength, Checksum, RecordType,
+    RecordShape, MissingEof, AfterEof, AddressOverflow, SectorOverlap,
+}
+
+/// ASCII whitespace allowed around record boundaries, not within records.
+/// UTF-8 BOM is accepted at the start of the file.
+priv fn whitespace(b: u8) -> bool {
+    b == 32u8 || (b >= 9u8 && b <= 13u8)
+}
+
+priv fn nibble(b: u8) -> u8 fails { HexError } {
+    if b >= 48u8 && b <= 57u8 { return b-48u8 }
+    if b >= 65u8 && b <= 70u8 { return b-55u8 }
+    if b >= 97u8 && b <= 102u8 { return b-87u8 }
+    fail .RecordSyntax
+}
+
+/// Validate record syntax/length/checksum before processing payload.
+priv fn decode(line: [u8], mut raw: [u8]) -> u64 fails { HexError } {
+    if line.len() < 11u64 || line[0] != 58u8 || line.len()%2u64 != 1u64 { fail .RecordSyntax }
+    if line.len() > 521u64 { fail .RecordLength }
+    let n = (line.len()-1u64)/2u64
+    let sum = 0u32
+    for j in 0u64..n {
+        let hi = nibble(line[1u64+2u64*j])?
+        let lo = nibble(line[2u64+2u64*j])?
+        let value = (hi << 4u8) | lo
+        raw[j] = value
+        sum += value.to_u32()
+    }
+    if n != raw[0].to_u64()+5u64 { fail .RecordLength }
+    if sum % 256u32 != 0u32 { fail .Checksum }
+    n
+}
+
+/// Bounds: up to 16 MiB textual input, 4 MiB decoded data including duplicates.
+/// At most 4096 disjoint output regions to bound allocation overhead.
+/// Sort packed (u32 address, u24 sequence, u8 byte) entries as u64.
+/// Last record wins duplicate addresses, exactly like upstream's Map path.
+/// No implicit holes, no signed 32-bit arithmetic, no address wraparound.
+pub fn parse_hex(input: [u8]) -> Vec<Region> fails { HexError } {
+    if input.len() > 16777216u64 { fail .InputLimit }
+    let entries = Vec.new<u64>()
+    let cursor = 0u64
+    if input.len() >= 3u64 && input[0] == 0xefu8 && input[1] == 0xbbu8 && input[2] == 0xbfu8 { cursor = 3u64 }
+    let base = 0u64
+    let eof = false
+    while cursor < input.len() {
+        let start = cursor
+        while cursor < input.len() && input[cursor] != 10u8 && input[cursor] != 13u8 { cursor += 1u64 }
+        let end = cursor
+        if cursor < input.len() { cursor += 1u64 }
+        while start < end && whitespace(input[start]) { start += 1u64 }
+        while end > start && whitespace(input[end-1u64]) { end -= 1u64 }
+        if start == end { continue }
+        if eof { fail .AfterEof }
+        let raw = [0u8; 260]
+        let _ = decode(input[start..end], mut raw)?
+        let len = raw[0].to_u64()
+        let offset = raw[1].to_u64()*256u64+raw[2].to_u64()
+        let typ = raw[3]
+        if typ == 0u8 {
+            let address = base+offset
+            if address+len > 4294967296u64 { fail .AddressOverflow }
+            if entries.len()+len > 4194304u64 { fail .DataLimit }
+            for j in 0u64..len {
+                let e = ((address+j) << 32u64) | (entries.len() << 8u64) | raw[4u64+j].to_u64()
+                entries.push(e)
+            }
+        } else if typ == 1u8 {
+            if len != 0u64 || offset != 0u64 { fail .RecordShape }
+            eof = true
+        } else if typ == 2u8 || typ == 4u8 {
+            if len != 2u64 || offset != 0u64 { fail .RecordShape }
+            let upper = raw[4].to_u64()*256u64+raw[5].to_u64()
+            base = if typ == 2u8 { upper*16u64 } else { upper*65536u64 }
+        } else if typ == 3u8 || typ == 5u8 {
+            if len != 4u64 || offset != 0u64 { fail .RecordShape }
+        } else { fail .RecordType }
+    }
+    if !eof { fail .MissingEof }
+    entries.sort()
+    let result = Vec.new<Region>()
+    let region_data = Vec.new<u8>()
+    let region_addr = 0u64
+    let sector_end = 0u64
+    let last_addr = 0u64
+    let i = 0u64
+    while i < entries.len() {
+        let address = entries[i] >> 32u64
+        let byte = (entries[i] & 255u64).to_u8()
+        i += 1u64
+        while i < entries.len() && (entries[i] >> 32u64) == address {
+            byte = (entries[i] & 255u64).to_u8()
+            i += 1u64
+        }
+        if region_data.len() == 0u64 || address != last_addr+1u64 {
+            if region_data.len() > 0u64 {
+                sector_end = ((last_addr+1u64+4095u64)/4096u64)*4096u64
+                if result.len() >= 4096u64 { fail .RegionLimit }
+                result.push(Region { address: region_addr.to_u32(), data: move region_data })
+                region_data = Vec.new<u8>()
+            }
+            if address/4096u64*4096u64 < sector_end { fail .SectorOverlap }
+            region_addr = address
+        }
+        region_data.push(byte)
+        last_addr = address
+    }
+    if region_data.len() > 0u64 {
+        if result.len() >= 4096u64 { fail .RegionLimit }
+        result.push(Region { address: region_addr.to_u32(), data: move region_data })
+    }
+    result
+}
+
+/// Fixed output ABI: little-endian u32 region count, then each region's
+/// little-endian u32 absolute address, u32 byte length and exact data.
+/// Positive return is byte count including count header; no partial output on
+/// any negative return. Caller must provide up to 4,227,076 bytes capacity.
+priv fn write_u32(mut out: [u8], offset: u64, n: u32) {
+    for i in 0u64..4u64 { out[offset+i] = ((n >> (i.to_u32()*8u32)) & 255u32).to_u8() }
+}
+@export("esp_intelhex_parse")
+pub fn parse_abi(input: [u8], mut out: [u8]) -> i32 {
+    let parsed = parse_hex(input) catch {
+        HexError.InputLimit => return -1, HexError.DataLimit => return -2,
+        HexError.RegionLimit => return -3, HexError.RecordSyntax => return -4,
+        HexError.RecordLength => return -5, HexError.Checksum => return -6,
+        HexError.RecordType => return -7, HexError.RecordShape => return -8,
+        HexError.MissingEof => return -9, HexError.AfterEof => return -10,
+        HexError.AddressOverflow => return -11, HexError.SectorOverlap => return -12,
+    }
+    let needed = 4u64
+    for item in parsed { needed += 8u64+item.data.len() }
+    if out.len() < needed { return -13 }
+    write_u32(mut out,0u64,parsed.len().to_u32())
+    let cursor = 4u64
+    for item in parsed {
+        write_u32(mut out,cursor,item.address)
+        write_u32(mut out,cursor+4u64,item.data.len().to_u32())
+        cursor += 8u64
+        for b in item.data { out[cursor] = b
+            cursor += 1u64 }
+    }
+    needed.to_i32()
+}

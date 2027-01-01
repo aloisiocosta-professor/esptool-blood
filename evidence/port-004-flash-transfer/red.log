@@ -1,0 +1,52 @@
+query-v2 test scope=workspace
+refused request: [load] rejected unbound_name: esp_proto.flash_transfer.transfer_prepared (tests/flash_transfer_cases.blood) at tests/flash_transfer_cases.blood:15:22
+  --> tests/flash_transfer_cases.blood:15:22
+   |
+15 |         let result = esp_proto.flash_transfer.transfer_prepared(input[..4u64],8192u64,8u64,4u64,false,mut payload,mut tx,mut rx)?
+[load] rejected unbound_name: esp_proto.flash_transfer.transfer_prepared (tests/flash_transfer_cases.blood) at tests/flash_transfer_cases.blood:32:22
+  --> tests/flash_transfer_cases.blood:32:22
+   |
+32 |         let result = esp_proto.flash_transfer.transfer_prepared(input[..12u64],8192u64,8u64,12u64,true,mut payload,mut tx,mut rx)?
+[load] rejected unbound_name: esp_proto.flash_transfer.transfer_prepared (tests/flash_transfer_cases.blood) at tests/flash_transfer_cases.blood:49:22
+  --> tests/flash_transfer_cases.blood:49:22
+   |
+49 |         let result = esp_proto.flash_transfer.transfer_prepared(input[..12u64],8192u64,8u64,12u64,false,mut payload,mut tx,mut rx)?
+[load] rejected unbound_name: esp_proto.flash_transfer.transfer_prepared (tests/flash_transfer_cases.blood) at tests/flash_transfer_cases.blood:66:22
+  --> tests/flash_transfer_cases.blood:66:22
+   |
+66 |         let result = esp_proto.flash_transfer.transfer_prepared(input[..12u64],8192u64,8u64,12u64,true,mut payload,mut tx,mut rx)?
+[load] rejected unbound_name: esp_proto.flash_transfer.transfer_prepared (tests/flash_transfer_cases.blood) at tests/flash_transfer_cases.blood:83:26
+  --> tests/flash_transfer_cases.blood:83:26
+   |
+83 |         let result = try esp_proto.flash_transfer.transfer_prepared(input[..4u64],8192u64,8u64,4u64,false,mut payload,mut tx,mut rx)
+[load] rejected unbound_name: esp_proto.flash_transfer.transfer_prepared (tests/flash_transfer_cases.blood) at tests/flash_transfer_cases.blood:100:26
+   --> tests/flash_transfer_cases.blood:100:26
+    |
+100 |         let result = try esp_proto.flash_transfer.transfer_prepared(input[..4u64],8192u64,8u64,4u64,true,mut payload,mut tx,mut rx)
+[load] rejected unbound_name: esp_proto.flash_transfer.transfer_prepared (tests/flash_transfer_cases.blood) at tests/flash_transfer_cases.blood:117:26
+   --> tests/flash_transfer_cases.blood:117:26
+    |
+117 |         let result = try esp_proto.flash_transfer.transfer_prepared(input[..4u64],8192u64,8u64,4u64,true,mut payload,mut tx,mut rx)
+[load] rejected unbound_name: esp_proto.flash_transfer.transfer_prepared (tests/flash_transfer_cases.blood) at tests/flash_transfer_cases.blood:134:22
+   --> tests/flash_transfer_cases.blood:134:22
+    |
+134 |         let result = esp_proto.flash_transfer.transfer_prepared(input[..0u64],8192u64,8u64,0u64,false,mut payload,mut tx,mut rx)?
+[load] rejected unbound_name: esp_proto.flash_transfer.send_block (tests/flash_transfer_cases.blood) at tests/flash_transfer_cases.blood:151:22
+   --> tests/flash_transfer_cases.blood:151:22
+    |
+151 |         let result = esp_proto.flash_transfer.send_block(input[..5u64],7u64,8u64,true,1234u64,mut payload,mut tx,mut rx)?
+[load] rejected unbound_name: esp_proto.flash_transfer.send_block (tests/flash_transfer_cases.blood) at tests/flash_transfer_cases.blood:168:22
+   --> tests/flash_transfer_cases.blood:168:22
+    |
+168 |         let result = esp_proto.flash_transfer.send_block(input[..5u64],7u64,8u64,true,1234u64,mut payload,mut tx,mut rx)?
+[load] rejected unbound_name: esp_proto.flash_transfer.send_block (tests/flash_transfer_cases.blood) at tests/flash_transfer_cases.blood:185:26
+   --> tests/flash_transfer_cases.blood:185:26
+    |
+185 |         let result = try esp_proto.flash_transfer.send_block(input[..5u64],7u64,8u64,true,1234u64,mut payload,mut tx,mut rx)
+[load] rejected unbound_name: esp_proto.flash_transfer.FlashHost (tests/flash_transfer_replay.blood) at tests/flash_transfer_replay.blood:39:21
+  --> tests/flash_transfer_replay.blood:39:21
+   |
+39 | pub layer FakeHost: esp_proto.flash_transfer.FlashHost needs {Trace} {
+
+listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1
+exit=2

@@ -1,0 +1,9 @@
+file://<checkout>/[eval1]:1
+import {openWebSerial} from "./web/serial.mjs"; const p={readable:new ReadableStream(),writable:new WritableStream(),async open(){},async close(){},async setSignals(){}};const h=await openWebSerial({async requestPort(){return p}}, {},{baudRate:115200});try{await h.setDTR(true)}finally{await h.disconnect()}
+                                                                                                                                                                                                                                                                         ^
+
+TypeError: h.setDTR is not a function
+    at file://<checkout>/[eval1]:1:266
+
+Node.js v24.24.0
+exit=1
