@@ -1,0 +1,98 @@
+namespace esp_proto.packet
+
+@derive(Copy)
+pub enum PacketError { InvalidOp, Oversize, ShortOutput, UnsupportedCommand, StatusFailed, ShortStatus }
+@derive(Copy)
+pub struct Response {
+    pub accepted: bool,
+    pub value: i32,
+    pub declared_length: u64,
+}
+
+/// The wire header contains a u16 payload length. Reject truncating requests
+/// rather than silently producing an inconsistent packet as upstream does.
+pub fn encode_request(op: i32, data: [u8], checksum: i32, mut output: [u8]) -> u64 fails { PacketError } {
+    if op < 0 || op > 255 { fail .InvalidOp }
+    if data.len() > 65535u64 { fail .Oversize }
+    let required = data.len() + 8u64
+    if output.len() < required { fail .ShortOutput }
+    output[0] = 0u8
+    output[1] = op.to_u8()
+    output[2] = (data.len() & 255u64).to_u8()
+    output[3] = ((data.len() >> 8u64) & 255u64).to_u8()
+    for i in 0u64..4u64 { output[4u64+i] = ((checksum >> (i.to_i32()*8)) & 255).to_u8() }
+    for i in 0u64..data.len() { output[8u64+i] = data[i] }
+    required
+}
+
+/// Matching response classification matches readPacket; -1 means any opcode.
+/// Length mismatch is exposed as metadata, not silently normalized.
+/// This is a pure classifier, not a transport session or flash writer.
+pub fn inspect_response(data: [u8], expected_op: i32) -> Response fails { PacketError } {
+    if expected_op < -1 || expected_op > 255 { fail .InvalidOp }
+    if data.len() < 8u64 || data[0] != 1u8 {
+        return Response { accepted: false, value: 0, declared_length: 0u64 }
+    }
+    if expected_op != -1 && data[1].to_i32() != expected_op {
+        if data.len() >= 10u64 && data[8] != 0u8 && data[9] == 5u8 { fail .UnsupportedCommand }
+        return Response { accepted: false, value: 0, declared_length: 0u64 }
+    }
+    let value = data[4].to_i32() | (data[5].to_i32() << 8) | (data[6].to_i32() << 16) | (data[7].to_i32() << 24)
+    let declared = data[2].to_u64() | (data[3].to_u64() << 8u64)
+    Response { accepted: true, value: value, declared_length: declared }
+}
+
+/// Pin the original distinction between short response and nonzero/absent status.
+pub fn check_status(data: [u8], response_len: u64) -> bool fails { PacketError } {
+    if response_len > data.len() || data.len() - response_len < 2u64 {
+        if data.len() == 0u64 || data[0] != 0u8 { fail .StatusFailed }
+        fail .ShortStatus
+    }
+    if data[response_len] != 0u8 { fail .StatusFailed }
+    true
+}
+
+@export("esp_packet_encode")
+pub fn encode_abi(op: i32, data: [u8], checksum: i32, mut output: [u8]) -> i32 {
+    let length = encode_request(op, data, checksum, mut output) catch {
+        PacketError.InvalidOp => return -1,
+        PacketError.Oversize => return -2,
+        PacketError.ShortOutput => return -4,
+        PacketError.UnsupportedCommand => return -7,
+        PacketError.StatusFailed => return -7,
+        PacketError.ShortStatus => return -7,
+    }
+    length.to_i32()
+}
+
+/// Output is six bytes: signed little endian response value and declared u16 length.
+@export("esp_packet_response")
+pub fn response_abi(data: [u8], expected_op: i32, mut output: [u8]) -> i32 {
+    if output.len() < 6u64 { return -4 }
+    let response = inspect_response(data, expected_op) catch {
+        PacketError.InvalidOp => return -1,
+        PacketError.UnsupportedCommand => return -3,
+        PacketError.Oversize => return -7,
+        PacketError.ShortOutput => return -7,
+        PacketError.StatusFailed => return -7,
+        PacketError.ShortStatus => return -7,
+    }
+    if !response.accepted { return 0 }
+    for i in 0u64..4u64 { output[i] = ((response.value >> (i.to_i32()*8)) & 255).to_u8() }
+    output[4] = (response.declared_length & 255u64).to_u8()
+    output[5] = ((response.declared_length >> 8u64) & 255u64).to_u8()
+    1
+}
+
+@export("esp_packet_status")
+pub fn status_abi(data: [u8], response_len: u64) -> i32 {
+    check_status(data, response_len) catch {
+        PacketError.StatusFailed => return -5,
+        PacketError.ShortStatus => return -6,
+        PacketError.InvalidOp => return -7,
+        PacketError.Oversize => return -7,
+        PacketError.ShortOutput => return -7,
+        PacketError.UnsupportedCommand => return -7,
+    }
+    0
+}

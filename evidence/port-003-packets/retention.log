@@ -1,0 +1,1 @@
+PASS: packet baseline and divergence failures retain evidence and skip dependent phases

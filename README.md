@@ -18,6 +18,9 @@ Port experimental, público e independente do [esptool-js](https://github.com/es
 ## Candidato PORT-004
 - MD5 em Blood, com erro tipado e ponte WASM; [evidência e limitações](docs/MD5.md). Não implementa verificação de flash nem garante autenticidade.
 
+## Candidato PORT-003
+- Codec puro de pacotes e status em Blood, com erros tipados. [Baseline e limites](evidence/port-003-packets/README.md): duas divergências de segurança explícitas, sessão ROM ainda pendente.
+
 ## Arquitetura pretendida
 ```mermaid
 flowchart LR

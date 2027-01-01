@@ -8,7 +8,7 @@ Normative baseline: `espressif/esptool-js@a7d2f6ff48eafa1a51b13986d9ea4a975e5659
 - Declare `fails` for typed domain errors and `needs` for actual service dependencies (serial, clock, storage, logging) at the Blood boundary when implementation is ready. Do not impose fake effects on pure math. Host capabilities must be injectable in tests. No real transport, writes, erases, or eFuse changes in automated tests.
 - For every upstream public export, class method, option/default, error type, observable output and chip-specific behavior, implement a testable contract, baseline an original operation and run the same test against the candidate. Original passing tests alone do not count as candidate tests. Document intentional divergences (including safety limits, permission requirements and unsupported environments); any functional divergence prevents a claim of unqualified parity.
 - Preserve raw input/output fixtures, seed, version/hash, exit status, exact CI SHA, runtime logs and failure cases. Run the pinned native compiler, VM and native test suites, WASM, differential tests, security checks, and applicable browser/fake-device/physical-device tests. Compiler remains pre-alpha. Never present MD5 as a security guarantee.
-- Reproduce original test suite, and adapt each of its 8 test files as candidate conformance tests. Add differential/property tests for edge cases. Test browser with fake port, then physical device separately and only after specific authorization. Hardware for all 15 families may not be available; untested hardware stays explicitly unknown.
+- Reproduce original test suite, and adapt each of its 9 test files as candidate conformance tests. Add differential/property tests for edge cases. Test browser with fake port, then physical device separately and only after specific authorization. Hardware for all 15 families may not be available; untested hardware stays explicitly unknown.
 
 ## Work graph
 
@@ -33,3 +33,7 @@ Decoder state 0 expects END, 1 collects bytes, 2 expects escaped value. Native t
 ## PORT-004 MD5 slice
 
 MD5 is implemented in Blood and tested for compatibility (not authentication). See [MD5 evidence](MD5.md). Flash readback integration and incremental digest remain pending.
+
+## PORT-003 wire codec slice
+
+Pure typed packet request/header, response classification and status checks, native/WASM ABI. See [recorded baseline and declared divergences](../evidence/port-003-packets/README.md). Test-only response orchestration is not a Blood session, no actual hardware. The needs { Transport } service and read-only ROM emulator remain pending.
