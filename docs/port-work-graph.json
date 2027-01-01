@@ -1,0 +1,514 @@
+{
+  "schema": 1,
+  "snapshot": "2027-01-01, check window approximately 18:17–18:24 UTC",
+  "scope": "Planning and observed evidence at exact integrated commit (not live/status polling, not completion percentage)",
+  "upstream": {
+    "sha": "a7d2f6ff48eafa1a51b13986d9ea4a975e565912",
+    "version": "0.8.3",
+    "trackedSourceAndTestFiles": 47,
+    "runtimeExports": 22,
+    "chipFamilies": 15,
+    "testFiles": 9,
+    "originalTests": 42
+  },
+  "develop": {
+    "sha": "c7b4dcda1129aed2ab17e4eed09093d7d548665d",
+    "ciRun": 53179008477,
+    "protocol": "success",
+    "nativeTests": 129,
+    "pureVmTests": 76,
+    "serialFakeTests": 13,
+    "asyncChecksPerRuntime": 27,
+    "asan": "pass",
+    "ubsan": "pass",
+    "hardware": "not tested"
+  },
+  "main": {
+    "sha": "cecf213aa8223a2788ce4aef642cd0a35740494a",
+    "note": "initial commit, not release"
+  },
+  "project": {
+    "url": "https://github.com/users/aloisiocosta-professor/projects/14/views/1",
+    "board": {
+      "backlog": 13,
+      "ready": 0,
+      "inProgress": 5,
+      "inReview": 0,
+      "done": 1,
+      "wipLimitInProgress": 3
+    },
+    "wipNote": "5/3 observed, above prior configured WIP target because owner explicitly requested parallel workers; no configuration changed",
+    "nativeSubIssueLinksVerified": true
+  },
+  "ruleset": {
+    "id": 31039979,
+    "branches": [
+      "main",
+      "develop"
+    ],
+    "enforcement": "active",
+    "strictStatusCheck": "protocol",
+    "reviewThreads": true,
+    "noDeletion": true,
+    "noNonFastForward": true,
+    "requiredApprovingReviewCount": 0,
+    "note": "Independent review still required by AGENTS policy; GitHub approval count is not evidence of completed code review"
+  },
+  "issues": [
+    {
+      "n": 16,
+      "p": 2,
+      "status": "In progress",
+      "deps": [
+        15
+      ],
+      "branch": "feature/serial-lifecycle",
+      "scope": "Web Serial lifecycle/reset"
+    },
+    {
+      "n": 17,
+      "p": 3,
+      "status": "In progress",
+      "deps": [
+        15
+      ],
+      "branch": "feature/rom-async-orchestration",
+      "scope": "Async ROM SYNC/readReg/security/identity"
+    },
+    {
+      "n": 18,
+      "p": 4,
+      "status": "In progress",
+      "deps": [],
+      "branch": "feature/chip-profile-parity",
+      "scope": "15 chip profiles/pure methods"
+    },
+    {
+      "n": 19,
+      "p": 4,
+      "status": "In progress",
+      "deps": [],
+      "integrationDeps": [
+        18
+      ],
+      "branch": "feature/firmware-image-formats",
+      "scope": "Image formats/Intel HEX"
+    },
+    {
+      "n": 20,
+      "p": 4,
+      "status": "In progress",
+      "deps": [],
+      "integrationDeps": [
+        18
+      ],
+      "branch": "feature/flash-planning",
+      "scope": "Flash preparation/compression"
+    },
+    {
+      "n": 21,
+      "p": 2,
+      "status": "Backlog",
+      "deps": [
+        16
+      ],
+      "scope": "WebUSB host"
+    },
+    {
+      "n": 22,
+      "p": 2,
+      "status": "Backlog",
+      "deps": [
+        16
+      ],
+      "scope": "Observability/transport API"
+    },
+    {
+      "n": 23,
+      "p": 3,
+      "status": "Backlog",
+      "deps": [
+        16,
+        17,
+        18
+      ],
+      "scope": "Connect/session lifecycle"
+    },
+    {
+      "n": 24,
+      "p": 3,
+      "status": "Backlog",
+      "deps": [
+        17,
+        18,
+        23,
+        25
+      ],
+      "scope": "ReadFlash/ID/MD5"
+    },
+    {
+      "n": 25,
+      "p": 4,
+      "status": "Backlog",
+      "deps": [
+        17,
+        18,
+        20
+      ],
+      "scope": "Stub selection/RAM transfers"
+    },
+    {
+      "n": 26,
+      "p": 4,
+      "status": "Backlog",
+      "deps": [
+        17,
+        18,
+        19,
+        20,
+        23,
+        24,
+        25
+      ],
+      "scope": "Simulated full flash workflows"
+    },
+    {
+      "n": 27,
+      "p": 5,
+      "status": "Backlog",
+      "deps": [
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "scope": "Public API and corpus conformance"
+    },
+    {
+      "n": 28,
+      "p": 5,
+      "status": "Backlog",
+      "deps": [
+        27
+      ],
+      "scope": "Packaging/release, scoped gates"
+    },
+    {
+      "n": 29,
+      "p": 5,
+      "status": "Backlog",
+      "deps": [
+        23,
+        24
+      ],
+      "scope": "Physical interoperability",
+      "execution": "BLOCKED pending specific consent and available hardware"
+    }
+  ],
+  "runtimeExports": [
+    {
+      "name": "ClassicReset",
+      "issue": 16,
+      "status": "pending",
+      "candidatePublicApiAccepted": false
+    },
+    {
+      "name": "CustomReset",
+      "issue": 16,
+      "status": "pending",
+      "candidatePublicApiAccepted": false
+    },
+    {
+      "name": "ESPError",
+      "issue": 27,
+      "status": "typed Blood errors exist; original class/API not exposed",
+      "candidatePublicApiAccepted": false
+    },
+    {
+      "name": "ESPLoader",
+      "issue": 17,
+      "status": "partial: native SYNC/readReg/security/identity, async command/checkCommand; full loader pending #23/#24/#26",
+      "candidatePublicApiAccepted": false
+    },
+    {
+      "name": "ESPRESSIF_VID",
+      "issue": 21,
+      "status": "pending public export",
+      "candidatePublicApiAccepted": false
+    },
+    {
+      "name": "HardReset",
+      "issue": 16,
+      "status": "pending",
+      "candidatePublicApiAccepted": false
+    },
+    {
+      "name": "MissingChipIdError",
+      "issue": 27,
+      "status": "typed identity error behavior partially recorded, public API pending",
+      "candidatePublicApiAccepted": false
+    },
+    {
+      "name": "ROM",
+      "issue": 18,
+      "status": "lookup data only, full profile API pending",
+      "candidatePublicApiAccepted": false
+    },
+    {
+      "name": "SECURITY_INFO_FLAG_MAP",
+      "issue": 17,
+      "status": "flags covered in native/WASM, original public API pending #27",
+      "candidatePublicApiAccepted": false
+    },
+    {
+      "name": "TimeoutError",
+      "issue": 27,
+      "status": "typed/session host failures, original public class/API pending",
+      "candidatePublicApiAccepted": false
+    },
+    {
+      "name": "Transport",
+      "issue": 16,
+      "status": "partial: fake serial streams framing/flush/drain, lifecycle and complete API pending",
+      "candidatePublicApiAccepted": false
+    },
+    {
+      "name": "USB_JTAG_SERIAL_PID",
+      "issue": 21,
+      "status": "pending public export",
+      "candidatePublicApiAccepted": false
+    },
+    {
+      "name": "UnexpectedChipIdError",
+      "issue": 27,
+      "status": "native typed identity error; original class/API pending",
+      "candidatePublicApiAccepted": false
+    },
+    {
+      "name": "UnexpectedChipMagicError",
+      "issue": 27,
+      "status": "native typed identity error; original class/API pending",
+      "candidatePublicApiAccepted": false
+    },
+    {
+      "name": "UnsupportedCommandError",
+      "issue": 27,
+      "status": "native/WASM unsupported handling; original class/API pending",
+      "candidatePublicApiAccepted": false
+    },
+    {
+      "name": "UsbJtagSerialReset",
+      "issue": 16,
+      "status": "pending",
+      "candidatePublicApiAccepted": false
+    },
+    {
+      "name": "WebUSBSerialPort",
+      "issue": 21,
+      "status": "pending",
+      "candidatePublicApiAccepted": false
+    },
+    {
+      "name": "bstrToUi8",
+      "issue": 27,
+      "status": "pending",
+      "candidatePublicApiAccepted": false
+    },
+    {
+      "name": "decodeBase64Data",
+      "issue": 25,
+      "status": "pending",
+      "candidatePublicApiAccepted": false
+    },
+    {
+      "name": "getStubJsonByChipName",
+      "issue": 25,
+      "status": "pending",
+      "candidatePublicApiAccepted": false
+    },
+    {
+      "name": "parseIntelHex",
+      "issue": 19,
+      "status": "pending",
+      "candidatePublicApiAccepted": false
+    },
+    {
+      "name": "validateCustomResetStringSequence",
+      "issue": 16,
+      "status": "pending",
+      "candidatePublicApiAccepted": false
+    }
+  ],
+  "targets": [
+    {
+      "name": "esp32",
+      "status": "lookup data only; full profile and physical support not verified",
+      "issue": 18
+    },
+    {
+      "name": "esp32c2",
+      "status": "lookup data only; full profile and physical support not verified",
+      "issue": 18
+    },
+    {
+      "name": "esp32c3",
+      "status": "lookup data only; full profile and physical support not verified",
+      "issue": 18
+    },
+    {
+      "name": "esp32c5",
+      "status": "lookup data only; full profile and physical support not verified",
+      "issue": 18
+    },
+    {
+      "name": "esp32c6",
+      "status": "lookup data only; full profile and physical support not verified",
+      "issue": 18
+    },
+    {
+      "name": "esp32c61",
+      "status": "lookup data only; full profile and physical support not verified",
+      "issue": 18
+    },
+    {
+      "name": "esp32e22",
+      "status": "lookup data only; full profile and physical support not verified",
+      "issue": 18
+    },
+    {
+      "name": "esp32h2",
+      "status": "lookup data only; full profile and physical support not verified",
+      "issue": 18
+    },
+    {
+      "name": "esp32h21",
+      "status": "lookup data only; full profile and physical support not verified",
+      "issue": 18
+    },
+    {
+      "name": "esp32h4",
+      "status": "lookup data only; full profile and physical support not verified",
+      "issue": 18
+    },
+    {
+      "name": "esp32p4",
+      "status": "lookup data only; full profile and physical support not verified",
+      "issue": 18
+    },
+    {
+      "name": "esp32s2",
+      "status": "lookup data only; full profile and physical support not verified",
+      "issue": 18
+    },
+    {
+      "name": "esp32s3",
+      "status": "lookup data only; full profile and physical support not verified",
+      "issue": 18
+    },
+    {
+      "name": "esp32s31",
+      "status": "lookup data only; full profile and physical support not verified",
+      "issue": 18
+    },
+    {
+      "name": "esp8266",
+      "status": "lookup data only; full profile and physical support not verified",
+      "issue": 18
+    }
+  ],
+  "testFiles": [
+    {
+      "path": "test/change-baud.test.js",
+      "sha256": "471a054c6e256f32f6f33544c2028df798185334b463918334001a4a21144acd",
+      "upstreamTests": 6,
+      "issues": [
+        16,
+        23
+      ],
+      "status": "baseline-only"
+    },
+    {
+      "path": "test/esm-load.test.js",
+      "sha256": "03a1e072a390fb60a2124e3d95806f41fa14b4de21ead03a053f7c4c88f40260",
+      "upstreamTests": 4,
+      "issues": [
+        27,
+        28
+      ],
+      "status": "baseline-only"
+    },
+    {
+      "path": "test/hard-reset.test.js",
+      "sha256": "487e5826b0e38d06ec7198179851374e463b58e71dc6236242128eb7b72e09e5",
+      "upstreamTests": 4,
+      "issues": [
+        16
+      ],
+      "status": "baseline-only"
+    },
+    {
+      "path": "test/intel-hex.test.js",
+      "sha256": "c61dc3ceec5ce323df6fa285cdeaf6f2fb512bbb7b88f607910eebc7929ab3fc",
+      "upstreamTests": 6,
+      "issues": [
+        19
+      ],
+      "status": "baseline-only"
+    },
+    {
+      "path": "test/md5.test.js",
+      "sha256": "08045dd260c99dba7e8003b03992522dc771d319245c40c795d0767315012307",
+      "upstreamTests": 2,
+      "issues": [
+        24,
+        27
+      ],
+      "status": "related candidate MD5 differential replay exists; original test adaptation not formally accepted"
+    },
+    {
+      "path": "test/reopen-baud.test.js",
+      "sha256": "c7cdbc70f22cbc0ce9b6f116fdb8baa20e8b0189dd2640b5e292f42f7ba28280",
+      "upstreamTests": 4,
+      "issues": [
+        16,
+        23
+      ],
+      "status": "baseline-only"
+    },
+    {
+      "path": "test/update-image-flash-params.test.js",
+      "sha256": "587cf5cb9096e89227e9f058f1803e1511f5fd18ee6110f0529cf0beded99f96",
+      "upstreamTests": 7,
+      "issues": [
+        19,
+        26
+      ],
+      "status": "baseline-only"
+    },
+    {
+      "path": "test/webserial-read.test.js",
+      "sha256": "713e009876481ef43b9b63f7a0a43801db921c54721cff9502c4b1888ec742a8",
+      "upstreamTests": 6,
+      "issues": [
+        16
+      ],
+      "status": "partial behavior overlap (fake serial read/timeout/disconnect/drain); original file adaptation not formally accepted"
+    },
+    {
+      "path": "test/write-flash-progress.test.js",
+      "sha256": "a72c699c800153d0761f64e103b6933fd09f402a108dd0cdc9cced6976c67ff1",
+      "upstreamTests": 3,
+      "issues": [
+        26
+      ],
+      "status": "baseline-only"
+    }
+  ]
+}
