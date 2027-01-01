@@ -1,0 +1,13 @@
+RED: sparse reset preflight sparse reset had no effects: [["signals",{"dataTerminalReady":true}]] != []
+RED: disconnect during baud restore no new control effects after disconnect: [["signals",{"dataTerminalReady":true}],["close"]] != [["close"]]
+RED: disconnect during RTS workaround no workaround DTR after disconnect: [["signals",{"dataTerminalReady":true}],["close"]] != [["close"]]
+file://<checkout>/tests/serial-lifecycle-cases.mjs:116
+  if(failures.length)throw Error(failures.join('; '));
+                           ^
+
+Error: sparse reset preflight: sparse reset had no effects: [["signals",{"dataTerminalReady":true}]] != []; disconnect during baud restore: no new control effects after disconnect: [["signals",{"dataTerminalReady":true}],["close"]] != [["close"]]; disconnect during RTS workaround: no workaround DTR after disconnect: [["signals",{"dataTerminalReady":true}],["close"]] != [["close"]]
+    at runReviewCases (file://<checkout>/tests/serial-lifecycle-cases.mjs:116:28)
+    at async file://<checkout>/[eval1]:1:121
+
+Node.js v24.24.0
+exit=1

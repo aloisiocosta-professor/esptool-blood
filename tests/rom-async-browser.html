@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Blood async ROM orchestration harness</title>
+<pre id="result">RUNNING</pre><script type="module">
+import {runCases} from './rom-async-cases.mjs';
+const result=document.querySelector('#result');
+try{
+ const data={};for(const name of ['rom','security','identity'])data[name]=await(await fetch('../evidence/port-003-'+name+'/baseline.json')).json();
+ const count=await runCases(await(await fetch('../protocol.wasm')).arrayBuffer(),data);
+ result.textContent='PASS: '+count+' async ROM checks; actual original traces, fake port, Blood WASM, no hardware';
+}catch(error){result.textContent='FAIL: '+error.message;}
+</script></html>
