@@ -63,7 +63,8 @@ jobs:
       - name: Actual pinned fixture ROM replay (Node)
         run: bash tools/evidence-run.sh serial-recovery-host-wasm node tests/serial-recovery-host-wasm.test.mjs
       - name: Actual pinned fixture ROM replay (Chrome)
-        run: bash tools/evidence-run.sh serial-recovery-host-browser bash tools/browser-test.sh serial-recovery-host-browser.html "PASS: 4 recovery host ROM checks; actual pinned fixtures, Blood WASM, fake port, no hardware"
+        run: |
+          bash tools/evidence-run.sh serial-recovery-host-browser bash tools/browser-test.sh serial-recovery-host-browser.html "PASS: 4 recovery host ROM checks; actual pinned fixtures, Blood WASM, fake port, no hardware"
       - name: Previous serial and connection regression suites
         run: |
           bash tools/evidence-run.sh serial-recovery-old-serial node --test tests/serial-host.test.mjs
