@@ -1,0 +1,57 @@
+namespace esp_proto.tests.chip_profile_test
+
+test "ESP8266 absent ID differs from ESP32 header ID zero" {
+    let old = esp_proto.chip_profile.field(.Esp8266,0u32)
+    let esp32 = esp_proto.chip_profile.field(.Esp32,0u32)
+    assert old is .None && esp32 is .Some(v) && v == 0u32
+}
+test "S3 boot offset and native USB profile is explicit" {
+    let offset = esp_proto.chip_profile.field(.Esp32S3,1u32)
+    let block = esp_proto.chip_profile.field(.Esp32S3,15u32)
+    let native = esp_proto.chip_profile.field(.Esp32S3,16u32)
+    assert offset is .Some(o) && o == 0u32
+    assert block is .Some(b) && b == 2048u32
+    assert native is .Some(n) && n == 1u32
+}
+test "chip-specific size and frequency maps preserve absent and zero" {
+    let esp8266 = esp_proto.chip_profile.flash_size_code(.Esp8266,"2MB-c1")
+    let esp32 = esp_proto.chip_profile.flash_size_code(.Esp32,"2MB-c1")
+    let h2 = esp_proto.chip_profile.flash_frequency_code(.Esp32H2,"24m")
+    let c6 = esp_proto.chip_profile.flash_frequency_code(.Esp32C6,"26m")
+    assert esp8266 is .Some(v) && v == 80u32
+    assert esp32 is .None && h2 is .Some(h) && h == 0u32
+    assert c6 is .None
+}
+test "pure erase sizing and lowercase byte formatting" {
+    let sz = esp_proto.chip_profile.erase_size(.Esp32S3,0xffffffffu32,0xffffffffu32)
+    assert sz is .Some(n) && n == 0xffffffffu32
+    let bytes = [0u8;2]
+    assert esp_proto.chip_profile.hex_byte(0xafu8,mut bytes) == 2
+    assert bytes[0] == 97u8 && bytes[1] == 102u8
+}
+test "unknown chip and short ABI output are fail closed" {
+    let bytes = [42u8;4]
+    assert esp_proto.chip_profile.query_abi(0,0,0u32,0u32,mut bytes) == -1
+    assert esp_proto.chip_profile.query_abi(2,0,0u32,0u32,mut bytes[..3]) == -2
+    assert bytes[0] == 42u8 && bytes[3] == 42u8
+}
+
+test "P4 stub revision zero and 300 use modern image; 299 uses legacy" {
+    let zero = esp_proto.chip_profile.stub_field(.Esp32P4,0u32,0u32)
+    let modern = esp_proto.chip_profile.stub_field(.Esp32P4,300u32,0u32)
+    let legacy = esp_proto.chip_profile.stub_field(.Esp32P4,299u32,0u32)
+    assert zero is .Some(z) && modern is .Some(m) && z == m
+    assert legacy is .Some(l) && modern is .Some(m2) && l != m2
+    let absent = esp_proto.chip_profile.stub_field(.Esp32E22,0u32,0u32)
+    assert absent is .None
+    assert esp_proto.chip_profile.stub_hash(.Esp32E22,0u32,0u32) == ""
+}
+test "overlapping regions remain ordered with no invented default" {
+    let r0=esp_proto.chip_profile.region_start(.Esp32S3,4u32)
+    let r1=esp_proto.chip_profile.region_start(.Esp32S3,5u32)
+    assert r0 is .Some(a) && r1 is .Some(b) && a == b
+    assert esp_proto.chip_profile.region_name(.Esp32S3,4u32) == "BYTE_ACCESSIBLE"
+    assert esp_proto.chip_profile.region_name(.Esp32S3,5u32) == "MEM_INTERNAL"
+    let missing=esp_proto.chip_profile.region_end(.Esp32S3,12u32)
+    assert missing is .None
+}
