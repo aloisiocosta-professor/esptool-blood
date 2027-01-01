@@ -1,0 +1,10 @@
+file://<candidate>/tests/serial-recovery-host-cases.mjs:7
+function check(value,label){if(!value)throw Error(label);}
+                                            ^
+
+Error: fragmented stale frame rejected
+    at check (file://<candidate>/tests/serial-recovery-host-cases.mjs:7:45)
+    at runCases (file://<candidate>/tests/serial-recovery-host-cases.mjs:30:26)
+    at async file://<candidate>/tests/serial-recovery-host-wasm.test.mjs:6:13
+
+Node.js v24.24.0

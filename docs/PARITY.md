@@ -57,3 +57,9 @@ Already-synchronized native transport identification: secure info ID first, lega
 ## PORT-003 async command slice
 
 Shared pure Blood transition, native effect driver and async WASM host. Fake transport and fake Web Serial Streams only; browser CI lane executes 27 checks. Native 129, pure VM 76, serial host 11. Browser request payload max 65527; no reset/connect/SYNC/identity browser orchestration or physical compatibility. See evidence/port-003-async/README.md.
+
+## Checkpoint subsequent to first integrated queue (2027-01-01)
+
+Historical slices above are retained as evidence, not live status. Exact develop `ca1afe604b5210477d65f09e19bdd362df4b98cd` is described in [PORT-STATUS](PORT-STATUS.md) and append-only [work graph](port-work-graph.json). Keep the generated [original inventory](port-coverage.json) exact; the [observed mapping](port-stage2-coverage.json) is a separate snapshot. 34 compiled FFI exports are not the original 22 runtime exports. 15 declarative profiles, eight stable-register snapshot families, no physical proof. Pending: seven families, web image adapter, serial recovery wiring, baud/probe/after composition, authenticated stub fake orchestration, SPI/status/readback, full multi-file flash/erase, audited one-pass inflater, public API and distribution. [Stub next-stage spec](../evidence/port-004-stub-orchestration/SPEC.md) is baseline-only. No parity percentage or release claim.
+
+Subsequent integration #49 at `f18cf6e41e27308874c3c2da6c21774d24cd52d5`: serial read recovery is now wired into the host, with generation invalidation and command/transaction/reset/direct-baud guard in synthetic streams. No physical interoperability or complete public Transport parity. See PORT-STATUS and append-only graph; #22 remains open.
