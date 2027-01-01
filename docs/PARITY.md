@@ -41,3 +41,7 @@ Pure typed packet request/header, response classification and status checks, nat
 ## PORT-003 native session slice
 
 The synchronous Blood session declares needs { Transport } and fails { SessionError }; the provider is explicit, no default hardware layer. Eleven upstream readPacket sequences replay as generated native tests with exact reads/drains and payload/value. Seven status cases remain covered by previous pure codec, with additional session tests. Web browser asynchronous bridge and physical ROM identify/read remain pending; no claim of effectful WASM execution. VM cannot execute service effects in Blood 0.0.30; the CI VM lane retains all 15 pure tests, while native and sanitizers run all 33.
+
+## PORT-003 ROM commands slice
+
+Native effectful SYNC and read-register operations use the same Transport service. Twelve actual original method traces drive generated production-path replay tests. The incomplete SYNC error never returns a stub flag; original may retain intermediate true internally, documented intentional behavior difference. Real chip detection, security information, reset, browser async transport and hardware remain open. Full native/sanitizer lane covers 45 tests, VM pure lane remains 15.

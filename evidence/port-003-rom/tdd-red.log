@@ -1,0 +1,53 @@
+blood: ignoring cache directory "<cache>" (parent directory is not writable); using "<fallback-cache>"
+query-v2 test scope=workspace
+refused request: [load] rejected unbound_name: esp_proto.rom.read_register (tests/rom_replay_cases.blood) at tests/rom_replay_cases.blood:11:17
+  --> tests/rom_replay_cases.blood:11:17
+   |
+11 |         let r = esp_proto.rom.read_register(0u32, 123u64, mut tx, mut rx)?
+[load] rejected unbound_name: esp_proto.rom.read_register (tests/rom_replay_cases.blood) at tests/rom_replay_cases.blood:25:17
+  --> tests/rom_replay_cases.blood:25:17
+   |
+25 |         let r = esp_proto.rom.read_register(1073745920u32, 123u64, mut tx, mut rx)?
+[load] rejected unbound_name: esp_proto.rom.read_register (tests/rom_replay_cases.blood) at tests/rom_replay_cases.blood:39:17
+  --> tests/rom_replay_cases.blood:39:17
+   |
+39 |         let r = esp_proto.rom.read_register(4294967295u32, 456u64, mut tx, mut rx)?
+[load] rejected unbound_name: esp_proto.rom.read_register (tests/rom_replay_cases.blood) at tests/rom_replay_cases.blood:53:17
+  --> tests/rom_replay_cases.blood:53:17
+   |
+53 |         let r = esp_proto.rom.read_register(1610612736u32, 3000u64, mut tx, mut rx)?
+[load] rejected unbound_name: esp_proto.rom.read_register (tests/rom_replay_cases.blood) at tests/rom_replay_cases.blood:67:21
+  --> tests/rom_replay_cases.blood:67:21
+   |
+67 |         let r = try esp_proto.rom.read_register(1073745920u32, 321u64, mut tx, mut rx)
+[load] rejected unbound_name: esp_proto.rom.sync is not bound; did you mean std.os.sync or std.os.BorrowedDirFd.sync or std.os.DirFd.sync? (tests/rom_replay_cases.blood) at tests/rom_replay_cases.blood:81:17
+  --> tests/rom_replay_cases.blood:81:17
+   |
+81 |         let r = esp_proto.rom.sync(mut tx, mut rx)?
+[load] rejected unbound_name: esp_proto.rom.sync is not bound; did you mean std.os.sync or std.os.BorrowedDirFd.sync or std.os.DirFd.sync? (tests/rom_replay_cases.blood) at tests/rom_replay_cases.blood:98:17
+  --> tests/rom_replay_cases.blood:98:17
+   |
+98 |         let r = esp_proto.rom.sync(mut tx, mut rx)?
+[load] rejected unbound_name: esp_proto.rom.sync is not bound; did you mean std.os.sync or std.os.BorrowedDirFd.sync or std.os.DirFd.sync? (tests/rom_replay_cases.blood) at tests/rom_replay_cases.blood:115:17
+   --> tests/rom_replay_cases.blood:115:17
+    |
+115 |         let r = esp_proto.rom.sync(mut tx, mut rx)?
+[load] rejected unbound_name: esp_proto.rom.sync is not bound; did you mean std.os.sync or std.os.BorrowedDirFd.sync or std.os.DirFd.sync? (tests/rom_replay_cases.blood) at tests/rom_replay_cases.blood:132:17
+   --> tests/rom_replay_cases.blood:132:17
+    |
+132 |         let r = esp_proto.rom.sync(mut tx, mut rx)?
+[load] rejected unbound_name: esp_proto.rom.sync is not bound; did you mean std.os.sync or std.os.BorrowedDirFd.sync or std.os.DirFd.sync? (tests/rom_replay_cases.blood) at tests/rom_replay_cases.blood:149:17
+   --> tests/rom_replay_cases.blood:149:17
+    |
+149 |         let r = esp_proto.rom.sync(mut tx, mut rx)?
+[load] rejected unbound_name: esp_proto.rom.sync is not bound; did you mean std.os.sync or std.os.BorrowedDirFd.sync or std.os.DirFd.sync? (tests/rom_replay_cases.blood) at tests/rom_replay_cases.blood:166:21
+   --> tests/rom_replay_cases.blood:166:21
+    |
+166 |         let r = try esp_proto.rom.sync(mut tx, mut rx)
+[load] rejected unbound_name: esp_proto.rom.sync is not bound; did you mean std.os.sync or std.os.BorrowedDirFd.sync or std.os.DirFd.sync? (tests/rom_replay_cases.blood) at tests/rom_replay_cases.blood:180:21
+   --> tests/rom_replay_cases.blood:180:21
+    |
+180 |         let r = try esp_proto.rom.sync(mut tx, mut rx)
+
+listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1
+exit=2

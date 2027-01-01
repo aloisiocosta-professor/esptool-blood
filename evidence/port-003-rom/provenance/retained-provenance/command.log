@@ -1,0 +1,21 @@
+artifact-hashes record verified, exit 0
+asan record verified, exit 1
+bloodport record verified, exit 1
+check record verified, exit 0
+lint record verified, exit 0
+native record verified, exit 0
+native-build record verified, exit 0
+regression-checksum record verified, exit 0
+regression-md5 record verified, exit 0
+regression-packet record verified, exit 0
+regression-retention record verified, exit 0
+regression-serial record verified, exit 0
+regression-slip record verified, exit 0
+repeated-session-replay record verified, exit 0
+session-replay record verified, exit 0
+ubsan record verified, exit 0
+vm record verified, exit 0
+vm-effectful-refusal record verified, exit 2
+wasm-build record verified, exit 0
+wrapper-failure record verified, exit 23
+PASS: 20 per-command manifests, exact candidate/tree, log hashes and statuses verified

@@ -24,6 +24,9 @@ Port experimental, público e independente do [esptool-js](https://github.com/es
 ## Sessão ROM nativa experimental
 - Serviço Blood Transport explícito com needs/fails, sem provedor físico padrão. [Testes e limites](evidence/port-003-session/README.md); ponte assíncrona do navegador e identificação real do chip pendentes.
 
+## Comandos ROM de leitura experimentais
+- SYNC e leitura de registrador em Blood sobre o serviço nativo. [Casos originais](evidence/port-003-rom/README.md); nenhum hardware acessado.
+
 ## Arquitetura pretendida
 ```mermaid
 flowchart LR
