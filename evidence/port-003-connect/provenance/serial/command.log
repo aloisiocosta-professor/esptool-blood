@@ -1,0 +1,21 @@
+✔ explicit port selection rejection never opens another port (4.778163ms)
+✔ split escape, queued frames, native Blood encoded output (7.274787ms)
+✔ timeout then new packet (11.109808ms)
+✔ invalid bytes do not retire WASM or consume future chunks (1.491939ms)
+✔ disconnect cancels pending read and releases lock exactly once (0.874779ms)
+✔ closing stream rejects pending read (0.863352ms)
+✔ concurrent read rejected; abort signal affects only that read (1.263976ms)
+✔ queue limit fails closed and releases read lock (0.735008ms)
+✔ frame limit rejects oversized payload even split across chunks (0.99495ms)
+✔ flush discards queued frames without consuming future serial input (2.288179ms)
+✔ drain discards repeats arriving before quiet interval; abort and disconnect reject (102.910318ms)
+✔ flush discards pending pump deliveries without an intervening tick (2.894543ms)
+✔ drain discards excess traffic without poisoning bounded receive queue (103.908467ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 329.363722

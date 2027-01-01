@@ -1,0 +1,4 @@
+f55241f5025e0102e7954e50623b52cc185110cb5534292a6e44ba7ea2232075  <candidate>/evidence/replay-current/connect.xBJyWASF/connect-original.json
+ok listed=0 picked=5 executed=5 passed=5 failed=0 skipped=0 refused=0
+ok listed=0 picked=5 executed=5 passed=5 failed=0 skipped=0 refused=0
+PASS: 30 connect checks; actual original traces, fake port, Blood WASM, no hardware

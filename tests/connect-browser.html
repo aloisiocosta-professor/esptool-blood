@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Blood connect/detect/recovery harness</title>
+<pre id="result">RUNNING</pre><script type="module">
+import {runCases} from './connect-cases.mjs';
+const result=document.querySelector('#result');
+try{
+ const baseline=await(await fetch('../evidence/port-003-connect/baseline.json')).json();
+ const count=await runCases(await(await fetch('../protocol.wasm')).arrayBuffer(),baseline);
+ result.textContent='PASS: '+count+' connect checks; actual original traces, fake port, Blood WASM, no hardware';
+}catch(error){result.textContent='FAIL: '+error.message;}
+</script></html>
