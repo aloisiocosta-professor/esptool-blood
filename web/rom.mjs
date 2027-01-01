@@ -1,5 +1,8 @@
 import {createSession,SessionError} from './session.mjs';
 const EMPTY=new Uint8Array();
+export class StaleRomSessionError extends Error {
+  constructor(){super('ROM connection changed during operation');this.name='StaleRomSessionError';}
+}
 export class IdentityError extends Error {
   constructor(code,raw){super(code===-12?'Unknown chip ID '+raw:'Unknown magic '+raw);this.name='IdentityError';this.code=code;this.raw=raw;}
 }
@@ -33,7 +36,7 @@ export function createRomSession(core,transport) {
         invalidateGeneration();
         const currentGeneration=generation;
         const verifyGeneration=()=>{
-          if(transport.generation!==currentGeneration){invalidateGeneration();throw new Error('ROM connection changed during operation');}
+          if(transport.generation!==currentGeneration){invalidateGeneration();throw new StaleRomSessionError();}
         };
         const meta=new Uint8Array(21),m=new DataView(meta.buffer);
         meta[0]=kind;meta[4]=Number(useCache);
@@ -78,6 +81,7 @@ export function createRomSession(core,transport) {
     readReg(address,timeout=3000,signal){return run(2,{address,timeout,signal});},
     getSecurityInfo(useCache=true,signal){return run(3,{useCache,signal});},
     identifyChip(signal){return run(4,{signal});},
+    identifyByMagic(signal){return run(5,{signal});},
     clearCache(){if(busy)throw new Error('ROM operation already active');cache=EMPTY;generation=transport.generation;}
   });
 }

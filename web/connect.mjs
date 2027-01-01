@@ -1,0 +1,124 @@
+import {createRomSession,IdentityError,StaleRomSessionError} from './rom.mjs';
+import {SessionError} from './session.mjs';
+import {openSelectedPort,SerialTimeoutError} from './serial.mjs';
+
+const MODES=Object.freeze({default_reset:0,usb_reset:1,no_reset:2,no_reset_no_sync:3});
+const PROTOCOL_ERRORS=new Set([-3,-5,-6,-7,-8,-10]);
+function classify(error,signal){
+  if(signal?.aborted)return 4;
+  if(error instanceof StaleRomSessionError)return 5;
+  if(error instanceof IdentityError)return 3;
+  if(error instanceof SerialTimeoutError)return 1;
+  if(error instanceof SessionError)return PROTOCOL_ERRORS.has(error.code)?1:5;
+  return 2;
+}
+export class ConnectError extends Error {
+  constructor(code,diagnostic,cause){
+    super(code===-2?'Failed to connect with the device':'Invalid ROM connection options',{cause});
+    this.name='ConnectError';this.code=code;this.diagnostic=diagnostic;
+  }
+}
+const normalizedId=id=>Number.isInteger(id)&&id>=0&&id<=65535?id:0xffffffff;
+
+/** Drive the compiled Blood connect continuation using explicitly provided
+ *  I/O. No implicit port selection, reset policy, retry counter, magic
+ *  decision or boot parsing in JavaScript. Factory must return a new host
+ *  over the same selected port when called after recovery disconnect.
+ */
+export async function connectRom(core,planner,openTransport,{
+  mode='default_reset',attempts=7,detecting=true,baudRate=115200,serialOptions={},signal,wait
+}={}){
+  if(typeof openTransport!=='function'||!Object.hasOwn(MODES,mode)||
+    !Number.isInteger(attempts)||attempts<0||attempts>255||typeof detecting!=='boolean'||
+    !Number.isSafeInteger(baudRate)||baudRate<=0||!serialOptions||typeof serialOptions!=='object'||Array.isArray(serialOptions)||
+    (wait!==undefined&&typeof wait!=='function'))throw new RangeError('invalid ROM connection options');
+  const meta=new Uint8Array(18),m=new DataView(meta.buffer);
+  meta[0]=MODES[mode];meta[1]=Number(detecting);meta[2]=attempts;
+  m.setUint32(8,0xffffffff,true);m.setUint32(12,0xffffffff,true);
+  let transport,rom,diagnostic,identity,syncResult,previousError;
+  try{
+    for(;;){
+      signal?.throwIfAborted();
+      const {action,metadata:o}=core.connectStep(meta);
+      if(action<0){
+        if(action===-1||action===-2)throw new ConnectError(action,diagnostic,previousError);
+        if(previousError)throw previousError;
+        throw new Error('ROM connection failed: '+action);
+      }
+      if(action===8){
+        // Ownership transfers to a guarded facade, never expose raw transport.
+        const active=transport,loader=rom;
+        let closed=false,closing;
+        const requireOpen=()=>{if(closed)throw new Error('ROM connection closed');};
+        return Object.freeze({
+          identity:identity?Object.freeze({...identity}):null,
+          stubDetected:syncResult.stubDetected,
+          readReg(address,timeout,abort){requireOpen();return loader.readReg(address,timeout,abort);},
+          getSecurityInfo(useCache,abort){requireOpen();return loader.getSecurityInfo(useCache,abort);},
+          identifyChip(abort){requireOpen();return loader.identifyChip(abort);},
+          disconnect(){
+            if(closing)return closing;
+            closed=true;closing=Promise.resolve().then(()=>active.disconnect());return closing;
+          }
+        });
+      }
+      meta[3]=o[0];meta[4]=o[1];meta[5]=o[2];meta[6]=o[3];
+      try{
+        switch(action){
+          case 1: {
+            transport=await openTransport({...serialOptions,baudRate},signal);
+            signal?.throwIfAborted();
+            for(const name of ['flush','write','read','drain','peek','resetPlan','disconnect']){
+              if(typeof transport?.[name]!=='function')throw new TypeError('missing connection capability '+name);
+            }
+            rom=createRomSession(core,transport);identity=undefined;syncResult=undefined;diagnostic=undefined;
+            const info=transport.getInfo?.()??{};
+            m.setUint32(8,normalizedId(info.usbVendorId),true);m.setUint32(12,normalizedId(info.usbProductId),true);
+            break;
+          }
+          case 2: {
+            const delay=o[5]|(o[6]<<8);
+            const plan=planner.plan(o[4]===1?'usb-jtag':'classic',delay);
+            rom.clearCache();identity=undefined;syncResult=undefined;
+            await transport.resetPlan(plan,{signal,wait});
+            break;
+          }
+          case 3: diagnostic=core.bootDiagnostic(await transport.peek(signal));break;
+          case 4: await transport.flush(signal);break;
+          case 5: syncResult=await rom.sync(signal);break;
+          case 6: identity=o[7]===1?await rom.identifyByMagic(signal):await rom.identifyChip(signal);break;
+          case 7: {
+            const previous=transport;
+            // No reconnect before a successful close; never reuse retired host.
+            transport=undefined;rom=undefined;identity=undefined;syncResult=undefined;diagnostic=undefined;
+            await previous.disconnect();break;
+          }
+          default: throw new Error('unknown Blood connection action');
+        }
+        signal?.throwIfAborted();previousError=undefined;meta[7]=0;
+      }catch(error){
+        previousError=error;meta[7]=classify(error,signal);
+      }
+    }
+  } catch(error){
+    if(transport&&typeof transport.disconnect==='function'){
+      const previous=transport;transport=undefined;rom=undefined;
+      try{await previous.disconnect();}catch(cleanup){throw new AggregateError([error,cleanup],'ROM connection and cleanup failed',{cause:error});}
+    }
+    throw error;
+  }
+}
+
+/** Invoke from explicit user gesture. Lazy request only on the first OPEN
+ *  action; a recovery OPEN reuses the same granted port. No default device.
+ *  Invalid modes/counts fail before requestPort. */
+export async function connectWebSerial(serial,core,planner,options={}){
+  if(!serial||typeof serial.requestPort!=='function')throw new TypeError('Web Serial unavailable');
+  let port;
+  return connectRom(core,planner,async (openOptions,signal)=>{
+    signal?.throwIfAborted();
+    if(!port)port=await serial.requestPort();
+    signal?.throwIfAborted();
+    return openSelectedPort(port,core,openOptions);
+  },options);
+}

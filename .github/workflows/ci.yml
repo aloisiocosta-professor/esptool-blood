@@ -57,7 +57,7 @@ jobs:
       - name: Verify retained async ROM orchestration provenance
         run: python3 tools/verify-rom-async-provenance.py
       - name: Typecheck, lint and unit tests
-        run: blood check && blood lint && blood test --engine vm esp_proto.tests.protocol_test esp_proto.tests.slip_decode_test esp_proto.tests.digest_test esp_proto.tests.packet_test esp_proto.tests.chip_replay esp_proto.tests.security_abi_test esp_proto.tests.session_machine_test esp_proto.tests.rom_async_machine_test && blood test
+        run: blood check && blood lint && blood test --engine vm esp_proto.tests.protocol_test esp_proto.tests.slip_decode_test esp_proto.tests.digest_test esp_proto.tests.packet_test esp_proto.tests.chip_replay esp_proto.tests.security_abi_test esp_proto.tests.session_machine_test esp_proto.tests.rom_async_machine_test esp_proto.tests.connect_test && blood test
       - name: Build native and WASM
         run: blood build --emit cdylib -o libprotocol.so && blood build --target wasm32-unknown-unknown --emit cdylib -o protocol.wasm && sha256sum libprotocol.so protocol.wasm
       - name: Differential tests against actual upstream
@@ -93,6 +93,11 @@ jobs:
       - name: Async ROM orchestration in Chrome
         run: |
           bash tools/evidence-run.sh rom-async-browser bash tools/browser-test.sh rom-async-browser.html "PASS: 44 async ROM checks; actual original traces, fake port, Blood WASM, no hardware"
+      - name: ROM connection retry and same-port recovery replay
+        run: bash tools/evidence-run.sh connect bash tools/connect-ci.sh "$RUNNER_TEMP/upstream"
+      - name: ROM connection and recovery in Chrome
+        run: |
+          bash tools/evidence-run.sh connect-browser bash tools/browser-test.sh connect-browser.html "PASS: 30 connect checks; actual original traces, fake port, Blood WASM, no hardware"
       - name: Replay evidence retention regression tests
         run: bash tests/replay_evidence.test.sh
       - name: BloodPort record, replay, fuzz, strict gate
