@@ -1,0 +1,25 @@
+query-v2 test scope=workspace
+refused request: [load] rejected unbound_name: esp_proto.flash_read.read_request_abi (tests/flash_read_test.blood) at tests/flash_read_test.blood:5:12
+ --> tests/flash_read_test.blood:5:12
+  |
+5 |     assert esp_proto.flash_read.read_request_abi(0x1000u32,4099u32,1,mut out)==16
+[load] rejected unbound_name: esp_proto.flash_read.progress_abi (tests/flash_read_test.blood) at tests/flash_read_test.blood:14:12
+  --> tests/flash_read_test.blood:14:12
+   |
+14 |     assert esp_proto.flash_read.progress_abi(4099u32,0u32,0,4096u32,mut out)==1
+[load] rejected unbound_name: esp_proto.flash_read.progress_abi (tests/flash_read_test.blood) at tests/flash_read_test.blood:24:12
+  --> tests/flash_read_test.blood:24:12
+   |
+24 |     assert esp_proto.flash_read.progress_abi(1u32,0u32,0,0u32,mut out)==0 && out[4]==1u8
+[load] rejected unbound_name: esp_proto.flash_read.md5_request_abi (tests/flash_read_test.blood) at tests/flash_read_test.blood:30:12
+  --> tests/flash_read_test.blood:30:12
+   |
+30 |     assert esp_proto.flash_read.md5_request_abi(0u32,1000001u32,0,mut out)==32
+[load] rejected unbound_name: esp_proto.flash_read.verify_abi (tests/flash_read_test.blood) at tests/flash_read_test.blood:47:12
+  --> tests/flash_read_test.blood:47:12
+   |
+47 |     assert esp_proto.flash_read.verify_abi(data,digest)==0
+
+listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1
+
+exit=2
