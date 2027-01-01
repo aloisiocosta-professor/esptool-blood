@@ -77,6 +77,23 @@ class InventoryTests(unittest.TestCase):
         for key,value in (("tree","e"*40),("event","push"),("head","f"*40),("base","g"*40),("conclusion","skipped"),("conclusion","in_progress"),("workflow_sha256","wrong")):
             rows=self.receipts(); rows[0][key]=value
             with self.assertRaises(ci.ValidationError): ci.verify_receipts(self.expected,self.proof(),rows)
+    def test_invalid_proof_structure_even_if_receipts_agree(self):
+        for patch in ({"event":"workflow_dispatch"},{"head":"not-a-sha"},{"tree":"d"*39},{"base":None},{"event":"push"},{"checkout":None}):
+            proof={**self.proof(),**patch}
+            rows=[{**r,**patch} for r in self.receipts()]
+            with self.subTest(patch=patch), self.assertRaises(ci.ValidationError):
+                ci.verify_receipts(self.expected,proof,rows)
+    def test_missing_proof_field(self):
+        proof=self.proof(); del proof["tree"]
+        with self.assertRaises(ci.ValidationError): ci.verify_receipts(self.expected,proof,self.receipts())
+    def test_empty_or_inconsistent_inventory_not_green(self):
+        for inventory in ({"schema":1,"workflow_count":0,"job_count":0,"workflows":[]},{**self.expected,"job_count":0},{**self.expected,"workflow_count":99}):
+            with self.assertRaises(ci.ValidationError): ci.verify_receipts(inventory,self.proof(),[])
+    def test_duplicate_json_keys_rejected(self):
+        path=self.root/"duplicate.json"
+        for value in ('{"head":"a","head":"b"}','{"jobs":[{"conclusion":"failure","conclusion":"success"}]}'):
+            path.write_text(value)
+            with self.assertRaises(ci.ValidationError): ci.load(path)
     def test_duplicate_or_unknown_receipt_not_green(self):
         rows=self.receipts()
         for extra in (rows[0],{**rows[0],"job":"unknown"}):
@@ -113,6 +130,16 @@ class CheckoutTests(unittest.TestCase):
         p=ci.prove_checkout(self.root,"push",self.checkout,None,self.checkout,self.tree)
         self.assertIsNone(p["base"])
         with self.assertRaises(ci.ValidationError): ci.prove_checkout(self.root,"push",self.head,None,self.checkout,self.tree)
+    def test_hidden_index_flags_rejected(self):
+        for flag in ("assume-unchanged","skip-worktree"):
+            with self.subTest(flag=flag):
+                self.git("update-index","--"+flag,"base")
+                (self.root/"base").write_text("changed")
+                self.assertEqual(self.git("status","--porcelain","--untracked-files=no"),"")
+                with self.assertRaises(ci.ValidationError):
+                    ci.prove_checkout(self.root,"pull_request",self.head,self.base,self.checkout,self.tree)
+                self.git("update-index","--no-"+flag,"base")
+                self.git("restore","base")
     def test_dirty_checkout(self):
         (self.root/"base").write_text("changed")
         with self.assertRaises(ci.ValidationError): ci.prove_checkout(self.root,"pull_request",self.head,self.base,self.checkout,self.tree)

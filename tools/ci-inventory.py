@@ -15,6 +15,7 @@ import yaml
 
 SCHEMA = 1
 SHA = re.compile(r"[0-9a-f]{40}")
+SHA256 = re.compile(r"[0-9a-f]{64}")
 class ValidationError(ValueError):
     pass
 
@@ -65,7 +66,38 @@ def inventory(root):
     result={"schema":SCHEMA,"workflow_count":len(workflows),"job_count":sum(len(w["jobs"]) for w in workflows),"workflows":workflows}
     return result
 
+def validate_inventory(value):
+    if not isinstance(value,dict) or type(value.get("schema")) is not int or value["schema"]!=SCHEMA:
+        raise ValidationError("invalid inventory schema")
+    workflows=value.get("workflows")
+    if not isinstance(workflows,list) or not workflows or type(value.get("workflow_count")) is not int or value["workflow_count"]!=len(workflows):
+        raise ValidationError("empty or inconsistent inventory workflows")
+    paths=set()
+    jobs={}
+    for w in workflows:
+        if not isinstance(w,dict):
+            raise ValidationError("invalid workflow entry")
+        path=w.get("path"); sha=w.get("sha256")
+        if not isinstance(path,str) or not path.startswith(".github/workflows/") or path in paths or not isinstance(sha,str) or not SHA256.fullmatch(sha):
+            raise ValidationError("invalid or duplicate workflow path/hash")
+        paths.add(path)
+        entries=w.get("jobs")
+        if not isinstance(entries,list) or not entries:
+            raise ValidationError("empty or invalid job list")
+        for j in entries:
+            if not isinstance(j,dict) or not isinstance(j.get("id"),str) or not j["id"]:
+                raise ValidationError("invalid job ID")
+            key=(path,j["id"])
+            if key in jobs:
+                raise ValidationError("duplicate job")
+            jobs[key]=sha
+    if type(value.get("job_count")) is not int or value["job_count"]!=len(jobs):
+        raise ValidationError("inconsistent inventory job count")
+    return jobs
+
 def compare(expected, actual):
+    validate_inventory(expected)
+    validate_inventory(actual)
     if expected != actual:
         old={w["path"]:w for w in expected.get("workflows",[])}
         new={w["path"]:w for w in actual.get("workflows",[])}
@@ -81,29 +113,49 @@ def require_sha(value, label):
     if not isinstance(value,str) or not SHA.fullmatch(value):
         raise ValidationError(f"invalid {label} SHA")
 
-def prove_checkout(root,event,head,base,checkout,tree):
+def validate_proof(proof):
+    if not isinstance(proof,dict) or set(proof)!={"event","head","base","checkout","tree"}:
+        raise ValidationError("invalid proof fields")
+    event,head,base,checkout,tree=(proof[k] for k in ("event","head","base","checkout","tree"))
     for name,value in (("head",head),("checkout",checkout),("tree",tree)):
         require_sha(value,name)
     if event not in ("push","pull_request"):
         raise ValidationError("unsupported event")
-    if git(root,"rev-parse","HEAD") != checkout or git(root,"rev-parse","HEAD^{tree}") != tree:
-        raise ValidationError("checkout/tree mismatch")
-    if git(root,"status","--porcelain","--untracked-files=no"):
-        raise ValidationError("tracked checkout dirty")
     if event=="push":
         if base is not None or head!=checkout:
             raise ValidationError("push requires HEAD=checkout and null base")
     else:
         require_sha(base,"base")
+        if len({base,head,checkout})!=3:
+            raise ValidationError("PR requires distinct base, head and merged checkout")
+
+def prove_checkout(root,event,head,base,checkout,tree):
+    proof={"event":event,"head":head,"base":base,"checkout":checkout,"tree":tree}
+    validate_proof(proof)
+    if git(root,"rev-parse","HEAD") != checkout or git(root,"rev-parse","HEAD^{tree}") != tree:
+        raise ValidationError("checkout/tree mismatch")
+    # Lowercase tags denote assume-unchanged; S denotes skip-worktree.
+    # Reject any non-normal cached entry rather than trusting status alone.
+    entries=git(root,"ls-files","-v","-z").split("\0")
+    if any(entry and not entry.startswith("H ") for entry in entries):
+        raise ValidationError("non-normal tracked index flags")
+    if git(root,"status","--porcelain","--untracked-files=no"):
+        raise ValidationError("tracked checkout dirty")
+    if event=="pull_request":
         parents=git(root,"show","-s","--format=%P",checkout).split()
         if parents != [base,head]:
             raise ValidationError("PR requires checkout parents ordered [base, head]")
-    return {"event":event,"head":head,"base":base,"checkout":checkout,"tree":tree}
+    return proof
 
 def verify_receipts(expected,proof,receipts):
-    jobs={(w["path"],j["id"]):w["sha256"] for w in expected["workflows"] for j in w["jobs"]}
+    jobs=validate_inventory(expected)
+    validate_proof(proof)
+    if not isinstance(receipts,list):
+        raise ValidationError("invalid receipt set")
     seen=set()
     for row in receipts:
+        if not isinstance(row,dict) or not isinstance(row.get("workflow"),str) or not isinstance(row.get("job"),str):
+            raise ValidationError("invalid receipt entry")
         key=(row.get("workflow"),row.get("job"))
         if key not in jobs or key in seen:
             raise ValidationError(f"unknown or duplicate job receipt {key}")
@@ -117,9 +169,20 @@ def verify_receipts(expected,proof,receipts):
         raise ValidationError(f"missing gates: {sorted(jobs.keys()-seen)}")
     return len(seen)
 
+def unique_json_pairs(pairs):
+    obj={}
+    for key,value in pairs:
+        if key in obj:
+            raise ValidationError(f"duplicate JSON key: {key}")
+        obj[key]=value
+    return obj
+
+def reject_json_constant(value):
+    raise ValidationError(f"invalid JSON constant: {value}")
+
 def load(path):
     with open(path,encoding="utf-8") as f:
-        return json.load(f)
+        return json.load(f,object_pairs_hook=unique_json_pairs,parse_constant=reject_json_constant)
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
