@@ -4,6 +4,9 @@
 const CHUNK_LIMIT = 65535;
 const QUEUE_LIMIT = 262144;
 const FRAME_LIMIT = 65535;
+export class SerialTimeoutError extends Error {
+  constructor(){super('serial read timeout');this.name='SerialTimeoutError';}
+}
 
 /** Call from an explicit user gesture; `serial` can be a fake for testing. */
 export async function openWebSerial(serial, core, options) {
@@ -11,6 +14,14 @@ export async function openWebSerial(serial, core, options) {
   const baudRate = options?.baudRate;
   if (!Number.isSafeInteger(baudRate) || baudRate <= 0) throw new RangeError('invalid baud rate');
   const port = await serial.requestPort();
+  return openSelectedPort(port,core,options);
+}
+
+/** Open a port already granted by an explicit user gesture. No requestPort. */
+export async function openSelectedPort(port,core,options) {
+  if(!port||typeof port.open!=='function'||typeof port.close!=='function')throw new TypeError('invalid selected port');
+  const baudRate=options?.baudRate;
+  if(!Number.isSafeInteger(baudRate)||baudRate<=0)throw new RangeError('invalid baud rate');
   await port.open({bufferSize:65536,...options,baudRate});
   try { return createLifecycle(port,core,{bufferSize:65536,...options,baudRate}); }
   catch (error) { await port.close(); throw error; }
@@ -50,6 +61,8 @@ function createLifecycle(port,core,initial) {
     read:(...args)=>io('read',...args),write:(...args)=>io('write',...args),
     flush:(...args)=>io('flush',...args),drain:(...args)=>io('drain',...args),
     rawRead:(...args)=>io('rawRead',...args),
+    peek:(...args)=>io('peek',...args),
+    getInfo(){ensure();const info=typeof port.getInfo==='function'?port.getInfo():{};return {usbVendorId:info?.usbVendorId,usbProductId:info?.usbProductId};},
     async setDTR(value){flag(value);return exclusive(async()=>{generation++;await updateDTR(value);});},
     async setRTS(value){flag(value);return exclusive(async()=>{generation++;await updateRTS(value);});},
     async setSignals(d,r,b){
@@ -152,7 +165,7 @@ function createHost(port,core) {
       function onWake(){cleanup();resolve();}
       function onAbort(){cleanup();reject(new Error('serial read aborted'));}
       waiters.add(onWake);signal?.addEventListener('abort',onAbort,{once:true});
-      timer=setTimeout(()=>{cleanup();if(quiet)resolve();else reject(new Error('serial read timeout'));},timeout);
+      timer=setTimeout(()=>{cleanup();if(quiet)resolve();else reject(new SerialTimeoutError());},timeout);
       if(signal?.aborted)onAbort();
     });
   }
@@ -179,6 +192,13 @@ function createHost(port,core) {
     if(ended)throw new Error('serial stream ended');
   }
   return Object.freeze({
+    peek(signal) {
+      ensureInput(signal);
+      if(activeRead)throw new Error('read already active');
+      const snapshot=new Uint8Array(queued);
+      let offset=0;for(const chunk of queue){snapshot.set(chunk,offset);offset+=chunk.length;}
+      return snapshot;
+    },
     async flush(signal) {
       ensureInput(signal);
       if(activeRead)throw new Error('read already active');
@@ -223,7 +243,7 @@ function createHost(port,core) {
           if(closed)throw Error('serial disconnected');if(signal?.aborted)throw Error('serial read aborted');if(fault)throw fault;
           if(queue.length){const chunk=queue.shift();queued-=chunk.length;return chunk;}
           if(ended)throw Error('serial stream ended');
-          const remaining=deadline-performance.now();if(remaining<=0)throw Error('serial read timeout');
+          const remaining=deadline-performance.now();if(remaining<=0)throw new SerialTimeoutError();
           await wait(remaining,signal);
         }
       }finally{activeRead=false;}

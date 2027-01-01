@@ -1,0 +1,13 @@
+d9001620254444b01f5051013e841cdb77e12804b405b4f63646d97ed7a54ac0  <candidate>/evidence/replay-current/chip-profiles.g3ii2NVi/original.json
+9fd9c4318d6a65c05b30072380e42b0e5987e3e6426bbaf6f0dce38a6b0b1399  <candidate>/evidence/replay-current/chip-profiles.g3ii2NVi/data.blood.txt
+6750ca4ade94f401e4c433139d43be207a955986191ac9a5edf13c8f5ff0f063  <candidate>/evidence/replay-current/chip-profiles.g3ii2NVi/cases.json
+ok: check
+ok: 0 lint findings
+ok listed=0 picked=7 executed=7 passed=7 failed=0 skipped=0 refused=0
+ok listed=0 picked=7 executed=7 passed=7 failed=0 skipped=0 refused=0
+ok: built esp_proto -> libprotocol.so
+ok: built esp_proto -> protocol.wasm
+{"runtime": "native", "cases": 7166, "shortOutputChecks": 6539, "unexpectedDivergences": 0, "noHardware": true}
+{"runtime":"wasm","cases":7166,"shortOutputChecks":6539,"unexpectedDivergences":0,"noHardware":true}
+0c969ef5918133ef24017d24f6a5df8111027929c86290cb4e0699a5706a70e8  libprotocol.so
+6700fae21b1d2037842f3f2e35708ea2aa5ced24746e29b11523344807e6f5ef  protocol.wasm

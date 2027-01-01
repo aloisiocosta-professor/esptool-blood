@@ -1,0 +1,16 @@
+query-v2 test scope=workspace
+refused request: [load] rejected unbound_name: esp_proto.chip_observation.description (tests/chip_observation_test.blood) at tests/chip_observation_test.blood:8:21
+ --> tests/chip_observation_test.blood:8:21
+  |
+8 |     let description=esp_proto.chip_observation.description(.Esp32S3,words)?
+[load] rejected unbound_name: esp_proto.chip_observation.description (tests/chip_observation_test.blood) at tests/chip_observation_test.blood:14:20
+  --> tests/chip_observation_test.blood:14:20
+   |
+14 |     let result=try esp_proto.chip_observation.description(.Esp32C3,empty)
+[load] rejected unbound_name: esp_proto.chip_observation.crystal (tests/chip_observation_test.blood) at tests/chip_observation_test.blood:19:16
+  --> tests/chip_observation_test.blood:19:16
+   |
+19 |     let report=esp_proto.chip_observation.crystal(.Esp32C3,0u32,filler[..0u64])?
+
+listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1
+exit=2

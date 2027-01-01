@@ -1,0 +1,60 @@
+// Behavioral port of esptool-js src/stubFlasher.ts decodeBase64Data (atob).
+// Original copyright Espressif Systems and contributors, Apache-2.0.
+namespace esp_proto.base64
+
+@derive(Copy)
+pub enum DecodeError { InputLimit, InvalidBase64 }
+
+priv fn space(b: u8) -> bool { b==9u8 || b==10u8 || b==12u8 || b==13u8 || b==32u8 }
+priv fn digit(b: u8) -> u8 fails { DecodeError } {
+    if b>=65u8 && b<=90u8 { return b-65u8 }
+    if b>=97u8 && b<=122u8 { return b-71u8 }
+    if b>=48u8 && b<=57u8 { return b+4u8 }
+    if b==43u8 { return 62u8 }
+    if b==47u8 { return 63u8 }
+    fail .InvalidBase64
+}
+/// WHATWG forgiving-base64 behavior of upstream atob-lite browser entry.
+/// Node upstream uses permissive Buffer.from; reject malformed input rather
+/// than silently dropping invalid characters or accepting URL-safe alphabet.
+/// ASCII whitespace only, optional padding, no non-ASCII or URL-safe alphabet.
+/// Trailing unused bits are ignored as atob does. Input bound 16 MiB.
+pub fn decode(input: [u8]) -> Vec<u8> fails { DecodeError } {
+    if input.len()>16777216u64 { fail .InputLimit }
+    let out=Vec.new<u8>()
+    let count=0u64
+    let pad=0u64
+    let acc=0u32
+    let bits=0u32
+    for b in input {
+        if space(b) { continue }
+        if b==61u8 {
+            pad+=1u64
+            if pad>2u64 { fail .InvalidBase64 }
+            continue
+        }
+        if pad>0u64 { fail .InvalidBase64 }
+        let v=digit(b)?
+        count+=1u64
+        acc=(acc<<6u32)|v.to_u32()
+        bits+=6u32
+        if bits>=8u32 {
+            bits-=8u32
+            out.push(((acc>>bits)&255u32).to_u8())
+            acc=acc&((1u32<<bits)-1u32)
+        }
+    }
+    if count%4u64==1u64 { fail .InvalidBase64 }
+    if pad>0u64 && ((count+pad)%4u64!=0u64 || (pad==1u64 && count%4u64!=3u64) || (pad==2u64 && count%4u64!=2u64)) { fail .InvalidBase64 }
+    out
+}
+
+/// Decode to caller-owned output. Errors preserve all output bytes. Return
+/// decoded byte count or -1 input limit, -2 invalid base64, -3 short output.
+@export("esp_base64_decode")
+pub fn decode_abi(data: [u8], mut out: [u8]) -> i32 {
+    let decoded=decode(data) catch {DecodeError.InputLimit=>return -1,DecodeError.InvalidBase64=>return -2}
+    if out.len()<decoded.len() {return -3}
+    for i in 0u64..decoded.len() {out[i]=decoded[i]}
+    decoded.len().to_i32()
+}

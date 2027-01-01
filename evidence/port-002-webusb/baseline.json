@@ -1,0 +1,1417 @@
+{
+  "upstream": "a7d2f6ff48eafa1a51b13986d9ea4a975e565912",
+  "scope": "actual WebUSBSerialPort fake USBDevice and navigator, WCH CH340/CH341 nominal; no real device",
+  "cases": [
+    {
+      "name": "permission",
+      "requested": [
+        {
+          "filters": [
+            {
+              "vendorId": 6790
+            }
+          ]
+        }
+      ],
+      "info": {
+        "usbVendorId": 6790,
+        "usbProductId": 29987
+      },
+      "opened": false
+    },
+    {
+      "name": "ch343-rejected",
+      "error": "CH343 is a CDC device; use the Web Serial API instead of WebUSBSerialPort",
+      "opened": false
+    },
+    {
+      "name": "unavailable",
+      "error": "WebUSB is not available in this browser"
+    },
+    {
+      "name": "bulk-baud-signals",
+      "control": [
+        [
+          "open"
+        ],
+        [
+          "configuration",
+          1
+        ],
+        [
+          "claim",
+          4
+        ],
+        [
+          "control",
+          {
+            "requestType": "vendor",
+            "recipient": "device",
+            "request": 161,
+            "value": 0,
+            "index": 0
+          }
+        ],
+        [
+          "control",
+          {
+            "requestType": "vendor",
+            "recipient": "device",
+            "request": 154,
+            "value": 4882,
+            "index": 52227
+          }
+        ],
+        [
+          "control",
+          {
+            "requestType": "vendor",
+            "recipient": "device",
+            "request": 154,
+            "value": 3884,
+            "index": 8
+          }
+        ],
+        [
+          "control",
+          {
+            "requestType": "vendor",
+            "recipient": "device",
+            "request": 164,
+            "value": 65535,
+            "index": 0
+          }
+        ],
+        [
+          "control",
+          {
+            "requestType": "vendor",
+            "recipient": "device",
+            "request": 154,
+            "value": 4882,
+            "index": 45570
+          }
+        ],
+        [
+          "control",
+          {
+            "requestType": "vendor",
+            "recipient": "device",
+            "request": 154,
+            "value": 3884,
+            "index": 12
+          }
+        ],
+        [
+          "control",
+          {
+            "requestType": "vendor",
+            "recipient": "device",
+            "request": 154,
+            "value": 4882,
+            "index": 62211
+          }
+        ],
+        [
+          "control",
+          {
+            "requestType": "vendor",
+            "recipient": "device",
+            "request": 154,
+            "value": 3884,
+            "index": 2
+          }
+        ],
+        [
+          "control",
+          {
+            "requestType": "vendor",
+            "recipient": "device",
+            "request": 164,
+            "value": 65503,
+            "index": 0
+          }
+        ],
+        [
+          "control",
+          {
+            "requestType": "vendor",
+            "recipient": "device",
+            "request": 164,
+            "value": 65439,
+            "index": 0
+          }
+        ],
+        [
+          "control",
+          {
+            "requestType": "vendor",
+            "recipient": "device",
+            "request": 164,
+            "value": 65471,
+            "index": 0
+          }
+        ],
+        [
+          "control",
+          {
+            "requestType": "vendor",
+            "recipient": "device",
+            "request": 164,
+            "value": 65535,
+            "index": 0
+          }
+        ],
+        [
+          "release",
+          4
+        ],
+        [
+          "close"
+        ]
+      ],
+      "data": [
+        [
+          "in",
+          [
+            2,
+            64
+          ]
+        ],
+        [
+          "clearHalt",
+          [
+            "in",
+            2
+          ]
+        ],
+        [
+          "in",
+          [
+            2,
+            64
+          ]
+        ],
+        [
+          "out",
+          [
+            3,
+            [
+              1,
+              192,
+              219
+            ]
+          ]
+        ],
+        [
+          "in",
+          [
+            2,
+            64
+          ]
+        ]
+      ],
+      "received": [
+        192,
+        219,
+        220,
+        192
+      ],
+      "opened": false
+    },
+    {
+      "name": "preconfigured-alt",
+      "control": [
+        [
+          "open"
+        ],
+        [
+          "claim",
+          4
+        ],
+        [
+          "control",
+          {
+            "requestType": "vendor",
+            "recipient": "device",
+            "request": 161,
+            "value": 0,
+            "index": 0
+          }
+        ],
+        [
+          "control",
+          {
+            "requestType": "vendor",
+            "recipient": "device",
+            "request": 154,
+            "value": 4882,
+            "index": 52227
+          }
+        ],
+        [
+          "control",
+          {
+            "requestType": "vendor",
+            "recipient": "device",
+            "request": 154,
+            "value": 3884,
+            "index": 8
+          }
+        ],
+        [
+          "control",
+          {
+            "requestType": "vendor",
+            "recipient": "device",
+            "request": 164,
+            "value": 65535,
+            "index": 0
+          }
+        ],
+        [
+          "release",
+          4
+        ],
+        [
+          "close"
+        ]
+      ],
+      "openedBeforeCleanup": true,
+      "opened": false
+    },
+    {
+      "name": "missing-interface",
+      "control": [
+        [
+          "open"
+        ],
+        [
+          "configuration",
+          1
+        ],
+        [
+          "close"
+        ]
+      ],
+      "error": "No CH340 vendor bulk IN/OUT interface found",
+      "openedBeforeCleanup": true,
+      "opened": false
+    },
+    {
+      "name": "claim-failure",
+      "control": [
+        [
+          "open"
+        ],
+        [
+          "configuration",
+          1
+        ],
+        [
+          "claim",
+          4
+        ],
+        [
+          "release",
+          4
+        ],
+        [
+          "close"
+        ]
+      ],
+      "error": "Unable to claim the CH340 USB interface. On desktop OS the kernel driver often owns the device. Error: synthetic claim denied",
+      "openedBeforeCleanup": true,
+      "opened": false
+    },
+    {
+      "name": "init-stall",
+      "control": [
+        [
+          "open"
+        ],
+        [
+          "configuration",
+          1
+        ],
+        [
+          "claim",
+          4
+        ],
+        [
+          "control",
+          {
+            "requestType": "vendor",
+            "recipient": "device",
+            "request": 161,
+            "value": 0,
+            "index": 0
+          }
+        ],
+        [
+          "release",
+          4
+        ],
+        [
+          "close"
+        ]
+      ],
+      "error": "CH340 control request 0xa1 failed: stall",
+      "openedBeforeCleanup": true,
+      "opened": false
+    },
+    {
+      "name": "write-stall",
+      "error": "CH340 bulk OUT failed: stall",
+      "data": [
+        [
+          "in",
+          [
+            2,
+            64
+          ]
+        ],
+        [
+          "out",
+          [
+            3,
+            [
+              1,
+              2
+            ]
+          ]
+        ]
+      ],
+      "control": [
+        [
+          "open"
+        ],
+        [
+          "configuration",
+          1
+        ],
+        [
+          "claim",
+          4
+        ],
+        [
+          "control",
+          {
+            "requestType": "vendor",
+            "recipient": "device",
+            "request": 161,
+            "value": 0,
+            "index": 0
+          }
+        ],
+        [
+          "control",
+          {
+            "requestType": "vendor",
+            "recipient": "device",
+            "request": 154,
+            "value": 4882,
+            "index": 52227
+          }
+        ],
+        [
+          "control",
+          {
+            "requestType": "vendor",
+            "recipient": "device",
+            "request": 154,
+            "value": 3884,
+            "index": 8
+          }
+        ],
+        [
+          "control",
+          {
+            "requestType": "vendor",
+            "recipient": "device",
+            "request": 164,
+            "value": 65535,
+            "index": 0
+          }
+        ],
+        [
+          "release",
+          4
+        ],
+        [
+          "close"
+        ]
+      ]
+    },
+    {
+      "name": "unsupported-baud",
+      "error": "Baudrate 1 is not supported by CH340",
+      "control": [
+        [
+          "open"
+        ],
+        [
+          "configuration",
+          1
+        ],
+        [
+          "claim",
+          4
+        ],
+        [
+          "control",
+          {
+            "requestType": "vendor",
+            "recipient": "device",
+            "request": 161,
+            "value": 0,
+            "index": 0
+          }
+        ],
+        [
+          "control",
+          {
+            "requestType": "vendor",
+            "recipient": "device",
+            "request": 154,
+            "value": 4882,
+            "index": 52227
+          }
+        ],
+        [
+          "control",
+          {
+            "requestType": "vendor",
+            "recipient": "device",
+            "request": 154,
+            "value": 3884,
+            "index": 8
+          }
+        ],
+        [
+          "control",
+          {
+            "requestType": "vendor",
+            "recipient": "device",
+            "request": 164,
+            "value": 65535,
+            "index": 0
+          }
+        ],
+        [
+          "release",
+          4
+        ],
+        [
+          "close"
+        ]
+      ]
+    },
+    {
+      "name": "baud-sweep",
+      "seed": 6502,
+      "sweep": [
+        {
+          "baud": 50,
+          "control": [
+            [
+              "control",
+              {
+                "requestType": "vendor",
+                "recipient": "device",
+                "request": 154,
+                "value": 4882,
+                "index": 5632
+              }
+            ],
+            [
+              "control",
+              {
+                "requestType": "vendor",
+                "recipient": "device",
+                "request": 154,
+                "value": 3884,
+                "index": 36
+              }
+            ]
+          ]
+        },
+        {
+          "baud": 110,
+          "control": [
+            [
+              "control",
+              {
+                "requestType": "vendor",
+                "recipient": "device",
+                "request": 154,
+                "value": 4882,
+                "index": 38144
+              }
+            ],
+            [
+              "control",
+              {
+                "requestType": "vendor",
+                "recipient": "device",
+                "request": 154,
+                "value": 3884,
+                "index": 180
+              }
+            ]
+          ]
+        },
+        {
+          "baud": 300,
+          "control": [
+            [
+              "control",
+              {
+                "requestType": "vendor",
+                "recipient": "device",
+                "request": 154,
+                "value": 4882,
+                "index": 55552
+              }
+            ],
+            [
+              "control",
+              {
+                "requestType": "vendor",
+                "recipient": "device",
+                "request": 154,
+                "value": 3884,
+                "index": 6
+              }
+            ]
+          ]
+        },
+        {
+          "baud": 1200,
+          "control": [
+            [
+              "control",
+              {
+                "requestType": "vendor",
+                "recipient": "device",
+                "request": 154,
+                "value": 4882,
+                "index": 45569
+              }
+            ],
+            [
+              "control",
+              {
+                "requestType": "vendor",
+                "recipient": "device",
+                "request": 154,
+                "value": 3884,
+                "index": 12
+              }
+            ]
+          ]
+        },
+        {
+          "baud": 2400,
+          "control": [
+            [
+              "control",
+              {
+                "requestType": "vendor",
+                "recipient": "device",
+                "request": 154,
+                "value": 4882,
+                "index": 55553
+              }
+            ],
+            [
+              "control",
+              {
+                "requestType": "vendor",
+                "recipient": "device",
+                "request": 154,
+                "value": 3884,
+                "index": 6
+              }
+            ]
+          ]
+        },
+        {
+          "baud": 4800,
+          "control": [
+            [
+              "control",
+              {
+                "requestType": "vendor",
+                "recipient": "device",
+                "request": 154,
+                "value": 4882,
+                "index": 25602
+              }
+            ],
+            [
+              "control",
+              {
+                "requestType": "vendor",
+                "recipient": "device",
+                "request": 154,
+                "value": 3884,
+                "index": 24
+              }
+            ]
+          ]
+        },
+        {
+          "baud": 19200,
+          "control": [
+            [
+              "control",
+              {
+                "requestType": "vendor",
+                "recipient": "device",
+                "request": 154,
+                "value": 4882,
+                "index": 55554
+              }
+            ],
+            [
+              "control",
+              {
+                "requestType": "vendor",
+                "recipient": "device",
+                "request": 154,
+                "value": 3884,
+                "index": 6
+              }
+            ]
+          ]
+        },
+        {
+          "baud": 57600,
+          "control": [
+            [
+              "control",
+              {
+                "requestType": "vendor",
+                "recipient": "device",
+                "request": 154,
+                "value": 4882,
+                "index": 38915
+              }
+            ],
+            [
+              "control",
+              {
+                "requestType": "vendor",
+                "recipient": "device",
+                "request": 154,
+                "value": 3884,
+                "index": 16
+              }
+            ]
+          ]
+        },
+        {
+          "baud": 230400,
+          "control": [
+            [
+              "control",
+              {
+                "requestType": "vendor",
+                "recipient": "device",
+                "request": 154,
+                "value": 4882,
+                "index": 58883
+              }
+            ],
+            [
+              "control",
+              {
+                "requestType": "vendor",
+                "recipient": "device",
+                "request": 154,
+                "value": 3884,
+                "index": 4
+              }
+            ]
+          ]
+        },
+        {
+          "baud": 921600,
+          "control": [
+            [
+              "control",
+              {
+                "requestType": "vendor",
+                "recipient": "device",
+                "request": 154,
+                "value": 4882,
+                "index": 63747
+              }
+            ],
+            [
+              "control",
+              {
+                "requestType": "vendor",
+                "recipient": "device",
+                "request": 154,
+                "value": 3884,
+                "index": 129
+              }
+            ]
+          ]
+        },
+        {
+          "baud": 1000000,
+          "control": [
+            [
+              "control",
+              {
+                "requestType": "vendor",
+                "recipient": "device",
+                "request": 154,
+                "value": 4882,
+                "index": 64003
+              }
+            ],
+            [
+              "control",
+              {
+                "requestType": "vendor",
+                "recipient": "device",
+                "request": 154,
+                "value": 3884,
+                "index": 4
+              }
+            ]
+          ]
+        },
+        {
+          "baud": 3000000,
+          "control": [
+            [
+              "control",
+              {
+                "requestType": "vendor",
+                "recipient": "device",
+                "request": 154,
+                "value": 4882,
+                "index": 65027
+              }
+            ],
+            [
+              "control",
+              {
+                "requestType": "vendor",
+                "recipient": "device",
+                "request": 154,
+                "value": 3884,
+                "index": 2
+              }
+            ]
+          ]
+        },
+        {
+          "baud": 829229,
+          "control": [
+            [
+              "control",
+              {
+                "requestType": "vendor",
+                "recipient": "device",
+                "request": 154,
+                "value": 4882,
+                "index": 63491
+              }
+            ],
+            [
+              "control",
+              {
+                "requestType": "vendor",
+                "recipient": "device",
+                "request": 154,
+                "value": 3884,
+                "index": 200
+              }
+            ]
+          ]
+        },
+        {
+          "baud": 958483,
+          "control": [
+            [
+              "control",
+              {
+                "requestType": "vendor",
+                "recipient": "device",
+                "request": 154,
+                "value": 4882,
+                "index": 63747
+              }
+            ],
+            [
+              "control",
+              {
+                "requestType": "vendor",
+                "recipient": "device",
+                "request": 154,
+                "value": 3884,
+                "index": 193
+              }
+            ]
+          ]
+        },
+        {
+          "baud": 2832395,
+          "control": [
+            [
+              "control",
+              {
+                "requestType": "vendor",
+                "recipient": "device",
+                "request": 154,
+                "value": 4882,
+                "index": 64771
+              }
+            ],
+            [
+              "control",
+              {
+                "requestType": "vendor",
+                "recipient": "device",
+                "request": 154,
+                "value": 3884,
+                "index": 227
+              }
+            ]
+          ]
+        },
+        {
+          "baud": 1897202,
+          "control": [
+            [
+              "control",
+              {
+                "requestType": "vendor",
+                "recipient": "device",
+                "request": 154,
+                "value": 4882,
+                "index": 64515
+              }
+            ],
+            [
+              "control",
+              {
+                "requestType": "vendor",
+                "recipient": "device",
+                "request": 154,
+                "value": 3884,
+                "index": 217
+              }
+            ]
+          ]
+        },
+        {
+          "baud": 1400981,
+          "control": [
+            [
+              "control",
+              {
+                "requestType": "vendor",
+                "recipient": "device",
+                "request": 154,
+                "value": 4882,
+                "index": 64259
+              }
+            ],
+            [
+              "control",
+              {
+                "requestType": "vendor",
+                "recipient": "device",
+                "request": 154,
+                "value": 3884,
+                "index": 187
+              }
+            ]
+          ]
+        },
+        {
+          "baud": 1660782,
+          "control": [
+            [
+              "control",
+              {
+                "requestType": "vendor",
+                "recipient": "device",
+                "request": 154,
+                "value": 4882,
+                "index": 64515
+              }
+            ],
+            [
+              "control",
+              {
+                "requestType": "vendor",
+                "recipient": "device",
+                "request": 154,
+                "value": 3884,
+                "index": 102
+              }
+            ]
+          ]
+        },
+        {
+          "baud": 376456,
+          "control": [
+            [
+              "control",
+              {
+                "requestType": "vendor",
+                "recipient": "device",
+                "request": 154,
+                "value": 4882,
+                "index": 61443
+              }
+            ],
+            [
+              "control",
+              {
+                "requestType": "vendor",
+                "recipient": "device",
+                "request": 154,
+                "value": 3884,
+                "index": 25
+              }
+            ]
+          ]
+        },
+        {
+          "baud": 75176,
+          "control": [
+            [
+              "control",
+              {
+                "requestType": "vendor",
+                "recipient": "device",
+                "request": 154,
+                "value": 4882,
+                "index": 45059
+              }
+            ],
+            [
+              "control",
+              {
+                "requestType": "vendor",
+                "recipient": "device",
+                "request": 154,
+                "value": 3884,
+                "index": 93
+              }
+            ]
+          ]
+        },
+        {
+          "baud": 1528539,
+          "control": [
+            [
+              "control",
+              {
+                "requestType": "vendor",
+                "recipient": "device",
+                "request": 154,
+                "value": 4882,
+                "index": 64515
+              }
+            ],
+            [
+              "control",
+              {
+                "requestType": "vendor",
+                "recipient": "device",
+                "request": 154,
+                "value": 3884,
+                "index": 22
+              }
+            ]
+          ]
+        },
+        {
+          "baud": 635582,
+          "control": [
+            [
+              "control",
+              {
+                "requestType": "vendor",
+                "recipient": "device",
+                "request": 154,
+                "value": 4882,
+                "index": 62979
+              }
+            ],
+            [
+              "control",
+              {
+                "requestType": "vendor",
+                "recipient": "device",
+                "request": 154,
+                "value": 3884,
+                "index": 149
+              }
+            ]
+          ]
+        },
+        {
+          "baud": 1340651,
+          "control": [
+            [
+              "control",
+              {
+                "requestType": "vendor",
+                "recipient": "device",
+                "request": 154,
+                "value": 4882,
+                "index": 64259
+              }
+            ],
+            [
+              "control",
+              {
+                "requestType": "vendor",
+                "recipient": "device",
+                "request": 154,
+                "value": 3884,
+                "index": 137
+              }
+            ]
+          ]
+        },
+        {
+          "baud": 177669,
+          "control": [
+            [
+              "control",
+              {
+                "requestType": "vendor",
+                "recipient": "device",
+                "request": 154,
+                "value": 4882,
+                "index": 56835
+              }
+            ],
+            [
+              "control",
+              {
+                "requestType": "vendor",
+                "recipient": "device",
+                "request": 154,
+                "value": 3884,
+                "index": 78
+              }
+            ]
+          ]
+        },
+        {
+          "baud": 259696,
+          "control": [
+            [
+              "control",
+              {
+                "requestType": "vendor",
+                "recipient": "device",
+                "request": 154,
+                "value": 4882,
+                "index": 59395
+              }
+            ],
+            [
+              "control",
+              {
+                "requestType": "vendor",
+                "recipient": "device",
+                "request": 154,
+                "value": 3884,
+                "index": 243
+              }
+            ]
+          ]
+        },
+        {
+          "baud": 2241285,
+          "control": [
+            [
+              "control",
+              {
+                "requestType": "vendor",
+                "recipient": "device",
+                "request": 154,
+                "value": 4882,
+                "index": 64771
+              }
+            ],
+            [
+              "control",
+              {
+                "requestType": "vendor",
+                "recipient": "device",
+                "request": 154,
+                "value": 3884,
+                "index": 85
+              }
+            ]
+          ]
+        },
+        {
+          "baud": 459913,
+          "control": [
+            [
+              "control",
+              {
+                "requestType": "vendor",
+                "recipient": "device",
+                "request": 154,
+                "value": 4882,
+                "index": 61955
+              }
+            ],
+            [
+              "control",
+              {
+                "requestType": "vendor",
+                "recipient": "device",
+                "request": 154,
+                "value": 3884,
+                "index": 252
+              }
+            ]
+          ]
+        },
+        {
+          "baud": 1043754,
+          "control": [
+            [
+              "control",
+              {
+                "requestType": "vendor",
+                "recipient": "device",
+                "request": 154,
+                "value": 4882,
+                "index": 64003
+              }
+            ],
+            [
+              "control",
+              {
+                "requestType": "vendor",
+                "recipient": "device",
+                "request": 154,
+                "value": 3884,
+                "index": 68
+              }
+            ]
+          ]
+        },
+        {
+          "baud": 1092594,
+          "control": [
+            [
+              "control",
+              {
+                "requestType": "vendor",
+                "recipient": "device",
+                "request": 154,
+                "value": 4882,
+                "index": 64003
+              }
+            ],
+            [
+              "control",
+              {
+                "requestType": "vendor",
+                "recipient": "device",
+                "request": 154,
+                "value": 3884,
+                "index": 134
+              }
+            ]
+          ]
+        },
+        {
+          "baud": 931196,
+          "control": [
+            [
+              "control",
+              {
+                "requestType": "vendor",
+                "recipient": "device",
+                "request": 154,
+                "value": 4882,
+                "index": 63747
+              }
+            ],
+            [
+              "control",
+              {
+                "requestType": "vendor",
+                "recipient": "device",
+                "request": 154,
+                "value": 3884,
+                "index": 147
+              }
+            ]
+          ]
+        },
+        {
+          "baud": 2054295,
+          "control": [
+            [
+              "control",
+              {
+                "requestType": "vendor",
+                "recipient": "device",
+                "request": 154,
+                "value": 4882,
+                "index": 64771
+              }
+            ],
+            [
+              "control",
+              {
+                "requestType": "vendor",
+                "recipient": "device",
+                "request": 154,
+                "value": 3884,
+                "index": 22
+              }
+            ]
+          ]
+        },
+        {
+          "baud": 2371749,
+          "control": [
+            [
+              "control",
+              {
+                "requestType": "vendor",
+                "recipient": "device",
+                "request": 154,
+                "value": 4882,
+                "index": 64771
+              }
+            ],
+            [
+              "control",
+              {
+                "requestType": "vendor",
+                "recipient": "device",
+                "request": 154,
+                "value": 3884,
+                "index": 122
+              }
+            ]
+          ]
+        },
+        {
+          "baud": 698559,
+          "control": [
+            [
+              "control",
+              {
+                "requestType": "vendor",
+                "recipient": "device",
+                "request": 154,
+                "value": 4882,
+                "index": 63235
+              }
+            ],
+            [
+              "control",
+              {
+                "requestType": "vendor",
+                "recipient": "device",
+                "request": 154,
+                "value": 3884,
+                "index": 111
+              }
+            ]
+          ]
+        },
+        {
+          "baud": 1393584,
+          "control": [
+            [
+              "control",
+              {
+                "requestType": "vendor",
+                "recipient": "device",
+                "request": 154,
+                "value": 4882,
+                "index": 64259
+              }
+            ],
+            [
+              "control",
+              {
+                "requestType": "vendor",
+                "recipient": "device",
+                "request": 154,
+                "value": 3884,
+                "index": 181
+              }
+            ]
+          ]
+        },
+        {
+          "baud": 1851787,
+          "control": [
+            [
+              "control",
+              {
+                "requestType": "vendor",
+                "recipient": "device",
+                "request": 154,
+                "value": 4882,
+                "index": 64515
+              }
+            ],
+            [
+              "control",
+              {
+                "requestType": "vendor",
+                "recipient": "device",
+                "request": 154,
+                "value": 3884,
+                "index": 197
+              }
+            ]
+          ]
+        },
+        {
+          "baud": 1296706,
+          "control": [
+            [
+              "control",
+              {
+                "requestType": "vendor",
+                "recipient": "device",
+                "request": 154,
+                "value": 4882,
+                "index": 64259
+              }
+            ],
+            [
+              "control",
+              {
+                "requestType": "vendor",
+                "recipient": "device",
+                "request": 154,
+                "value": 3884,
+                "index": 99
+              }
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

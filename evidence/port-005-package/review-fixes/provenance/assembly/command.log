@@ -1,0 +1,16 @@
+......./opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/zipfile/__init__.py:1650: UserWarning: Duplicate name: 'source/README.md'
+  return self._open_to_write(zinfo, force_zip64=force_zip64)
+.........
+----------------------------------------------------------------------
+Ran 16 tests in 0.023s
+
+OK
+BUILD blood build --emit cdylib -o ../artifacts/libprotocol.so
+ok: built esp_proto -> ../artifacts/libprotocol.so
+BUILD blood build --target wasm32-unknown-unknown --emit cdylib -o ../artifacts/protocol.wasm
+ok: built esp_proto -> ../artifacts/protocol.wasm
+{"artifacts": {"libprotocol.so": "15150928b1a491bd689f401bd83502736c8ce6035a66cbc01dc8eaf33f4360ab", "protocol.wasm": "37756e2feb2c88a1354d0a4c9bc2db3d1740d75a23c42c2dc5e0dabc5349479f"}, "commit": "f8eecbe221e180f5d70fa028be924ba72b271887", "fixed_input_zip_reproducible": true, "signed": false, "source_files": 389, "tree": "aba310fbfc1dabc30838965dd8c52fce2fba403d", "zip_bytes": 1640169, "zip_sha256": "b7d75a1bcb6b3474fa5a5c041f9e8508ad547aabf4475d69ebe2435fb03ed30d"}
+PASS: ZIP integrity and reconstructed source Git tree; 392 members, commit=f8eecbe221e180f5d70fa028be924ba72b271887; unsigned
+PASS: packaged WASM/ESM consumer checksum, SLIP and packet smoke; no hardware
+PASS: packaged native ELF consumer checksum smoke; no hardware
+PASS: local download simulation, trusted candidate identity and executable consumer smoke; no release or hardware

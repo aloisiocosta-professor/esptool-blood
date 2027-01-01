@@ -1,0 +1,53 @@
+namespace esp_proto.tests.chip_observation_extra_test
+
+test "C2 inherited major and minor use distinct word offsets from package" {
+    // C2 package & revision at 0x60008844, inherited C3 major/minor
+    // at 0x60008858 and 0x60008850. MAC overlap intentional upstream.
+    let words=[0x44u8,0x88u8,0u8,0x60u8,0u8,0u8,0x60u8,0u8,
+        0x50u8,0x88u8,0u8,0x60u8,0u8,0u8,0x1cu8,0u8,
+        0x58u8,0x88u8,0u8,0x60u8,0u8,0u8,0x80u8,2u8]
+    let description=esp_proto.chip_observation.description(.Esp32C2,words)?
+    let major=esp_proto.chip_observation.major_version(.Esp32C2,words)?
+    let minor=esp_proto.chip_observation.minor_version(.Esp32C2,words)?
+    assert description=="ESP32-C2 (revision 2)" && major==2u32 && minor==15u32
+}
+test "C6 and H2 fixed feature methods do not invent required eFuse reads" {
+    let filler=[0u8;1]
+    let c6=esp_proto.chip_observation.features(.Esp32C6,filler[..0u64])?
+    let h2=esp_proto.chip_observation.features(.Esp32H2,filler[..0u64])?
+    assert std.text.join(c6,"|")=="Wi-Fi 6|BT 5|IEEE802.15.4"
+    assert std.text.join(h2,"|")=="BT 5 (LE)|IEEE802.15.4|Single Core|96MHz"
+}
+test "H21 and H4 crystal fixed at 32 without snapshot" {
+    let filler=[0u8;1]
+    let a=esp_proto.chip_observation.crystal(.Esp32H21,0u32,filler[..0u64])?
+    let b=esp_proto.chip_observation.crystal(.Esp32H4,0u32,filler[..0u64])?
+    assert a.mhz==32u32 && b.mhz==32u32 && !a.warning && !b.warning
+}
+test "H4 observation reports actual combined revision not legacy low bits" {
+    let words=[0x50u8,0x18u8,0x0bu8,0x60u8,0u8,0u8,0xfcu8,0u8]
+    let r=esp_proto.chip_observation.chip_revision(.Esp32H4,words)?
+    assert r==315u32
+}
+
+test "C2 uses own UART divider address and exact threshold" {
+    let words=[0x14u8,0u8,0u8,0x60u8,33u8,0u8,0u8,0u8]
+    let result=esp_proto.chip_observation.crystal(.Esp32C2,1000000u32,words)?
+    assert result.mhz==26u32 && result.warning
+    let missing=try esp_proto.chip_observation.crystal(.Esp32,1000000u32,words)
+    assert missing is .Err(e) && e is .MissingRegister(a) && a==0x3ff40014u32
+}
+test "H21 own package revision bitfields preserve unknown package" {
+    let words=[0x58u8,0x40u8,0x0bu8,0x60u8,0xf0u8,0x0bu8,0u8,0u8]
+    let result=esp_proto.chip_observation.description(.Esp32H21,words)?
+    let revision=esp_proto.chip_observation.chip_revision(.Esp32H21,words)?
+    assert result=="Unknown ESP32-H21 (revision v3.15)" && revision==315u32
+}
+test "missing C2 MAC is explicit and constant H4 features require no words" {
+    let filler=[0u8;1]
+    let empty=filler[..0u64]
+    let missing=try esp_proto.chip_observation.read_mac(.Esp32C2,empty)
+    assert missing is .Err(e) && e is .MissingRegister(a) && a==0x60008840u32
+    let features=esp_proto.chip_observation.features(.Esp32H4,empty)?
+    assert std.text.join(features,"|")=="BT 5 (LE)|IEEE802.15.4|Dual Core|96MHz"
+}

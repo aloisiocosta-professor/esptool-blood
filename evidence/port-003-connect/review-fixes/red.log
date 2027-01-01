@@ -1,0 +1,12 @@
+file://<candidate>/tests/connect-cases.mjs:7
+function assert(condition,which){if(!condition)throw Error(which);}
+                                                     ^
+
+Error: connection-wide SYNC race visits 3 must reject
+    at assert (file://<candidate>/tests/connect-cases.mjs:7:54)
+    at runCases (file://<candidate>/tests/connect-cases.mjs:200:3)
+    at async file://<candidate>/tests/connect.test.mjs:4:13
+
+Node.js v24.24.0
+
+exit=1

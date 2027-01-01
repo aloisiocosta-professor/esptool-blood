@@ -1,0 +1,147 @@
+namespace esp_proto.rom_async
+
+// Pure high-level ROM continuation. Wire/session decisions remain in Blood;
+// the host executes commanded I/O and returns one result at a time.
+// Input (21 bytes): kind, phase, sync count, stub, use-cache, i32 error,
+// i32 reply value, u32 register address and u32 timeout, all LE. Host owns
+// the validated raw security cache (0/12/20 bytes) for a single connection.
+// Output (96 bytes): phase,count,stub,opcode,status-length,timeout,value,
+// cache length+20 bytes, identification method, secure-download tri-state,
+// chip-name length+16 bytes, data length+36 bytes. Positive return:
+// command=1, read packet=2, check command=3, completed=4.
+// Negative codes -1..-11 session, -12 unknown ID, -13 unknown magic.
+// Explicit state; no global cache or transport, no effects.
+
+fn read32(data: [u8], offset: u64) -> u32 {
+    data[offset].to_u32() | (data[offset+1u64].to_u32()<<8u32) |
+    (data[offset+2u64].to_u32()<<16u32) | (data[offset+3u64].to_u32()<<24u32)
+}
+fn put32(mut out: [u8], offset: u64, value: u32) {
+    for i in 0u64..4u64 { out[offset+i]=((value>>(i.to_u32()*8u32))&255u32).to_u8() }
+}
+fn copy_cache(cache: [u8], mut out: [u8]) {
+    out[13]=cache.len().to_u8()
+    for i in 0u64..20u64 { out[14u64+i]=0u8 }
+    for i in 0u64..cache.len() { out[14u64+i]=cache[i] }
+}
+fn issue_security(phase: u8, len: u8, mut out: [u8]) -> i32 {
+    out[0]=phase;out[3]=20u8;out[4]=len
+    put32(mut out,5u64,3000u32)
+    3
+}
+fn issue_register(phase: u8, address: u32, timeout: u32, mut out: [u8]) -> i32 {
+    out[0]=phase;out[3]=10u8;out[53]=4u8
+    put32(mut out,5u64,timeout)
+    put32(mut out,54u64,address)
+    1
+}
+fn identity_result(chip: esp_proto.security.Chip, method: u8, cache: [u8], mut out: [u8]) -> i32 {
+    out[34]=method
+    if cache.len()!=0u64 {
+        let info=esp_proto.security.parse_security_info(cache) catch { esp_proto.security.SecurityParseError.InvalidLength => return -8 }
+        out[35]=if esp_proto.security.flag_set(info.flags,2u8) {2u8} else {1u8}
+    }
+    let name=esp_proto.security.chip_name(chip)
+    let bytes=std.text.into_bytes(move name)
+    let view=bytes.view_of()
+    if view.len()>16u64 { return -7 }
+    out[36]=view.len().to_u8()
+    for i in 0u64..view.len() { out[37u64+i]=view[i] }
+    4
+}
+fn identity_from_info(cache: [u8], mut out: [u8]) -> i32 {
+    let info=esp_proto.security.parse_security_info(cache) catch { esp_proto.security.SecurityParseError.InvalidLength => return -8 }
+    if info.chip_id is .Some(id) {
+        let chip=esp_proto.security.by_id(id)
+        if chip is .Unknown {
+            put32(mut out,9u64,id)
+            return -12
+        }
+        return identity_result(chip,1u8,cache,mut out)
+    }
+    issue_register(6u8,0x40001000u32,3000u32,mut out)
+}
+
+@export("esp_rom_async_step")
+pub fn step_abi(meta: [u8], payload: [u8], cache: [u8], mut out: [u8]) -> i32 {
+    if meta.len()!=21u64 || out.len()<96u64 { return -4 }
+    if cache.len()!=0u64 && cache.len()!=12u64 && cache.len()!=20u64 { return -8 }
+    if payload.len()>65535u64 { return -2 }
+    let kind=meta[0];let phase=meta[1];let count=meta[2];let stub=meta[3];let use_cache=meta[4]
+    let err=read32(meta,5u64).to_i32()
+    let value=read32(meta,9u64)
+    let address=read32(meta,13u64)
+    let timeout=read32(meta,17u64)
+    for i in 0u64..96u64 { out[i]=0u8 }
+    copy_cache(cache,mut out)
+    if kind<1u8 || kind>5u8 || stub>1u8 || use_cache>1u8 || err>0 || err< -11 { return -7 }
+    if kind==2u8 && (timeout==0u32 || timeout>2147483647u32) { return -7 }
+    if phase==0u8 {
+        if count!=0u8 || stub!=0u8 || err!=0 || payload.len()!=0u64 { return -7 }
+        if kind==1u8 {
+            out[0]=1u8;out[3]=8u8;out[53]=36u8
+            put32(mut out,5u64,100u32)
+            for i in 0u64..36u64 { out[54u64+i]=85u8 }
+            out[54]=7u8;out[55]=7u8;out[56]=18u8;out[57]=32u8
+            return 1
+        }
+        if kind==2u8 { return issue_register(3u8,address,timeout,mut out) }
+        if kind==3u8 && use_cache==1u8 && cache.len()!=0u64 { return 4 }
+        if kind==5u8 { return issue_register(6u8,0x40001000u32,3000u32,mut out) }
+        if kind==4u8 && cache.len()!=0u64 { return identity_from_info(cache,mut out) }
+        return issue_security(4u8,20u8,mut out)
+    }
+    if kind==1u8 {
+        if phase==1u8 && count!=0u8 { return -7 }
+        if phase==2u8 && (count<1u8 || count>7u8) { return -7 }
+        if phase!=1u8 && phase!=2u8 { return -7 }
+        if err!=0 { return err }
+        out[1]=count+1u8
+        out[2]=if value==0u32 && (phase==1u8 || stub==1u8) {1u8} else {0u8}
+        if out[1]==8u8 {
+            put32(mut out,9u64,value)
+            return 4
+        }
+        out[0]=2u8;out[3]=8u8
+        put32(mut out,5u64,100u32)
+        return 2
+    }
+    if count!=0u8 || stub!=0u8 { return -7 }
+    if kind==2u8 {
+        if phase!=3u8 { return -7 }
+        if err!=0 { return err }
+        put32(mut out,9u64,value)
+        return 4
+    }
+    if kind>=4u8 && phase==6u8 {
+        if err== -3 {
+            if cache.len()!=0u64 { return identity_result(.Esp32S2,3u8,cache,mut out) }
+            return issue_security(7u8,20u8,mut out)
+        }
+        if err!=0 { return err }
+        let chip=esp_proto.security.by_magic(value)
+        if chip is .Unknown {
+            put32(mut out,9u64,value)
+            return -13
+        }
+        return identity_result(chip,2u8,cache,mut out)
+    }
+    if (phase!=4u8 && phase!=5u8) && (kind<4u8 || (phase!=7u8 && phase!=8u8)) { return -7 }
+    if kind==5u8 && (phase==4u8 || phase==5u8) {return -7}
+    if err!=0 {
+        if err!= -3 && phase==4u8 { return issue_security(5u8,12u8,mut out) }
+        if err!= -3 && phase==7u8 { return issue_security(8u8,12u8,mut out) }
+        if err== -3 && kind==4u8 && (phase==4u8 || phase==5u8) {
+            return issue_register(6u8,0x40001000u32,3000u32,mut out)
+        }
+        return err
+    }
+    let length=if phase==4u8 || phase==7u8 {20u64} else {12u64}
+    if payload.len()<length { return -8 }
+    let info=esp_proto.security.parse_security_info(payload[..length]) catch {esp_proto.security.SecurityParseError.InvalidLength=>return -8}
+    let _=info
+    copy_cache(payload[..length],mut out)
+    if kind==3u8 { return 4 }
+    if phase==7u8 || phase==8u8 { return identity_result(.Esp32S2,3u8,payload[..length],mut out) }
+    identity_from_info(payload[..length],mut out)
+}

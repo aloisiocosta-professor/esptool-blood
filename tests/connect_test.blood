@@ -1,0 +1,56 @@
+namespace esp_proto.tests.connect_test
+
+test "open and classic outer retry decisions" {
+    let m=[0u8;18]
+    let o=[0u8;8]
+    m[1]=1u8;m[2]=2u8
+    assert esp_proto.connect.step_abi(m,mut o)==1
+    m[3]=1u8
+    assert esp_proto.connect.step_abi(m,mut o)==2 && o[4]==0u8 && o[5]==50u8
+    m[3]=5u8;m[5]=4u8;m[7]=2u8
+    assert esp_proto.connect.step_abi(m,mut o)==2 && o[1]==1u8 && o[5]==38u8 && o[6]==2u8
+    m[4]=1u8
+    assert esp_proto.connect.step_abi(m,mut o)==-2
+}
+test "no-reset-no-sync rejects before open and no_reset skips reset" {
+    let m=[0u8;18]
+    let o=[0u8;8]
+    m[0]=3u8;m[2]=7u8
+    assert esp_proto.connect.step_abi(m,mut o)==-1
+    m[0]=2u8
+    assert esp_proto.connect.step_abi(m,mut o)==1
+    m[3]=1u8
+    assert esp_proto.connect.step_abi(m,mut o)==3
+}
+test "USB auto and explicit mode" {
+    let m=[0u8;18]
+    let o=[0u8;8]
+    m[2]=7u8;m[3]=1u8
+    m[8]=58u8;m[9]=48u8;m[12]=1u8;m[13]=16u8
+    assert esp_proto.connect.step_abi(m,mut o)==2 && o[4]==1u8
+    m[8]=0u8;m[0]=1u8
+    assert esp_proto.connect.step_abi(m,mut o)==2 && o[4]==1u8
+}
+test "typed identify failure once recovers with magic-only" {
+    let m=[0u8;18]
+    let o=[0u8;8]
+    m[1]=1u8;m[2]=7u8;m[3]=6u8;m[7]=1u8
+    assert esp_proto.connect.step_abi(m,mut o)==7
+    m[3]=7u8;m[7]=0u8
+    assert esp_proto.connect.step_abi(m,mut o)==1 && o[3]==1u8
+    m[3]=5u8;m[6]=1u8
+    assert esp_proto.connect.step_abi(m,mut o)==6 && o[7]==1u8
+    m[3]=6u8;m[7]=1u8
+    assert esp_proto.connect.step_abi(m,mut o)==-3
+    m[6]=0u8;m[7]=3u8
+    assert esp_proto.connect.step_abi(m,mut o)==-3
+    m[7]=2u8
+    assert esp_proto.connect.step_abi(m,mut o)==-3
+}
+test "boot diagnostics parse bytes but not physical facts" {
+    let o=[0u8;66]
+    let a=[98u8,111u8,111u8,116u8,58u8,48u8,120u8,49u8,51u8]
+    assert esp_proto.connect.boot_abi(a,mut o)==1 && o[0]==4u8 && o[1]==0u8 && o[2]==48u8 && o[5]==51u8
+    let b=[98u8,111u8,111u8,116u8,58u8,48u8,120u8,51u8,32u8,119u8,97u8,105u8,116u8,105u8,110u8,103u8,32u8,102u8,111u8,114u8,32u8,100u8,111u8,119u8,110u8,108u8,111u8,97u8,100u8]
+    assert esp_proto.connect.boot_abi(b,mut o)==2 && o[0]==3u8
+}
