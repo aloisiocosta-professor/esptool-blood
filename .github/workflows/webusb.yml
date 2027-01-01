@@ -37,6 +37,8 @@ jobs:
       - name: Record actual upstream fake-device traces
         run: |
           bash tools/evidence-run.sh webusb-baseline bash -c 'set -o pipefail; node tools/webusb-baseline.mjs "$1" | diff -u evidence/port-002-webusb/baseline.json -' bash "$RUNNER_TEMP/upstream"
+      - name: Verify retained WebUSB candidate evidence
+        run: python3 tools/verify-webusb-provenance.py
       - name: Pure Blood control planner tests and compile
         run: |
           blood check
