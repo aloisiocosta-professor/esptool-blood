@@ -1,0 +1,116 @@
+namespace esp_proto.chip_profile
+
+/// Resolve a documented profile table index, not the chip's ROM or image ID.
+/// Index zero and out-of-range values are unknown; use security.by_id/by_magic
+/// for physical ROM identification.
+pub fn chip_at(index: i32) -> esp_proto.security.Chip {
+    match index {
+        1 => .Esp8266, 2 => .Esp32, 3 => .Esp32S2, 4 => .Esp32S3, 5 => .Esp32S31,
+        6 => .Esp32C3, 7 => .Esp32C2, 8 => .Esp32C6, 9 => .Esp32C61, 10 => .Esp32C5,
+        11 => .Esp32E22, 12 => .Esp32H2, 13 => .Esp32H21, 14 => .Esp32P4, 15 => .Esp32H4,
+        _ => .Unknown,
+    }
+}
+/// Missing values remain None, including on ESP8266. Zero is an actual upstream
+/// value, not a sentinel. Boolean metadata uses 0=false, 1=true.
+pub fn field(chip: esp_proto.security.Chip, index: u32) -> Option<u32> {
+    esp_proto.chip_profile_data.raw_field(chip,index)
+}
+pub fn flash_size_code(chip: esp_proto.security.Chip, name: str) -> Option<u32> {
+    for i in 0u64..12u64 {
+        let index=i.to_u32()
+        if name == esp_proto.chip_profile_data.size_key(index) {
+            return esp_proto.chip_profile_data.raw_size_code(chip,index)
+        }
+    }
+    .None
+}
+pub fn flash_frequency_code(chip: esp_proto.security.Chip, name: str) -> Option<u32> {
+    for i in 0u64..8u64 {
+        let index=i.to_u32()
+        if name == esp_proto.chip_profile_data.frequency_key(index) {
+            return esp_proto.chip_profile_data.raw_frequency_code(chip,index)
+        }
+    }
+    .None
+}
+/// Preserve original ordering and overlapping regions, without assigning
+/// access permissions or asserting that an address is safe on physical hardware.
+pub fn region_start(chip: esp_proto.security.Chip,index: u32) -> Option<u32> {
+    esp_proto.chip_profile_data.raw_region_start(chip,index)
+}
+pub fn region_end(chip: esp_proto.security.Chip,index: u32) -> Option<u32> {
+    esp_proto.chip_profile_data.raw_region_end(chip,index)
+}
+pub fn region_name(chip: esp_proto.security.Chip,index: u32) -> str {
+    esp_proto.chip_profile_data.raw_region_name(chip,index)
+}
+/// Stub metadata only. Revision 0 means explicit zero or unspecified, equivalent
+/// for the pinned original. No payload vendoring, RAM upload or hardware access.
+/// Fields 0..5: entry, text_start, data_start, bss_start, text_length, data_length.
+pub fn stub_field(chip: esp_proto.security.Chip,revision: u32,index: u32) -> Option<u32> {
+    esp_proto.chip_profile_data.raw_stub_field(chip,revision,index)
+}
+pub fn stub_hash(chip: esp_proto.security.Chip,revision: u32,index: u32) -> str {
+    esp_proto.chip_profile_data.raw_stub_hash(chip,revision,index)
+}
+/// All 15 original ROM definitions return size unchanged in getEraseSize.
+/// This function has no effect and does not issue an erase command.
+pub fn erase_size(chip: esp_proto.security.Chip,offset: u32,size: u32) -> Option<u32> {
+    if chip is .Unknown { return .None }
+    let _ = offset
+    .Some(size)
+}
+priv fn nibble(n: u8) -> u8 {
+    if n < 10u8 { 48u8+n } else { 87u8+n }
+}
+/// Original _d2h for the unsigned byte domain, lowercase ASCII. No partial write.
+pub fn hex_byte(n: u8,mut output: [u8]) -> i32 {
+    if output.len() < 2u64 { return -2 }
+    output[0]=nibble(n >> 4u8)
+    output[1]=nibble(n & 15u8)
+    2
+}
+priv fn number_abi(value: Option<u32>,mut out: [u8]) -> i32 {
+    if value is .Some(v) {
+        if out.len() < 4u64 { return -2 }
+        for i in 0u64..4u64 { out[i] = ((v >> (i.to_u32()*8u32)) & 255u32).to_u8() }
+        return 4
+    }
+    -1
+}
+priv fn text_abi(move value: str,mut out: [u8]) -> i32 {
+    let bytes = std.text.into_bytes(move value)
+    let view = bytes.view_of()
+    if view.len() == 0u64 { return -1 }
+    if view.len() > out.len() { return -2 }
+    for i in 0u64..view.len() { out[i]=view[i] }
+    view.len().to_i32()
+}
+/// Query ABI: numeric values little-endian 4 bytes; names/hashes ASCII bytes.
+/// -1 absent or unknown query; -2 insufficient output, without partial writes.
+/// Groups 0 fields, 1 memory start, 2 memory end, 3 memory name,
+/// 4 flash size code, 5 frequency code, 6 stub field, 7 stub hash,
+/// 8 pure erase sizing (key=offset,arg=size), 9 byte hex (key=byte).
+/// For stub queries arg=revision (0 = default); other groups ignore arg.
+@export("esp_chip_profile_query")
+pub fn query_abi(chip_index: i32,kind: i32,key: u32,arg: u32,mut out: [u8]) -> i32 {
+    let chip=chip_at(chip_index)
+    if chip is .Unknown { return -1 }
+    match kind {
+        0 => number_abi(field(chip,key),mut out),
+        1 => number_abi(region_start(chip,key),mut out),
+        2 => number_abi(region_end(chip,key),mut out),
+        3 => text_abi(move region_name(chip,key),mut out),
+        4 => number_abi(esp_proto.chip_profile_data.raw_size_code(chip,key),mut out),
+        5 => number_abi(esp_proto.chip_profile_data.raw_frequency_code(chip,key),mut out),
+        6 => number_abi(stub_field(chip,arg,key),mut out),
+        7 => text_abi(move stub_hash(chip,arg,key),mut out),
+        8 => number_abi(erase_size(chip,key,arg),mut out),
+        9 => {
+            if key > 255u32 { return -1 }
+            hex_byte(key.to_u8(),mut out)
+        },
+        _ => -1,
+    }
+}

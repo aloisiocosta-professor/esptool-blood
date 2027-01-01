@@ -1,0 +1,33 @@
+namespace esp_proto.tests.intelhex_test
+
+test "Intel HEX contiguous records and sparse regions are sorted" {
+    let parsed = esp_proto.intelhex.parse_hex(b":01200000AA35\n:021000001122BB\n:02100200334475\n:00000001FF\n")?
+    assert parsed.len() == 2u64
+    assert parsed[0].address == 0x1000u32 && parsed[0].data.len() == 4u64
+    assert parsed[0].data[0] == 0x11u8 && parsed[0].data[3] == 0x44u8
+    assert parsed[1].address == 0x2000u32 && parsed[1].data[0] == 0xaau8
+}
+
+test "Intel HEX rejects checksum failures before returning any region" {
+    let parsed = try esp_proto.intelhex.parse_hex(b":0110000011DF\n:00000001FF\n")
+    assert parsed is .Err(e) && e is .Checksum
+}
+
+test "Intel HEX rejects sparse regions sharing an erase sector" {
+    let parsed = try esp_proto.intelhex.parse_hex(b":0110000011DE\n:0110020022CB\n:00000001FF\n")
+    assert parsed is .Err(e) && e is .SectorOverlap
+}
+
+test "Intel HEX ABI emits bounded region metadata and exact bytes" {
+    let input = b":021000001122BB\n:00000001FF\n"
+    let out = [0xabu8; 15]
+    assert esp_proto.intelhex.parse_abi(input, mut out) == 14
+    assert out[0] == 1u8 && out[4] == 0u8 && out[5] == 16u8 && out[8] == 2u8
+    assert out[12] == 0x11u8 && out[13] == 0x22u8 && out[14] == 0xabu8
+}
+test "Intel HEX ABI leaves output unchanged on failures" {
+    let out = [0xabu8; 4]
+    assert esp_proto.intelhex.parse_abi(b":021000001122BB\n:00000001FF\n", mut out) == -13
+    assert esp_proto.intelhex.parse_abi(b":0110000011DF\n:00000001FF\n", mut out) == -6
+    for b in out { assert b == 0xabu8 }
+}

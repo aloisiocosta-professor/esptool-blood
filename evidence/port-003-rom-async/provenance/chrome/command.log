@@ -1,0 +1,11 @@
+/usr/bin/chromium: 9: [: 5225701376: unexpected operator
+/usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found
+file://<candidate>/tools/browser-drive.mjs:12
+async function retry(fn, timeout=20000){const until=Date.now()+timeout;while(Date.now()<until){if(exit)throw Error('Chrome exited: '+exit);try{const r=await fn();if(r)return r;}catch(error){if(exit)throw error;}await sleep(100);}throw Error('browser readiness timed out');}
+                                                                                                             ^
+
+Error: Chrome exited: 127/null
+    at retry (file://<candidate>/tools/browser-drive.mjs:12:110)
+    at async file://<candidate>/tools/browser-drive.mjs:14:15
+
+Node.js v24.24.0

@@ -1,0 +1,2047 @@
+{
+  "upstream": "a7d2f6ff48eafa1a51b13986d9ea4a975e565912",
+  "algorithm": "deterministic LCG seed 0x18e5ca5e",
+  "cases": [
+    {
+      "id": "upstream-sparse",
+      "input": ":041000001122334442\n:02200000aabb79\n:00000001ff\n",
+      "original": {
+        "regions": [
+          {
+            "address": 4096,
+            "data": [
+              17,
+              34,
+              51,
+              68
+            ]
+          },
+          {
+            "address": 8192,
+            "data": [
+              170,
+              187
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "upstream-linear",
+      "input": ":020000040001f9\n:03001000010203e7\n:00000001ff\n",
+      "original": {
+        "regions": [
+          {
+            "address": 65552,
+            "data": [
+              1,
+              2,
+              3
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "upstream-segment",
+      "input": ":020000021000ec\n:010020007e61\n:00000001ff\n",
+      "original": {
+        "regions": [
+          {
+            "address": 65568,
+            "data": [
+              126
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "upstream-checksum",
+      "input": ":0110000011df\n:00000001ff\n",
+      "original": {
+        "error": "Checksum",
+        "message": "Intel HEX checksum mismatch at line 1"
+      }
+    },
+    {
+      "id": "upstream-unordered",
+      "input": ":01200000aa35\n:021000001122bb\n:00000001ff\n",
+      "original": {
+        "regions": [
+          {
+            "address": 4096,
+            "data": [
+              17,
+              34
+            ]
+          },
+          {
+            "address": 8192,
+            "data": [
+              170
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "upstream-sector-overlap",
+      "input": ":0110000011de\n:0110020022cb\n:00000001ff\n",
+      "original": {
+        "error": "SectorOverlap",
+        "message": "Detected overlap at address: 0x1002 (regions share a 4096 byte flash sector)"
+      }
+    },
+    {
+      "id": "last-record-wins",
+      "input": ":021001000809dc\n:03100000010203e7\n:0110020007e6\n:00000001ff\n",
+      "original": {
+        "regions": [
+          {
+            "address": 4096,
+            "data": [
+              1,
+              2,
+              7
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cross-sector-contiguous",
+      "input": ":010fff0001f0\n:0110000002ed\n:0120000003dc\n:00000001ff\n",
+      "original": {
+        "regions": [
+          {
+            "address": 4095,
+            "data": [
+              1,
+              2
+            ]
+          },
+          {
+            "address": 8192,
+            "data": [
+              3
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "start-records-valid",
+      "input": ":0400000300000102f6\n:0400000503040506e5\n:0100000007f8\n:00000001ff\n",
+      "original": {
+        "regions": [
+          {
+            "address": 0,
+            "data": [
+              7
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "empty-with-eof",
+      "input": ":00000001ff\n",
+      "original": {
+        "regions": []
+      }
+    },
+    {
+      "id": "zero-data",
+      "input": ":0000000000\n:00000001ff\n",
+      "original": {
+        "regions": []
+      }
+    },
+    {
+      "id": "mixed-line-endings",
+      "input": "  :0100000009f6\r\t:00000001ff\r\n",
+      "original": {
+        "regions": [
+          {
+            "address": 0,
+            "data": [
+              9
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "bom",
+      "input": "﻿:010000000af5\n:00000001ff\n",
+      "original": {
+        "regions": [
+          {
+            "address": 0,
+            "data": [
+              10
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "max-record-255",
+      "input": ":ff100000000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfe70\n:00000001ff\n",
+      "original": {
+        "regions": [
+          {
+            "address": 4096,
+            "data": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63,
+              64,
+              65,
+              66,
+              67,
+              68,
+              69,
+              70,
+              71,
+              72,
+              73,
+              74,
+              75,
+              76,
+              77,
+              78,
+              79,
+              80,
+              81,
+              82,
+              83,
+              84,
+              85,
+              86,
+              87,
+              88,
+              89,
+              90,
+              91,
+              92,
+              93,
+              94,
+              95,
+              96,
+              97,
+              98,
+              99,
+              100,
+              101,
+              102,
+              103,
+              104,
+              105,
+              106,
+              107,
+              108,
+              109,
+              110,
+              111,
+              112,
+              113,
+              114,
+              115,
+              116,
+              117,
+              118,
+              119,
+              120,
+              121,
+              122,
+              123,
+              124,
+              125,
+              126,
+              127,
+              128,
+              129,
+              130,
+              131,
+              132,
+              133,
+              134,
+              135,
+              136,
+              137,
+              138,
+              139,
+              140,
+              141,
+              142,
+              143,
+              144,
+              145,
+              146,
+              147,
+              148,
+              149,
+              150,
+              151,
+              152,
+              153,
+              154,
+              155,
+              156,
+              157,
+              158,
+              159,
+              160,
+              161,
+              162,
+              163,
+              164,
+              165,
+              166,
+              167,
+              168,
+              169,
+              170,
+              171,
+              172,
+              173,
+              174,
+              175,
+              176,
+              177,
+              178,
+              179,
+              180,
+              181,
+              182,
+              183,
+              184,
+              185,
+              186,
+              187,
+              188,
+              189,
+              190,
+              191,
+              192,
+              193,
+              194,
+              195,
+              196,
+              197,
+              198,
+              199,
+              200,
+              201,
+              202,
+              203,
+              204,
+              205,
+              206,
+              207,
+              208,
+              209,
+              210,
+              211,
+              212,
+              213,
+              214,
+              215,
+              216,
+              217,
+              218,
+              219,
+              220,
+              221,
+              222,
+              223,
+              224,
+              225,
+              226,
+              227,
+              228,
+              229,
+              230,
+              231,
+              232,
+              233,
+              234,
+              235,
+              236,
+              237,
+              238,
+              239,
+              240,
+              241,
+              242,
+              243,
+              244,
+              245,
+              246,
+              247,
+              248,
+              249,
+              250,
+              251,
+              252,
+              253,
+              254
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "base-switch",
+      "input": ":020000040002f8\n:0100000001fe\n:020000020000fc\n:0100000002fd\n:00000001ff\n",
+      "original": {
+        "regions": [
+          {
+            "address": 0,
+            "data": [
+              2
+            ]
+          },
+          {
+            "address": 131072,
+            "data": [
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "unsupported",
+      "input": ":0100000601f8\n:00000001ff\n",
+      "original": {
+        "error": "RecordType",
+        "message": "Intel HEX unsupported record type 0x6 at line 1"
+      }
+    },
+    {
+      "id": "bad-colon",
+      "input": "hello\n:00000001ff\n",
+      "original": {
+        "error": "RecordSyntax",
+        "message": "Intel HEX line 1 does not start with ':'"
+      }
+    },
+    {
+      "id": "bad-hex",
+      "input": ":01000000GGFF\n:00000001ff\n",
+      "original": {
+        "error": "RecordSyntax",
+        "message": "Intel HEX line 1 is not a valid record"
+      }
+    },
+    {
+      "id": "bad-length",
+      "input": ":0200000011ED\n:00000001ff\n",
+      "original": {
+        "error": "RecordLength",
+        "message": "Intel HEX line 1 length does not match the record"
+      }
+    },
+    {
+      "id": "bad-address-length",
+      "input": ":0100000401fa\n:00000001ff\n",
+      "original": {
+        "error": "RecordShape",
+        "message": "Intel HEX extended linear address at line 1 must be 2 bytes"
+      }
+    },
+    {
+      "id": "after-eof",
+      "input": ":00000001ff\n:0100000001fe\n",
+      "original": {
+        "error": "AfterEof",
+        "message": "Intel HEX data after end-of-file record at line 2"
+      }
+    },
+    {
+      "id": "missing-eof",
+      "input": ":0100000001fe",
+      "candidate": {
+        "error": "MissingEof",
+        "reason": "explicit EOF required"
+      },
+      "original": {
+        "regions": [
+          {
+            "address": 0,
+            "data": [
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "empty-missing-eof",
+      "input": "",
+      "candidate": {
+        "error": "MissingEof",
+        "reason": "explicit EOF required"
+      },
+      "original": {
+        "regions": []
+      }
+    },
+    {
+      "id": "eof-with-data",
+      "input": ":0100000101fd",
+      "candidate": {
+        "error": "RecordShape",
+        "reason": "EOF must have zero length/address"
+      },
+      "original": {
+        "regions": []
+      }
+    },
+    {
+      "id": "bad-start-shape",
+      "input": ":0100010301fa\n:00000001ff\n",
+      "candidate": {
+        "error": "RecordShape",
+        "reason": "start address must have four bytes and zero offset"
+      },
+      "original": {
+        "regions": []
+      }
+    },
+    {
+      "id": "bad-base-offset",
+      "input": ":020008020001f3\n:0100000001fe\n:00000001ff\n",
+      "candidate": {
+        "error": "RecordShape",
+        "reason": "base record must have zero offset"
+      },
+      "original": {
+        "regions": [
+          {
+            "address": 16,
+            "data": [
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "high-unsigned-address",
+      "input": ":0200000480007a\n:010000000cf3\n:00000001ff\n",
+      "candidate": {
+        "regions": [
+          {
+            "address": 2147483648,
+            "data": [
+              12
+            ]
+          }
+        ],
+        "reason": "unsigned address instead of JS signed bitwise result"
+      },
+      "original": {
+        "error": "SectorOverlap",
+        "message": "Detected overlap at address: 0x-80000000 (regions share a 4096 byte flash sector)"
+      }
+    },
+    {
+      "id": "last-u32-address",
+      "input": ":02000004fffffc\n:01ffff0007fa\n:00000001ff\n",
+      "candidate": {
+        "regions": [
+          {
+            "address": 4294967295,
+            "data": [
+              7
+            ]
+          }
+        ],
+        "reason": "unsigned maximum address"
+      },
+      "original": {
+        "error": "SectorOverlap",
+        "message": "Detected overlap at address: 0x-1 (regions share a 4096 byte flash sector)"
+      }
+    },
+    {
+      "id": "address-overflow",
+      "input": ":02000004fffffc\n:02ffff000708f1\n:00000001ff\n",
+      "candidate": {
+        "error": "AddressOverflow",
+        "reason": "u32 range must not wrap"
+      },
+      "original": {
+        "error": "SectorOverlap",
+        "message": "Detected overlap at address: 0x-1 (regions share a 4096 byte flash sector)"
+      }
+    },
+    {
+      "id": "unicode-trimming",
+      "input": " :0100000003fc\n:00000001ff\n",
+      "candidate": {
+        "error": "RecordSyntax",
+        "reason": "ASCII whitespace only, optional leading UTF-8 BOM"
+      },
+      "original": {
+        "regions": [
+          {
+            "address": 0,
+            "data": [
+              3
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fuzz-0",
+      "input": ":0850000072297443c66de82714\n:085000000d560b3cb912975844\n:052001004b2eb590af6d\n:052001003451caefd0cc\n:052001005396fd383785\n:052001002ce9824748b4\n:052009005bfe45e0bf95\n:0520090024813a9fc094\n:0520090063668d8847ad\n:052009001c19f2f7387c\n:00000001ff\n",
+      "original": {
+        "error": "SectorOverlap",
+        "message": "Detected overlap at address: 0x2009 (regions share a 4096 byte flash sector)"
+      }
+    },
+    {
+      "id": "fuzz-1",
+      "input": ":052001006bced530cfzz\n:0520010073361dd857e5\n:052009007b9e6580dff5\n:052005008306ad286711\n:052005008b6ef5d0ef29\n:00000001ff\n",
+      "original": {
+        "error": "RecordSyntax",
+        "message": "Intel HEX line 1 is not a valid record"
+      }
+    },
+    {
+      "id": "fuzz-2",
+      "input": ":0520090093d63d78773d\n:052009009b3e8520ff55\n:05200900a3a6cdc8876d\n:05200100ab0e15700f8d\n:05200900b3765d18979d\n:00000001ff\n",
+      "original": {
+        "error": "SectorOverlap",
+        "message": "Detected overlap at address: 0x2009 (regions share a 4096 byte flash sector)"
+      }
+    },
+    {
+      "id": "fuzz-3",
+      "input": ":05200900bbdea5c01fb5\n:05200900c346ed68a7cd\n:05200900cbae35102fe5\n:05200500d3167db8b701\n:05200100db7ec5603f1d\n:00000001ff\n",
+      "original": {
+        "regions": [
+          {
+            "address": 8193,
+            "data": [
+              219,
+              126,
+              197,
+              96,
+              63,
+              22,
+              125,
+              184,
+              183,
+              174,
+              53,
+              16,
+              47
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fuzz-4",
+      "input": ":05200900e3e60d08c72d\n:052009009c997277b8fc\n:05200500eb4e55b04f49\n:0520050094312acf30e8\n:05200900f3b69d58d75d\n:052009008cc9e227a8cc\n:05200500fb1ee5005f79\n:0520050084619a7f20b8\n:0520010003862da8e795\n:052001007cf952d798a4\n:00000001ff\n",
+      "original": {
+        "regions": [
+          {
+            "address": 8193,
+            "data": [
+              124,
+              249,
+              82,
+              215,
+              152,
+              97,
+              154,
+              127,
+              32,
+              201,
+              226,
+              39,
+              168
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fuzz-5",
+      "input": ":052001000bee75506fad\n:052001001356bdf8f7c5\n:052001001bbe05a07fdd\n:0520010023264d4807f5\n:052001002b8e95f08f0d\n:00000001ff\n",
+      "original": {
+        "regions": [
+          {
+            "address": 8193,
+            "data": [
+              43,
+              142,
+              149,
+              240,
+              143
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fuzz-6",
+      "input": ":0520090033f6dd98171d\n:052001003b5e25409f3d\n:0520010043c66de82755\n:052005004b2eb590af69\n:052005005396fd383781\n:00000001ff\n",
+      "original": {
+        "regions": [
+          {
+            "address": 8193,
+            "data": [
+              67,
+              198,
+              109,
+              232,
+              83,
+              150,
+              253,
+              56,
+              55,
+              246,
+              221,
+              152,
+              23
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fuzz-7",
+      "input": ":052001005bfe45e0bf9d\n:0520090063668d8847ad\n:052009006bced530cfc5\n:0520010073361dd857e5\n:052005007b9e6580dff9\n:00000001ff\n",
+      "original": {
+        "regions": [
+          {
+            "address": 8193,
+            "data": [
+              115,
+              54,
+              29,
+              216,
+              123,
+              158,
+              101,
+              128,
+              223,
+              206,
+              213,
+              48,
+              207
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fuzz-8",
+      "input": ":052001008306ad286715\n:05200100fc79d2571824\n:052005008b6ef5d0ef29\n:05200500f4118aaf9008\n:0520090093d63d78773d\n:05200900eca9420708ec\n:052001009b3e8520ff5d\n:05200100e441fa5f80dc\n:05200100a3a6cdc88775\n:05200100dcd9b2b7f8c4\n:00000001ff\n",
+      "original": {
+        "regions": [
+          {
+            "address": 8193,
+            "data": [
+              220,
+              217,
+              178,
+              183,
+              248,
+              17,
+              138,
+              175,
+              236,
+              169,
+              66,
+              7,
+              8
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fuzz-9",
+      "input": ":05200100ab0e15700fzz\n:05200100b3765d1897a5\n:05200100bbdea5c01fbd\n:05200900c346ed68a7cd\n:05200100cbae35102fed\n:00000001ff\n",
+      "original": {
+        "error": "RecordSyntax",
+        "message": "Intel HEX line 1 is not a valid record"
+      }
+    },
+    {
+      "id": "fuzz-10",
+      "input": ":05200900d3167db8b7fd\n:05200500db7ec5603f19\n:05200100e3e60d08c735\n:05200500eb4e55b04f49\n:05200500f3b69d58d761\n:00000001ff\n",
+      "original": {
+        "regions": [
+          {
+            "address": 8193,
+            "data": [
+              227,
+              230,
+              13,
+              8,
+              243,
+              182,
+              157,
+              88,
+              215,
+              22,
+              125,
+              184,
+              183
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fuzz-11",
+      "input": ":05200100fb1ee5005f7d\n:0520010003862da8e795\n:052001000bee75506fad\n:052001001356bdf8f7c5\n:052001001bbe05a07fdd\n:00000001ff\n",
+      "original": {
+        "regions": [
+          {
+            "address": 8193,
+            "data": [
+              27,
+              190,
+              5,
+              160,
+              127
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fuzz-12",
+      "input": ":0520010023264d4807f5\n:052001005c5932377844\n:052005002b8e95f08f09\n:0520050054f1ea8ff028\n:0520010033f6dd981725\n:052001004c89a2e76814\n:052009003b5e25409f35\n:0520090044215a3fe0f4\n:0520010043c66de82755\n:052001003cb9129758e4\n:00000001ff\n",
+      "original": {
+        "regions": [
+          {
+            "address": 8193,
+            "data": [
+              60,
+              185,
+              18,
+              151,
+              88,
+              241,
+              234,
+              143,
+              68,
+              33,
+              90,
+              63,
+              224
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fuzz-13",
+      "input": ":052009004b2eb590af65\n:052009005396fd38377d\n:052009005bfe45e0bf95\n:0520050063668d8847b1\n:052009006bced530cfc5\n:00000001ff\n",
+      "original": {
+        "regions": [
+          {
+            "address": 8197,
+            "data": [
+              99,
+              102,
+              141,
+              136,
+              107,
+              206,
+              213,
+              48,
+              207
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fuzz-14",
+      "input": ":0520010073361dd857e5\n:052009007b9e6580dff5\n:052009008306ad28670d\n:052005008b6ef5d0ef29\n:0520050093d63d787741\n:00000001ff\n",
+      "original": {
+        "regions": [
+          {
+            "address": 8193,
+            "data": [
+              115,
+              54,
+              29,
+              216,
+              147,
+              214,
+              61,
+              120,
+              119,
+              6,
+              173,
+              40,
+              103
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fuzz-15",
+      "input": ":052009009b3e8520ff55\n:05200100a3a6cdc88775\n:05200500ab0e15700f89\n:05200100b3765d1897a5\n:05200100bbdea5c01fbd\n:00000001ff\n",
+      "original": {
+        "regions": [
+          {
+            "address": 8193,
+            "data": [
+              187,
+              222,
+              165,
+              192,
+              31,
+              14,
+              21,
+              112,
+              15,
+              62,
+              133,
+              32,
+              255
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fuzz-16",
+      "input": ":05200100c346ed68a7d5\n:05200100bc399217d864\n:05200500cbae35102fe9\n:05200500b4d14a6f5048\n:05200100d3167db8b705\n:05200100ac6902c7c834\n:05200500db7ec5603f19\n:05200500a401ba1f4018\n:05200500e3e60d08c731\n:052005009c997277b800\n:00000001ff\n",
+      "original": {
+        "regions": [
+          {
+            "address": 8193,
+            "data": [
+              172,
+              105,
+              2,
+              199,
+              156,
+              153,
+              114,
+              119,
+              184
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fuzz-17",
+      "input": ":05200900eb4e55b04fzz\n:05200500f3b69d58d761\n:05200100fb1ee5005f7d\n:0520090003862da8e78d\n:052001000bee75506fad\n:00000001ff\n",
+      "original": {
+        "error": "RecordSyntax",
+        "message": "Intel HEX line 1 is not a valid record"
+      }
+    },
+    {
+      "id": "fuzz-18",
+      "input": ":052009001356bdf8f7bd\n:052009001bbe05a07fd5\n:0520010023264d4807f5\n:052001002b8e95f08f0d\n:0520010033f6dd981725\n:00000001ff\n",
+      "original": {
+        "error": "SectorOverlap",
+        "message": "Detected overlap at address: 0x2009 (regions share a 4096 byte flash sector)"
+      }
+    },
+    {
+      "id": "fuzz-19",
+      "input": ":052009003b5e25409f35\n:0520050043c66de82751\n:052001004b2eb590af6d\n:052005005396fd383781\n:052001005bfe45e0bf9d\n:00000001ff\n",
+      "original": {
+        "regions": [
+          {
+            "address": 8193,
+            "data": [
+              91,
+              254,
+              69,
+              224,
+              191,
+              150,
+              253,
+              56,
+              55,
+              94,
+              37,
+              64,
+              159
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fuzz-20",
+      "input": ":0520090063668d8847ad\n:052009001c19f2f7387c\n:052001006bced530cfcd\n:0520010014b1aa4fb06c\n:0520010073361dd857e5\n:052001000c4962a72854\n:052005007b9e6580dff9\n:0520050004e11affa038\n:052009008306ad28670d\n:05200900fc79d257181c\n:00000001ff\n",
+      "original": {
+        "regions": [
+          {
+            "address": 8193,
+            "data": [
+              12,
+              73,
+              98,
+              167,
+              4,
+              225,
+              26,
+              255,
+              252,
+              121,
+              210,
+              87,
+              24
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fuzz-21",
+      "input": ":052009008b6ef5d0ef25\n:0520090093d63d78773d\n:052001009b3e8520ff5d\n:05200500a3a6cdc88771\n:05200100ab0e15700f8d\n:00000001ff\n",
+      "original": {
+        "regions": [
+          {
+            "address": 8193,
+            "data": [
+              171,
+              14,
+              21,
+              112,
+              15,
+              166,
+              205,
+              200,
+              135,
+              214,
+              61,
+              120,
+              119
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fuzz-22",
+      "input": ":05200500b3765d1897a1\n:05200100bbdea5c01fbd\n:05200900c346ed68a7cd\n:05200500cbae35102fe9\n:05200500d3167db8b701\n:00000001ff\n",
+      "original": {
+        "regions": [
+          {
+            "address": 8193,
+            "data": [
+              187,
+              222,
+              165,
+              192,
+              211,
+              22,
+              125,
+              184,
+              183,
+              70,
+              237,
+              104,
+              167
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fuzz-23",
+      "input": ":05200900db7ec5603f15\n:05200500e3e60d08c731\n:05200100eb4e55b04f4d\n:05200900f3b69d58d75d\n:05200500fb1ee5005f79\n:00000001ff\n",
+      "original": {
+        "regions": [
+          {
+            "address": 8193,
+            "data": [
+              235,
+              78,
+              85,
+              176,
+              251,
+              30,
+              229,
+              0,
+              95,
+              182,
+              157,
+              88,
+              215
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fuzz-24",
+      "input": ":0520090003862da8e78d\n:052009007cf952d7989c\n:052005000bee75506fa9\n:0520050074910a2f1088\n:052001001356bdf8f7c5\n:052001006c29c2878874\n:052005001bbe05a07fd9\n:0520050064c17adf0058\n:0520090023264d4807ed\n:052009005c593237783c\n:00000001ff\n",
+      "original": {
+        "regions": [
+          {
+            "address": 8193,
+            "data": [
+              108,
+              41,
+              194,
+              135,
+              100,
+              193,
+              122,
+              223,
+              92,
+              89,
+              50,
+              55,
+              120
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fuzz-25",
+      "input": ":052005002b8e95f08fzz\n:0520010033f6dd981725\n:052001003b5e25409f3d\n:0520050043c66de82751\n:052009004b2eb590af65\n:00000001ff\n",
+      "original": {
+        "error": "RecordSyntax",
+        "message": "Intel HEX line 1 is not a valid record"
+      }
+    },
+    {
+      "id": "fuzz-26",
+      "input": ":052001005396fd383785\n:052005005bfe45e0bf99\n:0520090063668d8847ad\n:052005006bced530cfc9\n:0520090073361dd857dd\n:00000001ff\n",
+      "original": {
+        "regions": [
+          {
+            "address": 8193,
+            "data": [
+              83,
+              150,
+              253,
+              56,
+              107,
+              206,
+              213,
+              48,
+              115,
+              54,
+              29,
+              216,
+              87
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fuzz-27",
+      "input": ":052005007b9e6580dff9\n:052005008306ad286711\n:052001008b6ef5d0ef2d\n:0520050093d63d787741\n:052005009b3e8520ff59\n:00000001ff\n",
+      "original": {
+        "regions": [
+          {
+            "address": 8193,
+            "data": [
+              139,
+              110,
+              245,
+              208,
+              155,
+              62,
+              133,
+              32,
+              255
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fuzz-28",
+      "input": ":05200100a3a6cdc88775\n:05200100dcd9b2b7f8c4\n:05200900ab0e15700f85\n:05200900d4716a0f70a4\n:05200900b3765d18979d\n:05200900cc092267e88c\n:05200500bbdea5c01fb9\n:05200500c4a1dabf6078\n:05200100c346ed68a7d5\n:05200100bc399217d864\n:00000001ff\n",
+      "original": {
+        "regions": [
+          {
+            "address": 8193,
+            "data": [
+              188,
+              57,
+              146,
+              23,
+              216,
+              161,
+              218,
+              191,
+              96,
+              9,
+              34,
+              103,
+              232
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fuzz-29",
+      "input": ":05200900cbae35102fe5\n:05200900d3167db8b7fd\n:05200500db7ec5603f19\n:05200500e3e60d08c731\n:05200500eb4e55b04f49\n:00000001ff\n",
+      "original": {
+        "regions": [
+          {
+            "address": 8197,
+            "data": [
+              235,
+              78,
+              85,
+              176,
+              79,
+              22,
+              125,
+              184,
+              183
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fuzz-30",
+      "input": ":05200100f3b69d58d765\n:05200900fb1ee5005f75\n:0520050003862da8e791\n:052001000bee75506fad\n:052009001356bdf8f7bd\n:00000001ff\n",
+      "original": {
+        "regions": [
+          {
+            "address": 8193,
+            "data": [
+              11,
+              238,
+              117,
+              80,
+              111,
+              134,
+              45,
+              168,
+              19,
+              86,
+              189,
+              248,
+              247
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fuzz-31",
+      "input": ":052001001bbe05a07fdd\n:0520010023264d4807f5\n:052001002b8e95f08f0d\n:0520010033f6dd981725\n:052005003b5e25409f39\n:00000001ff\n",
+      "original": {
+        "regions": [
+          {
+            "address": 8193,
+            "data": [
+              51,
+              246,
+              221,
+              152,
+              59,
+              94,
+              37,
+              64,
+              159
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fuzz-32",
+      "input": ":0520050043c66de82751\n:052005003cb9129758e0\n:052009004b2eb590af65\n:052009003451caefd0c4\n:052009005396fd38377d\n:052009002ce9824748ac\n:052009005bfe45e0bf95\n:0520090024813a9fc094\n:0520010063668d8847b5\n:052001001c19f2f73884\n:00000001ff\n",
+      "original": {
+        "regions": [
+          {
+            "address": 8193,
+            "data": [
+              28,
+              25,
+              242,
+              247,
+              56,
+              185,
+              18,
+              151,
+              36,
+              129,
+              58,
+              159,
+              192
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fuzz-33",
+      "input": ":052009006bced530cfzz\n:0520090073361dd857dd\n:052005007b9e6580dff9\n:052001008306ad286715\n:052005008b6ef5d0ef29\n:00000001ff\n",
+      "original": {
+        "error": "RecordSyntax",
+        "message": "Intel HEX line 1 is not a valid record"
+      }
+    },
+    {
+      "id": "fuzz-34",
+      "input": ":0520010093d63d787745\n:052005009b3e8520ff59\n:05200100a3a6cdc88775\n:05200100ab0e15700f8d\n:05200100b3765d1897a5\n:00000001ff\n",
+      "original": {
+        "regions": [
+          {
+            "address": 8193,
+            "data": [
+              179,
+              118,
+              93,
+              24,
+              151,
+              62,
+              133,
+              32,
+              255
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fuzz-35",
+      "input": ":05200500bbdea5c01fb9\n:05200100c346ed68a7d5\n:05200900cbae35102fe5\n:05200900d3167db8b7fd\n:05200900db7ec5603f15\n:00000001ff\n",
+      "original": {
+        "regions": [
+          {
+            "address": 8193,
+            "data": [
+              195,
+              70,
+              237,
+              104,
+              167,
+              222,
+              165,
+              192,
+              219,
+              126,
+              197,
+              96,
+              63
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fuzz-36",
+      "input": ":05200500e3e60d08c731\n:052005009c997277b800\n:05200500eb4e55b04f49\n:0520050094312acf30e8\n:05200900f3b69d58d75d\n:052009008cc9e227a8cc\n:05200100fb1ee5005f7d\n:0520010084619a7f20bc\n:0520090003862da8e78d\n:052009007cf952d7989c\n:00000001ff\n",
+      "original": {
+        "regions": [
+          {
+            "address": 8193,
+            "data": [
+              132,
+              97,
+              154,
+              127,
+              32,
+              49,
+              42,
+              207,
+              124,
+              249,
+              82,
+              215,
+              152
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fuzz-37",
+      "input": ":052001000bee75506fad\n:052005001356bdf8f7c1\n:052009001bbe05a07fd5\n:0520050023264d4807f1\n:052005002b8e95f08f09\n:00000001ff\n",
+      "original": {
+        "regions": [
+          {
+            "address": 8193,
+            "data": [
+              11,
+              238,
+              117,
+              80,
+              43,
+              142,
+              149,
+              240,
+              143,
+              190,
+              5,
+              160,
+              127
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fuzz-38",
+      "input": ":0520010033f6dd981725\n:052005003b5e25409f39\n:0520010043c66de82755\n:052001004b2eb590af6d\n:052009005396fd38377d\n:00000001ff\n",
+      "original": {
+        "regions": [
+          {
+            "address": 8193,
+            "data": [
+              75,
+              46,
+              181,
+              144,
+              175,
+              94,
+              37,
+              64,
+              83,
+              150,
+              253,
+              56,
+              55
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fuzz-39",
+      "input": ":052001005bfe45e0bf9d\n:0520050063668d8847b1\n:052005006bced530cfc9\n:0520050073361dd857e1\n:052009007b9e6580dff5\n:00000001ff\n",
+      "original": {
+        "regions": [
+          {
+            "address": 8193,
+            "data": [
+              91,
+              254,
+              69,
+              224,
+              115,
+              54,
+              29,
+              216,
+              123,
+              158,
+              101,
+              128,
+              223
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fuzz-40",
+      "input": ":052001008306ad286715\n:05200100fc79d2571824\n:052001008b6ef5d0ef2d\n:05200100f4118aaf900c\n:0520010093d63d787745\n:05200100eca9420708f4\n:052005009b3e8520ff59\n:05200500e441fa5f80d8\n:05200900a3a6cdc8876d\n:05200900dcd9b2b7f8bc\n:00000001ff\n",
+      "original": {
+        "regions": [
+          {
+            "address": 8193,
+            "data": [
+              236,
+              169,
+              66,
+              7,
+              228,
+              65,
+              250,
+              95,
+              220,
+              217,
+              178,
+              183,
+              248
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fuzz-41",
+      "input": ":05200100ab0e15700fzz\n:05200100b3765d1897a5\n:05200500bbdea5c01fb9\n:05200500c346ed68a7d1\n:05200500cbae35102fe9\n:00000001ff\n",
+      "original": {
+        "error": "RecordSyntax",
+        "message": "Intel HEX line 1 is not a valid record"
+      }
+    },
+    {
+      "id": "fuzz-42",
+      "input": ":05200500d3167db8b701\n:05200900db7ec5603f15\n:05200100e3e60d08c735\n:05200100eb4e55b04f4d\n:05200500f3b69d58d761\n:00000001ff\n",
+      "original": {
+        "regions": [
+          {
+            "address": 8193,
+            "data": [
+              235,
+              78,
+              85,
+              176,
+              243,
+              182,
+              157,
+              88,
+              215,
+              126,
+              197,
+              96,
+              63
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fuzz-43",
+      "input": ":05200100fb1ee5005f7d\n:0520050003862da8e791\n:052005000bee75506fa9\n:052001001356bdf8f7c5\n:052001001bbe05a07fdd\n:00000001ff\n",
+      "original": {
+        "regions": [
+          {
+            "address": 8193,
+            "data": [
+              27,
+              190,
+              5,
+              160,
+              127,
+              238,
+              117,
+              80,
+              111
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fuzz-44",
+      "input": ":0520050023264d4807f1\n:052005005c5932377840\n:052001002b8e95f08f0d\n:0520010054f1ea8ff02c\n:0520090033f6dd98171d\n:052009004c89a2e7680c\n:052001003b5e25409f3d\n:0520010044215a3fe0fc\n:0520010043c66de82755\n:052001003cb9129758e4\n:00000001ff\n",
+      "original": {
+        "regions": [
+          {
+            "address": 8193,
+            "data": [
+              60,
+              185,
+              18,
+              151,
+              88,
+              89,
+              50,
+              55,
+              76,
+              137,
+              162,
+              231,
+              104
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fuzz-45",
+      "input": ":052005004b2eb590af69\n:052001005396fd383785\n:052009005bfe45e0bf95\n:0520010063668d8847b5\n:052001006bced530cfcd\n:00000001ff\n",
+      "original": {
+        "regions": [
+          {
+            "address": 8193,
+            "data": [
+              107,
+              206,
+              213,
+              48,
+              207,
+              46,
+              181,
+              144,
+              91,
+              254,
+              69,
+              224,
+              191
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fuzz-46",
+      "input": ":0520010073361dd857e5\n:052001007b9e6580dffd\n:052009008306ad28670d\n:052009008b6ef5d0ef25\n:0520010093d63d787745\n:00000001ff\n",
+      "original": {
+        "error": "SectorOverlap",
+        "message": "Detected overlap at address: 0x2009 (regions share a 4096 byte flash sector)"
+      }
+    },
+    {
+      "id": "fuzz-47",
+      "input": ":052001009b3e8520ff5d\n:05200500a3a6cdc88771\n:05200500ab0e15700f89\n:05200900b3765d18979d\n:05200100bbdea5c01fbd\n:00000001ff\n",
+      "original": {
+        "regions": [
+          {
+            "address": 8193,
+            "data": [
+              187,
+              222,
+              165,
+              192,
+              31,
+              14,
+              21,
+              112,
+              179,
+              118,
+              93,
+              24,
+              151
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fuzz-48",
+      "input": ":05200500c346ed68a7d1\n:05200500bc399217d860\n:05200500cbae35102fe9\n:05200500b4d14a6f5048\n:05200100d3167db8b705\n:05200100ac6902c7c834\n:05200500db7ec5603f19\n:05200500a401ba1f4018\n:05200500e3e60d08c731\n:052005009c997277b800\n:00000001ff\n",
+      "original": {
+        "regions": [
+          {
+            "address": 8193,
+            "data": [
+              172,
+              105,
+              2,
+              199,
+              156,
+              153,
+              114,
+              119,
+              184
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fuzz-49",
+      "input": ":05200100eb4e55b04fzz\n:05200500f3b69d58d761\n:05200500fb1ee5005f79\n:0520090003862da8e78d\n:052001000bee75506fad\n:00000001ff\n",
+      "original": {
+        "error": "RecordSyntax",
+        "message": "Intel HEX line 1 is not a valid record"
+      }
+    },
+    {
+      "id": "fuzz-50",
+      "input": ":052005001356bdf8f7c1\n:052001001bbe05a07fdd\n:0520010023264d4807f5\n:052005002b8e95f08f09\n:0520010033f6dd981725\n:00000001ff\n",
+      "original": {
+        "regions": [
+          {
+            "address": 8193,
+            "data": [
+              51,
+              246,
+              221,
+              152,
+              23,
+              142,
+              149,
+              240,
+              143
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fuzz-51",
+      "input": ":052005003b5e25409f39\n:0520050043c66de82751\n:052009004b2eb590af65\n:052009005396fd38377d\n:052001005bfe45e0bf9d\n:00000001ff\n",
+      "original": {
+        "regions": [
+          {
+            "address": 8193,
+            "data": [
+              91,
+              254,
+              69,
+              224,
+              191,
+              198,
+              109,
+              232,
+              83,
+              150,
+              253,
+              56,
+              55
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fuzz-52",
+      "input": ":0520050063668d8847b1\n:052005001c19f2f73880\n:052009006bced530cfc5\n:0520090014b1aa4fb064\n:0520090073361dd857dd\n:052009000c4962a7284c\n:052009007b9e6580dff5\n:0520090004e11affa034\n:052005008306ad286711\n:05200500fc79d2571820\n:00000001ff\n",
+      "original": {
+        "regions": [
+          {
+            "address": 8197,
+            "data": [
+              252,
+              121,
+              210,
+              87,
+              24,
+              225,
+              26,
+              255,
+              160
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fuzz-53",
+      "input": ":052001008b6ef5d0ef2d\n:0520050093d63d787741\n:052001009b3e8520ff5d\n:05200900a3a6cdc8876d\n:05200500ab0e15700f89\n:00000001ff\n",
+      "original": {
+        "regions": [
+          {
+            "address": 8193,
+            "data": [
+              155,
+              62,
+              133,
+              32,
+              171,
+              14,
+              21,
+              112,
+              15,
+              166,
+              205,
+              200,
+              135
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fuzz-54",
+      "input": ":05200100b3765d1897a5\n:05200900bbdea5c01fb5\n:05200500c346ed68a7d1\n:05200900cbae35102fe5\n:05200100d3167db8b705\n:00000001ff\n",
+      "original": {
+        "regions": [
+          {
+            "address": 8193,
+            "data": [
+              211,
+              22,
+              125,
+              184,
+              183,
+              70,
+              237,
+              104,
+              203,
+              174,
+              53,
+              16,
+              47
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fuzz-55",
+      "input": ":05200100db7ec5603f1d\n:05200100e3e60d08c735\n:05200500eb4e55b04f49\n:05200100f3b69d58d765\n:05200500fb1ee5005f79\n:00000001ff\n",
+      "original": {
+        "regions": [
+          {
+            "address": 8193,
+            "data": [
+              243,
+              182,
+              157,
+              88,
+              251,
+              30,
+              229,
+              0,
+              95
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fuzz-56",
+      "input": ":0520090003862da8e78d\n:052009007cf952d7989c\n:052009000bee75506fa5\n:0520090074910a2f1084\n:052005001356bdf8f7c1\n:052005006c29c2878870\n:052001001bbe05a07fdd\n:0520010064c17adf005c\n:0520090023264d4807ed\n:052009005c593237783c\n:00000001ff\n",
+      "original": {
+        "regions": [
+          {
+            "address": 8193,
+            "data": [
+              100,
+              193,
+              122,
+              223,
+              0,
+              41,
+              194,
+              135,
+              92,
+              89,
+              50,
+              55,
+              120
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fuzz-57",
+      "input": ":052005002b8e95f08fzz\n:0520050033f6dd981721\n:052009003b5e25409f35\n:0520090043c66de8274d\n:052005004b2eb590af69\n:00000001ff\n",
+      "original": {
+        "error": "RecordSyntax",
+        "message": "Intel HEX line 1 is not a valid record"
+      }
+    },
+    {
+      "id": "fuzz-58",
+      "input": ":052005005396fd383781\n:052009005bfe45e0bf95\n:0520090063668d8847ad\n:052005006bced530cfc9\n:0520010073361dd857e5\n:00000001ff\n",
+      "original": {
+        "regions": [
+          {
+            "address": 8193,
+            "data": [
+              115,
+              54,
+              29,
+              216,
+              87,
+              206,
+              213,
+              48,
+              207,
+              102,
+              141,
+              136,
+              71
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fuzz-59",
+      "input": ":052009007b9e6580dff5\n:052001008306ad286715\n:052001008b6ef5d0ef2d\n:0520090093d63d78773d\n:052005009b3e8520ff59\n:00000001ff\n",
+      "original": {
+        "regions": [
+          {
+            "address": 8193,
+            "data": [
+              139,
+              110,
+              245,
+              208,
+              155,
+              62,
+              133,
+              32,
+              255,
+              214,
+              61,
+              120,
+              119
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fuzz-60",
+      "input": ":05200100a3a6cdc88775\n:05200100dcd9b2b7f8c4\n:05200100ab0e15700f8d\n:05200100d4716a0f70ac\n:05200500b3765d1897a1\n:05200500cc092267e890\n:05200900bbdea5c01fb5\n:05200900c4a1dabf6074\n:05200500c346ed68a7d1\n:05200500bc399217d860\n:00000001ff\n",
+      "original": {
+        "regions": [
+          {
+            "address": 8193,
+            "data": [
+              212,
+              113,
+              106,
+              15,
+              188,
+              57,
+              146,
+              23,
+              216,
+              161,
+              218,
+              191,
+              96
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fuzz-61",
+      "input": ":05200900cbae35102fe5\n:05200100d3167db8b705\n:05200500db7ec5603f19\n:05200100e3e60d08c735\n:05200900eb4e55b04f45\n:00000001ff\n",
+      "original": {
+        "regions": [
+          {
+            "address": 8193,
+            "data": [
+              227,
+              230,
+              13,
+              8,
+              199,
+              126,
+              197,
+              96,
+              235,
+              78,
+              85,
+              176,
+              79
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fuzz-62",
+      "input": ":05200500f3b69d58d761\n:05200500fb1ee5005f79\n:0520010003862da8e795\n:052001000bee75506fad\n:052001001356bdf8f7c5\n:00000001ff\n",
+      "original": {
+        "regions": [
+          {
+            "address": 8193,
+            "data": [
+              19,
+              86,
+              189,
+              248,
+              247,
+              30,
+              229,
+              0,
+              95
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fuzz-63",
+      "input": ":052005001bbe05a07fd9\n:0520010023264d4807f5\n:052009002b8e95f08f05\n:0520010033f6dd981725\n:052005003b5e25409f39\n:00000001ff\n",
+      "original": {
+        "regions": [
+          {
+            "address": 8193,
+            "data": [
+              51,
+              246,
+              221,
+              152,
+              59,
+              94,
+              37,
+              64,
+              159,
+              142,
+              149,
+              240,
+              143
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

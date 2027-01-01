@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "snapshot": "2027-01-01, check window approximately 18:17–18:24 UTC",
-  "scope": "Planning and observed evidence at exact integrated commit (not live/status polling, not completion percentage)",
+  "scope": "Initial immutable planning/checkpoint at c7b4dcda, with append-only observations below; not live status, not completion percentage",
   "upstream": {
     "sha": "a7d2f6ff48eafa1a51b13986d9ea4a975e565912",
     "version": "0.8.3",
@@ -509,6 +509,119 @@
         26
       ],
       "status": "baseline-only"
+    }
+  ],
+  "subsequentObservations": [
+    {
+      "checkedAt": "2027-01-01T18:53:00Z",
+      "develop": "f82bfa362b5d2dc1059c3e8c4f44917dcf0c85ff",
+      "integratedSlices": [
+        {
+          "pr": 31,
+          "issue": 20,
+          "sha": "8b59fb8438d5b6ba9ceb1294210d4db080e4dd60",
+          "postmerge": {
+            "success": [
+              53180267061,
+              53180267066
+            ]
+          },
+          "scope": "bounded pure flash preparation; compression limit and divergences retained"
+        },
+        {
+          "pr": 30,
+          "issue": 16,
+          "sha": "21fb53f6f713853d0f23bbeb4fd276a8832e8736",
+          "postmerge": {
+            "success": [
+              53181706530,
+              53181706536,
+              53181706504
+            ]
+          },
+          "scope": "serial lifecycle/reset, fake transports"
+        },
+        {
+          "pr": 33,
+          "issue": 17,
+          "sha": "d04325e6e02794ec3bafce5451ce79973c8a106e",
+          "postmerge": {
+            "success": [
+              53182240230,
+              53182240062,
+              53182240106
+            ],
+            "priorFailureArtifact": 18417754566,
+            "rerunArtifact": 18419196799
+          },
+          "scope": "async ROM orchestration; initial browser readiness failed, rerun passed"
+        },
+        {
+          "pr": 32,
+          "issue": 19,
+          "sha": "28d5c51324ef2871aa3078d579e8a1f02a29fb26",
+          "postmerge": {
+            "success": [
+              53182858907,
+              53182858953,
+              53182858961,
+              53182859019
+            ]
+          },
+          "scope": "Intel HEX; binary image remains pending"
+        },
+        {
+          "pr": 34,
+          "issue": 18,
+          "sha": "f82bfa362b5d2dc1059c3e8c4f44917dcf0c85ff",
+          "postmerge": {
+            "inProgress": [
+              53183574462,
+              53183574529,
+              53183574583,
+              53183574422,
+              53183574465
+            ]
+          },
+          "scope": "15 declarative family profiles, not full chip methods or physical compatibility"
+        }
+      ],
+      "newIssues": [
+        {
+          "n": 46,
+          "p": 26,
+          "status": "Backlog",
+          "deps": [
+            20,
+            26
+          ],
+          "scope": "audited resumable/one-pass zlib inflator and progress, not existing bounded repeated-prefix technique"
+        }
+      ],
+      "parallelIssues": {
+        "inProgress": [
+          16,
+          18,
+          19,
+          21,
+          23,
+          26
+        ],
+        "inReview": [
+          17,
+          20,
+          28
+        ],
+        "note": "Project board statuses observed independently of implementation acceptance; #46 newly added. 6/3 WIP shown, no settings change."
+      },
+      "pendingIndependentReviewPRs": [
+        35,
+        36,
+        37,
+        38,
+        39
+      ],
+      "limitations": "No new sub-issue accepted as complete, no physical hardware, no release. Live project/PR/workflow links authoritative; this record is historical."
     }
   ]
 }
