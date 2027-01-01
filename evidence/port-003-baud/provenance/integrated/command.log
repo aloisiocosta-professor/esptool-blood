@@ -1,0 +1,86 @@
+ok: check
+ok: 0 lint findings
+ok listed=0 picked=507 executed=507 passed=507 failed=0 skipped=0 refused=0
+ok listed=0 picked=507 executed=507 passed=507 failed=0 skipped=0 refused=0
+ok listed=0 picked=4 executed=4 passed=4 failed=0 skipped=0 refused=0
+c491eca578f8d09fd244de3ade8fbc1c78bf63acb9875410cf69c20151ca127e  <candidate>/evidence/replay-current/baud.y6DRpwAF/baud-original.json
+ok listed=0 picked=4 executed=4 passed=4 failed=0 skipped=0 refused=0
+ok listed=0 picked=4 executed=4 passed=4 failed=0 skipped=0 refused=0
+ok: built esp_proto -> protocol.wasm
+ace1fe8c7d6882b8f9c939af8f5ad18d7cebef5c416ce17d9e59a1509d665b9a  protocol.wasm
+PASS: 36 baud checks; original traces, fake host, Blood WASM, no hardware
+[0101/171929.502103:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to open socket: Operation not permitted
+[0101/171929.502182:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[0101/171929.506986:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to open socket: Operation not permitted
+[0101/171929.506993:ERROR:net/base/address_tracker_linux.cc:224] Could not create NETLINK socket: Operation not permitted (1)
+[0101/171929.507019:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to open socket: Operation not permitted
+[0101/171929.507738:ERROR:device/udev_linux/udev_watcher.cc:51] Failed to initialize a udev monitor.
+
+DevTools listening on ws://127.0.0.1:42153/devtools/browser/913f936a-c9fb-4717-8a94-b582c5e3c3fd
+[0101/171929.512560:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[0101/171929.512680:WARNING:device/bluetooth/dbus/bluez_dbus_manager.cc:209] Floss manager service not available, cannot set Floss enable/disable.
+[0101/171929.512692:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[0101/171929.514427:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[0101/171929.522413:WARNING:media/gpu/vaapi/vaapi_wrapper.cc:1655] drmGetDevices2() has not found any devices
+[0101/171929.546918:WARNING:sandbox/policy/linux/sandbox_linux.cc:405] InitializeSandbox() called with multiple threads in process gpu-process.
+[0101/171929.605305:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[0101/171929.605374:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+PASS: 36 baud checks; original traces, fake host, Blood WASM, no hardware
+PASS: 53 connect checks; actual original traces, fake port, Blood WASM, no hardware
+PASS: 44 async ROM checks; actual original traces, fake port, Blood WASM, no hardware
+PASS: 27 async command checks; fake transport, Blood WASM, no hardware
+✔ explicit port selection rejection never opens another port (4.977312ms)
+✔ split escape, queued frames, native Blood encoded output (6.543973ms)
+✔ timeout then new packet (11.194784ms)
+✔ invalid bytes do not retire WASM or consume future chunks (1.228752ms)
+✔ disconnect cancels pending read and releases lock exactly once (1.454102ms)
+✔ closing stream rejects pending read (1.179888ms)
+✔ concurrent read rejected; abort signal affects only that read (1.311818ms)
+✔ queue limit fails closed and releases read lock (1.338708ms)
+✔ frame limit rejects oversized payload even split across chunks (1.728094ms)
+✔ flush discards queued frames without consuming future serial input (2.917527ms)
+✔ drain discards repeats arriving before quiet interval; abort and disconnect reject (103.458196ms)
+✔ flush discards pending pump deliveries without an intervening tick (2.35508ms)
+✔ drain discards excess traffic without poisoning bounded receive queue (104.307956ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 303.230094
+PASS: sparse reset preflight
+PASS: disconnect during baud restore
+PASS: disconnect during RTS workaround
+PASS: queued DTR
+PASS: queued RTS
+PASS: queued combined
+PASS: queued baud capability
+PASS: queued reset
+PASS: reset abort while RTS pending
+PASS: 26 lifecycle and reset checks; fake port, Blood WASM, no hardware
+✔ BufferOverrunError releases old lock, signals gap, reads replacement (5.841885ms)
+✔ FramingError releases old lock, signals gap, reads replacement (4.63054ms)
+✔ BreakError releases old lock, signals gap, reads replacement (4.616328ms)
+✔ ParityError releases old lock, signals gap, reads replacement (5.072836ms)
+✔ fatal errors release lock and do not acquire replacement (0.282125ms)
+✔ clean EOF recovers only on a distinct stream (2.417494ms)
+✔ EOF with no replacement terminates without reacquiring same stream (0.107452ms)
+✔ recoverable error without replacement is terminal (0.097207ms)
+✔ stop cancels pending read exactly once and releases lock (0.194343ms)
+✔ stop during gap callback prevents any replacement acquisition (0.203396ms)
+✔ non-read callback errors are terminal even if named recoverable (0.144939ms)
+✔ 100 no-progress recoveries terminate, cannot spin forever (107.713739ms)
+✔ stop does not await a driver cancellation promise that never settles (0.201894ms)
+✔ empty chunks cannot spin indefinitely (108.459398ms)
+✔ non-byte input is terminal (0.21857ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 244.144989
+PASS: 23 WebUSB checks; fake device, Blood WASM, no hardware
