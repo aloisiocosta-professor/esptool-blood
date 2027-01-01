@@ -3,3 +3,4 @@ Original upstream: https://github.com/espressif/esptool-js, Apache License 2.0.
 Protocol checksum and SLIP behavior are derived from upstream src/util.ts and src/webserial.ts.
 The STDIO adapter follows scaffold conventions from BloodPort (MIT); see third-party/BloodPort-LICENSE.
 No affiliation with Espressif or Anomaly is claimed.
+The compatibility patch for BloodPort is derived from its MIT-licensed source; original license retained.

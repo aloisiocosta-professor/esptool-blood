@@ -1,0 +1,24 @@
+diff --git a/src/blood_cli.blood b/src/blood_cli.blood
+index b6b1a6a..d28687f 100644
+--- a/src/blood_cli.blood
++++ b/src/blood_cli.blood
+@@ -131,9 +131,14 @@ pub fn test_unit(cwd: str, unit: str) -> bloodport.process.Captured needs { std.
+ pub fn test_unit_strict(cwd: str, unit: str) -> bloodport.process.Captured needs { std.sys.Env, std.sys.Process } fails { std.sys.IoError } {
+     let safe = bloodport.fs_util.safe_unit_name(unit)
+     let dir = unit_dir(cwd, safe)
+-    let args = Vec.new<str>()
+-    args.push("test")
+-    args.push("--asan")
+-    args.push("--ubsan")
+-    bloodport.process.run_program(find_blood_bin(), args, dir)?
++    // Blood 0.0.30 accepts at most one sanitizer per invocation.
++    let asan_args = Vec.new<str>()
++    asan_args.push("test")
++    asan_args.push("--asan")
++    let asan = bloodport.process.run_program(find_blood_bin(), asan_args, dir)?
++    let ubsan_args = Vec.new<str>()
++    ubsan_args.push("test")
++    ubsan_args.push("--ubsan")
++    let ubsan = bloodport.process.run_program(find_blood_bin(), ubsan_args, dir)?
++    if !asan.ok { asan } else { ubsan }
+ }

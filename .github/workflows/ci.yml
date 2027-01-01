@@ -39,6 +39,8 @@ jobs:
           git -C "$RUNNER_TEMP/bloodport-source" checkout --detach FETCH_HEAD
           test "$(git -C "$RUNNER_TEMP/bloodport-source" rev-parse HEAD)" = b900a65033ab251343fac626aa549789e2c2e45f
           (cd "$RUNNER_TEMP/upstream" && npm ci --ignore-scripts && npm run build && npm test)
+          git -C "$RUNNER_TEMP/bloodport-source" apply --check "$GITHUB_WORKSPACE/patches/bloodport-v0.1.4-separate-sanitizers.patch"
+          git -C "$RUNNER_TEMP/bloodport-source" apply "$GITHUB_WORKSPACE/patches/bloodport-v0.1.4-separate-sanitizers.patch"
           (cd "$RUNNER_TEMP/bloodport-source" && blood check && blood test && blood build -o "$RUNNER_TEMP/bloodport-bin")
       - name: Typecheck, lint and unit tests
         run: blood check && blood lint && blood test --engine vm && blood test

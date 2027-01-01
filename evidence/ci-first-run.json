@@ -1,0 +1,14 @@
+{
+  "run": 53155552864,
+  "commit": "afcedc99f0105a8c8c1cc352494e2bc1eef5b50c",
+  "conclusion": "failure",
+  "upstream": "PASS",
+  "bloodport": "PASS",
+  "native_and_wasm": "PASS",
+  "differential": "PASS",
+  "independent_asan": "PASS_3",
+  "independent_ubsan": "PASS_3",
+  "bloodport_strict": "FAIL",
+  "cause_reproduced": "BloodPort 0.1.4 invokes blood test --asan --ubsan; Blood 0.0.30 rejects combined flags (exit 2).",
+  "corrective_action": "Apply local MIT compatibility patch to pinned source; run both sanitizers independently inside gate, returning failure if either fails."
+}
