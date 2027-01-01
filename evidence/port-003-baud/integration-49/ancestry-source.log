@@ -1,0 +1,25 @@
+.github/workflows/baud.yml
+evidence/port-003-baud/README.md
+evidence/port-003-baud/SPEC.md
+evidence/port-003-baud/baseline.json
+evidence/port-003-baud/host-red.log
+evidence/port-003-baud/provenance/asan/command.log
+evidence/port-003-baud/provenance/asan/manifest.json
+evidence/port-003-baud/provenance/integrated/command.log
+evidence/port-003-baud/provenance/integrated/manifest.json
+evidence/port-003-baud/red.log
+evidence/port-003-baud/review-fixes/direct-red.log
+evidence/port-003-baud/review-fixes/late-close-red.log
+evidence/port-003-baud/review-fixes/red.log
+package.blood
+src/baud.blood
+tests/baud-browser.html
+tests/baud-cases.mjs
+tests/baud.test.mjs
+tests/baud_test.blood
+tools/baud-baseline.mjs
+tools/baud-ci.sh
+tools/baud-verify-provenance.py
+web/baud.mjs
+web/connect.mjs
+PASS: code/style diff clean vs current develop; baud source and FFI unchanged vs prior SHA; no conflicts
