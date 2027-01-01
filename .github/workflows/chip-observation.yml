@@ -36,6 +36,8 @@ jobs:
           cd "$RUNNER_TEMP/upstream"
           npm ci --ignore-scripts
           npm run build
+      - name: Verify retained exact observation candidate evidence
+        run: python3 tools/verify-chip-observation-provenance.py
       - name: Reproduce snapshot outcomes and run native/VM/WASM observation gates
         run: bash tools/evidence-run.sh chip-observation bash tools/chip-observation-ci.sh "$RUNNER_TEMP/upstream"
       - name: Upload replay evidence
