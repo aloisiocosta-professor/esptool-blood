@@ -116,3 +116,30 @@ pub fn transfer_compressed(prepared:[u8],stream:[u8],offset:u64,block_size:u64,m
     if mode.stub {esp_proto.flash_transfer.end(esp_proto.flash_transfer.EndMode {compressed:true,reboot:false},timeout,mut payload,mut tx,mut rx) catch {e=>fail .Transfer(e)}}
     esp_proto.flash_transfer.Summary {blocks:begin.blocks,written:written,attempts:attempts}
 }
+
+fn progress_error_code(e:ProgressError)->i32 {
+    if e is .InvalidBlockSize{return -1}
+    if e is .DataLimit{return -2}
+    if e is .WorkLimit{return -3}
+    if e is .IncompleteStream{return -4}
+    if e is .InvalidStream{return -5}
+    if e is .TrailingData{return -6}
+    if e is .OutputLimit{return -7}
+    if e is .LengthMismatch{return -8}
+    -9
+}
+
+/// Pure compiled ABI: metadata work bound:u64 LE then each prefix count:u32 LE.
+/// Return count of prefix records, or negative typed error. Output unchanged
+/// on failure (including insufficient capacity -10), no transport effects.
+@export("esp_flash_progress_plan")
+pub fn preflight_abi(prepared:[u8],stream:[u8],block_size:u64,mut output:[u8])->i32 {
+    let bound=validate_bound(prepared.len(),stream.len(),block_size) catch {e=>return progress_error_code(e)}
+    if output.len()<8u64+4u64*bound.blocks {return -10}
+    let plan=preflight(prepared,stream,block_size) catch {e=>return progress_error_code(e)}
+    for i in 0u64..8u64 {output[i]=((plan.work_bound>>(i*8u64))&255u64).to_u8()}
+    for j in 0u64..plan.counts.len(){
+        for i in 0u64..4u64 {output[8u64+4u64*j+i]=((plan.counts[j]>>(i*8u64))&255u64).to_u8()}
+    }
+    plan.counts.len().to_i32()
+}

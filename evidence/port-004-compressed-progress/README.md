@@ -15,3 +15,5 @@ Reproduction: bash tools/evidence-run.sh flash-progress bash tools/flash-progres
 
 ## Exact candidate rerun
 Clean source commit 9143f01292451862f874afa468dd3e595a1f5858 tree 7d74a00288fa6a61e2616b4b2c90d604a525d9b5. Five manifests: check/lint 0 findings, full native + UBSan 173/173 each, exact native progression/transfer 19/19, scoped VM 9/9 no refusals (1 MiB VM remains resource-blocked), source and generated fixtures exact, YAML parsed. Prior ASan local environment LeakSanitizer limitation; existing protocol CI required after integration. Verify: python3 tools/flash-progress-verify-provenance.py. Draft stacked branch must not merge until #36 integrated and final current head gates pass.
+
+Additive compiled ABI follow-up: see [compiled replay and observations](compiled/README.md). All 8 compressed cases/124 exact counts and 8 guards verified in both compiled native and WASM, including 1 MiB prepared input. Interpreted VM 1 MiB remains BLOCKED. These timings concern pure progress preflight only, not hardware or full transfer speed.

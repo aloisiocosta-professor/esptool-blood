@@ -14,7 +14,7 @@ step progress-diff cmp evidence/port-004-compressed-progress/baseline.json "$ESP
 step generate generate
 step pure-cases-diff cmp tests/flash_progress_cases.blood "$ESPT_EVIDENCE_DIR/compressed-progress-cases.blood.txt"
 step transfer-cases-diff cmp tests/flash_progress_transfer_cases.blood "$ESPT_EVIDENCE_DIR/compressed-transfer-cases.blood.txt"
-step native blood test --engine native esp_proto.tests.flash_progress_cases esp_proto.tests.flash_progress_test esp_proto.tests.flash_progress_transfer_cases
+step native blood test --engine native esp_proto.tests.flash_progress_cases esp_proto.tests.flash_progress_test esp_proto.tests.flash_progress_transfer_cases esp_proto.tests.flash_progress_abi_test
 # Explicit VM scope: 1MiB interpreted case timed out at 30, 60 and 120s;
 # full native lane above still executes it. Effectful traces are native-only.
 step vm-scoped blood test --engine vm \
@@ -25,4 +25,11 @@ step vm-scoped blood test --engine vm \
   'esp_proto.tests.flash_progress_cases.pako progress mixed-4097' \
   'esp_proto.tests.flash_progress_cases.pako progress zeros-large-rom' \
   'esp_proto.tests.flash_progress_cases.pako progress zeros-large-stub' \
-  esp_proto.tests.flash_progress_test
+  esp_proto.tests.flash_progress_test esp_proto.tests.flash_progress_abi_test
+
+# Pure compiled ABI replay and observational performance; no speed threshold.
+step build-native blood build --emit cdylib -o libprotocol.so
+step build-wasm blood build --target wasm32-unknown-unknown --emit cdylib -o protocol.wasm
+step artifact-hashes sha256sum libprotocol.so protocol.wasm
+step wasm-compiled node tools/flash-progress-wasm.mjs
+step native-compiled python3 tools/flash-progress-native.py
