@@ -44,6 +44,8 @@ jobs:
           (cd "$RUNNER_TEMP/bloodport-source" && blood check && blood test && blood build -o "$RUNNER_TEMP/bloodport-bin")
       - name: Verify retained session provenance
         run: python3 tools/verify-session-provenance.py
+      - name: Verify retained ROM provenance
+        run: python3 tools/verify-rom-provenance.py
       - name: Typecheck, lint and unit tests
         run: blood check && blood lint && blood test --engine vm esp_proto.tests.protocol_test esp_proto.tests.slip_decode_test esp_proto.tests.digest_test esp_proto.tests.packet_test && blood test
       - name: Build native and WASM
