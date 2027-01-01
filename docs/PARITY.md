@@ -49,3 +49,7 @@ Native effectful SYNC and read-register operations use the same Transport servic
 ## PORT-003 security/lookup slice
 
 GET_SECURITY_INFO 20/12-byte fallback via native Transport, pure parse/flags/name lookup with native/WASM ABI. Recorded 15 registered families, 16 IDs including unknown/legacy and 26 magic cases including unknown; 14 flag words and 8 command traces. Mapping data is not complete chip support. Cache and orchestrated identify/connect fallback, async bridge, chip-specific methods and physical validation pending. Full native and sanitizer suites run all 111 tests, VM lane 73 pure tests. Checksum BloodPort executable remains scoped to previous 15 pure tests; full package CI independently gates all newly added code.
+
+## PORT-003 identity and cache slice
+
+Already-synchronized native transport identification: secure info ID first, legacy magic fallback when unsupported/missing, S2 inference explicitly labeled, unknown identifiers as typed errors. Linear explicit cache must be cleared on reset/disconnect (no live backend yet). Twelve actual upstream identity traces and three cache traces; no physical device. Legacy magic without flags reports unknown, S2 known flag preserved rather than default false. Full 126 native/sanitizer tests and previous 73 pure VM tests. Async transport, connect/reset retry, chip-specific feature/profile methods and flashing remain pending.

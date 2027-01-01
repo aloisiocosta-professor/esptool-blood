@@ -30,6 +30,9 @@ Port experimental, público e independente do [esptool-js](https://github.com/es
 ## Dados de segurança e identificação
 - GET_SECURITY_INFO e lookup ID/magic em Blood (15 famílias inventariadas); [evidência](evidence/port-003-security/README.md). Identificação física, cache, perfis completos e fluxo connect/detect ainda pendentes.
 
+## Identificação ROM nativa
+- Seleção por ID, fallback magic, inferência explícita S2 e cache linear por sessão. [Evidência e divergências](evidence/port-003-identity/README.md). Ainda sem reset/conexão assíncrona ou validação física.
+
 ## Arquitetura pretendida
 ```mermaid
 flowchart LR

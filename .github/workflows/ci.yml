@@ -73,6 +73,8 @@ jobs:
         run: bash tools/evidence-run.sh rom bash tools/rom-ci.sh "$RUNNER_TEMP/upstream"
       - name: Security info and chip identification data replay
         run: bash tools/evidence-run.sh security bash tools/security-ci.sh "$RUNNER_TEMP/upstream"
+      - name: Native chip identity and cache replay
+        run: bash tools/evidence-run.sh identity bash tools/identity-ci.sh "$RUNNER_TEMP/upstream"
       - name: Replay evidence retention regression tests
         run: bash tests/replay_evidence.test.sh
       - name: BloodPort record, replay, fuzz, strict gate

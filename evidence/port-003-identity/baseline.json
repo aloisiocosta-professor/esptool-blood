@@ -1,0 +1,1581 @@
+{
+  "upstream": "a7d2f6ff48eafa1a51b13986d9ea4a975e565912",
+  "scope": "actual upstream identifyChip/getSecurityInfo; simulated packets, no reset/connect or physical access",
+  "identity": [
+    {
+      "id": "known-id-secure",
+      "packets": [
+        [
+          1,
+          20,
+          22,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          37,
+          0,
+          1,
+          2,
+          7,
+          15,
+          31,
+          255,
+          9,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "failAt": [],
+      "result": {
+        "name": "ESP32-S3",
+        "secureDownloadMode": true
+      },
+      "events": [
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000
+        }
+      ]
+    },
+    {
+      "id": "known-id-not-secure",
+      "packets": [
+        [
+          1,
+          20,
+          22,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          37,
+          0,
+          1,
+          2,
+          7,
+          15,
+          31,
+          255,
+          13,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "failAt": [],
+      "result": {
+        "name": "ESP32-C6",
+        "secureDownloadMode": false
+      },
+      "events": [
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000
+        }
+      ]
+    },
+    {
+      "id": "unknown-id",
+      "packets": [
+        [
+          1,
+          20,
+          22,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          37,
+          0,
+          1,
+          2,
+          7,
+          15,
+          31,
+          255,
+          255,
+          255,
+          255,
+          255,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "failAt": [],
+      "result": {
+        "error": "UnexpectedChipIdError",
+        "message": "Unexpected chip ID value 4294967295. Failed to autodetect chip type."
+      },
+      "events": [
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000
+        }
+      ]
+    },
+    {
+      "id": "legacy-magic",
+      "packets": [
+        [
+          1,
+          21,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          5
+        ],
+        [
+          1,
+          10,
+          2,
+          0,
+          131,
+          29,
+          240,
+          0,
+          0,
+          0
+        ]
+      ],
+      "failAt": [],
+      "result": {
+        "name": "ESP32",
+        "secureDownloadMode": false
+      },
+      "events": [
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000
+        },
+        {
+          "op": "drain"
+        },
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            10,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            16,
+            0,
+            64
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000
+        }
+      ]
+    },
+    {
+      "id": "legacy-negative-magic",
+      "packets": [
+        [
+          1,
+          21,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          5
+        ],
+        [
+          1,
+          10,
+          2,
+          0,
+          1,
+          193,
+          240,
+          255,
+          0,
+          0
+        ]
+      ],
+      "failAt": [],
+      "result": {
+        "name": "ESP8266",
+        "secureDownloadMode": false
+      },
+      "events": [
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000
+        },
+        {
+          "op": "drain"
+        },
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            10,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            16,
+            0,
+            64
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000
+        }
+      ]
+    },
+    {
+      "id": "unknown-magic",
+      "packets": [
+        [
+          1,
+          21,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          5
+        ],
+        [
+          1,
+          10,
+          2,
+          0,
+          120,
+          86,
+          52,
+          18,
+          0,
+          0
+        ]
+      ],
+      "failAt": [],
+      "result": {
+        "error": "UnexpectedChipMagicError",
+        "message": "Unexpected CHIP magic value 0x12345678. Failed to autodetect chip type."
+      },
+      "events": [
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000
+        },
+        {
+          "op": "drain"
+        },
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            10,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            16,
+            0,
+            64
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000
+        }
+      ]
+    },
+    {
+      "id": "s2-magic",
+      "packets": [
+        [
+          1,
+          20,
+          14,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          37,
+          0,
+          1,
+          2,
+          7,
+          15,
+          31,
+          255,
+          0,
+          0
+        ],
+        [
+          1,
+          20,
+          14,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          37,
+          0,
+          1,
+          2,
+          7,
+          15,
+          31,
+          255,
+          0,
+          0
+        ],
+        [
+          1,
+          10,
+          2,
+          0,
+          198,
+          7,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "failAt": [],
+      "result": {
+        "name": "ESP32-S2",
+        "secureDownloadMode": false
+      },
+      "events": [
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000
+        },
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000
+        },
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            10,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            16,
+            0,
+            64
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000
+        }
+      ]
+    },
+    {
+      "id": "s2-magic-secure",
+      "packets": [
+        [
+          1,
+          20,
+          14,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          37,
+          0,
+          1,
+          2,
+          7,
+          15,
+          31,
+          255,
+          0,
+          0
+        ],
+        [
+          1,
+          20,
+          14,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          37,
+          0,
+          1,
+          2,
+          7,
+          15,
+          31,
+          255,
+          0,
+          0
+        ],
+        [
+          1,
+          10,
+          2,
+          0,
+          198,
+          7,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "failAt": [],
+      "result": {
+        "name": "ESP32-S2",
+        "secureDownloadMode": false
+      },
+      "events": [
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000
+        },
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000
+        },
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            10,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            16,
+            0,
+            64
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000
+        }
+      ]
+    },
+    {
+      "id": "s2-inference-secure",
+      "packets": [
+        [
+          1,
+          20,
+          14,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          37,
+          0,
+          1,
+          2,
+          7,
+          15,
+          31,
+          255,
+          0,
+          0
+        ],
+        [
+          1,
+          20,
+          14,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          37,
+          0,
+          1,
+          2,
+          7,
+          15,
+          31,
+          255,
+          0,
+          0
+        ],
+        [
+          1,
+          11,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          5
+        ]
+      ],
+      "failAt": [],
+      "result": {
+        "name": "ESP32-S2",
+        "secureDownloadMode": true
+      },
+      "events": [
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000
+        },
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000
+        },
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            10,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            16,
+            0,
+            64
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000
+        },
+        {
+          "op": "drain"
+        }
+      ]
+    },
+    {
+      "id": "s2-inference-nonsecure",
+      "packets": [
+        [
+          1,
+          20,
+          14,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          37,
+          0,
+          1,
+          2,
+          7,
+          15,
+          31,
+          255,
+          0,
+          0
+        ],
+        [
+          1,
+          20,
+          14,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          37,
+          0,
+          1,
+          2,
+          7,
+          15,
+          31,
+          255,
+          0,
+          0
+        ],
+        [
+          1,
+          11,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          5
+        ]
+      ],
+      "failAt": [],
+      "result": {
+        "name": "ESP32-S2",
+        "secureDownloadMode": false
+      },
+      "events": [
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000
+        },
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000
+        },
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            10,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            16,
+            0,
+            64
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000
+        },
+        {
+          "op": "drain"
+        }
+      ]
+    },
+    {
+      "id": "legacy-both-unsupported",
+      "packets": [
+        [
+          1,
+          21,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          5
+        ],
+        [
+          1,
+          11,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          5
+        ],
+        [
+          1,
+          21,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          5
+        ]
+      ],
+      "failAt": [],
+      "result": {
+        "error": "UnsupportedCommandError",
+        "message": "unsupported command error"
+      },
+      "events": [
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000
+        },
+        {
+          "op": "drain"
+        },
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            10,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            16,
+            0,
+            64
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000
+        },
+        {
+          "op": "drain"
+        },
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000
+        },
+        {
+          "op": "drain"
+        }
+      ]
+    },
+    {
+      "id": "timeout-before-magic",
+      "packets": [
+        [],
+        []
+      ],
+      "failAt": [
+        0,
+        1
+      ],
+      "result": {
+        "error": "Error",
+        "message": "synthetic timeout"
+      },
+      "events": [
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000
+        },
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000
+        }
+      ]
+    }
+  ],
+  "cache": [
+    {
+      "id": "hit-refresh",
+      "packets": [
+        [
+          1,
+          20,
+          22,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          37,
+          0,
+          1,
+          2,
+          7,
+          15,
+          31,
+          255,
+          9,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          20,
+          22,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          37,
+          0,
+          1,
+          2,
+          7,
+          15,
+          31,
+          255,
+          13,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "failAt": [],
+      "useCache": [
+        true,
+        true,
+        false,
+        true
+      ],
+      "clearAt": null,
+      "results": [
+        {
+          "chipId": 9,
+          "flags": 4
+        },
+        {
+          "chipId": 9,
+          "flags": 4
+        },
+        {
+          "chipId": 13,
+          "flags": 0
+        },
+        {
+          "chipId": 13,
+          "flags": 0
+        }
+      ],
+      "events": [
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000
+        },
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000
+        }
+      ]
+    },
+    {
+      "id": "refresh-failure",
+      "packets": [
+        [
+          1,
+          20,
+          22,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          37,
+          0,
+          1,
+          2,
+          7,
+          15,
+          31,
+          255,
+          9,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [],
+        []
+      ],
+      "failAt": [
+        1,
+        2
+      ],
+      "useCache": [
+        true,
+        true,
+        false,
+        true
+      ],
+      "clearAt": null,
+      "results": [
+        {
+          "chipId": 9,
+          "flags": 4
+        },
+        {
+          "chipId": 9,
+          "flags": 4
+        },
+        {
+          "error": "Error",
+          "message": "synthetic timeout"
+        },
+        {
+          "chipId": 9,
+          "flags": 4
+        }
+      ],
+      "events": [
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000
+        },
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000
+        },
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000
+        }
+      ]
+    },
+    {
+      "id": "reset-cache",
+      "packets": [
+        [
+          1,
+          20,
+          22,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          37,
+          0,
+          1,
+          2,
+          7,
+          15,
+          31,
+          255,
+          9,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          20,
+          22,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          37,
+          0,
+          1,
+          2,
+          7,
+          15,
+          31,
+          255,
+          13,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "failAt": [],
+      "useCache": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "clearAt": 2,
+      "results": [
+        {
+          "chipId": 9,
+          "flags": 4
+        },
+        {
+          "chipId": 9,
+          "flags": 4
+        },
+        {
+          "chipId": 13,
+          "flags": 0
+        },
+        {
+          "chipId": 13,
+          "flags": 0
+        }
+      ],
+      "events": [
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000
+        },
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000
+        }
+      ]
+    }
+  ]
+}
