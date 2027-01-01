@@ -1,0 +1,4137 @@
+{
+  "upstream": "a7d2f6ff48eafa1a51b13986d9ea4a975e565912",
+  "scope": "actual original flashMd5sum/readFlash over synthetic packets; actual runSpiflashCommand/readFlashId/detectFlashSize with mocked register calls; no physical hardware",
+  "md5": [
+    {
+      "id": "stub-raw",
+      "stub": true,
+      "addr": 0,
+      "size": 16,
+      "response": [
+        17,
+        54,
+        91,
+        128,
+        165,
+        202,
+        239,
+        20,
+        57,
+        94,
+        131,
+        168,
+        205,
+        242,
+        23,
+        60,
+        0,
+        0
+      ],
+      "result": {
+        "digest": "11365b80a5caef14395e83a8cdf2173c"
+      },
+      "events": [
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            19,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000,
+          "packet": {
+            "length": 26,
+            "sha256": "42c9e9b9c7a9a356d9ee218c75954f4874645835ef3268d6ccc69aa81a55977e",
+            "hex": "011312000000000011365b80a5caef14395e83a8cdf2173c0000"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rom-uppercase",
+      "stub": false,
+      "addr": 65536,
+      "size": 1000000,
+      "response": [
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        0,
+        0
+      ],
+      "result": {
+        "digest": "0123456789abcdef0123456789abcdef"
+      },
+      "events": [
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            19,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            64,
+            66,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 8000,
+          "packet": {
+            "length": 42,
+            "sha256": "c6e910cc77d5010f26d10241b9d5d4d01591c90e12f8548e29f6dc54048a4536",
+            "hex": "011322000000000030313233343536373839414243444546303132333435363738394142434445460000"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rom-fractional-timeout",
+      "stub": false,
+      "addr": 4294967295,
+      "size": 1000001,
+      "response": [
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        0,
+        0
+      ],
+      "result": {
+        "digest": "abcdef0123456789abcdef0123456789"
+      },
+      "events": [
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            19,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            255,
+            255,
+            255,
+            255,
+            65,
+            66,
+            15,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 8000.007999999999,
+          "packet": {
+            "length": 42,
+            "sha256": "f9d654bb2a4fa9079b1892b81e47baa5c261a2029e6a3a0cd66b0871b19dc0b8",
+            "hex": "011322000000000061626364656630313233343536373839616263646566303132333435363738390000"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rom-nonhex",
+      "stub": false,
+      "addr": 0,
+      "size": 1,
+      "response": [
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        90,
+        0,
+        0
+      ],
+      "result": {
+        "digest": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+      },
+      "events": [
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            19,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000,
+          "packet": {
+            "length": 42,
+            "sha256": "ad40918403993601c9a91ec5672341b042a0d59eb925d7174ac262e5c56d48e3",
+            "hex": "01132200000000005a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a0000"
+          }
+        }
+      ]
+    },
+    {
+      "id": "stub-short",
+      "stub": true,
+      "addr": 0,
+      "size": 1,
+      "response": [
+        0,
+        0
+      ],
+      "result": {
+        "error": "ESPError",
+        "message": "Failed to calculate md5sum.\n Only got 2 bytes of data."
+      },
+      "events": [
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            19,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000,
+          "packet": {
+            "length": 10,
+            "sha256": "d059f18d1c62890b5115c6bdaa556a12ac2b037284fb653fdad2ea95780e4970",
+            "hex": "01130200000000000000"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rom-short",
+      "stub": false,
+      "addr": 0,
+      "size": 1,
+      "response": [
+        17,
+        54,
+        91,
+        128,
+        165,
+        202,
+        239,
+        20,
+        57,
+        94,
+        131,
+        168,
+        205,
+        242,
+        23,
+        60,
+        0,
+        0
+      ],
+      "result": {
+        "error": "ESPError",
+        "message": "Failed to calculate md5sum failed with status 17,54"
+      },
+      "events": [
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            19,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000,
+          "packet": {
+            "length": 26,
+            "sha256": "42c9e9b9c7a9a356d9ee218c75954f4874645835ef3268d6ccc69aa81a55977e",
+            "hex": "011312000000000011365b80a5caef14395e83a8cdf2173c0000"
+          }
+        }
+      ]
+    },
+    {
+      "id": "stub-status",
+      "stub": true,
+      "addr": 0,
+      "size": 1,
+      "response": [
+        17,
+        54,
+        91,
+        128,
+        165,
+        202,
+        239,
+        20,
+        57,
+        94,
+        131,
+        168,
+        205,
+        242,
+        23,
+        60,
+        1,
+        5
+      ],
+      "result": {
+        "error": "ESPError",
+        "message": "Failed to calculate md5sum failed with status 1,5"
+      },
+      "events": [
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            19,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000,
+          "packet": {
+            "length": 26,
+            "sha256": "5a7b2b901e907c703696da24c02b64d6f15972239dadeacd3c2a6695fbb641c8",
+            "hex": "011312000000000011365b80a5caef14395e83a8cdf2173c0105"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rom-negative-address",
+      "stub": false,
+      "addr": -1,
+      "size": 1,
+      "response": [
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        0,
+        0
+      ],
+      "result": {
+        "digest": "0123456789abcdef0123456789abcdef"
+      },
+      "events": [
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            19,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            255,
+            255,
+            255,
+            255,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000,
+          "packet": {
+            "length": 42,
+            "sha256": "56eff17861d90cd929b81bfe7c6d86f8e4e72883503bd35433f16047588ddf59",
+            "hex": "011322000000000030313233343536373839616263646566303132333435363738396162636465660000"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rom-zero-size",
+      "stub": false,
+      "addr": 0,
+      "size": 0,
+      "response": [
+        100,
+        52,
+        49,
+        100,
+        56,
+        99,
+        100,
+        57,
+        56,
+        102,
+        48,
+        48,
+        98,
+        50,
+        48,
+        52,
+        101,
+        57,
+        56,
+        48,
+        48,
+        57,
+        57,
+        56,
+        101,
+        99,
+        102,
+        56,
+        52,
+        50,
+        55,
+        101,
+        0,
+        0
+      ],
+      "result": {
+        "digest": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      "events": [
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            19,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000,
+          "packet": {
+            "length": 42,
+            "sha256": "81cf004421d0b7a8ada22469746476cd535a8e87e980a1ef6c39a7b84e0d3008",
+            "hex": "011322000000000064343164386364393866303062323034653938303039393865636638343237650000"
+          }
+        }
+      ]
+    }
+  ],
+  "read": [
+    {
+      "id": "one-tail",
+      "addr": 4096,
+      "size": 17,
+      "frames": [
+        {
+          "length": 17
+        }
+      ],
+      "expectedFixtureMd5": "7f9abf7ffebb20813e512f2efbcc5164",
+      "result": {
+        "received": {
+          "length": 17,
+          "sha256": "4cfa77c55a7a93838120d57f6b698d96f9b5366388c6c3467aa291a2b0bcc34a",
+          "hex": "11365b80a5caef14395e83a8cdf2173c61"
+        }
+      },
+      "events": [
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            210,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            16,
+            0,
+            0,
+            17,
+            0,
+            0,
+            0,
+            0,
+            16,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000,
+          "packet": {
+            "length": 10,
+            "sha256": "9b3eeadfc87e5f2734b1f36e3f621e8861db70102378acf1072cb6213f091ef2",
+            "hex": "01d20200000000000000"
+          }
+        },
+        {
+          "op": "read",
+          "timeout": 100000,
+          "packet": {
+            "length": 17,
+            "sha256": "4cfa77c55a7a93838120d57f6b698d96f9b5366388c6c3467aa291a2b0bcc34a",
+            "hex": "11365b80a5caef14395e83a8cdf2173c61"
+          }
+        },
+        {
+          "op": "write",
+          "bytes": [
+            17,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 100000,
+          "packet": {
+            "length": 16,
+            "sha256": "d5bd3eb13f6a16a0803422fe34683cf5e7ffbe270a20002d156a38e5cdbb880a",
+            "hex": "7f9abf7ffebb20813e512f2efbcc5164"
+          }
+        }
+      ],
+      "callbacks": [
+        {
+          "packet": {
+            "length": 17,
+            "sha256": "4cfa77c55a7a93838120d57f6b698d96f9b5366388c6c3467aa291a2b0bcc34a",
+            "hex": "11365b80a5caef14395e83a8cdf2173c61"
+          },
+          "total": 17,
+          "size": 17
+        }
+      ]
+    },
+    {
+      "id": "one-full",
+      "addr": 0,
+      "size": 4096,
+      "frames": [
+        {
+          "length": 4096
+        }
+      ],
+      "expectedFixtureMd5": "714ed996229b961d22c6e6eb46d24f91",
+      "result": {
+        "received": {
+          "length": 4096,
+          "sha256": "daf6bc4926a633c4077b0b74d935141a9e416aeb67b4550960495110ddc96f9f"
+        }
+      },
+      "events": [
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            210,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            16,
+            0,
+            0,
+            0,
+            16,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000,
+          "packet": {
+            "length": 10,
+            "sha256": "9b3eeadfc87e5f2734b1f36e3f621e8861db70102378acf1072cb6213f091ef2",
+            "hex": "01d20200000000000000"
+          }
+        },
+        {
+          "op": "read",
+          "timeout": 100000,
+          "packet": {
+            "length": 4096,
+            "sha256": "daf6bc4926a633c4077b0b74d935141a9e416aeb67b4550960495110ddc96f9f"
+          }
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            16,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 100000,
+          "packet": {
+            "length": 16,
+            "sha256": "9d7283d656eec6ebfffe85c36657ca8699bc75c35635c2c5de4b1c22e73edc71",
+            "hex": "714ed996229b961d22c6e6eb46d24f91"
+          }
+        }
+      ],
+      "callbacks": [
+        {
+          "packet": {
+            "length": 4096,
+            "sha256": "daf6bc4926a633c4077b0b74d935141a9e416aeb67b4550960495110ddc96f9f"
+          },
+          "total": 4096,
+          "size": 4096
+        }
+      ]
+    },
+    {
+      "id": "full-plus-tail",
+      "addr": 1048576,
+      "size": 4099,
+      "frames": [
+        {
+          "length": 4096
+        },
+        {
+          "length": 3,
+          "seed": 31
+        }
+      ],
+      "expectedFixtureMd5": "033b14d5fb7a034b386b2ecd02f9bb54",
+      "result": {
+        "received": {
+          "length": 4099,
+          "sha256": "b896953f6fcc81921af8cda1efddcd65bf9180a359a157edf4cc75daed4136aa"
+        }
+      },
+      "events": [
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            210,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            16,
+            0,
+            3,
+            16,
+            0,
+            0,
+            0,
+            16,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000,
+          "packet": {
+            "length": 10,
+            "sha256": "9b3eeadfc87e5f2734b1f36e3f621e8861db70102378acf1072cb6213f091ef2",
+            "hex": "01d20200000000000000"
+          }
+        },
+        {
+          "op": "read",
+          "timeout": 100000,
+          "packet": {
+            "length": 4096,
+            "sha256": "daf6bc4926a633c4077b0b74d935141a9e416aeb67b4550960495110ddc96f9f"
+          }
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            16,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 100000,
+          "packet": {
+            "length": 3,
+            "sha256": "bddb2ac2d9ac4b36fabb34b0cab015154ed2aaa458aa97ef23699434aef6e8ca",
+            "hex": "1f4469"
+          }
+        },
+        {
+          "op": "write",
+          "bytes": [
+            3,
+            16,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 100000,
+          "packet": {
+            "length": 16,
+            "sha256": "5f215faa4bebb072ae59c99398ad55a87a8ff17fdbccb0a3f17aa4b66a6947e1",
+            "hex": "033b14d5fb7a034b386b2ecd02f9bb54"
+          }
+        }
+      ],
+      "callbacks": [
+        {
+          "packet": {
+            "length": 4096,
+            "sha256": "daf6bc4926a633c4077b0b74d935141a9e416aeb67b4550960495110ddc96f9f"
+          },
+          "total": 4096,
+          "size": 4099
+        },
+        {
+          "packet": {
+            "length": 3,
+            "sha256": "bddb2ac2d9ac4b36fabb34b0cab015154ed2aaa458aa97ef23699434aef6e8ca",
+            "hex": "1f4469"
+          },
+          "total": 4099,
+          "size": 4099
+        }
+      ]
+    },
+    {
+      "id": "empty-between",
+      "addr": 0,
+      "size": 4099,
+      "frames": [
+        {
+          "length": 4096
+        },
+        {
+          "length": 0
+        },
+        {
+          "length": 3
+        }
+      ],
+      "expectedFixtureMd5": "cbdef668768014fc51a0404b7a629950",
+      "result": {
+        "received": {
+          "length": 4099,
+          "sha256": "94121964e42315902de6e9aadd04b7f7f0137c3dace648aab229fa7c70fdf8d8"
+        }
+      },
+      "events": [
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            210,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            16,
+            0,
+            0,
+            0,
+            16,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000,
+          "packet": {
+            "length": 10,
+            "sha256": "9b3eeadfc87e5f2734b1f36e3f621e8861db70102378acf1072cb6213f091ef2",
+            "hex": "01d20200000000000000"
+          }
+        },
+        {
+          "op": "read",
+          "timeout": 100000,
+          "packet": {
+            "length": 4096,
+            "sha256": "daf6bc4926a633c4077b0b74d935141a9e416aeb67b4550960495110ddc96f9f"
+          }
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            16,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 100000,
+          "packet": {
+            "length": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "hex": ""
+          }
+        },
+        {
+          "op": "read",
+          "timeout": 100000,
+          "packet": {
+            "length": 3,
+            "sha256": "2205790923f0b1097839d7f9802f21d284e1a7cdbed8b3334d9464a5c0eb1c26",
+            "hex": "11365b"
+          }
+        },
+        {
+          "op": "write",
+          "bytes": [
+            3,
+            16,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 100000,
+          "packet": {
+            "length": 16,
+            "sha256": "f0e51eab5f3b403fc8672418f0c202ed1e2743f4a0c1fa0b903f5e693d85e756",
+            "hex": "cbdef668768014fc51a0404b7a629950"
+          }
+        }
+      ],
+      "callbacks": [
+        {
+          "packet": {
+            "length": 4096,
+            "sha256": "daf6bc4926a633c4077b0b74d935141a9e416aeb67b4550960495110ddc96f9f"
+          },
+          "total": 4096,
+          "size": 4099
+        },
+        {
+          "packet": {
+            "length": 3,
+            "sha256": "2205790923f0b1097839d7f9802f21d284e1a7cdbed8b3334d9464a5c0eb1c26",
+            "hex": "11365b"
+          },
+          "total": 4099,
+          "size": 4099
+        }
+      ]
+    },
+    {
+      "id": "zero-size",
+      "addr": 0,
+      "size": 0,
+      "frames": [],
+      "expectedFixtureMd5": "d41d8cd98f00b204e9800998ecf8427e",
+      "result": {
+        "received": {
+          "length": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "hex": ""
+        }
+      },
+      "events": [
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            210,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            16,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000,
+          "packet": {
+            "length": 10,
+            "sha256": "9b3eeadfc87e5f2734b1f36e3f621e8861db70102378acf1072cb6213f091ef2",
+            "hex": "01d20200000000000000"
+          }
+        },
+        {
+          "op": "read",
+          "timeout": 100000,
+          "packet": {
+            "length": 16,
+            "sha256": "32d2ae03b8b636b73de1709b6cf0c3880ae1b548510d4807fc0ad20fa04db4a4",
+            "hex": "d41d8cd98f00b204e9800998ecf8427e"
+          }
+        }
+      ],
+      "callbacks": []
+    },
+    {
+      "id": "short-interior",
+      "addr": 0,
+      "size": 17,
+      "frames": [
+        {
+          "length": 8
+        },
+        {
+          "length": 9
+        }
+      ],
+      "expectedFixtureMd5": "9f8ba93acba08ab53f6b21c1f8d551a2",
+      "result": {
+        "error": "ESPError",
+        "message": "Corrupt data, expected 0x1000 bytes but received 0x8 bytes. Reset the chip before retrying."
+      },
+      "events": [
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            210,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            17,
+            0,
+            0,
+            0,
+            0,
+            16,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000,
+          "packet": {
+            "length": 10,
+            "sha256": "9b3eeadfc87e5f2734b1f36e3f621e8861db70102378acf1072cb6213f091ef2",
+            "hex": "01d20200000000000000"
+          }
+        },
+        {
+          "op": "read",
+          "timeout": 100000,
+          "packet": {
+            "length": 8,
+            "sha256": "6ea2ee8ee6b4f09c5ad6d6dbcd90cf2052bff55133e49255e4b10f2298dab5c6",
+            "hex": "11365b80a5caef14"
+          }
+        }
+      ],
+      "callbacks": []
+    },
+    {
+      "id": "oversize-tail",
+      "addr": 0,
+      "size": 17,
+      "frames": [
+        {
+          "length": 18
+        }
+      ],
+      "expectedFixtureMd5": "ac74e3d3ce035af204467ba2f71bc82f",
+      "result": {
+        "error": "ESPError",
+        "message": "Read more than expected."
+      },
+      "events": [
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            210,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            17,
+            0,
+            0,
+            0,
+            0,
+            16,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000,
+          "packet": {
+            "length": 10,
+            "sha256": "9b3eeadfc87e5f2734b1f36e3f621e8861db70102378acf1072cb6213f091ef2",
+            "hex": "01d20200000000000000"
+          }
+        },
+        {
+          "op": "read",
+          "timeout": 100000,
+          "packet": {
+            "length": 18,
+            "sha256": "dace73e1cf3cd8632c88ed94ff3d787d9c0dc31dd3a3a369c30afcfa4ffa2406",
+            "hex": "11365b80a5caef14395e83a8cdf2173c6186"
+          }
+        },
+        {
+          "op": "write",
+          "bytes": [
+            18,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "callbacks": [
+        {
+          "packet": {
+            "length": 18,
+            "sha256": "dace73e1cf3cd8632c88ed94ff3d787d9c0dc31dd3a3a369c30afcfa4ffa2406",
+            "hex": "11365b80a5caef14395e83a8cdf2173c6186"
+          },
+          "total": 18,
+          "size": 17
+        }
+      ]
+    },
+    {
+      "id": "oversize-block",
+      "addr": 0,
+      "size": 4097,
+      "frames": [
+        {
+          "length": 4097
+        }
+      ],
+      "expectedFixtureMd5": "c99e7008095d2abfee2005e0e44c28cf",
+      "result": {
+        "received": {
+          "length": 4097,
+          "sha256": "c44059639eeff4361fa228a700efab50210b7f95422a09d6a4344a488b2533b7"
+        }
+      },
+      "events": [
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            210,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            16,
+            0,
+            0,
+            0,
+            16,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000,
+          "packet": {
+            "length": 10,
+            "sha256": "9b3eeadfc87e5f2734b1f36e3f621e8861db70102378acf1072cb6213f091ef2",
+            "hex": "01d20200000000000000"
+          }
+        },
+        {
+          "op": "read",
+          "timeout": 100000,
+          "packet": {
+            "length": 4097,
+            "sha256": "c44059639eeff4361fa228a700efab50210b7f95422a09d6a4344a488b2533b7"
+          }
+        },
+        {
+          "op": "write",
+          "bytes": [
+            1,
+            16,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 100000,
+          "packet": {
+            "length": 16,
+            "sha256": "2e9d9dcfde2a681c721f579807c8223cb6ec3f1030d7420ab809cf96d55de811",
+            "hex": "c99e7008095d2abfee2005e0e44c28cf"
+          }
+        }
+      ],
+      "callbacks": [
+        {
+          "packet": {
+            "length": 4097,
+            "sha256": "c44059639eeff4361fa228a700efab50210b7f95422a09d6a4344a488b2533b7"
+          },
+          "total": 4097,
+          "size": 4097
+        }
+      ]
+    },
+    {
+      "id": "missing-data",
+      "addr": 0,
+      "size": 1,
+      "frames": [
+        null
+      ],
+      "digest": "none",
+      "expectedFixtureMd5": "d41d8cd98f00b204e9800998ecf8427e",
+      "result": {
+        "error": "ESPError",
+        "message": "Failed to read memory: undefined"
+      },
+      "events": [
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            210,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            16,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000,
+          "packet": {
+            "length": 10,
+            "sha256": "9b3eeadfc87e5f2734b1f36e3f621e8861db70102378acf1072cb6213f091ef2",
+            "hex": "01d20200000000000000"
+          }
+        },
+        {
+          "op": "read",
+          "timeout": 100000,
+          "packet": null
+        }
+      ],
+      "callbacks": []
+    },
+    {
+      "id": "bad-digest",
+      "addr": 0,
+      "size": 17,
+      "frames": [
+        {
+          "length": 17
+        }
+      ],
+      "digest": "wrong",
+      "expectedFixtureMd5": "7f9abf7ffebb20813e512f2efbcc5164",
+      "result": {
+        "error": "ESPError",
+        "message": "Digest mismatch: expected 00000000000000000000000000000000, got 7F9ABF7FFEBB20813E512F2EFBCC5164. Reset the chip before retrying."
+      },
+      "events": [
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            210,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            17,
+            0,
+            0,
+            0,
+            0,
+            16,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000,
+          "packet": {
+            "length": 10,
+            "sha256": "9b3eeadfc87e5f2734b1f36e3f621e8861db70102378acf1072cb6213f091ef2",
+            "hex": "01d20200000000000000"
+          }
+        },
+        {
+          "op": "read",
+          "timeout": 100000,
+          "packet": {
+            "length": 17,
+            "sha256": "4cfa77c55a7a93838120d57f6b698d96f9b5366388c6c3467aa291a2b0bcc34a",
+            "hex": "11365b80a5caef14395e83a8cdf2173c61"
+          }
+        },
+        {
+          "op": "write",
+          "bytes": [
+            17,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 100000,
+          "packet": {
+            "length": 16,
+            "sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+            "hex": "00000000000000000000000000000000"
+          }
+        }
+      ],
+      "callbacks": [
+        {
+          "packet": {
+            "length": 17,
+            "sha256": "4cfa77c55a7a93838120d57f6b698d96f9b5366388c6c3467aa291a2b0bcc34a",
+            "hex": "11365b80a5caef14395e83a8cdf2173c61"
+          },
+          "total": 17,
+          "size": 17
+        }
+      ]
+    },
+    {
+      "id": "short-digest",
+      "addr": 0,
+      "size": 17,
+      "frames": [
+        {
+          "length": 17
+        }
+      ],
+      "digest": "short",
+      "expectedFixtureMd5": "7f9abf7ffebb20813e512f2efbcc5164",
+      "result": {
+        "error": "ESPError",
+        "message": "Expected 16-byte readFlash digest, got: \u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000"
+      },
+      "events": [
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            210,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            17,
+            0,
+            0,
+            0,
+            0,
+            16,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000,
+          "packet": {
+            "length": 10,
+            "sha256": "9b3eeadfc87e5f2734b1f36e3f621e8861db70102378acf1072cb6213f091ef2",
+            "hex": "01d20200000000000000"
+          }
+        },
+        {
+          "op": "read",
+          "timeout": 100000,
+          "packet": {
+            "length": 17,
+            "sha256": "4cfa77c55a7a93838120d57f6b698d96f9b5366388c6c3467aa291a2b0bcc34a",
+            "hex": "11365b80a5caef14395e83a8cdf2173c61"
+          }
+        },
+        {
+          "op": "write",
+          "bytes": [
+            17,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 100000,
+          "packet": {
+            "length": 15,
+            "sha256": "5322fecfc92a5e3248a297a3df3eddfb9bd9049504272e4f572b87fa36d4b3bd",
+            "hex": "000000000000000000000000000000"
+          }
+        }
+      ],
+      "callbacks": [
+        {
+          "packet": {
+            "length": 17,
+            "sha256": "4cfa77c55a7a93838120d57f6b698d96f9b5366388c6c3467aa291a2b0bcc34a",
+            "hex": "11365b80a5caef14395e83a8cdf2173c61"
+          },
+          "total": 17,
+          "size": 17
+        }
+      ]
+    },
+    {
+      "id": "missing-digest",
+      "addr": 0,
+      "size": 17,
+      "frames": [
+        {
+          "length": 17
+        }
+      ],
+      "digest": "none",
+      "expectedFixtureMd5": "7f9abf7ffebb20813e512f2efbcc5164",
+      "result": {
+        "error": "ESPError",
+        "message": "Expected 16-byte readFlash digest, got: undefined"
+      },
+      "events": [
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            210,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            17,
+            0,
+            0,
+            0,
+            0,
+            16,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000,
+          "packet": {
+            "length": 10,
+            "sha256": "9b3eeadfc87e5f2734b1f36e3f621e8861db70102378acf1072cb6213f091ef2",
+            "hex": "01d20200000000000000"
+          }
+        },
+        {
+          "op": "read",
+          "timeout": 100000,
+          "packet": {
+            "length": 17,
+            "sha256": "4cfa77c55a7a93838120d57f6b698d96f9b5366388c6c3467aa291a2b0bcc34a",
+            "hex": "11365b80a5caef14395e83a8cdf2173c61"
+          }
+        },
+        {
+          "op": "write",
+          "bytes": [
+            17,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 100000,
+          "packet": null
+        }
+      ],
+      "callbacks": [
+        {
+          "packet": {
+            "length": 17,
+            "sha256": "4cfa77c55a7a93838120d57f6b698d96f9b5366388c6c3467aa291a2b0bcc34a",
+            "hex": "11365b80a5caef14395e83a8cdf2173c61"
+          },
+          "total": 17,
+          "size": 17
+        }
+      ]
+    },
+    {
+      "id": "nonzero-read-value",
+      "addr": 0,
+      "size": 1,
+      "frames": [
+        {
+          "length": 1
+        }
+      ],
+      "reply": 1,
+      "expectedFixtureMd5": "47ed733b8d10be225eceba344d533586",
+      "result": {
+        "error": "ESPError",
+        "message": "Failed to read memory: 1"
+      },
+      "events": [
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            210,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            16,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000,
+          "packet": {
+            "length": 10,
+            "sha256": "14df3af15b3a9417f08bff55345bc3ed916e7d36fd35d9801b437ead39344a84",
+            "hex": "01d20200010000000000"
+          }
+        }
+      ],
+      "callbacks": []
+    },
+    {
+      "id": "status-failed",
+      "addr": 0,
+      "size": 1,
+      "frames": [
+        {
+          "length": 1
+        }
+      ],
+      "status": [
+        1,
+        5
+      ],
+      "expectedFixtureMd5": "47ed733b8d10be225eceba344d533586",
+      "result": {
+        "error": "ESPError",
+        "message": "Failed to read flash failed with status 1,5"
+      },
+      "events": [
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            210,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            16,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000,
+          "packet": {
+            "length": 10,
+            "sha256": "2fc604a33609557eee8634f0d1918cce56d7598a55db780ea24c4cd3ffd9eee0",
+            "hex": "01d20200000000000105"
+          }
+        }
+      ],
+      "callbacks": []
+    },
+    {
+      "id": "unsupported",
+      "addr": 0,
+      "size": 1,
+      "frames": [
+        {
+          "length": 1
+        }
+      ],
+      "unsupported": true,
+      "expectedFixtureMd5": "47ed733b8d10be225eceba344d533586",
+      "result": {
+        "error": "UnsupportedCommandError",
+        "message": "unsupported command error"
+      },
+      "events": [
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            210,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            16,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000,
+          "packet": {
+            "length": 10,
+            "sha256": "60c3a7e38707e87a73264cae2b3ef212354188d5bd9ce55cdeeb4b4aa312463a",
+            "hex": "01d30200000000000105"
+          }
+        },
+        {
+          "op": "drain"
+        }
+      ],
+      "callbacks": []
+    }
+  ],
+  "spi": [
+    {
+      "id": "jedec-esp8266",
+      "chip": "esp8266",
+      "method": "readFlashId",
+      "status": 1458415,
+      "busyReads": 2,
+      "profile": {
+        "base": 1610613248,
+        "usr": 28,
+        "usr1": 32,
+        "usr2": 36,
+        "w0": 64,
+        "mosi": null,
+        "miso": null,
+        "addrMsb": true
+      },
+      "result": {
+        "value": 1458415
+      },
+      "events": [
+        {
+          "op": "readReg",
+          "address": 1610613276,
+          "value": -1515870811
+        },
+        {
+          "op": "readReg",
+          "address": 1610613284,
+          "value": 305419896
+        },
+        {
+          "op": "writeReg",
+          "address": 1610613280,
+          "value": 5888
+        },
+        {
+          "op": "writeReg",
+          "address": 1610613276,
+          "value": -1879048192
+        },
+        {
+          "op": "writeReg",
+          "address": 1610613284,
+          "value": 1879048351
+        },
+        {
+          "op": "writeReg",
+          "address": 1610613312,
+          "value": 0
+        },
+        {
+          "op": "writeReg",
+          "address": 1610613248,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610613248,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610613248,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610613248,
+          "value": 0
+        },
+        {
+          "op": "readReg",
+          "address": 1610613312,
+          "value": 1458415
+        },
+        {
+          "op": "writeReg",
+          "address": 1610613276,
+          "value": -1515870811
+        },
+        {
+          "op": "writeReg",
+          "address": 1610613284,
+          "value": 305419896
+        }
+      ]
+    },
+    {
+      "id": "jedec-esp32",
+      "chip": "esp32",
+      "method": "readFlashId",
+      "status": 1458415,
+      "busyReads": 2,
+      "profile": {
+        "base": 1072963584,
+        "usr": 28,
+        "usr1": 32,
+        "usr2": 36,
+        "w0": 128,
+        "mosi": 40,
+        "miso": 44,
+        "addrMsb": true
+      },
+      "result": {
+        "value": 1458415
+      },
+      "events": [
+        {
+          "op": "readReg",
+          "address": 1072963612,
+          "value": -1515870811
+        },
+        {
+          "op": "readReg",
+          "address": 1072963620,
+          "value": 305419896
+        },
+        {
+          "op": "writeReg",
+          "address": 1072963628,
+          "value": 23
+        },
+        {
+          "op": "writeReg",
+          "address": 1072963612,
+          "value": -1879048192
+        },
+        {
+          "op": "writeReg",
+          "address": 1072963620,
+          "value": 1879048351
+        },
+        {
+          "op": "writeReg",
+          "address": 1072963712,
+          "value": 0
+        },
+        {
+          "op": "writeReg",
+          "address": 1072963584,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1072963584,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1072963584,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1072963584,
+          "value": 0
+        },
+        {
+          "op": "readReg",
+          "address": 1072963712,
+          "value": 1458415
+        },
+        {
+          "op": "writeReg",
+          "address": 1072963612,
+          "value": -1515870811
+        },
+        {
+          "op": "writeReg",
+          "address": 1072963620,
+          "value": 305419896
+        }
+      ]
+    },
+    {
+      "id": "jedec-esp32s2",
+      "chip": "esp32s2",
+      "method": "readFlashId",
+      "status": 1458415,
+      "busyReads": 2,
+      "profile": {
+        "base": 1061167104,
+        "usr": 24,
+        "usr1": 28,
+        "usr2": 32,
+        "w0": 88,
+        "mosi": 36,
+        "miso": 40,
+        "addrMsb": false
+      },
+      "result": {
+        "value": 1458415
+      },
+      "events": [
+        {
+          "op": "readReg",
+          "address": 1061167128,
+          "value": -1515870811
+        },
+        {
+          "op": "readReg",
+          "address": 1061167136,
+          "value": 305419896
+        },
+        {
+          "op": "writeReg",
+          "address": 1061167144,
+          "value": 23
+        },
+        {
+          "op": "writeReg",
+          "address": 1061167128,
+          "value": -1879048192
+        },
+        {
+          "op": "writeReg",
+          "address": 1061167136,
+          "value": 1879048351
+        },
+        {
+          "op": "writeReg",
+          "address": 1061167192,
+          "value": 0
+        },
+        {
+          "op": "writeReg",
+          "address": 1061167104,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1061167104,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1061167104,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1061167104,
+          "value": 0
+        },
+        {
+          "op": "readReg",
+          "address": 1061167192,
+          "value": 1458415
+        },
+        {
+          "op": "writeReg",
+          "address": 1061167128,
+          "value": -1515870811
+        },
+        {
+          "op": "writeReg",
+          "address": 1061167136,
+          "value": 305419896
+        }
+      ]
+    },
+    {
+      "id": "jedec-esp32s3",
+      "chip": "esp32s3",
+      "method": "readFlashId",
+      "status": 1458415,
+      "busyReads": 2,
+      "profile": {
+        "base": 1610620928,
+        "usr": 24,
+        "usr1": 28,
+        "usr2": 32,
+        "w0": 88,
+        "mosi": 36,
+        "miso": 40,
+        "addrMsb": true
+      },
+      "result": {
+        "value": 1458415
+      },
+      "events": [
+        {
+          "op": "readReg",
+          "address": 1610620952,
+          "value": -1515870811
+        },
+        {
+          "op": "readReg",
+          "address": 1610620960,
+          "value": 305419896
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620968,
+          "value": 23
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620952,
+          "value": -1879048192
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620960,
+          "value": 1879048351
+        },
+        {
+          "op": "writeReg",
+          "address": 1610621016,
+          "value": 0
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620928,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610620928,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610620928,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610620928,
+          "value": 0
+        },
+        {
+          "op": "readReg",
+          "address": 1610621016,
+          "value": 1458415
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620952,
+          "value": -1515870811
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620960,
+          "value": 305419896
+        }
+      ]
+    },
+    {
+      "id": "jedec-esp32s31",
+      "chip": "esp32s31",
+      "method": "readFlashId",
+      "status": 1458415,
+      "busyReads": 2,
+      "profile": {
+        "base": 542117888,
+        "usr": 24,
+        "usr1": 28,
+        "usr2": 32,
+        "w0": 88,
+        "mosi": 36,
+        "miso": 40,
+        "addrMsb": false
+      },
+      "result": {
+        "value": 1458415
+      },
+      "events": [
+        {
+          "op": "readReg",
+          "address": 542117912,
+          "value": -1515870811
+        },
+        {
+          "op": "readReg",
+          "address": 542117920,
+          "value": 305419896
+        },
+        {
+          "op": "writeReg",
+          "address": 542117928,
+          "value": 23
+        },
+        {
+          "op": "writeReg",
+          "address": 542117912,
+          "value": -1879048192
+        },
+        {
+          "op": "writeReg",
+          "address": 542117920,
+          "value": 1879048351
+        },
+        {
+          "op": "writeReg",
+          "address": 542117976,
+          "value": 0
+        },
+        {
+          "op": "writeReg",
+          "address": 542117888,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 542117888,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 542117888,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 542117888,
+          "value": 0
+        },
+        {
+          "op": "readReg",
+          "address": 542117976,
+          "value": 1458415
+        },
+        {
+          "op": "writeReg",
+          "address": 542117912,
+          "value": -1515870811
+        },
+        {
+          "op": "writeReg",
+          "address": 542117920,
+          "value": 305419896
+        }
+      ]
+    },
+    {
+      "id": "jedec-esp32c3",
+      "chip": "esp32c3",
+      "method": "readFlashId",
+      "status": 1458415,
+      "busyReads": 2,
+      "profile": {
+        "base": 1610620928,
+        "usr": 24,
+        "usr1": 28,
+        "usr2": 32,
+        "w0": 88,
+        "mosi": 36,
+        "miso": 40,
+        "addrMsb": true
+      },
+      "result": {
+        "value": 1458415
+      },
+      "events": [
+        {
+          "op": "readReg",
+          "address": 1610620952,
+          "value": -1515870811
+        },
+        {
+          "op": "readReg",
+          "address": 1610620960,
+          "value": 305419896
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620968,
+          "value": 23
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620952,
+          "value": -1879048192
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620960,
+          "value": 1879048351
+        },
+        {
+          "op": "writeReg",
+          "address": 1610621016,
+          "value": 0
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620928,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610620928,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610620928,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610620928,
+          "value": 0
+        },
+        {
+          "op": "readReg",
+          "address": 1610621016,
+          "value": 1458415
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620952,
+          "value": -1515870811
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620960,
+          "value": 305419896
+        }
+      ]
+    },
+    {
+      "id": "jedec-esp32c2",
+      "chip": "esp32c2",
+      "method": "readFlashId",
+      "status": 1458415,
+      "busyReads": 2,
+      "profile": {
+        "base": 1610620928,
+        "usr": 24,
+        "usr1": 28,
+        "usr2": 32,
+        "w0": 88,
+        "mosi": 36,
+        "miso": 40,
+        "addrMsb": true
+      },
+      "result": {
+        "value": 1458415
+      },
+      "events": [
+        {
+          "op": "readReg",
+          "address": 1610620952,
+          "value": -1515870811
+        },
+        {
+          "op": "readReg",
+          "address": 1610620960,
+          "value": 305419896
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620968,
+          "value": 23
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620952,
+          "value": -1879048192
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620960,
+          "value": 1879048351
+        },
+        {
+          "op": "writeReg",
+          "address": 1610621016,
+          "value": 0
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620928,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610620928,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610620928,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610620928,
+          "value": 0
+        },
+        {
+          "op": "readReg",
+          "address": 1610621016,
+          "value": 1458415
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620952,
+          "value": -1515870811
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620960,
+          "value": 305419896
+        }
+      ]
+    },
+    {
+      "id": "jedec-esp32c6",
+      "chip": "esp32c6",
+      "method": "readFlashId",
+      "status": 1458415,
+      "busyReads": 2,
+      "profile": {
+        "base": 1610625024,
+        "usr": 24,
+        "usr1": 28,
+        "usr2": 32,
+        "w0": 88,
+        "mosi": 36,
+        "miso": 40,
+        "addrMsb": true
+      },
+      "result": {
+        "value": 1458415
+      },
+      "events": [
+        {
+          "op": "readReg",
+          "address": 1610625048,
+          "value": -1515870811
+        },
+        {
+          "op": "readReg",
+          "address": 1610625056,
+          "value": 305419896
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625064,
+          "value": 23
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625048,
+          "value": -1879048192
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625056,
+          "value": 1879048351
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625112,
+          "value": 0
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 0
+        },
+        {
+          "op": "readReg",
+          "address": 1610625112,
+          "value": 1458415
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625048,
+          "value": -1515870811
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625056,
+          "value": 305419896
+        }
+      ]
+    },
+    {
+      "id": "jedec-esp32c61",
+      "chip": "esp32c61",
+      "method": "readFlashId",
+      "status": 1458415,
+      "busyReads": 2,
+      "profile": {
+        "base": 1610625024,
+        "usr": 24,
+        "usr1": 28,
+        "usr2": 32,
+        "w0": 88,
+        "mosi": 36,
+        "miso": 40,
+        "addrMsb": true
+      },
+      "result": {
+        "value": 1458415
+      },
+      "events": [
+        {
+          "op": "readReg",
+          "address": 1610625048,
+          "value": -1515870811
+        },
+        {
+          "op": "readReg",
+          "address": 1610625056,
+          "value": 305419896
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625064,
+          "value": 23
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625048,
+          "value": -1879048192
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625056,
+          "value": 1879048351
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625112,
+          "value": 0
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 0
+        },
+        {
+          "op": "readReg",
+          "address": 1610625112,
+          "value": 1458415
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625048,
+          "value": -1515870811
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625056,
+          "value": 305419896
+        }
+      ]
+    },
+    {
+      "id": "jedec-esp32c5",
+      "chip": "esp32c5",
+      "method": "readFlashId",
+      "status": 1458415,
+      "busyReads": 2,
+      "profile": {
+        "base": 1610625024,
+        "usr": 24,
+        "usr1": 28,
+        "usr2": 32,
+        "w0": 88,
+        "mosi": 36,
+        "miso": 40,
+        "addrMsb": true
+      },
+      "result": {
+        "value": 1458415
+      },
+      "events": [
+        {
+          "op": "readReg",
+          "address": 1610625048,
+          "value": -1515870811
+        },
+        {
+          "op": "readReg",
+          "address": 1610625056,
+          "value": 305419896
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625064,
+          "value": 23
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625048,
+          "value": -1879048192
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625056,
+          "value": 1879048351
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625112,
+          "value": 0
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 0
+        },
+        {
+          "op": "readReg",
+          "address": 1610625112,
+          "value": 1458415
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625048,
+          "value": -1515870811
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625056,
+          "value": 305419896
+        }
+      ]
+    },
+    {
+      "id": "jedec-esp32e22",
+      "chip": "esp32e22",
+      "method": "readFlashId",
+      "status": 1458415,
+      "busyReads": 2,
+      "profile": {
+        "base": 3271569408,
+        "usr": 24,
+        "usr1": 28,
+        "usr2": 32,
+        "w0": 88,
+        "mosi": 36,
+        "miso": 40,
+        "addrMsb": false
+      },
+      "result": {
+        "value": 1458415
+      },
+      "events": [
+        {
+          "op": "readReg",
+          "address": 3271569432,
+          "value": -1515870811
+        },
+        {
+          "op": "readReg",
+          "address": 3271569440,
+          "value": 305419896
+        },
+        {
+          "op": "writeReg",
+          "address": 3271569448,
+          "value": 23
+        },
+        {
+          "op": "writeReg",
+          "address": 3271569432,
+          "value": -1879048192
+        },
+        {
+          "op": "writeReg",
+          "address": 3271569440,
+          "value": 1879048351
+        },
+        {
+          "op": "writeReg",
+          "address": 3271569496,
+          "value": 0
+        },
+        {
+          "op": "writeReg",
+          "address": 3271569408,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 3271569408,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 3271569408,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 3271569408,
+          "value": 0
+        },
+        {
+          "op": "readReg",
+          "address": 3271569496,
+          "value": 1458415
+        },
+        {
+          "op": "writeReg",
+          "address": 3271569432,
+          "value": -1515870811
+        },
+        {
+          "op": "writeReg",
+          "address": 3271569440,
+          "value": 305419896
+        }
+      ]
+    },
+    {
+      "id": "jedec-esp32h2",
+      "chip": "esp32h2",
+      "method": "readFlashId",
+      "status": 1458415,
+      "busyReads": 2,
+      "profile": {
+        "base": 1610625024,
+        "usr": 24,
+        "usr1": 28,
+        "usr2": 32,
+        "w0": 88,
+        "mosi": 36,
+        "miso": 40,
+        "addrMsb": true
+      },
+      "result": {
+        "value": 1458415
+      },
+      "events": [
+        {
+          "op": "readReg",
+          "address": 1610625048,
+          "value": -1515870811
+        },
+        {
+          "op": "readReg",
+          "address": 1610625056,
+          "value": 305419896
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625064,
+          "value": 23
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625048,
+          "value": -1879048192
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625056,
+          "value": 1879048351
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625112,
+          "value": 0
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 0
+        },
+        {
+          "op": "readReg",
+          "address": 1610625112,
+          "value": 1458415
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625048,
+          "value": -1515870811
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625056,
+          "value": 305419896
+        }
+      ]
+    },
+    {
+      "id": "jedec-esp32h21",
+      "chip": "esp32h21",
+      "method": "readFlashId",
+      "status": 1458415,
+      "busyReads": 2,
+      "profile": {
+        "base": 1610625024,
+        "usr": 24,
+        "usr1": 28,
+        "usr2": 32,
+        "w0": 88,
+        "mosi": 36,
+        "miso": 40,
+        "addrMsb": true
+      },
+      "result": {
+        "value": 1458415
+      },
+      "events": [
+        {
+          "op": "readReg",
+          "address": 1610625048,
+          "value": -1515870811
+        },
+        {
+          "op": "readReg",
+          "address": 1610625056,
+          "value": 305419896
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625064,
+          "value": 23
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625048,
+          "value": -1879048192
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625056,
+          "value": 1879048351
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625112,
+          "value": 0
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 0
+        },
+        {
+          "op": "readReg",
+          "address": 1610625112,
+          "value": 1458415
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625048,
+          "value": -1515870811
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625056,
+          "value": 305419896
+        }
+      ]
+    },
+    {
+      "id": "jedec-esp32p4",
+      "chip": "esp32p4",
+      "method": "readFlashId",
+      "status": 1458415,
+      "busyReads": 2,
+      "profile": {
+        "base": 1342754816,
+        "usr": 24,
+        "usr1": 28,
+        "usr2": 32,
+        "w0": 88,
+        "mosi": 36,
+        "miso": 40,
+        "addrMsb": false
+      },
+      "result": {
+        "value": 1458415
+      },
+      "events": [
+        {
+          "op": "readReg",
+          "address": 1342754840,
+          "value": -1515870811
+        },
+        {
+          "op": "readReg",
+          "address": 1342754848,
+          "value": 305419896
+        },
+        {
+          "op": "writeReg",
+          "address": 1342754856,
+          "value": 23
+        },
+        {
+          "op": "writeReg",
+          "address": 1342754840,
+          "value": -1879048192
+        },
+        {
+          "op": "writeReg",
+          "address": 1342754848,
+          "value": 1879048351
+        },
+        {
+          "op": "writeReg",
+          "address": 1342754904,
+          "value": 0
+        },
+        {
+          "op": "writeReg",
+          "address": 1342754816,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1342754816,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1342754816,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1342754816,
+          "value": 0
+        },
+        {
+          "op": "readReg",
+          "address": 1342754904,
+          "value": 1458415
+        },
+        {
+          "op": "writeReg",
+          "address": 1342754840,
+          "value": -1515870811
+        },
+        {
+          "op": "writeReg",
+          "address": 1342754848,
+          "value": 305419896
+        }
+      ]
+    },
+    {
+      "id": "jedec-esp32h4",
+      "chip": "esp32h4",
+      "method": "readFlashId",
+      "status": 1458415,
+      "busyReads": 2,
+      "profile": {
+        "base": 1611239424,
+        "usr": 24,
+        "usr1": 28,
+        "usr2": 32,
+        "w0": 88,
+        "mosi": 36,
+        "miso": 40,
+        "addrMsb": true
+      },
+      "result": {
+        "value": 1458415
+      },
+      "events": [
+        {
+          "op": "readReg",
+          "address": 1611239448,
+          "value": -1515870811
+        },
+        {
+          "op": "readReg",
+          "address": 1611239456,
+          "value": 305419896
+        },
+        {
+          "op": "writeReg",
+          "address": 1611239464,
+          "value": 23
+        },
+        {
+          "op": "writeReg",
+          "address": 1611239448,
+          "value": -1879048192
+        },
+        {
+          "op": "writeReg",
+          "address": 1611239456,
+          "value": 1879048351
+        },
+        {
+          "op": "writeReg",
+          "address": 1611239512,
+          "value": 0
+        },
+        {
+          "op": "writeReg",
+          "address": 1611239424,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1611239424,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1611239424,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1611239424,
+          "value": 0
+        },
+        {
+          "op": "readReg",
+          "address": 1611239512,
+          "value": 1458415
+        },
+        {
+          "op": "writeReg",
+          "address": 1611239448,
+          "value": -1515870811
+        },
+        {
+          "op": "writeReg",
+          "address": 1611239456,
+          "value": 305419896
+        }
+      ]
+    },
+    {
+      "id": "size-known",
+      "chip": "esp32s3",
+      "method": "detectFlashSize",
+      "status": 1589487,
+      "busyReads": 0,
+      "profile": {
+        "base": 1610620928,
+        "usr": 24,
+        "usr1": 28,
+        "usr2": 32,
+        "w0": 88,
+        "mosi": 36,
+        "miso": 40,
+        "addrMsb": true
+      },
+      "result": {
+        "value": "16MB"
+      },
+      "events": [
+        {
+          "op": "readReg",
+          "address": 1610620952,
+          "value": -1515870811
+        },
+        {
+          "op": "readReg",
+          "address": 1610620960,
+          "value": 305419896
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620968,
+          "value": 23
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620952,
+          "value": -1879048192
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620960,
+          "value": 1879048351
+        },
+        {
+          "op": "writeReg",
+          "address": 1610621016,
+          "value": 0
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620928,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610620928,
+          "value": 0
+        },
+        {
+          "op": "readReg",
+          "address": 1610621016,
+          "value": 1589487
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620952,
+          "value": -1515870811
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620960,
+          "value": 305419896
+        }
+      ]
+    },
+    {
+      "id": "size-alias",
+      "chip": "esp32",
+      "method": "detectFlashSize",
+      "status": 3555567,
+      "busyReads": 0,
+      "profile": {
+        "base": 1072963584,
+        "usr": 28,
+        "usr1": 32,
+        "usr2": 36,
+        "w0": 128,
+        "mosi": 40,
+        "miso": 44,
+        "addrMsb": true
+      },
+      "result": {
+        "value": "4MB"
+      },
+      "events": [
+        {
+          "op": "readReg",
+          "address": 1072963612,
+          "value": -1515870811
+        },
+        {
+          "op": "readReg",
+          "address": 1072963620,
+          "value": 305419896
+        },
+        {
+          "op": "writeReg",
+          "address": 1072963628,
+          "value": 23
+        },
+        {
+          "op": "writeReg",
+          "address": 1072963612,
+          "value": -1879048192
+        },
+        {
+          "op": "writeReg",
+          "address": 1072963620,
+          "value": 1879048351
+        },
+        {
+          "op": "writeReg",
+          "address": 1072963712,
+          "value": 0
+        },
+        {
+          "op": "writeReg",
+          "address": 1072963584,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1072963584,
+          "value": 0
+        },
+        {
+          "op": "readReg",
+          "address": 1072963712,
+          "value": 3555567
+        },
+        {
+          "op": "writeReg",
+          "address": 1072963612,
+          "value": -1515870811
+        },
+        {
+          "op": "writeReg",
+          "address": 1072963620,
+          "value": 305419896
+        }
+      ]
+    },
+    {
+      "id": "size-unknown",
+      "chip": "esp32s3",
+      "method": "detectFlashSize",
+      "status": 10043631,
+      "busyReads": 0,
+      "profile": {
+        "base": 1610620928,
+        "usr": 24,
+        "usr1": 28,
+        "usr2": 32,
+        "w0": 88,
+        "mosi": 36,
+        "miso": 40,
+        "addrMsb": true
+      },
+      "result": {
+        "value": null
+      },
+      "events": [
+        {
+          "op": "readReg",
+          "address": 1610620952,
+          "value": -1515870811
+        },
+        {
+          "op": "readReg",
+          "address": 1610620960,
+          "value": 305419896
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620968,
+          "value": 23
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620952,
+          "value": -1879048192
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620960,
+          "value": 1879048351
+        },
+        {
+          "op": "writeReg",
+          "address": 1610621016,
+          "value": 0
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620928,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610620928,
+          "value": 0
+        },
+        {
+          "op": "readReg",
+          "address": 1610621016,
+          "value": 10043631
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620952,
+          "value": -1515870811
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620960,
+          "value": 305419896
+        }
+      ]
+    },
+    {
+      "id": "all-ones",
+      "chip": "esp32s3",
+      "method": "detectFlashSize",
+      "status": 16777215,
+      "busyReads": 0,
+      "profile": {
+        "base": 1610620928,
+        "usr": 24,
+        "usr1": 28,
+        "usr2": 32,
+        "w0": 88,
+        "mosi": 36,
+        "miso": 40,
+        "addrMsb": true
+      },
+      "result": {
+        "value": null
+      },
+      "events": [
+        {
+          "op": "readReg",
+          "address": 1610620952,
+          "value": -1515870811
+        },
+        {
+          "op": "readReg",
+          "address": 1610620960,
+          "value": 305419896
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620968,
+          "value": 23
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620952,
+          "value": -1879048192
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620960,
+          "value": 1879048351
+        },
+        {
+          "op": "writeReg",
+          "address": 1610621016,
+          "value": 0
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620928,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610620928,
+          "value": 0
+        },
+        {
+          "op": "readReg",
+          "address": 1610621016,
+          "value": 16777215
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620952,
+          "value": -1515870811
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620960,
+          "value": 305419896
+        }
+      ]
+    },
+    {
+      "id": "all-zero",
+      "chip": "esp32s3",
+      "method": "detectFlashSize",
+      "status": 0,
+      "busyReads": 0,
+      "profile": {
+        "base": 1610620928,
+        "usr": 24,
+        "usr1": 28,
+        "usr2": 32,
+        "w0": 88,
+        "mosi": 36,
+        "miso": 40,
+        "addrMsb": true
+      },
+      "result": {
+        "value": null
+      },
+      "events": [
+        {
+          "op": "readReg",
+          "address": 1610620952,
+          "value": -1515870811
+        },
+        {
+          "op": "readReg",
+          "address": 1610620960,
+          "value": 305419896
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620968,
+          "value": 23
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620952,
+          "value": -1879048192
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620960,
+          "value": 1879048351
+        },
+        {
+          "op": "writeReg",
+          "address": 1610621016,
+          "value": 0
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620928,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610620928,
+          "value": 0
+        },
+        {
+          "op": "readReg",
+          "address": 1610621016,
+          "value": 0
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620952,
+          "value": -1515870811
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620960,
+          "value": 305419896
+        }
+      ]
+    },
+    {
+      "id": "sfdp",
+      "chip": "esp32s3",
+      "method": "runSpiflashCommand",
+      "command": 90,
+      "input": [],
+      "readBits": 32,
+      "address": 1193046,
+      "addressLen": 24,
+      "dummyLen": 8,
+      "status": 1346651731,
+      "busyReads": 0,
+      "profile": {
+        "base": 1610620928,
+        "usr": 24,
+        "usr1": 28,
+        "usr2": 32,
+        "w0": 88,
+        "mosi": 36,
+        "miso": 40,
+        "addrMsb": true
+      },
+      "result": {
+        "value": 1346651731
+      },
+      "events": [
+        {
+          "op": "readReg",
+          "address": 1610620952,
+          "value": -1515870811
+        },
+        {
+          "op": "readReg",
+          "address": 1610620960,
+          "value": 305419896
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620968,
+          "value": 31
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620956,
+          "value": 1543503879
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620952,
+          "value": -268435456
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620960,
+          "value": 1879048282
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620932,
+          "value": 305419776
+        },
+        {
+          "op": "writeReg",
+          "address": 1610621016,
+          "value": 0
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620928,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610620928,
+          "value": 0
+        },
+        {
+          "op": "readReg",
+          "address": 1610621016,
+          "value": 1346651731
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620952,
+          "value": -1515870811
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620960,
+          "value": 305419896
+        }
+      ]
+    },
+    {
+      "id": "sfdp-zero-address",
+      "chip": "esp32s3",
+      "method": "runSpiflashCommand",
+      "command": 90,
+      "input": [],
+      "readBits": 32,
+      "address": 0,
+      "addressLen": 24,
+      "dummyLen": 8,
+      "status": 1346651731,
+      "busyReads": 0,
+      "profile": {
+        "base": 1610620928,
+        "usr": 24,
+        "usr1": 28,
+        "usr2": 32,
+        "w0": 88,
+        "mosi": 36,
+        "miso": 40,
+        "addrMsb": true
+      },
+      "result": {
+        "value": 1346651731
+      },
+      "events": [
+        {
+          "op": "readReg",
+          "address": 1610620952,
+          "value": -1515870811
+        },
+        {
+          "op": "readReg",
+          "address": 1610620960,
+          "value": 305419896
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620968,
+          "value": 31
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620956,
+          "value": 1543503879
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620952,
+          "value": -268435456
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620960,
+          "value": 1879048282
+        },
+        {
+          "op": "writeReg",
+          "address": 1610621016,
+          "value": 0
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620928,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610620928,
+          "value": 0
+        },
+        {
+          "op": "readReg",
+          "address": 1610621016,
+          "value": 1346651731
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620952,
+          "value": -1515870811
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620960,
+          "value": 305419896
+        }
+      ]
+    },
+    {
+      "id": "read-too-many-bits",
+      "chip": "esp32s3",
+      "method": "runSpiflashCommand",
+      "command": 159,
+      "input": [],
+      "readBits": 33,
+      "status": 0,
+      "busyReads": 0,
+      "profile": {
+        "base": 1610620928,
+        "usr": 24,
+        "usr1": 28,
+        "usr2": 32,
+        "w0": 88,
+        "mosi": 36,
+        "miso": 40,
+        "addrMsb": true
+      },
+      "result": {
+        "error": "ESPError",
+        "message": "Reading more than 32 bits back from a SPI flash operation is unsupported"
+      },
+      "events": []
+    },
+    {
+      "id": "write-length-preflight",
+      "chip": "esp32s3",
+      "method": "runSpiflashCommand",
+      "command": 159,
+      "input": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "readBits": 24,
+      "status": 0,
+      "busyReads": 0,
+      "profile": {
+        "base": 1610620928,
+        "usr": 24,
+        "usr1": 28,
+        "usr2": 32,
+        "w0": 88,
+        "mosi": 36,
+        "miso": 40,
+        "addrMsb": true
+      },
+      "result": {
+        "error": "ESPError",
+        "message": "Writing more than 64 bytes of data with one SPI command is unsupported"
+      },
+      "events": []
+    },
+    {
+      "id": "busy-timeout",
+      "chip": "esp32s3",
+      "method": "readFlashId",
+      "status": 0,
+      "busyReads": 10,
+      "profile": {
+        "base": 1610620928,
+        "usr": 24,
+        "usr1": 28,
+        "usr2": 32,
+        "w0": 88,
+        "mosi": 36,
+        "miso": 40,
+        "addrMsb": true
+      },
+      "result": {
+        "error": "ESPError",
+        "message": "SPI command did not complete in time"
+      },
+      "events": [
+        {
+          "op": "readReg",
+          "address": 1610620952,
+          "value": -1515870811
+        },
+        {
+          "op": "readReg",
+          "address": 1610620960,
+          "value": 305419896
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620968,
+          "value": 23
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620952,
+          "value": -1879048192
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620960,
+          "value": 1879048351
+        },
+        {
+          "op": "writeReg",
+          "address": 1610621016,
+          "value": 0
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620928,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610620928,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610620928,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610620928,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610620928,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610620928,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610620928,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610620928,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610620928,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610620928,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610620928,
+          "value": 262144
+        }
+      ]
+    }
+  ]
+}

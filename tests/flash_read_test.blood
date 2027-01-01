@@ -1,0 +1,51 @@
+namespace esp_proto.tests.flash_read_test
+
+test "stub read request and strict bounded range" {
+    let out=[0u8;16]
+    assert esp_proto.flash_read.read_request_abi(0x1000u32,4099u32,1,mut out)==16
+    assert out[0]==0u8 && out[1]==16u8 && out[4]==3u8 && out[5]==16u8
+    assert out[8]==0u8 && out[9]==16u8 && out[12]==4u8
+    assert esp_proto.flash_read.read_request_abi(0u32,1u32,0,mut out)==-3
+    assert esp_proto.flash_read.read_request_abi(0xffffffffu32,2u32,1,mut out)==-1
+    assert esp_proto.flash_read.read_request_abi(0u32,16777217u32,1,mut out)==-1
+}
+test "read ACK after valid data only, short and oversize fail before ACK" {
+    let out=[0u8;6]
+    assert esp_proto.flash_read.progress_abi(4099u32,0u32,0,4096u32,mut out)==1
+    assert out[0]==0u8 && out[1]==16u8
+    assert esp_proto.flash_read.progress_abi(4099u32,4096u32,0,3u32,mut out)==2
+    assert out[0]==3u8 && out[1]==16u8
+    assert esp_proto.flash_read.progress_abi(17u32,0u32,0,8u32,mut out)==-5
+    assert esp_proto.flash_read.progress_abi(17u32,0u32,0,18u32,mut out)==-5
+    assert esp_proto.flash_read.progress_abi(4097u32,0u32,0,4097u32,mut out)==-5
+}
+test "empty frames bounded and never ACKed" {
+    let out=[0u8;6]
+    assert esp_proto.flash_read.progress_abi(1u32,0u32,0,0u32,mut out)==0 && out[4]==1u8
+    assert esp_proto.flash_read.progress_abi(1u32,0u32,15,0u32,mut out)==0 && out[4]==16u8
+    assert esp_proto.flash_read.progress_abi(1u32,0u32,16,0u32,mut out)==-6
+}
+test "MD5 request fixes fractional timeout and strict hex normalization" {
+    let out=[0u8;20]
+    assert esp_proto.flash_read.md5_request_abi(0u32,1000001u32,0,mut out)==32
+    assert out[16]==65u8 && out[17]==31u8
+    assert esp_proto.flash_read.md5_request_abi(0u32,1u32,1,mut out)==16
+    assert out[16]==184u8 && out[17]==11u8
+    let raw=[0xffu8;16]
+    let digest=[0u8;32]
+    assert esp_proto.flash_read.md5_normalize_abi(raw,mut digest)==32
+    assert digest[0]==102u8 && digest[31]==102u8
+    let upper=[65u8;32]
+    assert esp_proto.flash_read.md5_normalize_abi(upper,mut digest)==32
+    assert digest[0]==97u8 && digest[31]==97u8
+    let invalid=[90u8;32]
+    assert esp_proto.flash_read.md5_normalize_abi(invalid,mut digest)==-5
+}
+test "read digest matches exact bytes and rejects malformed digest" {
+    let data=[97u8,98u8,99u8]
+    let digest=[0x90u8,0x01u8,0x50u8,0x98u8,0x3cu8,0xd2u8,0x4fu8,0xb0u8,0xd6u8,0x96u8,0x3fu8,0x7du8,0x28u8,0xe1u8,0x7fu8,0x72u8]
+    assert esp_proto.flash_read.verify_abi(data,digest)==0
+    digest[0]=0u8
+    assert esp_proto.flash_read.verify_abi(data,digest)==-7
+    assert esp_proto.flash_read.verify_abi(data,digest[..15])==-4
+}
