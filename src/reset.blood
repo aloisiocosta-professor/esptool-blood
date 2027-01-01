@@ -1,0 +1,96 @@
+namespace esp_proto.reset
+
+@derive(Copy)
+pub enum ResetPlanError { InvalidMode, InvalidDelay, InvalidSequence, ShortOutput, TooManyActions }
+
+/// Three-byte record: kind, little-endian u16 argument. Kind 1 = DTR/RTS pair
+/// (bit0 DTR, bit1 RTS), 2 = DTR, 3 = RTS, 4 = delay ms.
+fn emit(mut out: [u8], index: u64, kind: u8, arg: u32) -> u64 fails { ResetPlanError } {
+    if index >= 64u64 { fail .TooManyActions }
+    let offset = index * 3u64
+    if out.len() < offset + 3u64 { fail .ShortOutput }
+    out[offset] = kind
+    out[offset+1u64] = (arg & 255u32).to_u8()
+    out[offset+2u64] = ((arg >> 8u32) & 255u32).to_u8()
+    index + 1u64
+}
+
+/// Planned actions only; hardware execution is an explicitly selected host
+/// responsibility. Delay bounded to 60000 ms and 64 actions. Custom syntax
+/// strictly decimal (unlike upstream's permissive parseInt validation).
+pub fn plan(mode: i32, delay: i32, sequence: [u8], mut out: [u8]) -> u64 fails { ResetPlanError } {
+    if mode < 0 || mode > 4 { fail .InvalidMode }
+    if delay < 0 || delay > 60000 { fail .InvalidDelay }
+    let n = 0u64
+    if mode == 0 {
+        n = emit(mut out,n,1u8,2u32)?
+        n = emit(mut out,n,4u8,100u32)?
+        n = emit(mut out,n,1u8,1u32)?
+        n = emit(mut out,n,4u8,delay.to_u32())?
+        n = emit(mut out,n,1u8,0u32)?
+    } else if mode == 1 {
+        n = emit(mut out,n,3u8,0u32)?
+        n = emit(mut out,n,2u8,0u32)?
+        n = emit(mut out,n,4u8,100u32)?
+        n = emit(mut out,n,2u8,1u32)?
+        n = emit(mut out,n,3u8,0u32)?
+        n = emit(mut out,n,4u8,100u32)?
+        n = emit(mut out,n,3u8,1u32)?
+        n = emit(mut out,n,2u8,0u32)?
+        n = emit(mut out,n,3u8,1u32)?
+        n = emit(mut out,n,4u8,100u32)?
+        n = emit(mut out,n,3u8,0u32)?
+        n = emit(mut out,n,2u8,0u32)?
+    } else if mode == 2 || mode == 3 {
+        n = emit(mut out,n,2u8,0u32)?
+        n = emit(mut out,n,3u8,1u32)?
+        let wait = if mode == 3 { 200u32 } else { 100u32 }
+        n = emit(mut out,n,4u8,wait)?
+        n = emit(mut out,n,3u8,0u32)?
+        if mode == 3 { n = emit(mut out,n,4u8,200u32)? }
+    } else {
+        if sequence.len() == 0u64 || sequence.len() > 512u64 { fail .InvalidSequence }
+        let pos = 0u64
+        while pos < sequence.len() {
+            let code = sequence[pos]
+            pos = pos + 1u64
+            if pos == sequence.len() { fail .InvalidSequence }
+            let start = pos
+            let value = 0u32
+            while pos < sequence.len() && sequence[pos] != 124u8 {
+                let digit = sequence[pos]
+                if digit < 48u8 || digit > 57u8 { fail .InvalidSequence }
+                if value > 6000u32 { fail .InvalidDelay }
+                value = value * 10u32 + (digit-48u8).to_u32()
+                if value > 60000u32 { fail .InvalidDelay }
+                pos = pos + 1u64
+            }
+            if pos == start { fail .InvalidSequence }
+            if code == 68u8 || code == 82u8 {
+                if pos-start != 1u64 || value > 1u32 { fail .InvalidSequence }
+                let kind = if code == 68u8 { 2u8 } else { 3u8 }
+                n = emit(mut out,n,kind,value)?
+            } else if code == 87u8 {
+                if value == 0u32 { fail .InvalidDelay }
+                n = emit(mut out,n,4u8,value)?
+            } else { fail .InvalidSequence }
+            if pos < sequence.len() {
+                pos = pos + 1u64
+                if pos == sequence.len() { fail .InvalidSequence }
+            }
+        }
+    }
+    n
+}
+
+@export("esp_reset_plan")
+pub fn plan_abi(mode: i32, delay: i32, sequence: [u8], mut out: [u8]) -> i32 {
+    let count = plan(mode,delay,sequence,mut out) catch {
+        ResetPlanError.InvalidMode => return -1,
+        ResetPlanError.InvalidDelay => return -2,
+        ResetPlanError.InvalidSequence => return -3,
+        ResetPlanError.ShortOutput => return -4,
+        ResetPlanError.TooManyActions => return -5,
+    }
+    count.to_i32()
+}

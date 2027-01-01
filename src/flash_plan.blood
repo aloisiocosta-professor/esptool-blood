@@ -1,0 +1,162 @@
+namespace esp_proto.flash_plan
+
+/// Pure flash payload construction only; no transport effects or erase/write call.
+/// Bounds are checked before mutating the caller's output.
+@derive(Copy)
+pub enum FlashError { InvalidBlockSize, AddressOverflow, FieldOverflow, ShortOutput, InvalidDataLength, CompressionLimit }
+
+@derive(Copy)
+pub struct BeginMode {
+    pub stub: bool,
+    pub compressed: bool,
+    pub extended: bool,
+}
+@derive(Copy)
+pub struct BeginPlan {
+    pub blocks: u64,
+    pub timeout_us: u64,
+    pub length: u64,
+    pub op: u8,
+}
+@derive(Copy)
+pub struct BlockPlan {
+    pub checksum: i32,
+    pub length: u64,
+    pub op: u8,
+}
+fn write_le(value: u64, pos: u64, mut out: [u8]) {
+    for i in 0u64..4u64 { out[pos+i]=((value >> (i*8u64)) & 255u64).to_u8() }
+}
+fn count_blocks(size: u64, block_size: u64) -> u64 {
+    size / block_size + (if size % block_size == 0u64 { 0u64 } else { 1u64 })
+}
+
+/// The original timeoutPerMb may return fractional milliseconds. Preserve its
+/// exact rational scale (30 or 40 us/byte) as integer microseconds.
+pub fn timeout_us(size: u64, write_block: bool) -> u64 fails { FlashError } {
+    if size>4294967295u64 { fail .FieldOverflow }
+    let scaled=size*(if write_block {40u64}else{30u64})
+    if scaled<3000000u64 {return 3000000u64}
+    scaled
+}
+
+/// erase is caller-supplied chip-specific getEraseSize result (uncompressed).
+/// extended_compressed_rom corresponds to S2/S3/C3/C2 original extension.
+pub fn begin(size: u64, compressed_size: u64, offset: u64, block_size: u64, erase: u64, mode: BeginMode, mut out: [u8]) -> BeginPlan fails { FlashError } {
+    let stub=mode.stub
+    let compressed=mode.compressed
+    if block_size==0u64 || block_size>65519u64 {fail .InvalidBlockSize}
+    if size>4294967295u64 || compressed_size>4294967295u64 || erase>4294967295u64 {fail .FieldOverflow}
+    if offset>4294967295u64 {fail .AddressOverflow}
+    let rounded=count_blocks(size,block_size)*block_size
+    let write_size=if compressed {if stub {size}else{rounded}} else {erase}
+    if write_size>4294967295u64 {fail .FieldOverflow}
+    // Reject padding/erase ranges which would wrap a 32-bit address.
+    if size>4294967296u64-offset || rounded>4294967296u64-offset || write_size>4294967296u64-offset {fail .AddressOverflow}
+    let blocks=count_blocks(if compressed {compressed_size}else{size},block_size)
+    let extension=!stub && (!compressed || mode.extended)
+    let length=if extension {20u64}else{16u64}
+    if out.len()<length {fail .ShortOutput}
+    let timeout=if stub {3000000u64}else{timeout_us(if compressed {write_size}else{size},false)?}
+    write_le(write_size,0u64,mut out)
+    write_le(blocks,4u64,mut out)
+    write_le(block_size,8u64,mut out)
+    write_le(offset,12u64,mut out)
+    if extension {write_le(0u64,16u64,mut out)}
+    BeginPlan {blocks:blocks,timeout_us:timeout,length:length,op:if compressed {16u8}else{2u8}}
+}
+
+/// Prepared final blocks are padded with 0xff only for uncompressed transfers.
+/// The 16-byte command payload prefix is included in the protocol size limit.
+pub fn prepare_block(data: [u8], seq: u64, block_size: u64, compressed: bool, mut out: [u8]) -> BlockPlan fails {FlashError} {
+    if block_size==0u64 || block_size>65519u64 {fail .InvalidBlockSize}
+    if seq>4294967295u64 {fail .FieldOverflow}
+    if data.len()==0u64 || data.len()>block_size {fail .InvalidDataLength}
+    let len=if compressed {data.len()}else{block_size}
+    if out.len()<len+16u64 {fail .ShortOutput}
+    write_le(len,0u64,mut out)
+    write_le(seq,4u64,mut out)
+    write_le(0u64,8u64,mut out)
+    write_le(0u64,12u64,mut out)
+    for i in 0u64..len {out[16u64+i]=if i<data.len(){data[i]}else{255u8}}
+    let checksum=esp_proto.protocol.checksum(out[16u64..16u64+len],239)
+    BlockPlan {checksum:checksum,length:16u64+len,op:if compressed{17u8}else{3u8}}
+}
+pub fn finish(reboot: bool, mut out: [u8]) -> u64 fails {FlashError} {
+    if out.len()<4u64 {fail .ShortOutput}
+    write_le(if reboot {0u64}else{1u64},0u64,mut out)
+    4u64
+}
+
+/// A standards-compatible zlib encoder; compression output is not required to
+/// be byte-identical to pako. Input bounded to 1 MiB in this experimental API.
+pub fn compress(input: [u8], mut out: [u8]) -> u64 fails {FlashError} {
+    if input.len()>1048576u64 {fail .CompressionLimit}
+    let compressed=std.compress.deflate.deflate_zlib_level(input,9u8)
+    if compressed.len()>out.len(){fail .ShortOutput}
+    for i in 0u64..compressed.len(){out[i]=compressed[i]}
+    compressed.len()
+}
+
+/// ABI metadata: blocks:u32, timeout_us:u64, op:u8, followed by payload.
+/// Output length includes 13-byte metadata; invalid flags rejected.
+@export("esp_flash_plan_begin")
+pub fn begin_abi(size: u64, compressed_size: u64, offset: u64, block_size: u64, erase: u64, stub: i32, compressed: i32, extended: i32, mut out: [u8]) -> i32 {
+    if stub<0 || stub>1 || compressed<0 || compressed>1 || extended<0 || extended>1 {return -7}
+    if out.len()<13u64 {return -4}
+    let result=begin(size,compressed_size,offset,block_size,erase,BeginMode {stub:stub==1,compressed:compressed==1,extended:extended==1},mut out[13u64..]) catch {
+        FlashError.InvalidBlockSize=>return -1,
+        FlashError.AddressOverflow=>return -2,
+        FlashError.FieldOverflow=>return -3,
+        FlashError.ShortOutput=>return -4,
+        FlashError.InvalidDataLength=>return -5,
+        FlashError.CompressionLimit=>return -6,
+    }
+    write_le(result.blocks,0u64,mut out)
+    for i in 0u64..8u64 {out[4u64+i]=((result.timeout_us>>(i*8u64))&255u64).to_u8()}
+    out[12]=result.op
+    (result.length+13u64).to_i32()
+}
+
+/// ABI metadata: checksum:u32, op:u8, followed by payload.
+@export("esp_flash_plan_block")
+pub fn block_abi(data: [u8], seq: u64, block_size: u64, compressed: i32, mut out: [u8]) -> i32 {
+    if compressed<0 || compressed>1 {return -7}
+    if out.len()<5u64 {return -4}
+    let result=prepare_block(data,seq,block_size,compressed==1,mut out[5u64..]) catch {
+        FlashError.InvalidBlockSize=>return -1,
+        FlashError.AddressOverflow=>return -2,
+        FlashError.FieldOverflow=>return -3,
+        FlashError.ShortOutput=>return -4,
+        FlashError.InvalidDataLength=>return -5,
+        FlashError.CompressionLimit=>return -6,
+    }
+    write_le(result.checksum.to_u64(),0u64,mut out)
+    out[4]=result.op
+    (result.length+5u64).to_i32()
+}
+@export("esp_flash_plan_finish")
+pub fn finish_abi(reboot: i32, mut out: [u8]) -> i32 {
+    if reboot<0 || reboot>1 {return -7}
+    let n=finish(reboot==1,mut out) catch {
+        FlashError.InvalidBlockSize=>return -1,
+        FlashError.AddressOverflow=>return -2,
+        FlashError.FieldOverflow=>return -3,
+        FlashError.ShortOutput=>return -4,
+        FlashError.InvalidDataLength=>return -5,
+        FlashError.CompressionLimit=>return -6,
+    }
+    n.to_i32()
+}
+@export("esp_flash_plan_compress")
+pub fn compress_abi(input: [u8], mut out: [u8]) -> i32 {
+    let n=compress(input,mut out) catch {
+        FlashError.InvalidBlockSize=>return -1,
+        FlashError.AddressOverflow=>return -2,
+        FlashError.FieldOverflow=>return -3,
+        FlashError.ShortOutput=>return -4,
+        FlashError.InvalidDataLength=>return -5,
+        FlashError.CompressionLimit=>return -6,
+    }
+    n.to_i32()
+}
