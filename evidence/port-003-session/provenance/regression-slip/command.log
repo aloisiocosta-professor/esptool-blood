@@ -1,0 +1,24 @@
+TRACE 0.000 Serial port done
+TRACE 2.000 readLoop exited
+TRACE 3.000 Serial port done
+TRACE 3.000 readLoop exited
+TRACE 2.000 Serial port done
+TRACE 2.000 readLoop exited
+TRACE 2.000 Serial port done
+TRACE 3.000 readLoop exited
+TRACE 3.000 Serial port done
+TRACE 3.000 readLoop exited
+TRACE 3.000 Serial port done
+TRACE 3.000 readLoop exited
+TRACE 3.000 Serial port done
+TRACE 3.000 readLoop exited
+TRACE 3.000 Serial port done
+TRACE 3.000 readLoop exited
+{
+  "recordedCases": 8,
+  "randomCases": 1024,
+  "seed": "0x65c02",
+  "divergences": 0,
+  "scope": "SLIP payloads and error categories; no serial lifecycle, panic detection, or hardware"
+}
+{"recordedCases": 8, "independentRandomCases": 1024, "seed": 6502, "divergences": 0, "scope": "native exported SLIP decoder, no physical serial"}

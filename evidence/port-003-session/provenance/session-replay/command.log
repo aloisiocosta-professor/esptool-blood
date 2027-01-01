@@ -1,0 +1,5 @@
+19b4ea87ab2806a001f97b7fbc00daa426e9250d35bf5c8fe3898a9eba125591  <candidate>/evidence/replay-current/session.ZwqxBZZY/session-original.json
+5ff7e535c18155128e4d225d9ca65d51c666b6e536b3bd3a924f81c3ff9e7f2d  <candidate>/evidence/replay-current/session.ZwqxBZZY/session_cases.blood.txt
+blood: ignoring cache directory "<home>/.cache" (parent directory is not writable); using "<fallback-cache>"
+blood: warning: shared object cache lease unavailable for <home>/.cache/blood/objs; using local store
+ok listed=0 picked=18 executed=18 passed=18 failed=0 skipped=0 refused=0
