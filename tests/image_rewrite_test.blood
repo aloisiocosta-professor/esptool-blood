@@ -1,0 +1,38 @@
+namespace esp_proto.tests.image_rewrite_test
+
+test "header rewrite copies payload and changes only two mode bytes for legacy image" {
+    let input=[0u8;32]
+    input[0]=0xe9u8
+    input[2]=2u8
+    input[3]=0x20u8
+    input[15]=0xefu8
+    let out=[0xabu8;32]
+    let opts=esp_proto.image_rewrite.Options {family:0u8, address:0u32, boot_offset:0u32, mode:0, frequency:15, size:64}
+    let result=esp_proto.image_rewrite.rewrite(input,opts,mut out)?
+    assert result is .Changed
+    assert input[2]==2u8 && input[3]==0x20u8
+    assert out[2]==0u8 && out[3]==0x4fu8 && out[15]==0xefu8
+    for i in 4u64..32u64 { assert input[i]==out[i] }
+}
+test "header rewrite invalid checksum never modifies output" {
+    let input=[0u8;16]
+    input[0]=0xe9u8
+    let out=[0xabu8;16]
+    let opts=esp_proto.image_rewrite.Options {family:0u8, address:0u32, boot_offset:0u32, mode:1, frequency:-1, size:-1}
+    let result=try esp_proto.image_rewrite.rewrite(input,opts,mut out)
+    assert result is .Err(e) && e is .InvalidImage
+    for b in out { assert b==0xabu8 }
+}
+test "header rewrite leaves output untouched for nonbootloader and short output" {
+    let input=[0u8;16]
+    input[0]=0xe9u8
+    input[15]=0xefu8
+    let out=[0xabu8;16]
+    let skip=esp_proto.image_rewrite.Options {family:0u8, address:0x10000u32, boot_offset:0u32, mode:1, frequency:-1, size:-1}
+    let outcome=esp_proto.image_rewrite.rewrite(input,skip,mut out)?
+    assert outcome is .NonBootloader
+    let opts=esp_proto.image_rewrite.Options {family:0u8,address:0u32,boot_offset:0u32,mode:1,frequency:-1,size:-1}
+    let result=try esp_proto.image_rewrite.rewrite(input,opts,mut out[..15])
+    assert result is .Err(e) && e is .ShortOutput
+    for b in out { assert b==0xabu8 }
+}

@@ -1,0 +1,12 @@
+ba1ed37482e8cc988ec3aeca88e33c96202815c81999a176c76ab4c7cf931e7e  <candidate>/evidence/replay-current/image-rewrite.ZDPZDJAw/original.json
+745eb83537a6475add1ab646f7871b0479c2cd1887975aa21d3bc543624f0d08  <candidate>/evidence/replay-current/image-rewrite.ZDPZDJAw/cases.blood.txt
+ok: check
+ok: 0 lint findings
+ok listed=0 picked=16 executed=16 passed=16 failed=0 skipped=0 refused=0
+ok listed=0 picked=16 executed=16 passed=16 failed=0 skipped=0 refused=0
+ok: built esp_proto -> libprotocol.so
+ok: built esp_proto -> protocol.wasm
+ad65e45307f84e0006cea2aab0d8bd3ef6bf73ce5ff172fe9106f6a74644d185  libprotocol.so
+b8ad0111d07ff10565bdabe8ab950f0fb8fa50fe388ca7b18cd987ef89beabe6  protocol.wasm
+{"runtime": "native", "cases": 219, "parityMatches": 207, "documentedDifferences": 12, "boundaryChecks": 6, "unexpected": 0}
+{"runtime":"WASM in Node","cases":219,"parityMatches":207,"documentedDifferences":12,"boundaryChecks":6,"unexpected":0}

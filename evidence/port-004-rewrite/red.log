@@ -1,0 +1,16 @@
+query-v2 test scope=workspace
+refused request: [load] rejected unbound_name: esp_proto.image_rewrite.Options is not bound; did you mean std.compress.deflate.Options or std.compress.gzip.Options or std.io.Options? (tests/image_rewrite_test.blood) at tests/image_rewrite_test.blood:10:14
+  --> tests/image_rewrite_test.blood:10:14
+   |
+10 |     let opts=esp_proto.image_rewrite.Options {family:0u8, address:0u32, boot_offset:0u32, mode:0, frequency:15, size:64}
+[load] rejected unbound_name: esp_proto.image_rewrite.Options is not bound; did you mean std.compress.deflate.Options or std.compress.gzip.Options or std.io.Options? (tests/image_rewrite_test.blood) at tests/image_rewrite_test.blood:21:14
+  --> tests/image_rewrite_test.blood:21:14
+   |
+21 |     let opts=esp_proto.image_rewrite.Options {family:0u8, address:0u32, boot_offset:0u32, mode:1, frequency:-1, size:-1}
+[load] rejected unbound_name: esp_proto.image_rewrite.Options is not bound; did you mean std.compress.deflate.Options or std.compress.gzip.Options or std.io.Options? (tests/image_rewrite_test.blood) at tests/image_rewrite_test.blood:31:14
+  --> tests/image_rewrite_test.blood:31:14
+   |
+31 |     let skip=esp_proto.image_rewrite.Options {family:0u8, address:0x10000u32, boot_offset:0u32, mode:1, frequency:-1, size:-1}
+
+listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1
+exit=2
