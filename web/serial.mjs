@@ -59,8 +59,17 @@ function createLifecycle(port,core,initial) {
     return task.finally(()=>{if(transition===task)transition=undefined;});
   }
   function flag(value){if(typeof value!=='boolean')throw TypeError('signal must be boolean');}
-  async function updateDTR(value){await port.setSignals({dataTerminalReady:value});dtr=value;}
-  async function updateRTS(value,signal){await port.setSignals({requestToSend:value});rts=value;if(terminal)throw Error('serial disconnected');signal?.throwIfAborted();await updateDTR(dtr);}
+  function verifyLifecycle(expected){
+    if(terminal)throw Error('serial disconnected');
+    if(expected!==undefined&&generation!==expected)throw new SerialDiscontinuityError();
+  }
+  async function updateDTR(value,expected){
+    verifyLifecycle(expected);await port.setSignals({dataTerminalReady:value});dtr=value;verifyLifecycle(expected);
+  }
+  async function updateRTS(value,signal,expected){
+    verifyLifecycle(expected);await port.setSignals({requestToSend:value});rts=value;
+    signal?.throwIfAborted();verifyLifecycle(expected);await updateDTR(dtr,expected);
+  }
   return Object.freeze({
     get generation(){return generation;},get baudRate(){return baudRate;},
     read:(...args)=>io('read',...args),write:(...args)=>io('write',...args),
@@ -68,11 +77,11 @@ function createLifecycle(port,core,initial) {
     rawRead:(...args)=>io('rawRead',...args),
     peek:(...args)=>io('peek',...args),
     getInfo(){ensure();const info=typeof port.getInfo==='function'?port.getInfo():{};return {usbVendorId:info?.usbVendorId,usbProductId:info?.usbProductId};},
-    async setDTR(value){flag(value);return exclusive(async()=>{generation++;await updateDTR(value);});},
-    async setRTS(value){flag(value);return exclusive(async()=>{generation++;await updateRTS(value);});},
+    async setDTR(value){flag(value);return exclusive(async()=>{const owned=++generation;await updateDTR(value,owned);});},
+    async setRTS(value){flag(value);return exclusive(async()=>{const owned=++generation;await updateRTS(value,undefined,owned);});},
     async setSignals(d,r,b){
       if(d!==undefined)flag(d);if(r!==undefined)flag(r);if(b!==undefined)flag(b);
-      return exclusive(async()=>{generation++;await port.setSignals({dataTerminalReady:d,requestToSend:r,break:b});if(d!==undefined)dtr=d;if(r!==undefined)rts=r;});
+      return exclusive(async()=>{const owned=++generation;verifyLifecycle(owned);await port.setSignals({dataTerminalReady:d,requestToSend:r,break:b});if(d!==undefined)dtr=d;if(r!==undefined)rts=r;verifyLifecycle(owned);});
     },
     /** Execute a caller-requested Blood reset plan, exclusively. The delay
      * capability can be injected for synthetic tests. No reset on open.
@@ -91,14 +100,14 @@ function createLifecycle(port,core,initial) {
       });
       const combined=signal?AbortSignal.any([signal,lifetime.signal]):lifetime.signal;
       return exclusive(async()=>{
-        combined.throwIfAborted();generation++;
+        combined.throwIfAborted();const owned=++generation;
         for(const [kind,value,other] of plan){
-          combined.throwIfAborted();
+          combined.throwIfAborted();verifyLifecycle(owned);
           if(kind==='both'){await port.setSignals({dataTerminalReady:value,requestToSend:other});dtr=value;rts=other;}
-          else if(kind==='dtr')await updateDTR(value);
-          else if(kind==='rts')await updateRTS(value,combined);
+          else if(kind==='dtr')await updateDTR(value,owned);
+          else if(kind==='rts')await updateRTS(value,combined,owned);
           else await wait(value,combined);
-          combined.throwIfAborted();
+          combined.throwIfAborted();verifyLifecycle(owned);
         }
       });
     },

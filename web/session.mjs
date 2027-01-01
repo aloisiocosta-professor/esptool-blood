@@ -65,8 +65,11 @@ export function createSession(core, transport, verifyGeneration=()=>{}) {
     if(typeof callback!=='function')throw new TypeError('expected transaction callback');
     return exclusive(async ()=>{
       let closed=false,pending;
+      const transactionGeneration=transport.generation;
+      const verifyTransaction=()=>{verifyGeneration();if(transport.generation!==transactionGeneration)throw new StaleSessionError();};
       function invoke(...args) {
         if(closed||pending)return Promise.reject(new Error('transaction unavailable'));
+        try{verifyTransaction();}catch(error){return Promise.reject(error);}
         const active=run(...args);
         pending=active;
         active.then(()=>{if(pending===active)pending=undefined;},()=>{if(pending===active)pending=undefined;});
@@ -88,7 +91,7 @@ export function createSession(core, transport, verifyGeneration=()=>{}) {
       finally {closed=true;}
       if(pending){try{await pending;}catch(error){if(!failed){failed=true;problem=error;}}if(!failed){failed=true;problem=new Error('transaction returned before command completed');}}
       if(failed)throw problem;
-      return value;
+      verifyTransaction();return value;
     });
   }
   return Object.freeze({

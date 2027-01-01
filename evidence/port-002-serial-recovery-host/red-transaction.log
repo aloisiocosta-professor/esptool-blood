@@ -1,0 +1,52 @@
+✔ raw pending read rejects discontinuity, replacement remains usable (6.404388ms)
+✔ idle queue cleared before replacement acquisition (8.588107ms)
+✔ fatal stream end invalidates generation and stale queue (6.915178ms)
+✔ gap during a pending write rejects before driver resolves, lock released only afterwards (2.782622ms)
+✔ gap while draining fails closed rather than silently completing (1.940944ms)
+✔ disconnect while reacquiring cancels replacement and does not add generation (0.445762ms)
+✔ default session generation guard rejects gap between awaited effects (0.303938ms)
+✔ session rejects gap after flush without replay (0.25176ms)
+✔ session rejects gap after write without replay (0.055744ms)
+✔ session rejects gap after read without replay (0.057617ms)
+✔ session rejects gap after drain without replay (0.060231ms)
+✔ explicit connection guard still runs and preserves its error (0.099631ms)
+✖ a transaction cannot catch a stream gap and issue a second command (1.372858ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 12
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 384.351633
+
+✖ failing tests:
+
+test at tests/serial-recovery-host.test.mjs:76:1
+✖ a transaction cannot catch a stream gap and issue a second command (1.372858ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+    Comparison {
+  +   name: 'AssertionError'
+  -   name: 'StaleSessionError'
+    }
+
+      at async TestContext.<anonymous> (file://<candidate>/tests/serial-recovery-host.test.mjs:81:2)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: AssertionError [ERR_ASSERTION]: Missing expected rejection (StaleSessionError).
+        at async file://<candidate>/tests/serial-recovery-host.test.mjs:83:3
+        at async file://<candidate>/web/session.mjs:87:18
+        at async exclusive (file://<candidate>/web/session.mjs:59:17)
+        at async waitForActual (node:assert:646:5)
+        at async strict.rejects (node:assert:769:25)
+        at async TestContext.<anonymous> (file://<candidate>/tests/serial-recovery-host.test.mjs:81:2)
+        at async Test.run (node:internal/test_runner/test:1439:7)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7),
+    expected: { name: 'StaleSessionError' },
+    operator: 'rejects',
+    diff: 'simple'
+  }

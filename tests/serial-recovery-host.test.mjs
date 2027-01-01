@@ -73,3 +73,43 @@ test('explicit connection guard still runs and preserves its error',async()=>{
  await assert.rejects(createSession(core,transport,()=>{if(++checks>2)throw expected;}).command(1),e=>e===expected);
  assert.equal(writes,0);
 });
+test('a transaction cannot catch a stream gap and issue a second command',async()=>{
+ const events=[];let gap=true;
+ const transport={generation:0,async flush(){events.push('flush');if(gap){gap=false;this.generation++;}},async write(){events.push('write');},async read(){events.push('read');return new Uint8Array();},async drain(){events.push('drain');}};
+ const core={packetEncode:()=>new Uint8Array(),sessionStep:phase=>({action:phase+1,error:0,payloadLength:0})};
+ const session=createSession(core,transport);
+ await assert.rejects(session.transaction(async tx=>{
+  await assert.rejects(tx.command(1),{name:'StaleSessionError'});
+  await assert.rejects(tx.command(2),{name:'StaleSessionError'});
+ }),{name:'StaleSessionError'});
+ assert.deepEqual(events,['flush']);
+ // A new explicit transaction takes a new snapshot; it may perform fresh I/O.
+ await session.transaction(tx=>tx.command(3));
+ assert.deepEqual(events,['flush','flush','write','read','drain']);
+});
+test('reset plan stops remaining DTR/RTS effects after observed gap',async t=>{
+ const f=await fixture(t),effects=[];
+ f.port.setSignals=async value=>{
+   effects.push(value);
+   if(effects.length===1){const n=f.replace();f.first.controller.error(new DOMException('fake','ParityError'));await until(()=>n.stream.locked);}
+ };
+ await assert.rejects(f.host.resetPlan([['dtr',true],['rts',true],['dtr',false]],{wait:async()=>{}}),{name:'SerialDiscontinuityError'});
+ assert.deepEqual(effects,[{dataTerminalReady:true}]);assert.equal(f.host.generation,2);
+});
+test('standalone RTS skips DTR workaround after observed stream gap',async t=>{
+ const f=await fixture(t),effects=[];
+ f.port.setSignals=async value=>{
+   effects.push(value);
+   if(effects.length===1){const n=f.replace();f.first.controller.error(new DOMException('fake','BreakError'));await until(()=>n.stream.locked);}
+ };
+ await assert.rejects(f.host.setRTS(true),{name:'SerialDiscontinuityError'});
+ assert.deepEqual(effects,[{requestToSend:true}]);assert.equal(f.host.generation,2);
+});
+test('reset wait gap prevents next signal dispatch',async t=>{
+ const f=await fixture(t),effects=[];
+ f.port.setSignals=async value=>effects.push(value);
+ await assert.rejects(f.host.resetPlan([['wait',1],['dtr',true]],{wait:async()=>{
+   const n=f.replace();f.first.controller.error(new DOMException('fake','FramingError'));await until(()=>n.stream.locked);
+ }}),{name:'SerialDiscontinuityError'});
+ assert.deepEqual(effects,[]);assert.equal(f.host.generation,2);
+});
