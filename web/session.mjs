@@ -4,6 +4,9 @@
  */
 const EMPTY = new Uint8Array();
 const activeTransports = new WeakSet();
+export class StaleSessionError extends Error {
+  constructor(){super('serial connection changed during command');this.name='StaleSessionError';}
+}
 export class SessionError extends Error {
   constructor(code) { super('ROM session error '+code); this.name='SessionError'; this.code=code; }
 }
@@ -20,11 +23,13 @@ export function createSession(core, transport, verifyGeneration=()=>{}) {
     if (op !== -1 && data.length > 65527) throw new RangeError("browser packet limit");
     if (statusLength !== undefined && (!Number.isSafeInteger(statusLength) || statusLength < 0)) throw new RangeError('invalid response length');
     {
+      const generation=transport.generation;
+      const verify=()=>{verifyGeneration();if(transport.generation!==generation)throw new StaleSessionError();};
       const request=op===-1||readOnly?EMPTY:core.packetEncode(op,data,checksum);
-      signal?.throwIfAborted();verifyGeneration();
+      signal?.throwIfAborted();verify();
       let step=core.sessionStep(readOnly?6:0,op,wait,0,EMPTY), packet=EMPTY;
       for (;;) {
-        signal?.throwIfAborted();verifyGeneration();
+        signal?.throwIfAborted();verify();
         if (step.error) throw new SessionError(step.error);
         if (step.action===5) {
           const bytes=packet.slice(8,8+step.payloadLength);
@@ -42,7 +47,7 @@ export function createSession(core, transport, verifyGeneration=()=>{}) {
           case 4: await transport.drain(signal); break;
           default: throw new Error('unknown Blood action');
         }
-        signal?.throwIfAborted();verifyGeneration();
+        signal?.throwIfAborted();verify();
         if (!(packet instanceof Uint8Array)) throw new TypeError('invalid transport packet');
         step=core.sessionStep(step.action,op,wait,step.reads,packet);
       }
@@ -60,8 +65,11 @@ export function createSession(core, transport, verifyGeneration=()=>{}) {
     if(typeof callback!=='function')throw new TypeError('expected transaction callback');
     return exclusive(async ()=>{
       let closed=false,pending;
+      const transactionGeneration=transport.generation;
+      const verifyTransaction=()=>{verifyGeneration();if(transport.generation!==transactionGeneration)throw new StaleSessionError();};
       function invoke(...args) {
         if(closed||pending)return Promise.reject(new Error('transaction unavailable'));
+        try{verifyTransaction();}catch(error){return Promise.reject(error);}
         const active=run(...args);
         pending=active;
         active.then(()=>{if(pending===active)pending=undefined;},()=>{if(pending===active)pending=undefined;});
@@ -83,7 +91,7 @@ export function createSession(core, transport, verifyGeneration=()=>{}) {
       finally {closed=true;}
       if(pending){try{await pending;}catch(error){if(!failed){failed=true;problem=error;}}if(!failed){failed=true;problem=new Error('transaction returned before command completed');}}
       if(failed)throw problem;
-      return value;
+      verifyTransaction();return value;
     });
   }
   return Object.freeze({

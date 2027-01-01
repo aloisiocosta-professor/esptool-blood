@@ -1,0 +1,2290 @@
+{
+  "schema": 1,
+  "pin": "a7d2f6ff48eafa1a51b13986d9ea4a975e565912",
+  "dependency": {
+    "version": "1.5.0",
+    "integrity": "sha512-EzT5sZXggqUB+yHeSPhKXKfmpzSaTtND7xbBEO19JTDnIfOhT6LA/yKYDmD12IDd6ZCGBpCb7pp15i3VXgqmNw==",
+    "license": "Apache-2.0 OR MIT"
+  },
+  "scope": "Actual original methods; checkCommand and read mocked; no hardware; payload bytes not emitted",
+  "cases": [
+    {
+      "option": {
+        "id": "s3-uart",
+        "vid": 4292,
+        "pid": 60000
+      },
+      "events": [
+        {
+          "op": "debug",
+          "message": "Read efuse 1073061900"
+        },
+        {
+          "op": "synthetic-register",
+          "address": 1073061900
+        },
+        {
+          "op": "debug",
+          "message": "Read efuse 1073061908"
+        },
+        {
+          "op": "synthetic-register",
+          "address": 1073061908
+        },
+        {
+          "op": "synthetic-register",
+          "address": 1073111164
+        },
+        {
+          "op": "vid",
+          "value": 4292
+        },
+        {
+          "op": "pid",
+          "value": 60000
+        },
+        {
+          "op": "vid",
+          "value": 4292
+        },
+        {
+          "op": "pid",
+          "value": 60000
+        },
+        {
+          "op": "info",
+          "message": "Uploading stub..."
+        },
+        {
+          "op": "debug",
+          "message": "mem_begin 8736 2 6144 40378000"
+        },
+        {
+          "op": "command",
+          "description": "enter RAM download mode",
+          "opcode": 5,
+          "header": [
+            8736,
+            2,
+            6144,
+            1077379072
+          ],
+          "length": 16,
+          "dataLength": 0,
+          "dataSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "checksum": 0,
+          "expectedLength": 0,
+          "timeout": 3000
+        },
+        {
+          "op": "command",
+          "description": "write to target RAM",
+          "opcode": 7,
+          "header": [
+            6144,
+            0,
+            0,
+            0
+          ],
+          "length": 6160,
+          "dataLength": 6144,
+          "dataSha256": "373ee5faa0b1823545f80f03ff376d91b7a1536676451c25cdca5bc3a3118a2f",
+          "checksum": 227,
+          "expectedLength": 0,
+          "timeout": 3000
+        },
+        {
+          "op": "command",
+          "description": "write to target RAM",
+          "opcode": 7,
+          "header": [
+            2592,
+            1,
+            0,
+            0
+          ],
+          "length": 2608,
+          "dataLength": 2592,
+          "dataSha256": "bc0dc4e433953d01b170c2ffc9e136554cbba7446b8cff7b3f826cec64692cdc",
+          "checksum": 41,
+          "expectedLength": 0,
+          "timeout": 3000
+        },
+        {
+          "op": "debug",
+          "message": "mem_begin 268 1 6144 3fcb2dc4"
+        },
+        {
+          "op": "command",
+          "description": "enter RAM download mode",
+          "opcode": 5,
+          "header": [
+            268,
+            1,
+            6144,
+            1070280132
+          ],
+          "length": 16,
+          "dataLength": 0,
+          "dataSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "checksum": 0,
+          "expectedLength": 0,
+          "timeout": 3000
+        },
+        {
+          "op": "command",
+          "description": "write to target RAM",
+          "opcode": 7,
+          "header": [
+            268,
+            0,
+            0,
+            0
+          ],
+          "length": 284,
+          "dataLength": 268,
+          "dataSha256": "5f47e1cb60648449f919b071e8185dae3532d7df6bf88ebf224138e7ef1380e1",
+          "checksum": 21,
+          "expectedLength": 0,
+          "timeout": 3000
+        },
+        {
+          "op": "info",
+          "message": "Running stub..."
+        },
+        {
+          "op": "command",
+          "description": "leave RAM download mode",
+          "opcode": 6,
+          "header": [
+            0,
+            1077384592
+          ],
+          "length": 8,
+          "dataLength": 0,
+          "dataSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "checksum": 0,
+          "expectedLength": 0,
+          "timeout": 200
+        },
+        {
+          "op": "read",
+          "timeout": 3000,
+          "greeting": "OHAI"
+        },
+        {
+          "op": "info",
+          "message": "Stub running..."
+        },
+        {
+          "op": "vid",
+          "value": 4292
+        },
+        {
+          "op": "pid",
+          "value": 60000
+        }
+      ],
+      "result": {
+        "error": null,
+        "isStub": true,
+        "ramBlock": 6144,
+        "flashBlock": 16384
+      }
+    },
+    {
+      "option": {
+        "id": "s3-jtag",
+        "vid": 12346,
+        "pid": 4097
+      },
+      "events": [
+        {
+          "op": "debug",
+          "message": "Read efuse 1073061900"
+        },
+        {
+          "op": "synthetic-register",
+          "address": 1073061900
+        },
+        {
+          "op": "debug",
+          "message": "Read efuse 1073061908"
+        },
+        {
+          "op": "synthetic-register",
+          "address": 1073061908
+        },
+        {
+          "op": "synthetic-register",
+          "address": 1073111164
+        },
+        {
+          "op": "vid",
+          "value": 12346
+        },
+        {
+          "op": "pid",
+          "value": 4097
+        },
+        {
+          "op": "vid",
+          "value": 12346
+        },
+        {
+          "op": "pid",
+          "value": 4097
+        },
+        {
+          "op": "info",
+          "message": "Uploading stub..."
+        },
+        {
+          "op": "debug",
+          "message": "mem_begin 8736 2 6144 40378000"
+        },
+        {
+          "op": "command",
+          "description": "enter RAM download mode",
+          "opcode": 5,
+          "header": [
+            8736,
+            2,
+            6144,
+            1077379072
+          ],
+          "length": 16,
+          "dataLength": 0,
+          "dataSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "checksum": 0,
+          "expectedLength": 0,
+          "timeout": 3000
+        },
+        {
+          "op": "command",
+          "description": "write to target RAM",
+          "opcode": 7,
+          "header": [
+            6144,
+            0,
+            0,
+            0
+          ],
+          "length": 6160,
+          "dataLength": 6144,
+          "dataSha256": "373ee5faa0b1823545f80f03ff376d91b7a1536676451c25cdca5bc3a3118a2f",
+          "checksum": 227,
+          "expectedLength": 0,
+          "timeout": 3000
+        },
+        {
+          "op": "command",
+          "description": "write to target RAM",
+          "opcode": 7,
+          "header": [
+            2592,
+            1,
+            0,
+            0
+          ],
+          "length": 2608,
+          "dataLength": 2592,
+          "dataSha256": "bc0dc4e433953d01b170c2ffc9e136554cbba7446b8cff7b3f826cec64692cdc",
+          "checksum": 41,
+          "expectedLength": 0,
+          "timeout": 3000
+        },
+        {
+          "op": "debug",
+          "message": "mem_begin 268 1 6144 3fcb2dc4"
+        },
+        {
+          "op": "command",
+          "description": "enter RAM download mode",
+          "opcode": 5,
+          "header": [
+            268,
+            1,
+            6144,
+            1070280132
+          ],
+          "length": 16,
+          "dataLength": 0,
+          "dataSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "checksum": 0,
+          "expectedLength": 0,
+          "timeout": 3000
+        },
+        {
+          "op": "command",
+          "description": "write to target RAM",
+          "opcode": 7,
+          "header": [
+            268,
+            0,
+            0,
+            0
+          ],
+          "length": 284,
+          "dataLength": 268,
+          "dataSha256": "5f47e1cb60648449f919b071e8185dae3532d7df6bf88ebf224138e7ef1380e1",
+          "checksum": 21,
+          "expectedLength": 0,
+          "timeout": 3000
+        },
+        {
+          "op": "info",
+          "message": "Running stub..."
+        },
+        {
+          "op": "command",
+          "description": "leave RAM download mode",
+          "opcode": 6,
+          "header": [
+            0,
+            1077384592
+          ],
+          "length": 8,
+          "dataLength": 0,
+          "dataSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "checksum": 0,
+          "expectedLength": 0,
+          "timeout": 200
+        },
+        {
+          "op": "read",
+          "timeout": 3000,
+          "greeting": "OHAI"
+        },
+        {
+          "op": "info",
+          "message": "Stub running..."
+        },
+        {
+          "op": "vid",
+          "value": 12346
+        },
+        {
+          "op": "pid",
+          "value": 4097
+        }
+      ],
+      "result": {
+        "error": null,
+        "isStub": true,
+        "ramBlock": 6144,
+        "flashBlock": 16384
+      }
+    },
+    {
+      "option": {
+        "id": "s3-otg",
+        "vid": 12346,
+        "pid": 9
+      },
+      "events": [
+        {
+          "op": "debug",
+          "message": "Read efuse 1073061900"
+        },
+        {
+          "op": "synthetic-register",
+          "address": 1073061900
+        },
+        {
+          "op": "debug",
+          "message": "Read efuse 1073061908"
+        },
+        {
+          "op": "synthetic-register",
+          "address": 1073061908
+        },
+        {
+          "op": "synthetic-register",
+          "address": 1073111164
+        },
+        {
+          "op": "vid",
+          "value": 12346
+        },
+        {
+          "op": "pid",
+          "value": 9
+        },
+        {
+          "op": "vid",
+          "value": 12346
+        },
+        {
+          "op": "pid",
+          "value": 9
+        },
+        {
+          "op": "debug",
+          "message": "Using 0x800 ROM block size for USB-OTG stub upload"
+        },
+        {
+          "op": "info",
+          "message": "Uploading stub..."
+        },
+        {
+          "op": "debug",
+          "message": "mem_begin 8736 5 2048 40378000"
+        },
+        {
+          "op": "command",
+          "description": "enter RAM download mode",
+          "opcode": 5,
+          "header": [
+            8736,
+            5,
+            2048,
+            1077379072
+          ],
+          "length": 16,
+          "dataLength": 0,
+          "dataSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "checksum": 0,
+          "expectedLength": 0,
+          "timeout": 3000
+        },
+        {
+          "op": "command",
+          "description": "write to target RAM",
+          "opcode": 7,
+          "header": [
+            2048,
+            0,
+            0,
+            0
+          ],
+          "length": 2064,
+          "dataLength": 2048,
+          "dataSha256": "af2e03e01e7e844c8a4f3cf5a5842bdf643703d244556701be41bc178a858f81",
+          "checksum": 105,
+          "expectedLength": 0,
+          "timeout": 3000
+        },
+        {
+          "op": "command",
+          "description": "write to target RAM",
+          "opcode": 7,
+          "header": [
+            2048,
+            1,
+            0,
+            0
+          ],
+          "length": 2064,
+          "dataLength": 2048,
+          "dataSha256": "4c3d86f31d4b52837611a3a7184f77da9c73267afd2b09e445555b335de05597",
+          "checksum": 237,
+          "expectedLength": 0,
+          "timeout": 3000
+        },
+        {
+          "op": "command",
+          "description": "write to target RAM",
+          "opcode": 7,
+          "header": [
+            2048,
+            2,
+            0,
+            0
+          ],
+          "length": 2064,
+          "dataLength": 2048,
+          "dataSha256": "aaa2341ba2f0dde5776fd32537da71f539eb211fcf0aff683fdf6d65fed465bb",
+          "checksum": 103,
+          "expectedLength": 0,
+          "timeout": 3000
+        },
+        {
+          "op": "command",
+          "description": "write to target RAM",
+          "opcode": 7,
+          "header": [
+            2048,
+            3,
+            0,
+            0
+          ],
+          "length": 2064,
+          "dataLength": 2048,
+          "dataSha256": "76898bf61abbdc5195f15b8459ac15a0c49369268ee99974b51fbac182bbbb16",
+          "checksum": 48,
+          "expectedLength": 0,
+          "timeout": 3000
+        },
+        {
+          "op": "command",
+          "description": "write to target RAM",
+          "opcode": 7,
+          "header": [
+            544,
+            4,
+            0,
+            0
+          ],
+          "length": 560,
+          "dataLength": 544,
+          "dataSha256": "b67db368ac987c4f9e81666023f7e4f6368b6588616161175c83f89bbea79f41",
+          "checksum": 246,
+          "expectedLength": 0,
+          "timeout": 3000
+        },
+        {
+          "op": "debug",
+          "message": "mem_begin 268 1 2048 3fcb2dc4"
+        },
+        {
+          "op": "command",
+          "description": "enter RAM download mode",
+          "opcode": 5,
+          "header": [
+            268,
+            1,
+            2048,
+            1070280132
+          ],
+          "length": 16,
+          "dataLength": 0,
+          "dataSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "checksum": 0,
+          "expectedLength": 0,
+          "timeout": 3000
+        },
+        {
+          "op": "command",
+          "description": "write to target RAM",
+          "opcode": 7,
+          "header": [
+            268,
+            0,
+            0,
+            0
+          ],
+          "length": 284,
+          "dataLength": 268,
+          "dataSha256": "5f47e1cb60648449f919b071e8185dae3532d7df6bf88ebf224138e7ef1380e1",
+          "checksum": 21,
+          "expectedLength": 0,
+          "timeout": 3000
+        },
+        {
+          "op": "info",
+          "message": "Running stub..."
+        },
+        {
+          "op": "command",
+          "description": "leave RAM download mode",
+          "opcode": 6,
+          "header": [
+            0,
+            1077384592
+          ],
+          "length": 8,
+          "dataLength": 0,
+          "dataSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "checksum": 0,
+          "expectedLength": 0,
+          "timeout": 200
+        },
+        {
+          "op": "read",
+          "timeout": 3000,
+          "greeting": "OHAI"
+        },
+        {
+          "op": "info",
+          "message": "Stub running..."
+        },
+        {
+          "op": "vid",
+          "value": 12346
+        },
+        {
+          "op": "pid",
+          "value": 9
+        },
+        {
+          "op": "debug",
+          "message": "Using USB_RAM_BLOCK (0x800) for FLASH_WRITE_SIZE (USB-OTG)"
+        }
+      ],
+      "result": {
+        "error": null,
+        "isStub": true,
+        "ramBlock": 2048,
+        "flashBlock": 2048
+      }
+    },
+    {
+      "option": {
+        "id": "s3-unknown-ids"
+      },
+      "events": [
+        {
+          "op": "debug",
+          "message": "Read efuse 1073061900"
+        },
+        {
+          "op": "synthetic-register",
+          "address": 1073061900
+        },
+        {
+          "op": "debug",
+          "message": "Read efuse 1073061908"
+        },
+        {
+          "op": "synthetic-register",
+          "address": 1073061908
+        },
+        {
+          "op": "synthetic-register",
+          "address": 1073111164
+        },
+        {
+          "op": "vid",
+          "value": null
+        },
+        {
+          "op": "pid",
+          "value": null
+        },
+        {
+          "op": "debug",
+          "message": "Using 0x800 ROM block size for USB-OTG stub upload"
+        },
+        {
+          "op": "info",
+          "message": "Uploading stub..."
+        },
+        {
+          "op": "debug",
+          "message": "mem_begin 8736 5 2048 40378000"
+        },
+        {
+          "op": "command",
+          "description": "enter RAM download mode",
+          "opcode": 5,
+          "header": [
+            8736,
+            5,
+            2048,
+            1077379072
+          ],
+          "length": 16,
+          "dataLength": 0,
+          "dataSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "checksum": 0,
+          "expectedLength": 0,
+          "timeout": 3000
+        },
+        {
+          "op": "command",
+          "description": "write to target RAM",
+          "opcode": 7,
+          "header": [
+            2048,
+            0,
+            0,
+            0
+          ],
+          "length": 2064,
+          "dataLength": 2048,
+          "dataSha256": "af2e03e01e7e844c8a4f3cf5a5842bdf643703d244556701be41bc178a858f81",
+          "checksum": 105,
+          "expectedLength": 0,
+          "timeout": 3000
+        },
+        {
+          "op": "command",
+          "description": "write to target RAM",
+          "opcode": 7,
+          "header": [
+            2048,
+            1,
+            0,
+            0
+          ],
+          "length": 2064,
+          "dataLength": 2048,
+          "dataSha256": "4c3d86f31d4b52837611a3a7184f77da9c73267afd2b09e445555b335de05597",
+          "checksum": 237,
+          "expectedLength": 0,
+          "timeout": 3000
+        },
+        {
+          "op": "command",
+          "description": "write to target RAM",
+          "opcode": 7,
+          "header": [
+            2048,
+            2,
+            0,
+            0
+          ],
+          "length": 2064,
+          "dataLength": 2048,
+          "dataSha256": "aaa2341ba2f0dde5776fd32537da71f539eb211fcf0aff683fdf6d65fed465bb",
+          "checksum": 103,
+          "expectedLength": 0,
+          "timeout": 3000
+        },
+        {
+          "op": "command",
+          "description": "write to target RAM",
+          "opcode": 7,
+          "header": [
+            2048,
+            3,
+            0,
+            0
+          ],
+          "length": 2064,
+          "dataLength": 2048,
+          "dataSha256": "76898bf61abbdc5195f15b8459ac15a0c49369268ee99974b51fbac182bbbb16",
+          "checksum": 48,
+          "expectedLength": 0,
+          "timeout": 3000
+        },
+        {
+          "op": "command",
+          "description": "write to target RAM",
+          "opcode": 7,
+          "header": [
+            544,
+            4,
+            0,
+            0
+          ],
+          "length": 560,
+          "dataLength": 544,
+          "dataSha256": "b67db368ac987c4f9e81666023f7e4f6368b6588616161175c83f89bbea79f41",
+          "checksum": 246,
+          "expectedLength": 0,
+          "timeout": 3000
+        },
+        {
+          "op": "debug",
+          "message": "mem_begin 268 1 2048 3fcb2dc4"
+        },
+        {
+          "op": "command",
+          "description": "enter RAM download mode",
+          "opcode": 5,
+          "header": [
+            268,
+            1,
+            2048,
+            1070280132
+          ],
+          "length": 16,
+          "dataLength": 0,
+          "dataSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "checksum": 0,
+          "expectedLength": 0,
+          "timeout": 3000
+        },
+        {
+          "op": "command",
+          "description": "write to target RAM",
+          "opcode": 7,
+          "header": [
+            268,
+            0,
+            0,
+            0
+          ],
+          "length": 284,
+          "dataLength": 268,
+          "dataSha256": "5f47e1cb60648449f919b071e8185dae3532d7df6bf88ebf224138e7ef1380e1",
+          "checksum": 21,
+          "expectedLength": 0,
+          "timeout": 3000
+        },
+        {
+          "op": "info",
+          "message": "Running stub..."
+        },
+        {
+          "op": "command",
+          "description": "leave RAM download mode",
+          "opcode": 6,
+          "header": [
+            0,
+            1077384592
+          ],
+          "length": 8,
+          "dataLength": 0,
+          "dataSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "checksum": 0,
+          "expectedLength": 0,
+          "timeout": 200
+        },
+        {
+          "op": "read",
+          "timeout": 3000,
+          "greeting": "OHAI"
+        },
+        {
+          "op": "info",
+          "message": "Stub running..."
+        },
+        {
+          "op": "vid",
+          "value": null
+        },
+        {
+          "op": "pid",
+          "value": null
+        }
+      ],
+      "result": {
+        "error": null,
+        "isStub": true,
+        "ramBlock": 2048,
+        "flashBlock": 16384
+      }
+    },
+    {
+      "option": {
+        "id": "already-stub",
+        "sync": true,
+        "vid": 12346,
+        "pid": 9
+      },
+      "events": [
+        {
+          "op": "info",
+          "message": "Stub is already running. No upload is necessary."
+        },
+        {
+          "op": "vid",
+          "value": 12346
+        },
+        {
+          "op": "pid",
+          "value": 9
+        },
+        {
+          "op": "debug",
+          "message": "Using USB_RAM_BLOCK (0x800) for FLASH_WRITE_SIZE (USB-OTG)"
+        }
+      ],
+      "result": {
+        "error": null,
+        "isStub": true,
+        "ramBlock": 6144,
+        "flashBlock": 2048
+      }
+    },
+    {
+      "option": {
+        "id": "secure",
+        "secure": true
+      },
+      "events": [
+        {
+          "op": "info",
+          "message": "Stub flasher is not supported in Secure Download Mode, it has been disabled."
+        }
+      ],
+      "result": {
+        "error": null,
+        "isStub": false,
+        "ramBlock": 6144,
+        "flashBlock": 16384
+      }
+    },
+    {
+      "option": {
+        "id": "sync-and-secure",
+        "sync": true,
+        "secure": true
+      },
+      "events": [
+        {
+          "op": "info",
+          "message": "Stub is already running. No upload is necessary."
+        },
+        {
+          "op": "vid",
+          "value": null
+        },
+        {
+          "op": "pid",
+          "value": null
+        }
+      ],
+      "result": {
+        "error": null,
+        "isStub": true,
+        "ramBlock": 6144,
+        "flashBlock": 16384
+      }
+    },
+    {
+      "option": {
+        "id": "e22-no-stub",
+        "chip": "esp32e22"
+      },
+      "events": [
+        {
+          "op": "info",
+          "message": "Stub flasher is not yet supported on ESP32-E22, it has been disabled."
+        }
+      ],
+      "result": {
+        "error": null,
+        "isStub": false,
+        "ramBlock": 6144,
+        "flashBlock": 16384
+      }
+    },
+    {
+      "option": {
+        "id": "unknown-no-stub",
+        "chip": "unknown"
+      },
+      "events": [
+        {
+          "op": "info",
+          "message": "Stub flasher is not yet supported on UNKNOWN, it has been disabled."
+        }
+      ],
+      "result": {
+        "error": null,
+        "isStub": false,
+        "ramBlock": 6144,
+        "flashBlock": 16384
+      }
+    },
+    {
+      "option": {
+        "id": "bad-greeting",
+        "greeting": "FAIL"
+      },
+      "events": [
+        {
+          "op": "debug",
+          "message": "Read efuse 1073061900"
+        },
+        {
+          "op": "synthetic-register",
+          "address": 1073061900
+        },
+        {
+          "op": "debug",
+          "message": "Read efuse 1073061908"
+        },
+        {
+          "op": "synthetic-register",
+          "address": 1073061908
+        },
+        {
+          "op": "synthetic-register",
+          "address": 1073111164
+        },
+        {
+          "op": "vid",
+          "value": null
+        },
+        {
+          "op": "pid",
+          "value": null
+        },
+        {
+          "op": "debug",
+          "message": "Using 0x800 ROM block size for USB-OTG stub upload"
+        },
+        {
+          "op": "info",
+          "message": "Uploading stub..."
+        },
+        {
+          "op": "debug",
+          "message": "mem_begin 8736 5 2048 40378000"
+        },
+        {
+          "op": "command",
+          "description": "enter RAM download mode",
+          "opcode": 5,
+          "header": [
+            8736,
+            5,
+            2048,
+            1077379072
+          ],
+          "length": 16,
+          "dataLength": 0,
+          "dataSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "checksum": 0,
+          "expectedLength": 0,
+          "timeout": 3000
+        },
+        {
+          "op": "command",
+          "description": "write to target RAM",
+          "opcode": 7,
+          "header": [
+            2048,
+            0,
+            0,
+            0
+          ],
+          "length": 2064,
+          "dataLength": 2048,
+          "dataSha256": "af2e03e01e7e844c8a4f3cf5a5842bdf643703d244556701be41bc178a858f81",
+          "checksum": 105,
+          "expectedLength": 0,
+          "timeout": 3000
+        },
+        {
+          "op": "command",
+          "description": "write to target RAM",
+          "opcode": 7,
+          "header": [
+            2048,
+            1,
+            0,
+            0
+          ],
+          "length": 2064,
+          "dataLength": 2048,
+          "dataSha256": "4c3d86f31d4b52837611a3a7184f77da9c73267afd2b09e445555b335de05597",
+          "checksum": 237,
+          "expectedLength": 0,
+          "timeout": 3000
+        },
+        {
+          "op": "command",
+          "description": "write to target RAM",
+          "opcode": 7,
+          "header": [
+            2048,
+            2,
+            0,
+            0
+          ],
+          "length": 2064,
+          "dataLength": 2048,
+          "dataSha256": "aaa2341ba2f0dde5776fd32537da71f539eb211fcf0aff683fdf6d65fed465bb",
+          "checksum": 103,
+          "expectedLength": 0,
+          "timeout": 3000
+        },
+        {
+          "op": "command",
+          "description": "write to target RAM",
+          "opcode": 7,
+          "header": [
+            2048,
+            3,
+            0,
+            0
+          ],
+          "length": 2064,
+          "dataLength": 2048,
+          "dataSha256": "76898bf61abbdc5195f15b8459ac15a0c49369268ee99974b51fbac182bbbb16",
+          "checksum": 48,
+          "expectedLength": 0,
+          "timeout": 3000
+        },
+        {
+          "op": "command",
+          "description": "write to target RAM",
+          "opcode": 7,
+          "header": [
+            544,
+            4,
+            0,
+            0
+          ],
+          "length": 560,
+          "dataLength": 544,
+          "dataSha256": "b67db368ac987c4f9e81666023f7e4f6368b6588616161175c83f89bbea79f41",
+          "checksum": 246,
+          "expectedLength": 0,
+          "timeout": 3000
+        },
+        {
+          "op": "debug",
+          "message": "mem_begin 268 1 2048 3fcb2dc4"
+        },
+        {
+          "op": "command",
+          "description": "enter RAM download mode",
+          "opcode": 5,
+          "header": [
+            268,
+            1,
+            2048,
+            1070280132
+          ],
+          "length": 16,
+          "dataLength": 0,
+          "dataSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "checksum": 0,
+          "expectedLength": 0,
+          "timeout": 3000
+        },
+        {
+          "op": "command",
+          "description": "write to target RAM",
+          "opcode": 7,
+          "header": [
+            268,
+            0,
+            0,
+            0
+          ],
+          "length": 284,
+          "dataLength": 268,
+          "dataSha256": "5f47e1cb60648449f919b071e8185dae3532d7df6bf88ebf224138e7ef1380e1",
+          "checksum": 21,
+          "expectedLength": 0,
+          "timeout": 3000
+        },
+        {
+          "op": "info",
+          "message": "Running stub..."
+        },
+        {
+          "op": "command",
+          "description": "leave RAM download mode",
+          "opcode": 6,
+          "header": [
+            0,
+            1077384592
+          ],
+          "length": 8,
+          "dataLength": 0,
+          "dataSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "checksum": 0,
+          "expectedLength": 0,
+          "timeout": 200
+        },
+        {
+          "op": "read",
+          "timeout": 3000,
+          "greeting": "FAIL"
+        }
+      ],
+      "result": {
+        "error": {
+          "name": "ESPError",
+          "message": "Failed to start stub. Unexpected response FAIL"
+        },
+        "isStub": false,
+        "ramBlock": 2048,
+        "flashBlock": 16384
+      }
+    },
+    {
+      "option": {
+        "id": "extra-greeting",
+        "greeting": "OHAI!"
+      },
+      "events": [
+        {
+          "op": "debug",
+          "message": "Read efuse 1073061900"
+        },
+        {
+          "op": "synthetic-register",
+          "address": 1073061900
+        },
+        {
+          "op": "debug",
+          "message": "Read efuse 1073061908"
+        },
+        {
+          "op": "synthetic-register",
+          "address": 1073061908
+        },
+        {
+          "op": "synthetic-register",
+          "address": 1073111164
+        },
+        {
+          "op": "vid",
+          "value": null
+        },
+        {
+          "op": "pid",
+          "value": null
+        },
+        {
+          "op": "debug",
+          "message": "Using 0x800 ROM block size for USB-OTG stub upload"
+        },
+        {
+          "op": "info",
+          "message": "Uploading stub..."
+        },
+        {
+          "op": "debug",
+          "message": "mem_begin 8736 5 2048 40378000"
+        },
+        {
+          "op": "command",
+          "description": "enter RAM download mode",
+          "opcode": 5,
+          "header": [
+            8736,
+            5,
+            2048,
+            1077379072
+          ],
+          "length": 16,
+          "dataLength": 0,
+          "dataSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "checksum": 0,
+          "expectedLength": 0,
+          "timeout": 3000
+        },
+        {
+          "op": "command",
+          "description": "write to target RAM",
+          "opcode": 7,
+          "header": [
+            2048,
+            0,
+            0,
+            0
+          ],
+          "length": 2064,
+          "dataLength": 2048,
+          "dataSha256": "af2e03e01e7e844c8a4f3cf5a5842bdf643703d244556701be41bc178a858f81",
+          "checksum": 105,
+          "expectedLength": 0,
+          "timeout": 3000
+        },
+        {
+          "op": "command",
+          "description": "write to target RAM",
+          "opcode": 7,
+          "header": [
+            2048,
+            1,
+            0,
+            0
+          ],
+          "length": 2064,
+          "dataLength": 2048,
+          "dataSha256": "4c3d86f31d4b52837611a3a7184f77da9c73267afd2b09e445555b335de05597",
+          "checksum": 237,
+          "expectedLength": 0,
+          "timeout": 3000
+        },
+        {
+          "op": "command",
+          "description": "write to target RAM",
+          "opcode": 7,
+          "header": [
+            2048,
+            2,
+            0,
+            0
+          ],
+          "length": 2064,
+          "dataLength": 2048,
+          "dataSha256": "aaa2341ba2f0dde5776fd32537da71f539eb211fcf0aff683fdf6d65fed465bb",
+          "checksum": 103,
+          "expectedLength": 0,
+          "timeout": 3000
+        },
+        {
+          "op": "command",
+          "description": "write to target RAM",
+          "opcode": 7,
+          "header": [
+            2048,
+            3,
+            0,
+            0
+          ],
+          "length": 2064,
+          "dataLength": 2048,
+          "dataSha256": "76898bf61abbdc5195f15b8459ac15a0c49369268ee99974b51fbac182bbbb16",
+          "checksum": 48,
+          "expectedLength": 0,
+          "timeout": 3000
+        },
+        {
+          "op": "command",
+          "description": "write to target RAM",
+          "opcode": 7,
+          "header": [
+            544,
+            4,
+            0,
+            0
+          ],
+          "length": 560,
+          "dataLength": 544,
+          "dataSha256": "b67db368ac987c4f9e81666023f7e4f6368b6588616161175c83f89bbea79f41",
+          "checksum": 246,
+          "expectedLength": 0,
+          "timeout": 3000
+        },
+        {
+          "op": "debug",
+          "message": "mem_begin 268 1 2048 3fcb2dc4"
+        },
+        {
+          "op": "command",
+          "description": "enter RAM download mode",
+          "opcode": 5,
+          "header": [
+            268,
+            1,
+            2048,
+            1070280132
+          ],
+          "length": 16,
+          "dataLength": 0,
+          "dataSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "checksum": 0,
+          "expectedLength": 0,
+          "timeout": 3000
+        },
+        {
+          "op": "command",
+          "description": "write to target RAM",
+          "opcode": 7,
+          "header": [
+            268,
+            0,
+            0,
+            0
+          ],
+          "length": 284,
+          "dataLength": 268,
+          "dataSha256": "5f47e1cb60648449f919b071e8185dae3532d7df6bf88ebf224138e7ef1380e1",
+          "checksum": 21,
+          "expectedLength": 0,
+          "timeout": 3000
+        },
+        {
+          "op": "info",
+          "message": "Running stub..."
+        },
+        {
+          "op": "command",
+          "description": "leave RAM download mode",
+          "opcode": 6,
+          "header": [
+            0,
+            1077384592
+          ],
+          "length": 8,
+          "dataLength": 0,
+          "dataSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "checksum": 0,
+          "expectedLength": 0,
+          "timeout": 200
+        },
+        {
+          "op": "read",
+          "timeout": 3000,
+          "greeting": "OHAI!"
+        }
+      ],
+      "result": {
+        "error": {
+          "name": "ESPError",
+          "message": "Failed to start stub. Unexpected response OHAI!"
+        },
+        "isStub": false,
+        "ramBlock": 2048,
+        "flashBlock": 16384
+      }
+    },
+    {
+      "option": {
+        "id": "empty-greeting",
+        "greeting": ""
+      },
+      "events": [
+        {
+          "op": "debug",
+          "message": "Read efuse 1073061900"
+        },
+        {
+          "op": "synthetic-register",
+          "address": 1073061900
+        },
+        {
+          "op": "debug",
+          "message": "Read efuse 1073061908"
+        },
+        {
+          "op": "synthetic-register",
+          "address": 1073061908
+        },
+        {
+          "op": "synthetic-register",
+          "address": 1073111164
+        },
+        {
+          "op": "vid",
+          "value": null
+        },
+        {
+          "op": "pid",
+          "value": null
+        },
+        {
+          "op": "debug",
+          "message": "Using 0x800 ROM block size for USB-OTG stub upload"
+        },
+        {
+          "op": "info",
+          "message": "Uploading stub..."
+        },
+        {
+          "op": "debug",
+          "message": "mem_begin 8736 5 2048 40378000"
+        },
+        {
+          "op": "command",
+          "description": "enter RAM download mode",
+          "opcode": 5,
+          "header": [
+            8736,
+            5,
+            2048,
+            1077379072
+          ],
+          "length": 16,
+          "dataLength": 0,
+          "dataSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "checksum": 0,
+          "expectedLength": 0,
+          "timeout": 3000
+        },
+        {
+          "op": "command",
+          "description": "write to target RAM",
+          "opcode": 7,
+          "header": [
+            2048,
+            0,
+            0,
+            0
+          ],
+          "length": 2064,
+          "dataLength": 2048,
+          "dataSha256": "af2e03e01e7e844c8a4f3cf5a5842bdf643703d244556701be41bc178a858f81",
+          "checksum": 105,
+          "expectedLength": 0,
+          "timeout": 3000
+        },
+        {
+          "op": "command",
+          "description": "write to target RAM",
+          "opcode": 7,
+          "header": [
+            2048,
+            1,
+            0,
+            0
+          ],
+          "length": 2064,
+          "dataLength": 2048,
+          "dataSha256": "4c3d86f31d4b52837611a3a7184f77da9c73267afd2b09e445555b335de05597",
+          "checksum": 237,
+          "expectedLength": 0,
+          "timeout": 3000
+        },
+        {
+          "op": "command",
+          "description": "write to target RAM",
+          "opcode": 7,
+          "header": [
+            2048,
+            2,
+            0,
+            0
+          ],
+          "length": 2064,
+          "dataLength": 2048,
+          "dataSha256": "aaa2341ba2f0dde5776fd32537da71f539eb211fcf0aff683fdf6d65fed465bb",
+          "checksum": 103,
+          "expectedLength": 0,
+          "timeout": 3000
+        },
+        {
+          "op": "command",
+          "description": "write to target RAM",
+          "opcode": 7,
+          "header": [
+            2048,
+            3,
+            0,
+            0
+          ],
+          "length": 2064,
+          "dataLength": 2048,
+          "dataSha256": "76898bf61abbdc5195f15b8459ac15a0c49369268ee99974b51fbac182bbbb16",
+          "checksum": 48,
+          "expectedLength": 0,
+          "timeout": 3000
+        },
+        {
+          "op": "command",
+          "description": "write to target RAM",
+          "opcode": 7,
+          "header": [
+            544,
+            4,
+            0,
+            0
+          ],
+          "length": 560,
+          "dataLength": 544,
+          "dataSha256": "b67db368ac987c4f9e81666023f7e4f6368b6588616161175c83f89bbea79f41",
+          "checksum": 246,
+          "expectedLength": 0,
+          "timeout": 3000
+        },
+        {
+          "op": "debug",
+          "message": "mem_begin 268 1 2048 3fcb2dc4"
+        },
+        {
+          "op": "command",
+          "description": "enter RAM download mode",
+          "opcode": 5,
+          "header": [
+            268,
+            1,
+            2048,
+            1070280132
+          ],
+          "length": 16,
+          "dataLength": 0,
+          "dataSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "checksum": 0,
+          "expectedLength": 0,
+          "timeout": 3000
+        },
+        {
+          "op": "command",
+          "description": "write to target RAM",
+          "opcode": 7,
+          "header": [
+            268,
+            0,
+            0,
+            0
+          ],
+          "length": 284,
+          "dataLength": 268,
+          "dataSha256": "5f47e1cb60648449f919b071e8185dae3532d7df6bf88ebf224138e7ef1380e1",
+          "checksum": 21,
+          "expectedLength": 0,
+          "timeout": 3000
+        },
+        {
+          "op": "info",
+          "message": "Running stub..."
+        },
+        {
+          "op": "command",
+          "description": "leave RAM download mode",
+          "opcode": 6,
+          "header": [
+            0,
+            1077384592
+          ],
+          "length": 8,
+          "dataLength": 0,
+          "dataSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "checksum": 0,
+          "expectedLength": 0,
+          "timeout": 200
+        },
+        {
+          "op": "read",
+          "timeout": 3000,
+          "greeting": ""
+        }
+      ],
+      "result": {
+        "error": {
+          "name": "ESPError",
+          "message": "Failed to start stub. Unexpected response "
+        },
+        "isStub": false,
+        "ramBlock": 2048,
+        "flashBlock": 16384
+      }
+    },
+    {
+      "option": {
+        "id": "greeting-timeout",
+        "readError": true
+      },
+      "events": [
+        {
+          "op": "debug",
+          "message": "Read efuse 1073061900"
+        },
+        {
+          "op": "synthetic-register",
+          "address": 1073061900
+        },
+        {
+          "op": "debug",
+          "message": "Read efuse 1073061908"
+        },
+        {
+          "op": "synthetic-register",
+          "address": 1073061908
+        },
+        {
+          "op": "synthetic-register",
+          "address": 1073111164
+        },
+        {
+          "op": "vid",
+          "value": null
+        },
+        {
+          "op": "pid",
+          "value": null
+        },
+        {
+          "op": "debug",
+          "message": "Using 0x800 ROM block size for USB-OTG stub upload"
+        },
+        {
+          "op": "info",
+          "message": "Uploading stub..."
+        },
+        {
+          "op": "debug",
+          "message": "mem_begin 8736 5 2048 40378000"
+        },
+        {
+          "op": "command",
+          "description": "enter RAM download mode",
+          "opcode": 5,
+          "header": [
+            8736,
+            5,
+            2048,
+            1077379072
+          ],
+          "length": 16,
+          "dataLength": 0,
+          "dataSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "checksum": 0,
+          "expectedLength": 0,
+          "timeout": 3000
+        },
+        {
+          "op": "command",
+          "description": "write to target RAM",
+          "opcode": 7,
+          "header": [
+            2048,
+            0,
+            0,
+            0
+          ],
+          "length": 2064,
+          "dataLength": 2048,
+          "dataSha256": "af2e03e01e7e844c8a4f3cf5a5842bdf643703d244556701be41bc178a858f81",
+          "checksum": 105,
+          "expectedLength": 0,
+          "timeout": 3000
+        },
+        {
+          "op": "command",
+          "description": "write to target RAM",
+          "opcode": 7,
+          "header": [
+            2048,
+            1,
+            0,
+            0
+          ],
+          "length": 2064,
+          "dataLength": 2048,
+          "dataSha256": "4c3d86f31d4b52837611a3a7184f77da9c73267afd2b09e445555b335de05597",
+          "checksum": 237,
+          "expectedLength": 0,
+          "timeout": 3000
+        },
+        {
+          "op": "command",
+          "description": "write to target RAM",
+          "opcode": 7,
+          "header": [
+            2048,
+            2,
+            0,
+            0
+          ],
+          "length": 2064,
+          "dataLength": 2048,
+          "dataSha256": "aaa2341ba2f0dde5776fd32537da71f539eb211fcf0aff683fdf6d65fed465bb",
+          "checksum": 103,
+          "expectedLength": 0,
+          "timeout": 3000
+        },
+        {
+          "op": "command",
+          "description": "write to target RAM",
+          "opcode": 7,
+          "header": [
+            2048,
+            3,
+            0,
+            0
+          ],
+          "length": 2064,
+          "dataLength": 2048,
+          "dataSha256": "76898bf61abbdc5195f15b8459ac15a0c49369268ee99974b51fbac182bbbb16",
+          "checksum": 48,
+          "expectedLength": 0,
+          "timeout": 3000
+        },
+        {
+          "op": "command",
+          "description": "write to target RAM",
+          "opcode": 7,
+          "header": [
+            544,
+            4,
+            0,
+            0
+          ],
+          "length": 560,
+          "dataLength": 544,
+          "dataSha256": "b67db368ac987c4f9e81666023f7e4f6368b6588616161175c83f89bbea79f41",
+          "checksum": 246,
+          "expectedLength": 0,
+          "timeout": 3000
+        },
+        {
+          "op": "debug",
+          "message": "mem_begin 268 1 2048 3fcb2dc4"
+        },
+        {
+          "op": "command",
+          "description": "enter RAM download mode",
+          "opcode": 5,
+          "header": [
+            268,
+            1,
+            2048,
+            1070280132
+          ],
+          "length": 16,
+          "dataLength": 0,
+          "dataSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "checksum": 0,
+          "expectedLength": 0,
+          "timeout": 3000
+        },
+        {
+          "op": "command",
+          "description": "write to target RAM",
+          "opcode": 7,
+          "header": [
+            268,
+            0,
+            0,
+            0
+          ],
+          "length": 284,
+          "dataLength": 268,
+          "dataSha256": "5f47e1cb60648449f919b071e8185dae3532d7df6bf88ebf224138e7ef1380e1",
+          "checksum": 21,
+          "expectedLength": 0,
+          "timeout": 3000
+        },
+        {
+          "op": "info",
+          "message": "Running stub..."
+        },
+        {
+          "op": "command",
+          "description": "leave RAM download mode",
+          "opcode": 6,
+          "header": [
+            0,
+            1077384592
+          ],
+          "length": 8,
+          "dataLength": 0,
+          "dataSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "checksum": 0,
+          "expectedLength": 0,
+          "timeout": 200
+        },
+        {
+          "op": "read",
+          "timeout": 3000,
+          "greeting": null
+        }
+      ],
+      "result": {
+        "error": {
+          "name": "Error",
+          "message": "synthetic read timeout"
+        },
+        "isStub": false,
+        "ramBlock": 2048,
+        "flashBlock": 16384
+      }
+    },
+    {
+      "option": {
+        "id": "first-begin-failure",
+        "failOpcode": 5
+      },
+      "events": [
+        {
+          "op": "debug",
+          "message": "Read efuse 1073061900"
+        },
+        {
+          "op": "synthetic-register",
+          "address": 1073061900
+        },
+        {
+          "op": "debug",
+          "message": "Read efuse 1073061908"
+        },
+        {
+          "op": "synthetic-register",
+          "address": 1073061908
+        },
+        {
+          "op": "synthetic-register",
+          "address": 1073111164
+        },
+        {
+          "op": "vid",
+          "value": null
+        },
+        {
+          "op": "pid",
+          "value": null
+        },
+        {
+          "op": "debug",
+          "message": "Using 0x800 ROM block size for USB-OTG stub upload"
+        },
+        {
+          "op": "info",
+          "message": "Uploading stub..."
+        },
+        {
+          "op": "debug",
+          "message": "mem_begin 8736 5 2048 40378000"
+        },
+        {
+          "op": "command",
+          "description": "enter RAM download mode",
+          "opcode": 5,
+          "header": [
+            8736,
+            5,
+            2048,
+            1077379072
+          ],
+          "length": 16,
+          "dataLength": 0,
+          "dataSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "checksum": 0,
+          "expectedLength": 0,
+          "timeout": 3000
+        }
+      ],
+      "result": {
+        "error": {
+          "name": "Error",
+          "message": "synthetic command failure 5"
+        },
+        "isStub": false,
+        "ramBlock": 2048,
+        "flashBlock": 16384
+      }
+    },
+    {
+      "option": {
+        "id": "first-data-failure",
+        "failOpcode": 7
+      },
+      "events": [
+        {
+          "op": "debug",
+          "message": "Read efuse 1073061900"
+        },
+        {
+          "op": "synthetic-register",
+          "address": 1073061900
+        },
+        {
+          "op": "debug",
+          "message": "Read efuse 1073061908"
+        },
+        {
+          "op": "synthetic-register",
+          "address": 1073061908
+        },
+        {
+          "op": "synthetic-register",
+          "address": 1073111164
+        },
+        {
+          "op": "vid",
+          "value": null
+        },
+        {
+          "op": "pid",
+          "value": null
+        },
+        {
+          "op": "debug",
+          "message": "Using 0x800 ROM block size for USB-OTG stub upload"
+        },
+        {
+          "op": "info",
+          "message": "Uploading stub..."
+        },
+        {
+          "op": "debug",
+          "message": "mem_begin 8736 5 2048 40378000"
+        },
+        {
+          "op": "command",
+          "description": "enter RAM download mode",
+          "opcode": 5,
+          "header": [
+            8736,
+            5,
+            2048,
+            1077379072
+          ],
+          "length": 16,
+          "dataLength": 0,
+          "dataSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "checksum": 0,
+          "expectedLength": 0,
+          "timeout": 3000
+        },
+        {
+          "op": "command",
+          "description": "write to target RAM",
+          "opcode": 7,
+          "header": [
+            2048,
+            0,
+            0,
+            0
+          ],
+          "length": 2064,
+          "dataLength": 2048,
+          "dataSha256": "af2e03e01e7e844c8a4f3cf5a5842bdf643703d244556701be41bc178a858f81",
+          "checksum": 105,
+          "expectedLength": 0,
+          "timeout": 3000
+        }
+      ],
+      "result": {
+        "error": {
+          "name": "Error",
+          "message": "synthetic command failure 7"
+        },
+        "isStub": false,
+        "ramBlock": 2048,
+        "flashBlock": 16384
+      }
+    },
+    {
+      "option": {
+        "id": "finish-failure",
+        "failOpcode": 6
+      },
+      "events": [
+        {
+          "op": "debug",
+          "message": "Read efuse 1073061900"
+        },
+        {
+          "op": "synthetic-register",
+          "address": 1073061900
+        },
+        {
+          "op": "debug",
+          "message": "Read efuse 1073061908"
+        },
+        {
+          "op": "synthetic-register",
+          "address": 1073061908
+        },
+        {
+          "op": "synthetic-register",
+          "address": 1073111164
+        },
+        {
+          "op": "vid",
+          "value": null
+        },
+        {
+          "op": "pid",
+          "value": null
+        },
+        {
+          "op": "debug",
+          "message": "Using 0x800 ROM block size for USB-OTG stub upload"
+        },
+        {
+          "op": "info",
+          "message": "Uploading stub..."
+        },
+        {
+          "op": "debug",
+          "message": "mem_begin 8736 5 2048 40378000"
+        },
+        {
+          "op": "command",
+          "description": "enter RAM download mode",
+          "opcode": 5,
+          "header": [
+            8736,
+            5,
+            2048,
+            1077379072
+          ],
+          "length": 16,
+          "dataLength": 0,
+          "dataSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "checksum": 0,
+          "expectedLength": 0,
+          "timeout": 3000
+        },
+        {
+          "op": "command",
+          "description": "write to target RAM",
+          "opcode": 7,
+          "header": [
+            2048,
+            0,
+            0,
+            0
+          ],
+          "length": 2064,
+          "dataLength": 2048,
+          "dataSha256": "af2e03e01e7e844c8a4f3cf5a5842bdf643703d244556701be41bc178a858f81",
+          "checksum": 105,
+          "expectedLength": 0,
+          "timeout": 3000
+        },
+        {
+          "op": "command",
+          "description": "write to target RAM",
+          "opcode": 7,
+          "header": [
+            2048,
+            1,
+            0,
+            0
+          ],
+          "length": 2064,
+          "dataLength": 2048,
+          "dataSha256": "4c3d86f31d4b52837611a3a7184f77da9c73267afd2b09e445555b335de05597",
+          "checksum": 237,
+          "expectedLength": 0,
+          "timeout": 3000
+        },
+        {
+          "op": "command",
+          "description": "write to target RAM",
+          "opcode": 7,
+          "header": [
+            2048,
+            2,
+            0,
+            0
+          ],
+          "length": 2064,
+          "dataLength": 2048,
+          "dataSha256": "aaa2341ba2f0dde5776fd32537da71f539eb211fcf0aff683fdf6d65fed465bb",
+          "checksum": 103,
+          "expectedLength": 0,
+          "timeout": 3000
+        },
+        {
+          "op": "command",
+          "description": "write to target RAM",
+          "opcode": 7,
+          "header": [
+            2048,
+            3,
+            0,
+            0
+          ],
+          "length": 2064,
+          "dataLength": 2048,
+          "dataSha256": "76898bf61abbdc5195f15b8459ac15a0c49369268ee99974b51fbac182bbbb16",
+          "checksum": 48,
+          "expectedLength": 0,
+          "timeout": 3000
+        },
+        {
+          "op": "command",
+          "description": "write to target RAM",
+          "opcode": 7,
+          "header": [
+            544,
+            4,
+            0,
+            0
+          ],
+          "length": 560,
+          "dataLength": 544,
+          "dataSha256": "b67db368ac987c4f9e81666023f7e4f6368b6588616161175c83f89bbea79f41",
+          "checksum": 246,
+          "expectedLength": 0,
+          "timeout": 3000
+        },
+        {
+          "op": "debug",
+          "message": "mem_begin 268 1 2048 3fcb2dc4"
+        },
+        {
+          "op": "command",
+          "description": "enter RAM download mode",
+          "opcode": 5,
+          "header": [
+            268,
+            1,
+            2048,
+            1070280132
+          ],
+          "length": 16,
+          "dataLength": 0,
+          "dataSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "checksum": 0,
+          "expectedLength": 0,
+          "timeout": 3000
+        },
+        {
+          "op": "command",
+          "description": "write to target RAM",
+          "opcode": 7,
+          "header": [
+            268,
+            0,
+            0,
+            0
+          ],
+          "length": 284,
+          "dataLength": 268,
+          "dataSha256": "5f47e1cb60648449f919b071e8185dae3532d7df6bf88ebf224138e7ef1380e1",
+          "checksum": 21,
+          "expectedLength": 0,
+          "timeout": 3000
+        },
+        {
+          "op": "info",
+          "message": "Running stub..."
+        },
+        {
+          "op": "command",
+          "description": "leave RAM download mode",
+          "opcode": 6,
+          "header": [
+            0,
+            1077384592
+          ],
+          "length": 8,
+          "dataLength": 0,
+          "dataSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "checksum": 0,
+          "expectedLength": 0,
+          "timeout": 200
+        }
+      ],
+      "result": {
+        "error": {
+          "name": "Error",
+          "message": "synthetic command failure 6"
+        },
+        "isStub": false,
+        "ramBlock": 2048,
+        "flashBlock": 16384
+      }
+    },
+    {
+      "option": {
+        "id": "direct-mem-finish-zero",
+        "method": "finish"
+      },
+      "events": [
+        {
+          "op": "command",
+          "description": "leave RAM download mode",
+          "opcode": 6,
+          "header": [
+            1,
+            0
+          ],
+          "length": 8,
+          "dataLength": 0,
+          "dataSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "checksum": 0,
+          "expectedLength": 0,
+          "timeout": 200
+        }
+      ],
+      "result": {
+        "error": null,
+        "isStub": false,
+        "ramBlock": 6144,
+        "flashBlock": 16384
+      }
+    },
+    {
+      "option": {
+        "id": "direct-mem-block",
+        "method": "block"
+      },
+      "events": [
+        {
+          "op": "command",
+          "description": "write to target RAM",
+          "opcode": 7,
+          "header": [
+            4,
+            11,
+            0,
+            0
+          ],
+          "length": 20,
+          "dataLength": 4,
+          "dataSha256": "eeda8ada5a90b171c765ebe6c049d6a2eb94e49864757f90a4aa5c63eb755a91",
+          "checksum": 17,
+          "expectedLength": 0,
+          "timeout": 3000
+        }
+      ],
+      "result": {
+        "error": null,
+        "isStub": false,
+        "ramBlock": 6144,
+        "flashBlock": 16384
+      }
+    }
+  ]
+}
