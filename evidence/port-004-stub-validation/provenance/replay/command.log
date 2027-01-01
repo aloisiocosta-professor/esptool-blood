@@ -1,0 +1,12 @@
+03f5810dc9aad6621457350af9e70b91ec70552606fbac1466f6458a27da356c  <candidate>/evidence/replay-current/stub-guard.5njUfr7S/original.json
+259b2260dd0e7555da7f91c2b92056bcfd1c33ec4db475f8eb694211111ea284  <candidate>/evidence/replay-current/stub-guard.5njUfr7S/cases.json
+ok: check
+ok: 0 lint findings
+ok listed=0 picked=6 executed=6 passed=6 failed=0 skipped=0 refused=0
+ok listed=0 picked=6 executed=6 passed=6 failed=0 skipped=0 refused=0
+ok: built esp_proto -> libprotocol.so
+ok: built esp_proto -> protocol.wasm
+{"runtime": "native", "sourceCases": 3990, "totalCases": 3996, "declaredDifferences": {"overflow": 606, "missing": 12, "intentional": 618}, "unexpected": 0, "noHardware": true}
+{"runtime":"wasm","sourceCases":3990,"totalCases":3996,"declaredDifferences":{"overflow":606,"missing":12,"intentional":618},"unexpected":0,"noHardware":true}
+3c91d72b5e8d459c510baf81f8c6abc393466fe2468ee8c3208e0f979769e9ce  libprotocol.so
+41731af3e7bbfe5f1112d2cb2e4acc59c54a1669c8b7ab321159354cbcc2d66c  protocol.wasm
