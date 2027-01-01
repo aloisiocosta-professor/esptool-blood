@@ -54,6 +54,8 @@ jobs:
         run: python3 tools/verify-async-provenance.py
       - name: Verify retained async review corrections
         run: python3 tools/verify-async-review-provenance.py
+      - name: Verify retained async ROM orchestration provenance
+        run: python3 tools/verify-rom-async-provenance.py
       - name: Typecheck, lint and unit tests
         run: blood check && blood lint && blood test --engine vm esp_proto.tests.protocol_test esp_proto.tests.slip_decode_test esp_proto.tests.digest_test esp_proto.tests.packet_test esp_proto.tests.chip_replay esp_proto.tests.security_abi_test esp_proto.tests.session_machine_test esp_proto.tests.rom_async_machine_test && blood test
       - name: Build native and WASM
