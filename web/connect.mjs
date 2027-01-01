@@ -35,7 +35,14 @@ export async function connectRom(core,planner,openTransport,{
   const meta=new Uint8Array(18),m=new DataView(meta.buffer);
   meta[0]=MODES[mode];meta[1]=Number(detecting);meta[2]=attempts;
   m.setUint32(8,0xffffffff,true);m.setUint32(12,0xffffffff,true);
-  let transport,rom,diagnostic,identity,syncResult,previousError;
+  let transport,rom,diagnostic,identity,syncResult,previousError,expectedGeneration;
+  function generation(){
+    const value=transport?.generation;
+    if(!Number.isSafeInteger(value)||value<0)throw new StaleRomSessionError();
+    return value;
+  }
+  // Connection-wide epoch, never silently rebase on a new ROM transaction.
+  function verifyGeneration(){if(generation()!==expectedGeneration)throw new StaleRomSessionError();}
   try{
     for(;;){
       signal?.throwIfAborted();
@@ -45,11 +52,12 @@ export async function connectRom(core,planner,openTransport,{
         if(previousError)throw previousError;
         throw new Error('ROM connection failed: '+action);
       }
+      if(action!==1)verifyGeneration();
       if(action===8){
         // Ownership transfers to a guarded facade, never expose raw transport.
         const active=transport,loader=rom;
         let closed=false,closing;
-        const requireOpen=()=>{if(closed)throw new Error('ROM connection closed');};
+        const requireOpen=()=>{if(closed)throw new Error('ROM connection closed');verifyGeneration();};
         return Object.freeze({
           identity:identity?Object.freeze({...identity}):null,
           stubDetected:syncResult.stubDetected,
@@ -71,7 +79,8 @@ export async function connectRom(core,planner,openTransport,{
             for(const name of ['flush','write','read','drain','peek','resetPlan','disconnect']){
               if(typeof transport?.[name]!=='function')throw new TypeError('missing connection capability '+name);
             }
-            rom=createRomSession(core,transport);identity=undefined;syncResult=undefined;diagnostic=undefined;
+            expectedGeneration=generation();
+            rom=createRomSession(core,transport,verifyGeneration);identity=undefined;syncResult=undefined;diagnostic=undefined;
             const info=transport.getInfo?.()??{};
             m.setUint32(8,normalizedId(info.usbVendorId),true);m.setUint32(12,normalizedId(info.usbProductId),true);
             break;
@@ -80,7 +89,13 @@ export async function connectRom(core,planner,openTransport,{
             const delay=o[5]|(o[6]<<8);
             const plan=planner.plan(o[4]===1?'usb-jtag':'classic',delay);
             rom.clearCache();identity=undefined;syncResult=undefined;
+            const before=expectedGeneration;
             await transport.resetPlan(plan,{signal,wait});
+            signal?.throwIfAborted();
+            // resetPlan owns an exclusive transition and advances once. An
+            // extra change must not be silently accepted as our own reset.
+            if(generation()!==before+1)throw new StaleRomSessionError();
+            expectedGeneration=before+1;
             break;
           }
           case 3: diagnostic=core.bootDiagnostic(await transport.peek(signal));break;
@@ -90,13 +105,16 @@ export async function connectRom(core,planner,openTransport,{
           case 7: {
             const previous=transport;
             // No reconnect before a successful close; never reuse retired host.
-            transport=undefined;rom=undefined;identity=undefined;syncResult=undefined;diagnostic=undefined;
+            transport=undefined;rom=undefined;identity=undefined;syncResult=undefined;diagnostic=undefined;expectedGeneration=undefined;
             await previous.disconnect();break;
           }
           default: throw new Error('unknown Blood connection action');
         }
-        signal?.throwIfAborted();previousError=undefined;meta[7]=0;
+        signal?.throwIfAborted();if(transport)verifyGeneration();previousError=undefined;meta[7]=0;
       }catch(error){
+        if(!signal?.aborted&&transport&&action!==1&&action!==2&&action!==7){
+          try{verifyGeneration();}catch(stale){error=stale;}
+        }
         previousError=error;meta[7]=classify(error,signal);
       }
     }

@@ -99,7 +99,7 @@ jobs:
         run: bash tools/evidence-run.sh connect bash tools/connect-ci.sh "$RUNNER_TEMP/upstream"
       - name: ROM connection and recovery in Chrome
         run: |
-          bash tools/evidence-run.sh connect-browser bash tools/browser-test.sh connect-browser.html "PASS: 30 connect checks; actual original traces, fake port, Blood WASM, no hardware"
+          bash tools/evidence-run.sh connect-browser bash tools/browser-test.sh connect-browser.html "PASS: 53 connect checks; actual original traces, fake port, Blood WASM, no hardware"
       - name: Replay evidence retention regression tests
         run: bash tests/replay_evidence.test.sh
       - name: BloodPort record, replay, fuzz, strict gate

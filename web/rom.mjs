@@ -19,8 +19,8 @@ function decodeSecurity(core,cache) {
  *  One object per device connection. Explicitly clear cache after reset,
  *  baud/reconnect/disconnect until lifecycle generation is supplied.
  */
-export function createRomSession(core,transport) {
-  const session=createSession(core,transport);
+export function createRomSession(core,transport,verifyConnection=()=>{}) {
+  const session=createSession(core,transport,verifyConnection);
   let cache=EMPTY,busy=false;
   let generation=transport.generation;
   function invalidateGeneration(){
@@ -32,10 +32,12 @@ export function createRomSession(core,transport) {
        !Number.isInteger(timeout)||timeout<=0||timeout>2147483647||typeof useCache!=='boolean')throw new RangeError('invalid ROM input');
     busy=true;
     try {
-      return await session.transaction(async tx=>{
-        invalidateGeneration();
+      verifyConnection();
+      const result=await session.transaction(async tx=>{
+        verifyConnection();invalidateGeneration();
         const currentGeneration=generation;
         const verifyGeneration=()=>{
+          verifyConnection();
           if(transport.generation!==currentGeneration){invalidateGeneration();throw new StaleRomSessionError();}
         };
         const meta=new Uint8Array(21),m=new DataView(meta.buffer);
@@ -74,6 +76,7 @@ export function createRomSession(core,transport) {
           }
         }
       });
+      signal?.throwIfAborted();verifyConnection();return result;
     } finally {busy=false;}
   }
   return Object.freeze({

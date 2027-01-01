@@ -2,7 +2,7 @@ import {loadProtocol} from '../web/protocol.mjs';
 import {loadResetPlanner} from '../web/reset.mjs';
 import {connectRom,connectWebSerial,ConnectError} from '../web/connect.mjs';
 import {openSelectedPort,SerialTimeoutError} from '../web/serial.mjs';
-import {IdentityError} from '../web/rom.mjs';
+import {IdentityError,StaleRomSessionError} from '../web/rom.mjs';
 function equal(a,b,which){if(JSON.stringify(a)!==JSON.stringify(b))throw Error(which+': '+JSON.stringify(a)+' != '+JSON.stringify(b));}
 function assert(condition,which){if(!condition)throw Error(which);}
 async function capture(fn){try{return {ok:await fn()};}catch(error){return {error};}}
@@ -186,6 +186,76 @@ export async function runCases(wasm,baseline){
   assert(r.error?.message.includes('connection changed'),'stale generation fails');
   equal(f.events.filter(x=>x.op==='write').length,1,'no stale retry');
   equal(f.events.at(-1).op,'disconnect','retired stale connection');count++;
+ }
+ // Regression: lifecycle changes after the eighth SYNC response, including
+ // gaps between per-ROM transactions and final connection publication.
+ for(const visits of [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17]){
+  const c=baseline.cases.find(x=>x.id==='detectChip-stub'),f=synthetic(c,planner);
+  const r=await capture(()=>connectRom(core,planner,async options=>{
+    const t=await f.factory(options),read=t.read;let i=0;
+    t.read=async timeout=>{const data=await read.call(t,timeout);if(++i===8){let n=visits;function change(){if(--n<=0)t.generation++;else queueMicrotask(change);}queueMicrotask(change);}return data;};
+    return t;
+  },opts(c)));
+  if(r.ok)await r.ok.disconnect();
+  assert(r.error instanceof StaleRomSessionError,'connection-wide SYNC race visits '+visits+' must reject');
+  equal(f.events.filter(x=>x.op==='disconnect').length,1,'stale SYNC race cleaned once');
+  count++;
+ }
+ // Generation changes after command preflush must prevent the actual write.
+ {
+  const c=baseline.cases.find(x=>x.id==='default-known-id'),f=synthetic(c,planner);
+  const r=await capture(()=>connectRom(core,planner,async options=>{
+    const t=await f.factory(options),flush=t.flush;let n=0;
+    t.flush=async (...args)=>{await flush.call(t,...args);if(++n===2)t.generation++;};return t;
+  },opts(c)));
+  assert(r.error instanceof StaleRomSessionError,'stale command preflush');
+  equal(f.events.filter(x=>x.op==='write').length,0,'no write after stale preflush');count++;
+ }
+ // Generation changed during final pure step: before publication, not retry.
+ {
+  const c=baseline.cases.find(x=>x.id==='detectChip-stub'),f=synthetic(c,planner);let t;
+  const wrapped={...core,connectStep(meta){const r=core.connectStep(meta);if(r.action===8)t.generation++;return r;}};
+  const r=await capture(()=>connectRom(wrapped,planner,async options=>t=await f.factory(options),opts(c)));
+  if(r.ok)await r.ok.disconnect();assert(r.error instanceof StaleRomSessionError,'stale final publication');count++;
+ }
+ // A deliberate reset accounts for exactly one generation advance, never
+ // adopts an extra external transition or a host without generation tracking.
+ {
+  const c=baseline.cases.find(x=>x.id==='default-known-id'),f=synthetic(c,planner);
+  const r=await capture(()=>connectRom(core,planner,async options=>{
+    const t=await f.factory(options),reset=t.resetPlan;
+    t.resetPlan=async (...args)=>{await reset.call(t,...args);t.generation++;};return t;
+  },opts(c)));
+  if(r.ok)await r.ok.disconnect();assert(r.error instanceof StaleRomSessionError,'extra reset generation');
+  equal(f.events.filter(x=>x.op==='write').length,0,'no SYNC after extra generation');count++;
+ }
+ // A host lacking a valid epoch cannot prove a coherent connection.
+ {
+  const c=baseline.cases.find(x=>x.id==='default-known-id'),f=synthetic(c,planner);
+  const r=await capture(()=>connectRom(core,planner,async options=>{
+    const t=await f.factory(options);delete t.generation;return t;
+  },opts(c)));
+  assert(r.error instanceof StaleRomSessionError,'missing host generation');
+  equal(f.events.map(x=>x.op),['connect','disconnect'],'untracked host retired before I/O');count++;
+ }
+ // The published facade remains bound to its proven epoch. A subsequent
+ // external transition must not use a stale chip identity to issue commands.
+ {
+  const c=baseline.cases.find(x=>x.id==='detectChip-stub'),f=synthetic(c,planner);let t;
+  const r=await connectRom(core,planner,async options=>t=await f.factory(options),opts(c));
+  const writes=f.events.filter(x=>x.op==='write').length;t.generation++;
+  const result=await capture(()=>r.readReg(0));assert(result.error instanceof StaleRomSessionError,'facade stale');
+  equal(f.events.filter(x=>x.op==='write').length,writes,'no facade I/O on stale host');await r.disconnect();count++;
+ }
+ // An abort queued at the final identify response retains the caller reason.
+ {
+  const c=baseline.cases.find(x=>x.id==='detectChip-stub'),f=synthetic(c,planner),abort=new AbortController();
+  const r=await capture(()=>connectRom(core,planner,async options=>{
+    const t=await f.factory(options),read=t.read;let i=0;
+    t.read=async (...args)=>{const data=await read.call(t,...args);if(++i===9)queueMicrotask(()=>abort.abort());return data;};return t;
+  },{...opts(c),signal:abort.signal}));
+  assert(r.error===abort.signal.reason,'abort at identity response preserved');
+  equal(f.events.filter(x=>x.op==='disconnect').length,1,'abort cleanup once');count++;
  }
  // A cleanup error must not hide an unknown-chip failure.
  {
