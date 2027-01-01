@@ -1,0 +1,20 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: executable compiled Blood composition export missing
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+    at file:///workspace/scratch/43789acd8537/esptool-blood-work/flash-refresh-53/tools/flash-multi-wasm-replay.mjs:10:8 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 'undefined',
+  expected: 'function',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

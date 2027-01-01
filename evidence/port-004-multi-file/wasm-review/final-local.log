@@ -1,0 +1,72 @@
+blood 0.0.30 (#b47e811c, store vintage #0a10e4f8)
+v24.24.0
+ok: check
+ok: 0 lint findings
+check record verified
+native record verified
+ubsan record verified
+replay record verified
+workflow record verified
+PASS: 5 multi-file flash provenance records
+check record verified
+native record verified
+ubsan record verified
+replay record verified
+PASS: 4 exact erase-review provenance records
+ok listed=0 picked=526 executed=526 passed=526 failed=0 skipped=0 refused=0
+ok listed=0 picked=526 executed=526 passed=526 failed=0 skipped=0 refused=0
+PASS: YAML and test-only executable step
+WARNING: Suspicious segment 0x3ffb0000, length 4
+951a26d757f6b14afa00e08f3d3ee1aedeec5a982c1335f1b69694a30dad41ee  /workspace/scratch/43789acd8537/esptool-blood-work/flash53-wasm-proof/flash-multi-native.AgGkkRjx/multi-original.json
+1e3521801a4411e4fdb1861054d27dcfa7b71d71f4df33768dbf4dab4a6606b8  /workspace/scratch/43789acd8537/esptool-blood-work/flash53-wasm-proof/flash-multi-native.AgGkkRjx/erase-original.json
+790e71538a9e1cb876748971dc37d20f134b928b205a091ac32627539cff35ab  /workspace/scratch/43789acd8537/esptool-blood-work/flash53-wasm-proof/flash-multi-native.AgGkkRjx/multi-cases.blood.txt
+ok listed=0 picked=19 executed=19 passed=19 failed=0 skipped=0 refused=0
+ok listed=0 picked=19 executed=19 passed=19 failed=0 skipped=0 refused=0
+ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0
+WARNING: Suspicious segment 0x3ffb0000, length 4
+951a26d757f6b14afa00e08f3d3ee1aedeec5a982c1335f1b69694a30dad41ee  /workspace/scratch/43789acd8537/esptool-blood-work/flash53-wasm-proof/flash-multi-wasm.SFiadkIw/multi-wasm-original.json
+790e71538a9e1cb876748971dc37d20f134b928b205a091ac32627539cff35ab  /workspace/scratch/43789acd8537/esptool-blood-work/flash53-wasm-proof/flash-multi-wasm.SFiadkIw/multi-wasm-native-fixtures.txt
+ok: built esp_proto -> multi-harness.wasm
+PASS 0 actual multi-file header-rewrite-md5
+PASS 1 actual multi-file rom-order-empty
+PASS 2 actual multi-file stub-order-erase
+PASS 3 actual multi-file stub-compressed
+PASS 4 actual multi-file size-exceeds
+PASS 5 actual multi-file size-padding-crosses
+PASS 6 actual multi-file overlap
+PASS 7 actual multi-file detect-ok
+PASS 8 actual multi-file md5-match
+PASS 9 actual multi-file md5-mismatch
+PASS 10 actual multi-file md5-provider-fails
+PASS 11 actual multi-file rom-erase-ignored
+PASS 12 actual multi-file erase-fails
+PASS 13 actual multi-file second-begin-fails
+PASS 14 all files pad in order and skip empties retaining indexes
+PASS 15 reject overlap padded crossing and late invalid file before effects
+PASS 16 all late preflight failures precede modeled erase and transport
+PASS 17 seed 6502 varied raw lengths and offsets preserve input order, exact padding and immutable raw bytes
+PASS 18 erase coverage includes padded image, not just raw length
+EXPECTED TRAP 19 wrong expected command byte
+EXPECTED TRAP 20 unconsumed expected event
+{
+  "cases": 19,
+  "repeatCases": 19,
+  "originalCases": 16,
+  "executedOriginalCases": 14,
+  "excluded": {
+    "array-invalid": "invalid JS input types outside resolved typed Blood boundary without effects",
+    "detect-fails": "failed external capacity detection outside resolved typed Blood boundary; zero capacity rejected by independent late-input test"
+  },
+  "originalEvents": 233,
+  "originalWrites": 57,
+  "comparedProjectedEvents": 207,
+  "comparedProjectedWrites": 51,
+  "zeroEffect": [
+    "size-exceeds",
+    "size-padding-crosses",
+    "overlap"
+  ],
+  "negativeControls": 2,
+  "wasmSha256": "f3b7d5dd881705db1a35c9d3d9205f0410fb846679079d674ed5be9f639281a4",
+  "scope": "compiled Blood composition with fake effects; not device or production FFI"
+}

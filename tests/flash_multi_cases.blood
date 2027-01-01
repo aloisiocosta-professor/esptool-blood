@@ -1,0 +1,296 @@
+namespace esp_proto.tests.flash_multi_cases
+
+test "actual multi-file header-rewrite-md5" {
+    let kinds:Vec<u8>=[1u8,2u8,3u8,6u8,1u8,2u8,3u8,6u8,1u8,2u8,3u8,6u8,1u8,2u8,3u8,6u8,1u8,2u8,3u8,6u8,1u8,2u8,3u8,6u8,1u8,2u8,3u8,6u8,1u8,2u8,3u8,6u8,1u8,2u8,3u8,6u8,1u8,2u8,3u8,6u8,1u8,2u8,3u8,6u8,1u8,2u8,3u8,6u8,8u8,1u8,2u8,3u8,6u8,1u8,2u8,3u8,6u8,8u8]
+    let args1:Vec<u64>=[0u64,0u64,3000u64,0u64,0u64,0u64,3000u64,8u64,0u64,0u64,3000u64,16u64,0u64,0u64,3000u64,24u64,0u64,0u64,3000u64,32u64,0u64,0u64,3000u64,40u64,0u64,0u64,3000u64,48u64,0u64,0u64,3000u64,56u64,0u64,0u64,3000u64,64u64,0u64,0u64,3000u64,72u64,0u64,0u64,3000u64,80u64,0u64,0u64,3000u64,84u64,4096u64,0u64,0u64,3000u64,0u64,0u64,0u64,3000u64,8u64,12288u64]
+    let args2:Vec<u64>=[0u64,0u64,0u64,84u64,0u64,0u64,0u64,84u64,0u64,0u64,0u64,84u64,0u64,0u64,0u64,84u64,0u64,0u64,0u64,84u64,0u64,0u64,0u64,84u64,0u64,0u64,0u64,84u64,0u64,0u64,0u64,84u64,0u64,0u64,0u64,84u64,0u64,0u64,0u64,84u64,0u64,0u64,0u64,84u64,0u64,0u64,0u64,84u64,84u64,0u64,0u64,0u64,8u64,0u64,0u64,0u64,8u64,8u64]
+    let lengths:Vec<u64>=[0u64,28u64,10u64,1u64,0u64,32u64,10u64,1u64,0u64,32u64,10u64,1u64,0u64,32u64,10u64,1u64,0u64,32u64,10u64,1u64,0u64,32u64,10u64,1u64,0u64,32u64,10u64,1u64,0u64,32u64,10u64,1u64,0u64,32u64,10u64,1u64,0u64,32u64,10u64,1u64,0u64,32u64,10u64,1u64,0u64,32u64,10u64,1u64,32u64,0u64,28u64,10u64,1u64,0u64,32u64,10u64,1u64,32u64]
+    let wire:Vec<u8>=[0u8,2u8,20u8,0u8,0u8,0u8,0u8,0u8,84u8,0u8,0u8,0u8,11u8,0u8,0u8,0u8,8u8,0u8,0u8,0u8,0u8,16u8,0u8,0u8,0u8,0u8,0u8,0u8,1u8,2u8,2u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,3u8,24u8,0u8,111u8,0u8,0u8,0u8,8u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,233u8,1u8,0u8,32u8,0u8,0u8,8u8,64u8,1u8,3u8,2u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,3u8,24u8,0u8,43u8,0u8,0u8,0u8,8u8,0u8,0u8,0u8,1u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,238u8,33u8,67u8,101u8,9u8,2u8,52u8,18u8,1u8,3u8,2u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,3u8,24u8,0u8,192u8,0u8,0u8,0u8,8u8,0u8,0u8,0u8,2u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,120u8,86u8,0u8,0u8,0u8,0u8,0u8,1u8,1u8,3u8,2u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,3u8,24u8,0u8,47u8,0u8,0u8,0u8,8u8,0u8,0u8,0u8,3u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,251u8,63u8,4u8,0u8,0u8,0u8,1u8,3u8,2u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,3u8,24u8,0u8,235u8,0u8,0u8,0u8,8u8,0u8,0u8,0u8,4u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,1u8,2u8,3u8,4u8,0u8,0u8,0u8,0u8,1u8,3u8,2u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,3u8,24u8,0u8,4u8,0u8,0u8,0u8,8u8,0u8,0u8,0u8,5u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,235u8,1u8,3u8,2u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,3u8,24u8,0u8,116u8,0u8,0u8,0u8,8u8,0u8,0u8,0u8,6u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,240u8,63u8,171u8,202u8,251u8,227u8,10u8,39u8,1u8,3u8,2u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,3u8,24u8,0u8,182u8,0u8,0u8,0u8,8u8,0u8,0u8,0u8,7u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,44u8,27u8,5u8,57u8,89u8,1u8,234u8,224u8,1u8,3u8,2u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,3u8,24u8,0u8,173u8,0u8,0u8,0u8,8u8,0u8,0u8,0u8,8u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,211u8,125u8,186u8,154u8,60u8,84u8,236u8,72u8,1u8,3u8,2u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,3u8,24u8,0u8,177u8,0u8,0u8,0u8,8u8,0u8,0u8,0u8,9u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,43u8,50u8,214u8,254u8,19u8,233u8,101u8,240u8,1u8,3u8,2u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,3u8,24u8,0u8,156u8,0u8,0u8,0u8,8u8,0u8,0u8,0u8,10u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,222u8,173u8,255u8,255u8,255u8,255u8,255u8,255u8,1u8,3u8,2u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,52u8,100u8,100u8,56u8,50u8,56u8,100u8,49u8,97u8,51u8,55u8,97u8,50u8,53u8,100u8,52u8,52u8,56u8,55u8,49u8,55u8,55u8,98u8,57u8,55u8,101u8,51u8,97u8,49u8,55u8,97u8,98u8,0u8,2u8,20u8,0u8,0u8,0u8,0u8,0u8,8u8,0u8,0u8,0u8,1u8,0u8,0u8,0u8,8u8,0u8,0u8,0u8,0u8,48u8,0u8,0u8,0u8,0u8,0u8,0u8,1u8,2u8,2u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,1u8,0u8,3u8,24u8,0u8,24u8,0u8,0u8,0u8,8u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,4u8,5u8,6u8,7u8,8u8,255u8,255u8,255u8,1u8,3u8,2u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,1u8,57u8,53u8,55u8,100u8,99u8,101u8,56u8,99u8,51u8,51u8,98u8,97u8,49u8,56u8,101u8,97u8,102u8,98u8,57u8,48u8,55u8,55u8,102u8,56u8,102u8,102u8,98u8,56u8,97u8,100u8,55u8,53u8]
+    let digests:Vec<u8>=[52u8,100u8,100u8,56u8,50u8,56u8,100u8,49u8,97u8,51u8,55u8,97u8,50u8,53u8,100u8,52u8,52u8,56u8,55u8,49u8,55u8,55u8,98u8,57u8,55u8,101u8,51u8,97u8,49u8,55u8,97u8,98u8,57u8,53u8,55u8,100u8,99u8,101u8,56u8,99u8,51u8,51u8,98u8,97u8,49u8,56u8,101u8,97u8,102u8,98u8,57u8,48u8,55u8,55u8,102u8,56u8,102u8,102u8,98u8,56u8,97u8,100u8,55u8,53u8]
+    let raw=[233u8,1u8,2u8,32u8,0u8,0u8,8u8,64u8,238u8,33u8,67u8,101u8,9u8,2u8,52u8,18u8,120u8,86u8,0u8,0u8,0u8,0u8,0u8,1u8,0u8,0u8,251u8,63u8,4u8,0u8,0u8,0u8,1u8,2u8,3u8,4u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,235u8,83u8,130u8,159u8,82u8,170u8,147u8,103u8,198u8,85u8,137u8,155u8,89u8,97u8,16u8,229u8,202u8,55u8,54u8,205u8,153u8,100u8,87u8,43u8,205u8,39u8,142u8,136u8,4u8,8u8,93u8,126u8,34u8,222u8,173u8,4u8,5u8,6u8,7u8,8u8]
+    let streams=[0u8]
+    let files=[esp_proto.flash_multi.File {start:0u64,length:82u64,address:4096u32,erase_size:84u64,stream_start:0u64,stream_length:0u64},esp_proto.flash_multi.File {start:82u64,length:5u64,address:12288u32,erase_size:8u64,stream_start:0u64,stream_length:0u64}]
+    let opts=esp_proto.flash_multi.Options {capacity:1048576u64,block_size:8u64,stub:false,compressed:false,extended:true,erase_all:false,verify:true,family:1u8,boot_offset:4096u32,mode:0,frequency:-1,size:-1}
+    let prepared=[0u8;92]
+    let payload=[0u8;64]
+    let tx=[0u8;72]
+    let rx=[0u8;64]
+    provide {esp_proto.tests.flash_transfer_replay.Records(move kinds,move args1,move args2,move lengths,move wire,58u64),esp_proto.tests.flash_transfer_replay.FakeTransport,esp_proto.tests.flash_multi_replay.FakeMulti(move digests,false,false)} {
+        let r=try esp_proto.flash_multi.transfer(files,raw[..87u64],streams[..0u64],opts,mut prepared,mut payload,mut tx,mut rx)
+        assert r is .Ok(s)&&s.files==2u64&&s.written==92u64&&s.verified==2u64&&s.skipped==0u64
+        esp_proto.tests.flash_transfer_replay.Trace.done()
+    }
+}
+test "actual multi-file rom-order-empty" {
+    let kinds:Vec<u8>=[1u8,2u8,3u8,6u8,1u8,2u8,3u8,6u8,1u8,2u8,3u8,6u8,1u8,2u8,3u8,6u8]
+    let args1:Vec<u64>=[0u64,0u64,3000u64,0u64,0u64,0u64,3000u64,4u64,0u64,0u64,3000u64,0u64,0u64,0u64,3000u64,8u64]
+    let args2:Vec<u64>=[0u64,0u64,0u64,4u64,0u64,0u64,0u64,4u64,0u64,0u64,0u64,8u64,0u64,0u64,0u64,8u64]
+    let lengths:Vec<u64>=[0u64,28u64,10u64,1u64,0u64,32u64,10u64,1u64,0u64,28u64,10u64,1u64,0u64,32u64,10u64,1u64]
+    let wire:Vec<u8>=[0u8,2u8,20u8,0u8,0u8,0u8,0u8,0u8,4u8,0u8,0u8,0u8,1u8,0u8,0u8,0u8,8u8,0u8,0u8,0u8,0u8,16u8,0u8,0u8,0u8,0u8,0u8,0u8,1u8,2u8,2u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,3u8,24u8,0u8,16u8,0u8,0u8,0u8,8u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,1u8,2u8,3u8,255u8,255u8,255u8,255u8,255u8,1u8,3u8,2u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,2u8,20u8,0u8,0u8,0u8,0u8,0u8,8u8,0u8,0u8,0u8,1u8,0u8,0u8,0u8,8u8,0u8,0u8,0u8,0u8,48u8,0u8,0u8,0u8,0u8,0u8,0u8,1u8,2u8,2u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,2u8,0u8,3u8,24u8,0u8,24u8,0u8,0u8,0u8,8u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,4u8,5u8,6u8,7u8,8u8,255u8,255u8,255u8,1u8,3u8,2u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,2u8]
+    let digests:Vec<u8>=[0u8]
+    let raw=[1u8,2u8,3u8,4u8,5u8,6u8,7u8,8u8]
+    let streams=[0u8]
+    let files=[esp_proto.flash_multi.File {start:0u64,length:3u64,address:4096u32,erase_size:4u64,stream_start:0u64,stream_length:0u64},esp_proto.flash_multi.File {start:3u64,length:0u64,address:8192u32,erase_size:0u64,stream_start:0u64,stream_length:0u64},esp_proto.flash_multi.File {start:3u64,length:5u64,address:12288u32,erase_size:8u64,stream_start:0u64,stream_length:0u64}]
+    let opts=esp_proto.flash_multi.Options {capacity:1048576u64,block_size:8u64,stub:false,compressed:false,extended:true,erase_all:false,verify:false,family:1u8,boot_offset:4096u32,mode:-1,frequency:-1,size:-1}
+    let prepared=[0u8;32]
+    let payload=[0u8;64]
+    let tx=[0u8;72]
+    let rx=[0u8;64]
+    provide {esp_proto.tests.flash_transfer_replay.Records(move kinds,move args1,move args2,move lengths,move wire,16u64),esp_proto.tests.flash_transfer_replay.FakeTransport,esp_proto.tests.flash_multi_replay.FakeMulti(move digests,false,false)} {
+        let r=try esp_proto.flash_multi.transfer(files,raw[..8u64],streams[..0u64],opts,mut prepared,mut payload,mut tx,mut rx)
+        assert r is .Ok(s)&&s.files==2u64&&s.written==12u64&&s.verified==0u64&&s.skipped==2u64
+        esp_proto.tests.flash_transfer_replay.Trace.done()
+    }
+}
+test "actual multi-file stub-order-erase" {
+    let kinds:Vec<u8>=[7u8,1u8,2u8,3u8,6u8,1u8,2u8,3u8,6u8,1u8,2u8,3u8,1u8,2u8,3u8,6u8,1u8,2u8,3u8,6u8,1u8,2u8,3u8]
+    let args1:Vec<u64>=[0u64,0u64,0u64,3000u64,0u64,0u64,0u64,5000u64,4u64,0u64,0u64,3000u64,0u64,0u64,3000u64,0u64,0u64,0u64,5000u64,8u64,0u64,0u64,3000u64]
+    let args2:Vec<u64>=[0u64,0u64,0u64,0u64,4u64,0u64,0u64,0u64,4u64,0u64,0u64,0u64,0u64,0u64,0u64,8u64,0u64,0u64,0u64,8u64,0u64,0u64,0u64]
+    let lengths:Vec<u64>=[0u64,0u64,24u64,10u64,1u64,0u64,32u64,10u64,1u64,0u64,12u64,10u64,0u64,24u64,10u64,1u64,0u64,32u64,10u64,1u64,0u64,12u64,10u64]
+    let wire:Vec<u8>=[0u8,2u8,16u8,0u8,0u8,0u8,0u8,0u8,4u8,0u8,0u8,0u8,1u8,0u8,0u8,0u8,8u8,0u8,0u8,0u8,0u8,16u8,0u8,0u8,1u8,2u8,2u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,3u8,24u8,0u8,16u8,0u8,0u8,0u8,8u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,1u8,2u8,3u8,255u8,255u8,255u8,255u8,255u8,1u8,3u8,2u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,4u8,4u8,0u8,0u8,0u8,0u8,0u8,1u8,0u8,0u8,0u8,1u8,4u8,2u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,2u8,16u8,0u8,0u8,0u8,0u8,0u8,8u8,0u8,0u8,0u8,1u8,0u8,0u8,0u8,8u8,0u8,0u8,0u8,0u8,48u8,0u8,0u8,1u8,2u8,2u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,2u8,0u8,3u8,24u8,0u8,24u8,0u8,0u8,0u8,8u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,4u8,5u8,6u8,7u8,8u8,255u8,255u8,255u8,1u8,3u8,2u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,2u8,0u8,4u8,4u8,0u8,0u8,0u8,0u8,0u8,1u8,0u8,0u8,0u8,1u8,4u8,2u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8]
+    let digests:Vec<u8>=[0u8]
+    let raw=[1u8,2u8,3u8,4u8,5u8,6u8,7u8,8u8]
+    let streams=[0u8]
+    let files=[esp_proto.flash_multi.File {start:0u64,length:3u64,address:4096u32,erase_size:4u64,stream_start:0u64,stream_length:0u64},esp_proto.flash_multi.File {start:3u64,length:0u64,address:8192u32,erase_size:0u64,stream_start:0u64,stream_length:0u64},esp_proto.flash_multi.File {start:3u64,length:5u64,address:12288u32,erase_size:8u64,stream_start:0u64,stream_length:0u64}]
+    let opts=esp_proto.flash_multi.Options {capacity:1048576u64,block_size:8u64,stub:true,compressed:false,extended:true,erase_all:true,verify:false,family:1u8,boot_offset:4096u32,mode:-1,frequency:-1,size:-1}
+    let prepared=[0u8;32]
+    let payload=[0u8;64]
+    let tx=[0u8;72]
+    let rx=[0u8;64]
+    provide {esp_proto.tests.flash_transfer_replay.Records(move kinds,move args1,move args2,move lengths,move wire,23u64),esp_proto.tests.flash_transfer_replay.FakeTransport,esp_proto.tests.flash_multi_replay.FakeMulti(move digests,false,false)} {
+        let r=try esp_proto.flash_multi.transfer(files,raw[..8u64],streams[..0u64],opts,mut prepared,mut payload,mut tx,mut rx)
+        assert r is .Ok(s)&&s.files==2u64&&s.written==12u64&&s.verified==0u64&&s.skipped==2u64
+        esp_proto.tests.flash_transfer_replay.Trace.done()
+    }
+}
+test "actual multi-file stub-compressed" {
+    let kinds:Vec<u8>=[1u8,2u8,3u8,6u8,1u8,2u8,3u8,6u8,1u8,2u8,3u8,6u8,1u8,2u8,3u8,1u8,2u8,3u8,6u8,1u8,2u8,3u8,6u8,1u8,2u8,3u8,6u8,1u8,2u8,3u8]
+    let args1:Vec<u64>=[0u64,0u64,3000u64,0u64,0u64,0u64,5000u64,4u64,0u64,0u64,3000u64,4u64,0u64,0u64,3000u64,0u64,0u64,3000u64,0u64,0u64,0u64,5000u64,5u64,0u64,0u64,3000u64,8u64,0u64,0u64,3000u64]
+    let args2:Vec<u64>=[0u64,0u64,0u64,4u64,0u64,0u64,0u64,4u64,0u64,0u64,0u64,4u64,0u64,0u64,0u64,0u64,0u64,0u64,8u64,0u64,0u64,0u64,8u64,0u64,0u64,0u64,8u64,0u64,0u64,0u64]
+    let lengths:Vec<u64>=[0u64,24u64,10u64,1u64,0u64,32u64,10u64,1u64,0u64,28u64,10u64,1u64,0u64,12u64,10u64,0u64,24u64,10u64,1u64,0u64,32u64,10u64,1u64,0u64,32u64,10u64,1u64,0u64,12u64,10u64]
+    let wire:Vec<u8>=[0u8,16u8,16u8,0u8,0u8,0u8,0u8,0u8,4u8,0u8,0u8,0u8,2u8,0u8,0u8,0u8,8u8,0u8,0u8,0u8,0u8,16u8,0u8,0u8,1u8,16u8,2u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,17u8,24u8,0u8,217u8,0u8,0u8,0u8,8u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,120u8,218u8,99u8,100u8,98u8,254u8,15u8,0u8,1u8,17u8,2u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,17u8,20u8,0u8,250u8,0u8,0u8,0u8,4u8,0u8,0u8,0u8,1u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,1u8,19u8,1u8,6u8,1u8,17u8,2u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,18u8,4u8,0u8,0u8,0u8,0u8,0u8,1u8,0u8,0u8,0u8,1u8,18u8,2u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,16u8,16u8,0u8,0u8,0u8,0u8,0u8,8u8,0u8,0u8,0u8,2u8,0u8,0u8,0u8,8u8,0u8,0u8,0u8,0u8,48u8,0u8,0u8,1u8,16u8,2u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,2u8,0u8,17u8,24u8,0u8,86u8,0u8,0u8,0u8,8u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,120u8,218u8,99u8,97u8,101u8,99u8,231u8,248u8,1u8,17u8,2u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,2u8,0u8,17u8,24u8,0u8,101u8,0u8,0u8,0u8,8u8,0u8,0u8,0u8,1u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,255u8,255u8,63u8,0u8,6u8,172u8,3u8,28u8,1u8,17u8,2u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,2u8,0u8,18u8,4u8,0u8,0u8,0u8,0u8,0u8,1u8,0u8,0u8,0u8,1u8,18u8,2u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8]
+    let digests:Vec<u8>=[0u8]
+    let raw=[1u8,2u8,3u8,4u8,5u8,6u8,7u8,8u8]
+    let streams=[120u8,218u8,99u8,100u8,98u8,254u8,15u8,0u8,1u8,19u8,1u8,6u8,120u8,218u8,99u8,97u8,101u8,99u8,231u8,248u8,255u8,255u8,63u8,0u8,6u8,172u8,3u8,28u8]
+    let files=[esp_proto.flash_multi.File {start:0u64,length:3u64,address:4096u32,erase_size:4u64,stream_start:0u64,stream_length:12u64},esp_proto.flash_multi.File {start:3u64,length:0u64,address:8192u32,erase_size:0u64,stream_start:12u64,stream_length:0u64},esp_proto.flash_multi.File {start:3u64,length:5u64,address:12288u32,erase_size:8u64,stream_start:12u64,stream_length:16u64}]
+    let opts=esp_proto.flash_multi.Options {capacity:1048576u64,block_size:8u64,stub:true,compressed:true,extended:true,erase_all:false,verify:false,family:1u8,boot_offset:4096u32,mode:-1,frequency:-1,size:-1}
+    let prepared=[0u8;32]
+    let payload=[0u8;64]
+    let tx=[0u8;72]
+    let rx=[0u8;64]
+    provide {esp_proto.tests.flash_transfer_replay.Records(move kinds,move args1,move args2,move lengths,move wire,30u64),esp_proto.tests.flash_transfer_replay.FakeTransport,esp_proto.tests.flash_multi_replay.FakeMulti(move digests,false,false)} {
+        let r=try esp_proto.flash_multi.transfer(files,raw[..8u64],streams[..28u64],opts,mut prepared,mut payload,mut tx,mut rx)
+        assert r is .Ok(s)&&s.files==2u64&&s.written==12u64&&s.verified==0u64&&s.skipped==2u64
+        esp_proto.tests.flash_transfer_replay.Trace.done()
+    }
+}
+test "actual multi-file size-exceeds" {
+    let kinds:Vec<u8>=[0u8]
+    let args1:Vec<u64>=[0u64]
+    let args2:Vec<u64>=[0u64]
+    let lengths:Vec<u64>=[0u64]
+    let wire:Vec<u8>=[0u8]
+    let digests:Vec<u8>=[0u8]
+    let raw=[1u8,2u8,3u8,1u8,2u8]
+    let streams=[0u8]
+    let files=[esp_proto.flash_multi.File {start:0u64,length:3u64,address:4096u32,erase_size:4u64,stream_start:0u64,stream_length:0u64},esp_proto.flash_multi.File {start:3u64,length:2u64,address:1048575u32,erase_size:4u64,stream_start:0u64,stream_length:0u64}]
+    let opts=esp_proto.flash_multi.Options {capacity:1048576u64,block_size:8u64,stub:false,compressed:false,extended:true,erase_all:false,verify:false,family:1u8,boot_offset:4096u32,mode:-1,frequency:-1,size:-1}
+    let prepared=[0u8;32]
+    let payload=[0u8;64]
+    let tx=[0u8;72]
+    let rx=[0u8;64]
+    provide {esp_proto.tests.flash_transfer_replay.Records(move kinds,move args1,move args2,move lengths,move wire,0u64),esp_proto.tests.flash_transfer_replay.FakeTransport,esp_proto.tests.flash_multi_replay.FakeMulti(move digests,false,false)} {
+        let r=try esp_proto.flash_multi.transfer(files,raw[..5u64],streams[..0u64],opts,mut prepared,mut payload,mut tx,mut rx)
+        assert r is .Err(e)&&e is .Range
+        esp_proto.tests.flash_transfer_replay.Trace.done()
+    }
+}
+test "actual multi-file size-padding-crosses" {
+    let kinds:Vec<u8>=[0u8]
+    let args1:Vec<u64>=[0u64]
+    let args2:Vec<u64>=[0u64]
+    let lengths:Vec<u64>=[0u64]
+    let wire:Vec<u8>=[0u8]
+    let digests:Vec<u8>=[0u8]
+    let raw=[1u8]
+    let streams=[0u8]
+    let files=[esp_proto.flash_multi.File {start:0u64,length:1u64,address:1048575u32,erase_size:4u64,stream_start:0u64,stream_length:0u64}]
+    let opts=esp_proto.flash_multi.Options {capacity:1048576u64,block_size:8u64,stub:false,compressed:false,extended:true,erase_all:false,verify:false,family:1u8,boot_offset:4096u32,mode:-1,frequency:-1,size:-1}
+    let prepared=[0u8;32]
+    let payload=[0u8;64]
+    let tx=[0u8;72]
+    let rx=[0u8;64]
+    provide {esp_proto.tests.flash_transfer_replay.Records(move kinds,move args1,move args2,move lengths,move wire,0u64),esp_proto.tests.flash_transfer_replay.FakeTransport,esp_proto.tests.flash_multi_replay.FakeMulti(move digests,false,false)} {
+        let r=try esp_proto.flash_multi.transfer(files,raw[..1u64],streams[..0u64],opts,mut prepared,mut payload,mut tx,mut rx)
+        assert r is .Err(e)&&e is .Range
+        esp_proto.tests.flash_transfer_replay.Trace.done()
+    }
+}
+test "actual multi-file overlap" {
+    let kinds:Vec<u8>=[0u8]
+    let args1:Vec<u64>=[0u64]
+    let args2:Vec<u64>=[0u64]
+    let lengths:Vec<u64>=[0u64]
+    let wire:Vec<u8>=[0u8]
+    let digests:Vec<u8>=[0u8]
+    let raw=[1u8,2u8,3u8,4u8,5u8,6u8,7u8,8u8]
+    let streams=[0u8]
+    let files=[esp_proto.flash_multi.File {start:0u64,length:4u64,address:4096u32,erase_size:4u64,stream_start:0u64,stream_length:0u64},esp_proto.flash_multi.File {start:4u64,length:4u64,address:4098u32,erase_size:4u64,stream_start:0u64,stream_length:0u64}]
+    let opts=esp_proto.flash_multi.Options {capacity:1048576u64,block_size:8u64,stub:false,compressed:false,extended:true,erase_all:false,verify:false,family:1u8,boot_offset:4096u32,mode:-1,frequency:-1,size:-1}
+    let prepared=[0u8;32]
+    let payload=[0u8;64]
+    let tx=[0u8;72]
+    let rx=[0u8;64]
+    provide {esp_proto.tests.flash_transfer_replay.Records(move kinds,move args1,move args2,move lengths,move wire,0u64),esp_proto.tests.flash_transfer_replay.FakeTransport,esp_proto.tests.flash_multi_replay.FakeMulti(move digests,false,false)} {
+        let r=try esp_proto.flash_multi.transfer(files,raw[..8u64],streams[..0u64],opts,mut prepared,mut payload,mut tx,mut rx)
+        assert r is .Err(e)&&e is .Overlap
+        esp_proto.tests.flash_transfer_replay.Trace.done()
+    }
+}
+test "actual multi-file detect-ok" {
+    let kinds:Vec<u8>=[1u8,2u8,3u8,6u8,1u8,2u8,3u8,6u8,1u8,2u8,3u8,6u8,1u8,2u8,3u8,6u8]
+    let args1:Vec<u64>=[0u64,0u64,3000u64,0u64,0u64,0u64,3000u64,4u64,0u64,0u64,3000u64,0u64,0u64,0u64,3000u64,8u64]
+    let args2:Vec<u64>=[0u64,0u64,0u64,4u64,0u64,0u64,0u64,4u64,0u64,0u64,0u64,8u64,0u64,0u64,0u64,8u64]
+    let lengths:Vec<u64>=[0u64,28u64,10u64,1u64,0u64,32u64,10u64,1u64,0u64,28u64,10u64,1u64,0u64,32u64,10u64,1u64]
+    let wire:Vec<u8>=[0u8,2u8,20u8,0u8,0u8,0u8,0u8,0u8,4u8,0u8,0u8,0u8,1u8,0u8,0u8,0u8,8u8,0u8,0u8,0u8,0u8,16u8,0u8,0u8,0u8,0u8,0u8,0u8,1u8,2u8,2u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,3u8,24u8,0u8,16u8,0u8,0u8,0u8,8u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,1u8,2u8,3u8,255u8,255u8,255u8,255u8,255u8,1u8,3u8,2u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,2u8,20u8,0u8,0u8,0u8,0u8,0u8,8u8,0u8,0u8,0u8,1u8,0u8,0u8,0u8,8u8,0u8,0u8,0u8,0u8,48u8,0u8,0u8,0u8,0u8,0u8,0u8,1u8,2u8,2u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,2u8,0u8,3u8,24u8,0u8,24u8,0u8,0u8,0u8,8u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,4u8,5u8,6u8,7u8,8u8,255u8,255u8,255u8,1u8,3u8,2u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,2u8]
+    let digests:Vec<u8>=[0u8]
+    let raw=[1u8,2u8,3u8,4u8,5u8,6u8,7u8,8u8]
+    let streams=[0u8]
+    let files=[esp_proto.flash_multi.File {start:0u64,length:3u64,address:4096u32,erase_size:4u64,stream_start:0u64,stream_length:0u64},esp_proto.flash_multi.File {start:3u64,length:0u64,address:8192u32,erase_size:0u64,stream_start:0u64,stream_length:0u64},esp_proto.flash_multi.File {start:3u64,length:5u64,address:12288u32,erase_size:8u64,stream_start:0u64,stream_length:0u64}]
+    let opts=esp_proto.flash_multi.Options {capacity:1048576u64,block_size:8u64,stub:false,compressed:false,extended:true,erase_all:false,verify:false,family:1u8,boot_offset:4096u32,mode:-1,frequency:-1,size:-1}
+    let prepared=[0u8;32]
+    let payload=[0u8;64]
+    let tx=[0u8;72]
+    let rx=[0u8;64]
+    provide {esp_proto.tests.flash_transfer_replay.Records(move kinds,move args1,move args2,move lengths,move wire,16u64),esp_proto.tests.flash_transfer_replay.FakeTransport,esp_proto.tests.flash_multi_replay.FakeMulti(move digests,false,false)} {
+        let r=try esp_proto.flash_multi.transfer(files,raw[..8u64],streams[..0u64],opts,mut prepared,mut payload,mut tx,mut rx)
+        assert r is .Ok(s)&&s.files==2u64&&s.written==12u64&&s.verified==0u64&&s.skipped==2u64
+        esp_proto.tests.flash_transfer_replay.Trace.done()
+    }
+}
+test "actual multi-file md5-match" {
+    let kinds:Vec<u8>=[1u8,2u8,3u8,6u8,1u8,2u8,3u8,6u8,8u8,1u8,2u8,3u8,6u8,1u8,2u8,3u8,6u8,8u8]
+    let args1:Vec<u64>=[0u64,0u64,3000u64,0u64,0u64,0u64,3000u64,4u64,4096u64,0u64,0u64,3000u64,0u64,0u64,0u64,3000u64,8u64,12288u64]
+    let args2:Vec<u64>=[0u64,0u64,0u64,4u64,0u64,0u64,0u64,4u64,4u64,0u64,0u64,0u64,8u64,0u64,0u64,0u64,8u64,8u64]
+    let lengths:Vec<u64>=[0u64,28u64,10u64,1u64,0u64,32u64,10u64,1u64,32u64,0u64,28u64,10u64,1u64,0u64,32u64,10u64,1u64,32u64]
+    let wire:Vec<u8>=[0u8,2u8,20u8,0u8,0u8,0u8,0u8,0u8,4u8,0u8,0u8,0u8,1u8,0u8,0u8,0u8,8u8,0u8,0u8,0u8,0u8,16u8,0u8,0u8,0u8,0u8,0u8,0u8,1u8,2u8,2u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,3u8,24u8,0u8,16u8,0u8,0u8,0u8,8u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,1u8,2u8,3u8,255u8,255u8,255u8,255u8,255u8,1u8,3u8,2u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,100u8,56u8,97u8,57u8,100u8,53u8,101u8,102u8,98u8,51u8,51u8,56u8,52u8,50u8,52u8,100u8,54u8,99u8,51u8,57u8,54u8,102u8,53u8,57u8,54u8,101u8,57u8,52u8,102u8,55u8,54u8,55u8,0u8,2u8,20u8,0u8,0u8,0u8,0u8,0u8,8u8,0u8,0u8,0u8,1u8,0u8,0u8,0u8,8u8,0u8,0u8,0u8,0u8,48u8,0u8,0u8,0u8,0u8,0u8,0u8,1u8,2u8,2u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,2u8,0u8,3u8,24u8,0u8,24u8,0u8,0u8,0u8,8u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,4u8,5u8,6u8,7u8,8u8,255u8,255u8,255u8,1u8,3u8,2u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,2u8,57u8,53u8,55u8,100u8,99u8,101u8,56u8,99u8,51u8,51u8,98u8,97u8,49u8,56u8,101u8,97u8,102u8,98u8,57u8,48u8,55u8,55u8,102u8,56u8,102u8,102u8,98u8,56u8,97u8,100u8,55u8,53u8]
+    let digests:Vec<u8>=[100u8,56u8,97u8,57u8,100u8,53u8,101u8,102u8,98u8,51u8,51u8,56u8,52u8,50u8,52u8,100u8,54u8,99u8,51u8,57u8,54u8,102u8,53u8,57u8,54u8,101u8,57u8,52u8,102u8,55u8,54u8,55u8,57u8,53u8,55u8,100u8,99u8,101u8,56u8,99u8,51u8,51u8,98u8,97u8,49u8,56u8,101u8,97u8,102u8,98u8,57u8,48u8,55u8,55u8,102u8,56u8,102u8,102u8,98u8,56u8,97u8,100u8,55u8,53u8]
+    let raw=[1u8,2u8,3u8,4u8,5u8,6u8,7u8,8u8]
+    let streams=[0u8]
+    let files=[esp_proto.flash_multi.File {start:0u64,length:3u64,address:4096u32,erase_size:4u64,stream_start:0u64,stream_length:0u64},esp_proto.flash_multi.File {start:3u64,length:0u64,address:8192u32,erase_size:0u64,stream_start:0u64,stream_length:0u64},esp_proto.flash_multi.File {start:3u64,length:5u64,address:12288u32,erase_size:8u64,stream_start:0u64,stream_length:0u64}]
+    let opts=esp_proto.flash_multi.Options {capacity:1048576u64,block_size:8u64,stub:false,compressed:false,extended:true,erase_all:false,verify:true,family:1u8,boot_offset:4096u32,mode:-1,frequency:-1,size:-1}
+    let prepared=[0u8;32]
+    let payload=[0u8;64]
+    let tx=[0u8;72]
+    let rx=[0u8;64]
+    provide {esp_proto.tests.flash_transfer_replay.Records(move kinds,move args1,move args2,move lengths,move wire,18u64),esp_proto.tests.flash_transfer_replay.FakeTransport,esp_proto.tests.flash_multi_replay.FakeMulti(move digests,false,false)} {
+        let r=try esp_proto.flash_multi.transfer(files,raw[..8u64],streams[..0u64],opts,mut prepared,mut payload,mut tx,mut rx)
+        assert r is .Ok(s)&&s.files==2u64&&s.written==12u64&&s.verified==2u64&&s.skipped==0u64
+        esp_proto.tests.flash_transfer_replay.Trace.done()
+    }
+}
+test "actual multi-file md5-mismatch" {
+    let kinds:Vec<u8>=[1u8,2u8,3u8,6u8,1u8,2u8,3u8,6u8,8u8]
+    let args1:Vec<u64>=[0u64,0u64,3000u64,0u64,0u64,0u64,3000u64,4u64,4096u64]
+    let args2:Vec<u64>=[0u64,0u64,0u64,4u64,0u64,0u64,0u64,4u64,4u64]
+    let lengths:Vec<u64>=[0u64,28u64,10u64,1u64,0u64,32u64,10u64,1u64,32u64]
+    let wire:Vec<u8>=[0u8,2u8,20u8,0u8,0u8,0u8,0u8,0u8,4u8,0u8,0u8,0u8,1u8,0u8,0u8,0u8,8u8,0u8,0u8,0u8,0u8,16u8,0u8,0u8,0u8,0u8,0u8,0u8,1u8,2u8,2u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,3u8,24u8,0u8,16u8,0u8,0u8,0u8,8u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,1u8,2u8,3u8,255u8,255u8,255u8,255u8,255u8,1u8,3u8,2u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,48u8,48u8,48u8,48u8,48u8,48u8,48u8,48u8,48u8,48u8,48u8,48u8,48u8,48u8,48u8,48u8,48u8,48u8,48u8,48u8,48u8,48u8,48u8,48u8,48u8,48u8,48u8,48u8,48u8,48u8,48u8,48u8]
+    let digests:Vec<u8>=[48u8,48u8,48u8,48u8,48u8,48u8,48u8,48u8,48u8,48u8,48u8,48u8,48u8,48u8,48u8,48u8,48u8,48u8,48u8,48u8,48u8,48u8,48u8,48u8,48u8,48u8,48u8,48u8,48u8,48u8,48u8,48u8]
+    let raw=[1u8,2u8,3u8,4u8,5u8,6u8,7u8,8u8]
+    let streams=[0u8]
+    let files=[esp_proto.flash_multi.File {start:0u64,length:3u64,address:4096u32,erase_size:4u64,stream_start:0u64,stream_length:0u64},esp_proto.flash_multi.File {start:3u64,length:0u64,address:8192u32,erase_size:0u64,stream_start:0u64,stream_length:0u64},esp_proto.flash_multi.File {start:3u64,length:5u64,address:12288u32,erase_size:8u64,stream_start:0u64,stream_length:0u64}]
+    let opts=esp_proto.flash_multi.Options {capacity:1048576u64,block_size:8u64,stub:false,compressed:false,extended:true,erase_all:false,verify:true,family:1u8,boot_offset:4096u32,mode:-1,frequency:-1,size:-1}
+    let prepared=[0u8;32]
+    let payload=[0u8;64]
+    let tx=[0u8;72]
+    let rx=[0u8;64]
+    provide {esp_proto.tests.flash_transfer_replay.Records(move kinds,move args1,move args2,move lengths,move wire,9u64),esp_proto.tests.flash_transfer_replay.FakeTransport,esp_proto.tests.flash_multi_replay.FakeMulti(move digests,false,false)} {
+        let r=try esp_proto.flash_multi.transfer(files,raw[..8u64],streams[..0u64],opts,mut prepared,mut payload,mut tx,mut rx)
+        assert r is .Err(e)&&e is .Verification
+        esp_proto.tests.flash_transfer_replay.Trace.done()
+    }
+}
+test "actual multi-file md5-provider-fails" {
+    let kinds:Vec<u8>=[1u8,2u8,3u8,6u8,1u8,2u8,3u8,6u8,8u8]
+    let args1:Vec<u64>=[0u64,0u64,3000u64,0u64,0u64,0u64,3000u64,4u64,4096u64]
+    let args2:Vec<u64>=[0u64,0u64,0u64,4u64,0u64,0u64,0u64,4u64,4u64]
+    let lengths:Vec<u64>=[0u64,28u64,10u64,1u64,0u64,32u64,10u64,1u64,32u64]
+    let wire:Vec<u8>=[0u8,2u8,20u8,0u8,0u8,0u8,0u8,0u8,4u8,0u8,0u8,0u8,1u8,0u8,0u8,0u8,8u8,0u8,0u8,0u8,0u8,16u8,0u8,0u8,0u8,0u8,0u8,0u8,1u8,2u8,2u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,3u8,24u8,0u8,16u8,0u8,0u8,0u8,8u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,1u8,2u8,3u8,255u8,255u8,255u8,255u8,255u8,1u8,3u8,2u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,100u8,56u8,97u8,57u8,100u8,53u8,101u8,102u8,98u8,51u8,51u8,56u8,52u8,50u8,52u8,100u8,54u8,99u8,51u8,57u8,54u8,102u8,53u8,57u8,54u8,101u8,57u8,52u8,102u8,55u8,54u8,55u8]
+    let digests:Vec<u8>=[100u8,56u8,97u8,57u8,100u8,53u8,101u8,102u8,98u8,51u8,51u8,56u8,52u8,50u8,52u8,100u8,54u8,99u8,51u8,57u8,54u8,102u8,53u8,57u8,54u8,101u8,57u8,52u8,102u8,55u8,54u8,55u8]
+    let raw=[1u8,2u8,3u8,4u8,5u8,6u8,7u8,8u8]
+    let streams=[0u8]
+    let files=[esp_proto.flash_multi.File {start:0u64,length:3u64,address:4096u32,erase_size:4u64,stream_start:0u64,stream_length:0u64},esp_proto.flash_multi.File {start:3u64,length:0u64,address:8192u32,erase_size:0u64,stream_start:0u64,stream_length:0u64},esp_proto.flash_multi.File {start:3u64,length:5u64,address:12288u32,erase_size:8u64,stream_start:0u64,stream_length:0u64}]
+    let opts=esp_proto.flash_multi.Options {capacity:1048576u64,block_size:8u64,stub:false,compressed:false,extended:true,erase_all:false,verify:true,family:1u8,boot_offset:4096u32,mode:-1,frequency:-1,size:-1}
+    let prepared=[0u8;32]
+    let payload=[0u8;64]
+    let tx=[0u8;72]
+    let rx=[0u8;64]
+    provide {esp_proto.tests.flash_transfer_replay.Records(move kinds,move args1,move args2,move lengths,move wire,9u64),esp_proto.tests.flash_transfer_replay.FakeTransport,esp_proto.tests.flash_multi_replay.FakeMulti(move digests,false,true)} {
+        let r=try esp_proto.flash_multi.transfer(files,raw[..8u64],streams[..0u64],opts,mut prepared,mut payload,mut tx,mut rx)
+        assert r is .Err(e)&&e is .Provider(inner)
+        esp_proto.tests.flash_transfer_replay.Trace.done()
+    }
+}
+test "actual multi-file rom-erase-ignored" {
+    let kinds:Vec<u8>=[1u8,2u8,3u8,6u8,1u8,2u8,3u8,6u8,1u8,2u8,3u8,6u8,1u8,2u8,3u8,6u8]
+    let args1:Vec<u64>=[0u64,0u64,3000u64,0u64,0u64,0u64,3000u64,4u64,0u64,0u64,3000u64,0u64,0u64,0u64,3000u64,8u64]
+    let args2:Vec<u64>=[0u64,0u64,0u64,4u64,0u64,0u64,0u64,4u64,0u64,0u64,0u64,8u64,0u64,0u64,0u64,8u64]
+    let lengths:Vec<u64>=[0u64,28u64,10u64,1u64,0u64,32u64,10u64,1u64,0u64,28u64,10u64,1u64,0u64,32u64,10u64,1u64]
+    let wire:Vec<u8>=[0u8,2u8,20u8,0u8,0u8,0u8,0u8,0u8,4u8,0u8,0u8,0u8,1u8,0u8,0u8,0u8,8u8,0u8,0u8,0u8,0u8,16u8,0u8,0u8,0u8,0u8,0u8,0u8,1u8,2u8,2u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,3u8,24u8,0u8,16u8,0u8,0u8,0u8,8u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,1u8,2u8,3u8,255u8,255u8,255u8,255u8,255u8,1u8,3u8,2u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,2u8,20u8,0u8,0u8,0u8,0u8,0u8,8u8,0u8,0u8,0u8,1u8,0u8,0u8,0u8,8u8,0u8,0u8,0u8,0u8,48u8,0u8,0u8,0u8,0u8,0u8,0u8,1u8,2u8,2u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,2u8,0u8,3u8,24u8,0u8,24u8,0u8,0u8,0u8,8u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,4u8,5u8,6u8,7u8,8u8,255u8,255u8,255u8,1u8,3u8,2u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,2u8]
+    let digests:Vec<u8>=[0u8]
+    let raw=[1u8,2u8,3u8,4u8,5u8,6u8,7u8,8u8]
+    let streams=[0u8]
+    let files=[esp_proto.flash_multi.File {start:0u64,length:3u64,address:4096u32,erase_size:4u64,stream_start:0u64,stream_length:0u64},esp_proto.flash_multi.File {start:3u64,length:0u64,address:8192u32,erase_size:0u64,stream_start:0u64,stream_length:0u64},esp_proto.flash_multi.File {start:3u64,length:5u64,address:12288u32,erase_size:8u64,stream_start:0u64,stream_length:0u64}]
+    let opts=esp_proto.flash_multi.Options {capacity:1048576u64,block_size:8u64,stub:false,compressed:false,extended:true,erase_all:true,verify:false,family:1u8,boot_offset:4096u32,mode:-1,frequency:-1,size:-1}
+    let prepared=[0u8;32]
+    let payload=[0u8;64]
+    let tx=[0u8;72]
+    let rx=[0u8;64]
+    provide {esp_proto.tests.flash_transfer_replay.Records(move kinds,move args1,move args2,move lengths,move wire,16u64),esp_proto.tests.flash_transfer_replay.FakeTransport,esp_proto.tests.flash_multi_replay.FakeMulti(move digests,false,false)} {
+        let r=try esp_proto.flash_multi.transfer(files,raw[..8u64],streams[..0u64],opts,mut prepared,mut payload,mut tx,mut rx)
+        assert r is .Ok(s)&&s.files==2u64&&s.written==12u64&&s.verified==0u64&&s.skipped==2u64
+        esp_proto.tests.flash_transfer_replay.Trace.done()
+    }
+}
+test "actual multi-file erase-fails" {
+    let kinds:Vec<u8>=[7u8]
+    let args1:Vec<u64>=[1u64]
+    let args2:Vec<u64>=[0u64]
+    let lengths:Vec<u64>=[0u64]
+    let wire:Vec<u8>=[0u8]
+    let digests:Vec<u8>=[0u8]
+    let raw=[1u8,2u8,3u8,4u8,5u8,6u8,7u8,8u8]
+    let streams=[0u8]
+    let files=[esp_proto.flash_multi.File {start:0u64,length:3u64,address:4096u32,erase_size:4u64,stream_start:0u64,stream_length:0u64},esp_proto.flash_multi.File {start:3u64,length:0u64,address:8192u32,erase_size:0u64,stream_start:0u64,stream_length:0u64},esp_proto.flash_multi.File {start:3u64,length:5u64,address:12288u32,erase_size:8u64,stream_start:0u64,stream_length:0u64}]
+    let opts=esp_proto.flash_multi.Options {capacity:1048576u64,block_size:8u64,stub:true,compressed:false,extended:true,erase_all:true,verify:false,family:1u8,boot_offset:4096u32,mode:-1,frequency:-1,size:-1}
+    let prepared=[0u8;32]
+    let payload=[0u8;64]
+    let tx=[0u8;72]
+    let rx=[0u8;64]
+    provide {esp_proto.tests.flash_transfer_replay.Records(move kinds,move args1,move args2,move lengths,move wire,1u64),esp_proto.tests.flash_transfer_replay.FakeTransport,esp_proto.tests.flash_multi_replay.FakeMulti(move digests,true,false)} {
+        let r=try esp_proto.flash_multi.transfer(files,raw[..8u64],streams[..0u64],opts,mut prepared,mut payload,mut tx,mut rx)
+        assert r is .Err(e)&&e is .Provider(inner)
+        esp_proto.tests.flash_transfer_replay.Trace.done()
+    }
+}
+test "actual multi-file second-begin-fails" {
+    let kinds:Vec<u8>=[1u8,2u8,3u8,6u8,1u8,2u8,3u8,6u8,1u8,2u8,3u8]
+    let args1:Vec<u64>=[0u64,0u64,3000u64,0u64,0u64,0u64,3000u64,4u64,0u64,0u64,3000u64]
+    let args2:Vec<u64>=[0u64,0u64,0u64,4u64,0u64,0u64,0u64,4u64,0u64,0u64,0u64]
+    let lengths:Vec<u64>=[0u64,28u64,10u64,1u64,0u64,32u64,10u64,1u64,0u64,28u64,10u64]
+    let wire:Vec<u8>=[0u8,2u8,20u8,0u8,0u8,0u8,0u8,0u8,4u8,0u8,0u8,0u8,1u8,0u8,0u8,0u8,8u8,0u8,0u8,0u8,0u8,16u8,0u8,0u8,0u8,0u8,0u8,0u8,1u8,2u8,2u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,3u8,24u8,0u8,16u8,0u8,0u8,0u8,8u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,1u8,2u8,3u8,255u8,255u8,255u8,255u8,255u8,1u8,3u8,2u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,0u8,2u8,20u8,0u8,0u8,0u8,0u8,0u8,8u8,0u8,0u8,0u8,1u8,0u8,0u8,0u8,8u8,0u8,0u8,0u8,0u8,48u8,0u8,0u8,0u8,0u8,0u8,0u8,1u8,2u8,2u8,0u8,0u8,0u8,0u8,0u8,1u8,5u8]
+    let digests:Vec<u8>=[0u8]
+    let raw=[1u8,2u8,3u8,4u8,5u8,6u8,7u8,8u8]
+    let streams=[0u8]
+    let files=[esp_proto.flash_multi.File {start:0u64,length:3u64,address:4096u32,erase_size:4u64,stream_start:0u64,stream_length:0u64},esp_proto.flash_multi.File {start:3u64,length:0u64,address:8192u32,erase_size:0u64,stream_start:0u64,stream_length:0u64},esp_proto.flash_multi.File {start:3u64,length:5u64,address:12288u32,erase_size:8u64,stream_start:0u64,stream_length:0u64}]
+    let opts=esp_proto.flash_multi.Options {capacity:1048576u64,block_size:8u64,stub:false,compressed:false,extended:true,erase_all:false,verify:false,family:1u8,boot_offset:4096u32,mode:-1,frequency:-1,size:-1}
+    let prepared=[0u8;32]
+    let payload=[0u8;64]
+    let tx=[0u8;72]
+    let rx=[0u8;64]
+    provide {esp_proto.tests.flash_transfer_replay.Records(move kinds,move args1,move args2,move lengths,move wire,11u64),esp_proto.tests.flash_transfer_replay.FakeTransport,esp_proto.tests.flash_multi_replay.FakeMulti(move digests,false,false)} {
+        let r=try esp_proto.flash_multi.transfer(files,raw[..8u64],streams[..0u64],opts,mut prepared,mut payload,mut tx,mut rx)
+        assert r is .Err(e)&&e is .Transfer(inner)
+        esp_proto.tests.flash_transfer_replay.Trace.done()
+    }
+}
