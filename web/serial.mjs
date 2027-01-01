@@ -12,8 +12,121 @@ export async function openWebSerial(serial, core, options) {
   if (!Number.isSafeInteger(baudRate) || baudRate <= 0) throw new RangeError('invalid baud rate');
   const port = await serial.requestPort();
   await port.open({bufferSize:65536,...options,baudRate});
-  try { return createHost(port,core); }
+  try { return createLifecycle(port,core,{bufferSize:65536,...options,baudRate}); }
   catch (error) { await port.close(); throw error; }
+}
+
+/** Host lifecycle uses a single explicitly selected port, never requests another.
+ * Any generation change invalidates ROM cache; caller must serialize whole ROM
+ * commands against lifecycle operations (only individual I/O calls are guarded).
+ */
+function createLifecycle(port,core,initial) {
+  let inner=createHost(port,core), options={...initial}, baudRate=initial.baudRate;
+  let terminal=false, transition, closing, active=0, generation=0, dtr=false, rts;
+  const lifetime=new AbortController();
+  function ensure(){if(terminal||!inner)throw Error('serial disconnected');if(transition)throw Error('serial lifecycle busy');}
+  function io(method,...args){
+    try{ensure();active++;}catch(e){return Promise.reject(e);}
+    return (async()=>{try{return await inner[method](...args);}finally{active--;}})();
+  }
+  function exclusive(fn){
+    try{ensure();if(active)throw Error('serial operation active');}catch(e){return Promise.reject(e);}
+    // Assign the promise before running fn: synchronous capability methods cannot
+    // race with a second lifecycle request, and callers see the transition guard.
+    const task=Promise.resolve().then(fn);
+    transition=task;
+    return task.finally(()=>{if(transition===task)transition=undefined;});
+  }
+  function flag(value){if(typeof value!=='boolean')throw TypeError('signal must be boolean');}
+  async function updateDTR(value){await port.setSignals({dataTerminalReady:value});dtr=value;}
+  async function updateRTS(value){await port.setSignals({requestToSend:value});rts=value;await updateDTR(dtr);}
+  return Object.freeze({
+    get generation(){return generation;},get baudRate(){return baudRate;},
+    read:(...args)=>io('read',...args),write:(...args)=>io('write',...args),
+    flush:(...args)=>io('flush',...args),drain:(...args)=>io('drain',...args),
+    rawRead:(...args)=>io('rawRead',...args),
+    async setDTR(value){flag(value);return exclusive(async()=>{generation++;await updateDTR(value);});},
+    async setRTS(value){flag(value);return exclusive(async()=>{generation++;await updateRTS(value);});},
+    async setSignals(d,r,b){
+      if(d!==undefined)flag(d);if(r!==undefined)flag(r);if(b!==undefined)flag(b);
+      return exclusive(async()=>{generation++;await port.setSignals({dataTerminalReady:d,requestToSend:r,break:b});if(d!==undefined)dtr=d;if(r!==undefined)rts=r;});
+    },
+    /** Execute a caller-requested Blood reset plan, exclusively. The delay
+     * capability can be injected for synthetic tests. No reset on open.
+     */
+    async resetPlan(actions,{signal,wait=resetDelay}={}){
+      if(!Array.isArray(actions)||!actions.length||actions.length>64||typeof wait!=='function')throw TypeError('invalid reset plan');
+      // Snapshot and validate all actions before any control-line side effects.
+      const plan=actions.map(a=>{
+        if(!Array.isArray(a))throw TypeError('invalid reset action');
+        const [kind,value,other]=a;
+        if(kind==='both'&&a.length===3){flag(value);flag(other);}
+        else if((kind==='dtr'||kind==='rts')&&a.length===2)flag(value);
+        else if(kind!=='wait'||a.length!==2||!Number.isInteger(value)||value<0||value>60000)throw TypeError('invalid reset action');
+        return a.slice();
+      });
+      const combined=signal?AbortSignal.any([signal,lifetime.signal]):lifetime.signal;
+      return exclusive(async()=>{
+        combined.throwIfAborted();generation++;
+        for(const [kind,value,other] of plan){
+          combined.throwIfAborted();
+          if(kind==='both'){await port.setSignals({dataTerminalReady:value,requestToSend:other});dtr=value;rts=other;}
+          else if(kind==='dtr')await updateDTR(value);
+          else if(kind==='rts')await updateRTS(value);
+          else await wait(value,combined);
+          combined.throwIfAborted();
+        }
+      });
+    },
+    async changeBaudrate(baud, overrides={}, restoreSignals=true){
+      if(!Number.isSafeInteger(baud)||baud<=0)throw RangeError('invalid baud rate');
+      if(overrides===undefined)overrides={};
+      if(!overrides||typeof overrides!=='object'||Array.isArray(overrides)||typeof restoreSignals!=='boolean')throw TypeError('invalid baud options');
+      return exclusive(async()=>{
+        generation++;
+        // Nonstandard capability used by some transports, not ordinary SerialPort.
+        if(typeof port.setBaudRate==='function'){
+          try{await port.setBaudRate(baud);baudRate=baud;options={...options,baudRate:baud};return false;}
+          catch(error){await inner.disconnect();inner=undefined;baudRate=0;throw error;}
+        }
+        const previous=inner;
+        await previous.disconnect();
+        inner=undefined;baudRate=0;
+        if(terminal)throw Error('serial disconnected');
+        const next={...options,...overrides,baudRate:baud};
+        let opened=false;
+        try{
+          await port.open(next);opened=true;
+          if(terminal)throw Error('serial disconnected');
+          if(restoreSignals&&rts!==undefined&&next.flowControl!=='hardware'){
+            // Preserve upstream UART ordering (RTS then DTR); never toggle if
+            // caller disables restoration (e.g. USB-OTG).
+            await port.setSignals({requestToSend:rts});
+            await updateDTR(dtr);
+          }
+          if(terminal)throw Error('serial disconnected');
+          inner=createHost(port,core);options=next;baudRate=baud;return true;
+        }catch(error){if(opened)await port.close();throw error;}
+      });
+    },
+    disconnect(){
+      if(closing)return closing;
+      terminal=true;generation++;lifetime.abort(new Error("serial disconnected"));
+      closing=(async()=>{try{if(transition)await transition.catch(()=>{});if(inner)await inner.disconnect();}finally{inner=undefined;baudRate=0;}})();
+      return closing;
+    }
+  });
+}
+
+function resetDelay(ms,signal){
+  return new Promise((resolve,reject)=>{
+    let timer;
+    function cleanup(){clearTimeout(timer);signal.removeEventListener('abort',abort);}
+    function abort(){cleanup();reject(signal.reason);}
+    signal.addEventListener('abort',abort,{once:true});
+    timer=setTimeout(()=>{cleanup();resolve();},ms);
+    if(signal.aborted)abort();
+  });
 }
 
 function createHost(port,core) {
@@ -92,6 +205,21 @@ function createHost(port,core) {
         await pumpBarrier();
         ensureInput(signal);
       } finally {discarding=false;activeRead=false;}
+    },
+    async rawRead(timeout,signal) {
+      if (!Number.isFinite(timeout) || timeout <= 0 || timeout > 2147483647) throw new RangeError('invalid timeout');
+      if(activeRead)throw Error('read already active');
+      activeRead=true;
+      try{
+        const deadline=performance.now()+timeout;
+        for(;;){
+          if(closed)throw Error('serial disconnected');if(signal?.aborted)throw Error('serial read aborted');if(fault)throw fault;
+          if(queue.length){const chunk=queue.shift();queued-=chunk.length;return chunk;}
+          if(ended)throw Error('serial stream ended');
+          const remaining=deadline-performance.now();if(remaining<=0)throw Error('serial read timeout');
+          await wait(remaining,signal);
+        }
+      }finally{activeRead=false;}
     },
     async read(timeout, signal) {
       if (!Number.isFinite(timeout) || timeout <= 0 || timeout > 2147483647) throw new RangeError('invalid timeout');
