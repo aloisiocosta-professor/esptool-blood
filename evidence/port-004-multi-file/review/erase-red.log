@@ -1,0 +1,7 @@
+query-v2 test scope=reaching
+esp_proto.tests.flash_multi_test.all late preflight failures precede modeled erase and transport (depth 0, Direct) native
+  fail cases=1: blood failure: assert failed in esp_proto:esp_proto.tests.flash_multi_test.all late preflight failures precede modeled erase and transport (tests/flash_multi_test.blood:53)
+
+  rerun: blood test 'esp_proto.tests.flash_multi_test.all late preflight failures precede modeled erase and transport' --engine native
+listed=0 picked=4 executed=4 passed=3 failed=1 skipped=0 refused=0
+exit=1

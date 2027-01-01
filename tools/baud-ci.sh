@@ -12,4 +12,5 @@ step vm blood test --engine vm esp_proto.tests.baud_test
 step build-wasm blood build --target wasm32-unknown-unknown --emit cdylib -o protocol.wasm
 step hashes sha256sum protocol.wasm
 step node node tests/baud.test.mjs
+step integrated-recovery node evidence/port-003-baud/integration-49/gap.mjs
 step browser bash tools/browser-test.sh baud-browser.html "PASS: 39 baud checks; original traces, fake host, Blood WASM, no hardware"

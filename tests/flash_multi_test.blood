@@ -1,0 +1,117 @@
+namespace esp_proto.tests.flash_multi_test
+
+fn options()->esp_proto.flash_multi.Options {
+    esp_proto.flash_multi.Options {capacity:1048576u64,block_size:8u64,stub:false,compressed:false,extended:false,erase_all:false,verify:false,family:1u8,boot_offset:4096u32,mode:-1,frequency:-1,size:-1}
+}
+fn file(start:u64,len:u64,address:u32)->esp_proto.flash_multi.File {
+    esp_proto.flash_multi.File {start:start,length:len,address:address,erase_size:(len+3u64)/4u64*4u64,stream_start:0u64,stream_length:0u64}
+}
+test "all files pad in order and skip empties retaining indexes" {
+    let raw=[1u8,2u8,3u8,4u8,5u8,6u8,7u8,8u8]
+    let files=[file(0u64,3u64,4096u32),file(3u64,0u64,8192u32),file(3u64,5u64,12288u32)]
+    let prep=[0u8;16]
+    let result=try esp_proto.flash_multi.prepare(files,raw,raw[..0u64],options(),mut prep)
+    assert result is .Ok(p) && p.len()==2u64 && p[0].index==0u64 && p[1].index==2u64 && p[1].length==8u64
+    assert prep[0]==1u8 && prep[3]==255u8 && prep[4]==4u8 && prep[11]==255u8
+}
+test "reject overlap padded crossing and late invalid file before effects" {
+    let raw=[1u8;8]
+    let prep=[0u8;16]
+    let overlap=[file(0u64,4u64,4096u32),file(4u64,4u64,4098u32)]
+    let bad=try esp_proto.flash_multi.prepare(overlap,raw,raw[..0u64],options(),mut prep)
+    assert bad is .Err(e)&&e is .Overlap
+    let crossing=[file(0u64,1u64,1048575u32)]
+    let bad2=try esp_proto.flash_multi.prepare(crossing,raw,raw[..0u64],options(),mut prep)
+    assert bad2 is .Err(e)&&e is .Range
+    let invalid=[file(0u64,4u64,4096u32),file(9u64,1u64,8192u32)]
+    let bad3=try esp_proto.flash_multi.prepare(invalid,raw,raw[..0u64],options(),mut prep)
+    assert bad3 is .Err(e)&&e is .InputRange
+}
+
+test "all late preflight failures precede modeled erase and transport" {
+    let raw=[1u8,2u8,3u8,4u8,5u8,6u8,7u8,8u8]
+    let prep=[0u8;32]
+    let payload=[0u8;64]
+    let tx=[0u8;72]
+    let rx=[0u8;64]
+    let zero8:Vec<u8>=[0u8]
+    let zero64a:Vec<u64>=[0u64]
+    let zero64b:Vec<u64>=[0u64]
+    let zero64c:Vec<u64>=[0u64]
+    let wire:Vec<u8>=[0u8]
+    let digests:Vec<u8>=[0u8]
+    let opts=options();opts.stub=true;opts.erase_all=true
+    let bad_file=[file(0u64,4u64,4096u32),file(9u64,1u64,8192u32)]
+    let files=[file(0u64,4u64,4096u32),file(4u64,4u64,8192u32)]
+    provide {esp_proto.tests.flash_transfer_replay.Records(move zero8,move zero64a,move zero64b,move zero64c,move wire,0u64),esp_proto.tests.flash_transfer_replay.FakeTransport,esp_proto.tests.flash_multi_replay.FakeMulti(move digests,false,false)} {
+        let bad=try esp_proto.flash_multi.transfer(bad_file,raw,raw[..0u64],opts,mut prep,mut payload,mut tx,mut rx)
+        assert bad is .Err(e)&&e is .InputRange
+        let bad_erase=files[1];bad_erase.erase_size=0u64
+        let invalid_erase=[files[0],bad_erase]
+        let under=try esp_proto.flash_multi.prepare(invalid_erase,raw,raw[..0u64],opts,mut prep)
+        // Range is deliberately generic: no validated pre-erased policy exists.
+        assert under is .Err(e)&&e is .Range
+        let under_effect=try esp_proto.flash_multi.transfer(invalid_erase,raw,raw[..0u64],opts,mut prep,mut payload,mut tx,mut rx)
+        assert under_effect is .Err(e)&&e is .Range
+        bad_erase.erase_size=3u64
+        let under_partial=[files[0],bad_erase]
+        let partial=try esp_proto.flash_multi.transfer(under_partial,raw,raw[..0u64],opts,mut prep,mut payload,mut tx,mut rx)
+        assert partial is .Err(e)&&e is .Range
+        let short=try esp_proto.flash_multi.transfer(files,raw,raw[..0u64],opts,mut prep,mut payload[..19u64],mut tx,mut rx)
+        assert short is .Err(e)&&e is .ShortScratch
+        let missing=opts;missing.capacity=0u64
+        let cap=try esp_proto.flash_multi.transfer(files,raw,raw[..0u64],missing,mut prep,mut payload,mut tx,mut rx)
+        assert cap is .Err(e)&&e is .InvalidOptions
+        let compressed=opts;compressed.compressed=true
+        let raw2=[1u8,2u8,3u8,255u8,4u8,5u8,6u8,7u8,8u8,255u8,255u8,255u8]
+        let stream=[120u8,218u8,99u8,100u8,98u8,254u8,15u8,0u8,1u8,19u8,1u8,6u8,120u8,218u8,99u8,97u8,101u8,99u8,231u8,248u8,255u8,255u8,63u8,0u8,6u8,172u8,3u8,29u8]
+        let f0=esp_proto.flash_multi.File{start:0u64,length:4u64,address:4096u32,erase_size:4u64,stream_start:0u64,stream_length:12u64}
+        let f1=esp_proto.flash_multi.File{start:4u64,length:8u64,address:8192u32,erase_size:8u64,stream_start:12u64,stream_length:16u64}
+        let compressed_files=[f0,f1]
+        let malformed=try esp_proto.flash_multi.transfer(compressed_files,raw2,stream,compressed,mut prep,mut payload,mut tx,mut rx)
+        assert malformed is .Err(e)&&e is .Progress(inner)&&inner is .InvalidStream
+        let invalid_image=[0u8;20];invalid_image[4]=0xe9u8
+        let header=opts;header.family=0u8;header.boot_offset=8192u32;header.mode=1
+        let image_files=[file(0u64,4u64,4096u32),file(4u64,16u64,8192u32)]
+        let image_bad=try esp_proto.flash_multi.transfer(image_files,invalid_image,invalid_image[..0u64],header,mut prep,mut payload,mut tx,mut rx)
+        assert image_bad is .Err(e)&&e is .Image(inner)&&inner is .InvalidImage
+        esp_proto.tests.flash_transfer_replay.Trace.done()
+    }
+}
+
+test "seed 6502 varied raw lengths and offsets preserve input order, exact padding and immutable raw bytes" {
+    let state=6502u64
+    for k in 0u64..64u64 {
+        state=(state*1664525u64+1013904223u64)%4294967296u64
+        let a=1u64+state%31u64
+        state=(state*1664525u64+1013904223u64)%4294967296u64
+        let b=1u64+state%31u64
+        let raw=[0u8;64]
+        for i in 0u64..64u64 {raw[i]=((i+k)%256u64).to_u8()}
+        let prep=[0u8;64]
+        // Address order deliberately reversed: source input order is normative.
+        let files=[file(0u64,a,8192u32),file(32u64,b,4096u32)]
+        let records=esp_proto.flash_multi.prepare(files,raw,raw[..0u64],options(),mut prep)?
+        let pa=(a+3u64)/4u64*4u64;let pb=(b+3u64)/4u64*4u64
+        assert records.len()==2u64&&records[0].address==8192u32&&records[1].address==4096u32&&records[0].length==pa&&records[1].start==pa&&records[1].length==pb
+        for i in 0u64..pa{assert prep[i]==(if i<a {((i+k)%256u64).to_u8()}else{255u8})}
+        for i in 0u64..pb{assert prep[pa+i]==(if i<b {((32u64+i+k)%256u64).to_u8()}else{255u8})}
+        for i in 0u64..64u64{assert raw[i]==((i+k)%256u64).to_u8()}
+    }
+}
+
+
+test "erase coverage includes padded image, not just raw length" {
+    let raw=[1u8;5]
+    let prep=[0u8;8]
+    let f=file(0u64,5u64,4096u32)
+    f.erase_size=5u64
+    let bad=try esp_proto.flash_multi.prepare([f],raw,raw[..0u64],options(),mut prep)
+    assert bad is .Err(e)&&e is .Range
+    f.erase_size=0u64
+    let zero=try esp_proto.flash_multi.prepare([f],raw,raw[..0u64],options(),mut prep)
+    assert zero is .Err(e)&&e is .Range
+    f.erase_size=8u64
+    let good=esp_proto.flash_multi.prepare([f],raw,raw[..0u64],options(),mut prep)?
+    assert good.len()==1u64&&good[0].length==8u64&&good[0].extent==8u64
+}
