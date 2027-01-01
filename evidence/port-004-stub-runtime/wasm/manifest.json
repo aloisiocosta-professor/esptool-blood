@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "issue": 25,
+  "native_source": "5c84c0dc42f51494ba68c6521d178e7553696410",
+  "native_tree": "bdc08d45492cffec7dc90dfe80c2b9aa8557bd6d",
+  "timestampUtc": "2027-01-01T22:50:34Z",
+  "upstream": "a7d2f6ff48eafa1a51b13986d9ea4a975e565912",
+  "dependency": {
+    "name": "esp-flasher-stub",
+    "version": "1.5.0",
+    "license": "Apache-2.0 OR MIT",
+    "integrity": "sha512-EzT5sZXggqUB+yHeSPhKXKfmpzSaTtND7xbBEO19JTDnIfOhT6LA/yKYDmD12IDd6ZCGBpCb7pp15i3VXgqmNw=="
+  },
+  "tools": {
+    "blood": "0.0.30 (#b47e811c, store #0a10e4f8)",
+    "bloodArchiveSha256": "634709a5df3dcea0b6922ad6d48c426cfe92987f1457c4a13e678ab4915cf1ab",
+    "clangAndLLD": "19.1.7",
+    "node": "24.24.0",
+    "environment": "Debian13 Linux x86_64, BLOOD_NO_VERDICT_CACHE=1, BLOOD_JOBS=1"
+  },
+  "commands": {
+    "red": "blood build --target wasm32-unknown-unknown --emit cdylib -o protocol.wasm; instantiate and assert typeof stub_runtime_test_case == function (test-only scope intentionally absent)",
+    "green": "ESPT_EVIDENCE_DIR=evidence/port-004-stub-runtime/wasm bash tools/stub-runtime-wasm-replay.sh ../upstream <exact baseline> <exact recorder>"
+  },
+  "red": {
+    "exit": 1,
+    "classification": "executable fixture gate absent; not production defect"
+  },
+  "harnessDraftRed": {
+    "exit": 1,
+    "classification": "negative-control vector literal fixed; production source unchanged"
+  },
+  "green": {
+    "exit": 0,
+    "productionWasmUnchangedSha256": "bf58df54e90f13ae03cfc91da3ddbbeb1f74f1819d823cee2fb83e8ff4f592b1",
+    "compiledMockResult": {
+      "upstream": "a7d2f6ff48eafa1a51b13986d9ea4a975e565912",
+      "originalCases": 18,
+      "originalRuntimeCases": 16,
+      "directDescriptors": 2,
+      "basePureAdmission": 3,
+      "adversarialCases": 43,
+      "executedCases": 64,
+      "repeatCases": 64,
+      "projectedOriginalEvents": 86,
+      "projectedOriginalCommands": 78,
+      "projectedOriginalReads": 8,
+      "negativeTraps": 3,
+      "typedDecodeFailure": 1,
+      "unknownIndex": 2,
+      "wasmSha256": "a89c634ec1cb5837afc4a6a54c6de3f61456b8b3123529460dfe82d977e414ce",
+      "baselineSha256": "302db98624fcb294abc13e6b51cd5e4bb274fad595affeab3ccb5f5ef5d69b2b",
+      "fixtureHashes": {
+        "s3": {
+          "text": {
+            "length": 8736,
+            "sha256": "0534931546fde041c973eb412ce2f36ef535eaa8a07ab456ca4f0f9af248c948"
+          },
+          "data": {
+            "length": 268,
+            "sha256": "5f47e1cb60648449f919b071e8185dae3532d7df6bf88ebf224138e7ef1380e1"
+          }
+        },
+        "p4": {
+          "text": {
+            "length": 8228,
+            "sha256": "1cef87ce2635c5ee4b2fe7faa6f7998913c252fc892c7e1a7e8faa17c37b284d"
+          },
+          "data": {
+            "length": 208,
+            "sha256": "94c3d298e5dfbaa223de7a58556fbfd655fe2581e89b8beacd4dfc2425e9c422"
+          }
+        },
+        "p4rev": {
+          "text": {
+            "length": 8228,
+            "sha256": "c77f0787be21865c61be23343a7eea54b1d4f5ad0ef85c5d2f406341422aff91"
+          },
+          "data": {
+            "length": 208,
+            "sha256": "35f04fb639a6386d146bd742bd60474f9bb841b6dcb454195d78770f2b8ead26"
+          }
+        }
+      },
+      "artifactCompleteAssetEmbeddingCheck": "PASS",
+      "scope": "actual compiled Blood native mock composition with fake effects; test-only WASM, no production async ABI or device"
+    }
+  },
+  "sha256": {
+    "tools/stub-runtime-wasm-gen.py": "65ab97567423ab3e784c7f424d393b1f988a7347fb183e7a72c9b2f61543a4bd",
+    "tools/stub-runtime-wasm-replay.mjs": "4722b566eef9ad359cfb5ae6359df48e5310580d2f043d623fedc19e07e31ca3",
+    "tools/stub-runtime-wasm-replay.sh": "4f797202f7d2798fefaf553a4fca57093486d4700bcff744e12e75c7a4f47189",
+    "src/stub_runtime.blood": "a430d9ada8f859c07d2a2be95c8ee15742b8aefcbe1c4f1952ad6806cd88a4be",
+    "tests/stub_runtime_test.blood": "eb004947d5c2eb8a972f94a0e728461aa66fc561531301c910956acdc8a1b71e",
+    "tools/stub-runtime-generate-tests.mjs": "c88369ba113afa42824c6b0348bf329b84b885f5314bafb1f06a852b2e272835",
+    "package.blood": "0be5275372a75303dd417199489fb320b53f886ac7f0347e84bc88d64b803ff4",
+    "evidence/port-004-stub-runtime/wasm/README.md": "bea25bbada8cb6cf9460793456f6d1e396ab9adcc6b556101adef3de60cdf7f5",
+    "evidence/port-004-stub-runtime/wasm/green.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/port-004-stub-runtime/wasm/harness-vector-red.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "evidence/port-004-stub-runtime/wasm/harness-vector-red.log": "13b4bcdeb4e0cdfa19375bbe9ed34c2cadc8e9f25bc64df2f1aadfb5ee7933c7",
+    "evidence/port-004-stub-runtime/wasm/original-replay.log": "66af1c57b4b02c615449cf3cfb5ec4219389940b4f40ce23fc786612fb4ae036",
+    "evidence/port-004-stub-runtime/wasm/production-red-build.log": "781e604cb1cc166833b30875df097efd731c4308f6ef9269c279570e526f561e",
+    "evidence/port-004-stub-runtime/wasm/red-executable.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "evidence/port-004-stub-runtime/wasm/red-executable.log": "491f548c2bfbd0cb69fe58c27e9166488428c3cd70acc35d07175114500a6f40",
+    "evidence/port-004-stub-runtime/wasm/wasm-build.log": "35c8ccc699725f87fb6384dcad55936fefc9ecba7b57d949dde8e1eb1d638297",
+    "evidence/port-004-stub-runtime/wasm/wasm-cases.json": "bc73d9432656b23e3f652f7dbd94b76a5369a075a457f42387260f4310c550c2",
+    "evidence/port-004-stub-runtime/wasm/wasm-execute.log": "42b9c6108e7d4be375e62d09c728f1909f6767944313b842218ad0acca523b8a",
+    "evidence/port-004-stub-runtime/wasm/wasm-generator.log": "5d775d067c472f8ca63cca30420c171f1c198df077a182b7003102c9fe21a3d4",
+    "evidence/port-004-stub-runtime/wasm/wasm-source-sha256.txt": "5fafda43bf773f420a32f7c38717c7d44ad26b41c86f315875a40902167787f9"
+  },
+  "limits": "test-only synchronous fake-effect WASM, no async production integration, host or hardware. No vendor asset bytes/versioned executables. Exact refreshed independent review and CI later."
+}

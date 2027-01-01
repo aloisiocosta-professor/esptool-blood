@@ -1,0 +1,322 @@
+[
+  {
+    "index": 0,
+    "scope": "stub_runtime",
+    "name": "stub pure descriptor direct upstream MEM_END zero entry and MEM_DATA fixture"
+  },
+  {
+    "index": 1,
+    "scope": "stub_runtime",
+    "name": "stub pure descriptor rejects zero length or oversized chunk and invalid begin range"
+  },
+  {
+    "index": 2,
+    "scope": "stub_runtime",
+    "name": "stub admission rejects secure unknown and unverified contexts before payload"
+  },
+  {
+    "index": 3,
+    "scope": "stub_runtime",
+    "name": "stub admission policy missing/unknown profiles and unverified USB fail closed"
+  },
+  {
+    "index": 4,
+    "scope": "stub_runtime",
+    "name": "stub admission proves exact segment lengths and both full SHA256 hashes"
+  },
+  {
+    "index": 5,
+    "scope": "stub_runtime_generated",
+    "name": "stub oracle s3-uart"
+  },
+  {
+    "index": 6,
+    "scope": "stub_runtime_generated",
+    "name": "stub oracle s3-jtag"
+  },
+  {
+    "index": 7,
+    "scope": "stub_runtime_generated",
+    "name": "stub oracle s3-otg"
+  },
+  {
+    "index": 8,
+    "scope": "stub_runtime_generated",
+    "name": "stub oracle s3-unknown-ids"
+  },
+  {
+    "index": 9,
+    "scope": "stub_runtime_generated",
+    "name": "stub oracle already-stub"
+  },
+  {
+    "index": 10,
+    "scope": "stub_runtime_generated",
+    "name": "stub oracle secure"
+  },
+  {
+    "index": 11,
+    "scope": "stub_runtime_generated",
+    "name": "stub oracle sync-and-secure"
+  },
+  {
+    "index": 12,
+    "scope": "stub_runtime_generated",
+    "name": "stub oracle e22-no-stub"
+  },
+  {
+    "index": 13,
+    "scope": "stub_runtime_generated",
+    "name": "stub oracle unknown-no-stub"
+  },
+  {
+    "index": 14,
+    "scope": "stub_runtime_generated",
+    "name": "stub oracle bad-greeting"
+  },
+  {
+    "index": 15,
+    "scope": "stub_runtime_generated",
+    "name": "stub oracle extra-greeting"
+  },
+  {
+    "index": 16,
+    "scope": "stub_runtime_generated",
+    "name": "stub oracle empty-greeting"
+  },
+  {
+    "index": 17,
+    "scope": "stub_runtime_generated",
+    "name": "stub oracle greeting-timeout"
+  },
+  {
+    "index": 18,
+    "scope": "stub_runtime_generated",
+    "name": "stub oracle first-begin-failure"
+  },
+  {
+    "index": 19,
+    "scope": "stub_runtime_generated",
+    "name": "stub oracle first-data-failure"
+  },
+  {
+    "index": 20,
+    "scope": "stub_runtime_generated",
+    "name": "stub oracle finish-failure"
+  },
+  {
+    "index": 21,
+    "scope": "stub_runtime_generated",
+    "name": "stub adversarial mode1 token1"
+  },
+  {
+    "index": 22,
+    "scope": "stub_runtime_generated",
+    "name": "stub adversarial mode1 token2"
+  },
+  {
+    "index": 23,
+    "scope": "stub_runtime_generated",
+    "name": "stub adversarial mode1 token3"
+  },
+  {
+    "index": 24,
+    "scope": "stub_runtime_generated",
+    "name": "stub adversarial mode1 token4"
+  },
+  {
+    "index": 25,
+    "scope": "stub_runtime_generated",
+    "name": "stub adversarial mode1 token5"
+  },
+  {
+    "index": 26,
+    "scope": "stub_runtime_generated",
+    "name": "stub adversarial mode1 token6"
+  },
+  {
+    "index": 27,
+    "scope": "stub_runtime_generated",
+    "name": "stub adversarial mode1 token7"
+  },
+  {
+    "index": 28,
+    "scope": "stub_runtime_generated",
+    "name": "stub adversarial mode2 token1"
+  },
+  {
+    "index": 29,
+    "scope": "stub_runtime_generated",
+    "name": "stub adversarial mode2 token2"
+  },
+  {
+    "index": 30,
+    "scope": "stub_runtime_generated",
+    "name": "stub adversarial mode2 token3"
+  },
+  {
+    "index": 31,
+    "scope": "stub_runtime_generated",
+    "name": "stub adversarial mode2 token4"
+  },
+  {
+    "index": 32,
+    "scope": "stub_runtime_generated",
+    "name": "stub adversarial mode2 token5"
+  },
+  {
+    "index": 33,
+    "scope": "stub_runtime_generated",
+    "name": "stub adversarial mode2 token6"
+  },
+  {
+    "index": 34,
+    "scope": "stub_runtime_generated",
+    "name": "stub adversarial mode2 token7"
+  },
+  {
+    "index": 35,
+    "scope": "stub_runtime_generated",
+    "name": "stub adversarial mode3 token1"
+  },
+  {
+    "index": 36,
+    "scope": "stub_runtime_generated",
+    "name": "stub adversarial mode3 token2"
+  },
+  {
+    "index": 37,
+    "scope": "stub_runtime_generated",
+    "name": "stub adversarial mode3 token3"
+  },
+  {
+    "index": 38,
+    "scope": "stub_runtime_generated",
+    "name": "stub adversarial mode3 token4"
+  },
+  {
+    "index": 39,
+    "scope": "stub_runtime_generated",
+    "name": "stub adversarial mode3 token5"
+  },
+  {
+    "index": 40,
+    "scope": "stub_runtime_generated",
+    "name": "stub adversarial mode3 token6"
+  },
+  {
+    "index": 41,
+    "scope": "stub_runtime_generated",
+    "name": "stub adversarial mode3 token7"
+  },
+  {
+    "index": 42,
+    "scope": "stub_runtime_generated",
+    "name": "stub adversarial mode4 token1"
+  },
+  {
+    "index": 43,
+    "scope": "stub_runtime_generated",
+    "name": "stub adversarial mode4 token2"
+  },
+  {
+    "index": 44,
+    "scope": "stub_runtime_generated",
+    "name": "stub adversarial mode4 token3"
+  },
+  {
+    "index": 45,
+    "scope": "stub_runtime_generated",
+    "name": "stub adversarial mode4 token4"
+  },
+  {
+    "index": 46,
+    "scope": "stub_runtime_generated",
+    "name": "stub adversarial mode4 token5"
+  },
+  {
+    "index": 47,
+    "scope": "stub_runtime_generated",
+    "name": "stub adversarial mode4 token6"
+  },
+  {
+    "index": 48,
+    "scope": "stub_runtime_generated",
+    "name": "stub adversarial mode4 token7"
+  },
+  {
+    "index": 49,
+    "scope": "stub_runtime_generated",
+    "name": "stub adversarial mode5 token1"
+  },
+  {
+    "index": 50,
+    "scope": "stub_runtime_generated",
+    "name": "stub adversarial mode5 token2"
+  },
+  {
+    "index": 51,
+    "scope": "stub_runtime_generated",
+    "name": "stub adversarial mode5 token3"
+  },
+  {
+    "index": 52,
+    "scope": "stub_runtime_generated",
+    "name": "stub adversarial mode5 token4"
+  },
+  {
+    "index": 53,
+    "scope": "stub_runtime_generated",
+    "name": "stub adversarial mode5 token5"
+  },
+  {
+    "index": 54,
+    "scope": "stub_runtime_generated",
+    "name": "stub adversarial mode5 token6"
+  },
+  {
+    "index": 55,
+    "scope": "stub_runtime_generated",
+    "name": "stub adversarial mode5 token7"
+  },
+  {
+    "index": 56,
+    "scope": "stub_runtime_generated",
+    "name": "stub adversarial greeting short"
+  },
+  {
+    "index": 57,
+    "scope": "stub_runtime_generated",
+    "name": "stub adversarial greeting oversize"
+  },
+  {
+    "index": 58,
+    "scope": "stub_runtime_generated",
+    "name": "stub adversarial stale-before"
+  },
+  {
+    "index": 59,
+    "scope": "stub_runtime_generated",
+    "name": "stub adversarial stale-between"
+  },
+  {
+    "index": 60,
+    "scope": "stub_runtime_generated",
+    "name": "stub adversarial short-scratch"
+  },
+  {
+    "index": 61,
+    "scope": "stub_runtime_generated",
+    "name": "stub adversarial mutated-text"
+  },
+  {
+    "index": 62,
+    "scope": "stub_runtime_generated",
+    "name": "stub adversarial mutated-data"
+  },
+  {
+    "index": 63,
+    "scope": "stub_runtime_generated",
+    "name": "stub adversarial actual P4 generic revision authenticated"
+  }
+]

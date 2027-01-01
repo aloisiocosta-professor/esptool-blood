@@ -1,0 +1,9 @@
+[check] rejected type_mismatch: expected `std.Vec<u32>`, found `[u32; 4]` (esp_proto.stub_runtime_wasm_harness.unconsumed_event) at src/stub_runtime_wasm_harness.blood:78:25 (expr 4)
+  --> src/stub_runtime_wasm_harness.blood:78:25
+   |
+78 |     let header:Vec<u32>=[0u32;4]
+[check] rejected type_mismatch: expected `std.Vec<u8>`, found `[u8; 32]` (esp_proto.stub_runtime_wasm_harness.unconsumed_event) at src/stub_runtime_wasm_harness.blood:82:25 (expr 16)
+  --> src/stub_runtime_wasm_harness.blood:82:25
+   |
+82 |     let digests:Vec<u8>=[0u8;32]
+error: 1 definition(s) refused
