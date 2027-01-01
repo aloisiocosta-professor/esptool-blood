@@ -1,0 +1,63 @@
+namespace esp_proto.tests.packet_test
+
+test "packet encodes little endian length and signed checksum" {
+    let data = [0xc0u8, 0xdbu8, 9u8]
+    let output = [0u8; 11]
+    let n = esp_proto.packet.encode_request(8, data, -2147483648, mut output)?
+    assert n == 11u64
+    assert output[0] == 0u8 && output[1] == 8u8 && output[2] == 3u8 && output[3] == 0u8
+    assert output[4] == 0u8 && output[7] == 128u8 && output[8] == 0xc0u8 && output[9] == 0xdbu8 && output[10] == 9u8
+}
+
+test "request rejects invalid op and insufficient space before mutation" {
+    let data = [1u8]
+    let output = [42u8; 8]
+    let bad = try esp_proto.packet.encode_request(256, data, 0, mut output)
+    assert bad is .Err(e) && e is .InvalidOp
+    let short = try esp_proto.packet.encode_request(8, data, 0, mut output)
+    assert short is .Err(e) && e is .ShortOutput
+    assert output[0] == 42u8 && output[7] == 42u8
+}
+
+test "response ignores invalid direction and permits signed value and length mismatch" {
+    let data = [1u8, 8u8, 0u8, 0u8, 0xffu8, 0xffu8, 0xffu8, 0xffu8, 42u8]
+    let result = esp_proto.packet.inspect_response(data, 8)?
+    assert result.accepted && result.value == -1 && result.declared_length == 0u64
+    let short = esp_proto.packet.inspect_response(data[..2], 8)?
+    assert !short.accepted
+    let wrong = esp_proto.packet.inspect_response(data, 9)?
+    assert !wrong.accepted
+    let any = esp_proto.packet.inspect_response(data, -1)?
+    assert any.accepted
+}
+
+test "mismatched opcode unsupported is distinct from same opcode" {
+    let data = [1u8, 9u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 1u8, 5u8]
+    let bad = try esp_proto.packet.inspect_response(data, 8)
+    assert bad is .Err(e) && e is .UnsupportedCommand
+    let result = esp_proto.packet.inspect_response(data, 9)?
+    assert result.accepted
+}
+
+test "status contract preserves upstream short payload distinction" {
+    let success = [10u8,20u8,0u8,0u8]
+    esp_proto.packet.check_status(success, 2u64)?
+    let short = [0u8]
+    let a = try esp_proto.packet.check_status(short, 2u64)
+    assert a is .Err(e) && e is .ShortStatus
+    let bad = [1u8]
+    let b = try esp_proto.packet.check_status(bad, 2u64)
+    assert b is .Err(e) && e is .StatusFailed
+    let c = try esp_proto.packet.check_status(bad[..0], 0u64)
+    assert c is .Err(e) && e is .StatusFailed
+}
+
+test "packet ABI reports explicit errors and preserves response output when ignored" {
+    let data = [0u8; 8]
+    let out = [42u8; 6]
+    assert esp_proto.packet.response_abi(data, 8, mut out) == 0
+    assert out[0] == 42u8 && out[5] == 42u8
+    assert esp_proto.packet.response_abi(data, 256, mut out) == -1
+    assert esp_proto.packet.response_abi(data, 8, mut out[..5]) == -4
+    assert esp_proto.packet.status_abi(data, 18446744073709551615u64) == -6
+}

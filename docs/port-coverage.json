@@ -7,7 +7,7 @@
       "path": "src/esploader.ts",
       "sha256": "49f336d66b924f978864b7a9bdf906b554dae32c62f3fc00ef299a3a23771b10",
       "issue": 3,
-      "status": "pending"
+      "status": "partial"
     },
     {
       "path": "src/image/base.ts",
@@ -55,7 +55,7 @@
       "path": "src/md5.ts",
       "sha256": "c2c17eef5a6c5d6ace6c99b727551e9b7d612eb33e8e7dccd45f3b66e40b9dc1",
       "issue": 4,
-      "status": "pending"
+      "status": "partial"
     },
     {
       "path": "src/reset.ts",

@@ -5,7 +5,8 @@ import {join} from 'node:path';
 import {setTimeout as sleep} from 'node:timers/promises';
 const [chrome, profile, page]=process.argv.slice(2);
 const child=spawn(chrome,['--headless','--disable-gpu','--no-sandbox','--disable-dev-shm-usage',`--user-data-dir=${profile}`,'--remote-debugging-port=0','about:blank'],{stdio:['ignore','ignore','inherit']});
-let exit, socket;
+let exit, socket, failure;
+const closed=new Promise(resolve=>child.once("close",()=>resolve(true)));
 child.on('exit',(code,signal)=>{exit=`${code}/${signal}`;});
 child.on('error',error=>{exit=error.message;});
 async function retry(fn, timeout=20000){const until=Date.now()+timeout;while(Date.now()<until){if(exit)throw Error('Chrome exited: '+exit);try{const r=await fn();if(r)return r;}catch(error){if(exit)throw error;}await sleep(100);}throw Error('browser readiness timed out');}
@@ -23,4 +24,17 @@ try{
   while(Date.now()<until){const r=await cdp('Runtime.evaluate',{expression:'document.querySelector("#result")?.textContent',returnByValue:true});last=r?.result?.value??last;if(last.startsWith('PASS:')||last.startsWith('FAIL:'))break;await sleep(100);}
   if(last!=='PASS: 6 browser checks; fake port, Blood WASM, no hardware')throw Error('browser result: '+last);
   console.log(last);
-}finally{socket?.close();child.kill();}
+}catch(error){failure=error;throw error;}
+finally{
+  socket?.close();
+  try{
+    child.kill();
+    if(!await Promise.race([closed,sleep(5000,false,{ref:false})])){
+      child.kill('SIGKILL');
+      if(!await Promise.race([closed,sleep(5000,false,{ref:false})]))throw Error('Chrome did not exit');
+    }
+  }catch(error){
+    console.error('Chrome shutdown failed:',error);
+    if(!failure)throw error;
+  }
+}

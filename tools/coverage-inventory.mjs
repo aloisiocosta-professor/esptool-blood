@@ -16,9 +16,11 @@ for(const path of files){
  let issue=4,status='pending';
  if(path.startsWith('test/')){issue=5;status='baseline-only';}
  else if(path==='src/util.ts'){issue=1;status='partial';}
+ else if(path==='src/md5.ts'){issue=4;status='partial';}
  else if(path==='src/webserial.ts'){issue=2;status='partial';}
  else if(path==='src/webusb.ts'||path==='src/reset.ts'){issue=2;}
- else if(path==='src/esploader.ts'||path.startsWith('src/targets/')){issue=3;}
+ else if(path==='src/esploader.ts'){issue=3;status='partial';}
+ else if(path.startsWith('src/targets/')){issue=3;}
  else if(path==='src/index.ts'||path.startsWith('src/types/')){issue=5;}
  entries.push({path,sha256,issue,status});
 }

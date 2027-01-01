@@ -1,0 +1,25 @@
+blood: ignoring cache directory "<cache>" (parent directory is not writable); using "<fallback-cache>"
+query-v2 test scope=workspace
+refused request: [load] rejected unbound_name: esp_proto.packet.encode_request (tests/packet_test.blood) at tests/packet_test.blood:6:13
+ --> tests/packet_test.blood:6:13
+  |
+6 |     let n = esp_proto.packet.encode_request(8, data, -2147483648, mut output)?
+[load] rejected unbound_name: esp_proto.packet.encode_request (tests/packet_test.blood) at tests/packet_test.blood:15:19
+  --> tests/packet_test.blood:15:19
+   |
+15 |     let bad = try esp_proto.packet.encode_request(256, data, 0, mut output)
+[load] rejected unbound_name: esp_proto.packet.inspect_response (tests/packet_test.blood) at tests/packet_test.blood:24:18
+  --> tests/packet_test.blood:24:18
+   |
+24 |     let result = esp_proto.packet.inspect_response(data, 8)?
+[load] rejected unbound_name: esp_proto.packet.inspect_response (tests/packet_test.blood) at tests/packet_test.blood:36:19
+  --> tests/packet_test.blood:36:19
+   |
+36 |     let bad = try esp_proto.packet.inspect_response(data, 8)
+[load] rejected unbound_name: esp_proto.packet.check_status (tests/packet_test.blood) at tests/packet_test.blood:44:5
+  --> tests/packet_test.blood:44:5
+   |
+44 |     esp_proto.packet.check_status(success, 2u64)?
+
+listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1
+exit=2

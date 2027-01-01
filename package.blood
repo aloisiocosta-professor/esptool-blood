@@ -1,4 +1,4 @@
 Package {
     name: "esp_proto"
-    ffi: Ffi { symbols: ["esp_checksum", "esp_slip_encode", "esp_slip_decode_chunk"] }
+    ffi: Ffi { symbols: ["esp_checksum", "esp_slip_encode", "esp_slip_decode_chunk", "esp_md5", "esp_packet_encode", "esp_packet_response", "esp_packet_status"] }
 }

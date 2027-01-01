@@ -1,0 +1,11 @@
+{
+  "requestMatches": 6,
+  "documentedSafetyDivergences": 2,
+  "sessionNullPending": 1,
+  "responseSequences": 11,
+  "statusCases": 7,
+  "randomRequests": 512,
+  "seed": 6502,
+  "unexpectedDivergences": 0,
+  "scope": "pure ABI; response orchestration test-only, no hardware or session parity"
+}

@@ -1,0 +1,1 @@
+PASS: MD5 replay failure retains exact exit, baseline, phase log and candidate SHA
