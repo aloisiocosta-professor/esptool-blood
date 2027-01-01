@@ -1,0 +1,10 @@
+eb3777a600c357cee8df8b99b1e5fdebc3acfc85b06feca6bdeeda2ef7aeaf09  <candidate>/evidence/replay-current/image-host.uYfku2EL/intelhex.json
+7220d6e4ab028426c89dad2a6151ad05ad195b82d32923e5155c8e423803c3d1  <candidate>/evidence/replay-current/image-host.uYfku2EL/binary-image.json
+ba1ed37482e8cc988ec3aeca88e33c96202815c81999a176c76ab4c7cf931e7e  <candidate>/evidence/replay-current/image-host.uYfku2EL/image-rewrite.json
+ok: check
+ok: 0 lint findings
+ok: built esp_proto -> protocol.wasm
+bf58df54e90f13ae03cfc91da3ddbbeb1f74f1819d823cee2fb83e8ff4f592b1  protocol.wasm
+0e43ab7b25e5c279e87260f65a31c4c2be3dfde4c8bac3d9d313789d7ce2ddea  web/image.mjs
+PASS: 579 image host checks; Blood WASM, no hardware
+PASS: 30 pinned stub decoded lengths and SHA-256; no stub execution or payload vendoring

@@ -35,6 +35,8 @@ jobs:
           git -C "$RUNNER_TEMP/upstream" checkout --detach FETCH_HEAD
           test "$(git -C "$RUNNER_TEMP/upstream" rev-parse HEAD)" = a7d2f6ff48eafa1a51b13986d9ea4a975e565912
           (cd "$RUNNER_TEMP/upstream" && npm ci --ignore-scripts && npm run build && npm test)
+      - name: Verify historical exact candidate records
+        run: python3 tools/verify-image-host-provenance.py
       - name: Re-record original and run Node adapter replay
         run: bash tools/evidence-run.sh image-host bash tools/image-host-ci.sh "$RUNNER_TEMP/upstream"
       - name: Chrome real browser adapter and atob oracle
