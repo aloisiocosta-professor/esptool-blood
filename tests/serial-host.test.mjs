@@ -76,3 +76,24 @@ test('drain discards repeats arriving before quiet interval; abort and disconnec
   const ac=new AbortController(),aborted=assert.rejects(host.drain(ac.signal),/abort/i);ac.abort();await aborted;
   const disconnected=assert.rejects(host.drain(),/disconnect/i);await host.disconnect();await disconnected;
 });
+
+test('flush discards pending pump deliveries without an intervening tick',async t=>{
+  const {host,controller}=await setup(t);
+  // Two buffered stream chunks, one already fulfilled reader.read().
+  controller.enqueue(Uint8Array.of(192,4,192));
+  controller.enqueue(Uint8Array.of(192,6,192));
+  await host.flush();
+  controller.enqueue(Uint8Array.of(192,5,192));
+  assert.deepEqual(await host.read(1000),Uint8Array.of(5));
+});
+test('drain discards excess traffic without poisoning bounded receive queue',async t=>{
+  const {host,controller}=await setup(t);
+  controller.enqueue(new Uint8Array(262140));await tick();
+  const pending=host.drain();
+  controller.enqueue(new Uint8Array(5));
+  controller.enqueue(new Uint8Array(262145));
+  await pending;
+  await host.flush();
+  controller.enqueue(Uint8Array.of(192,5,192));
+  assert.deepEqual(await host.read(1000),Uint8Array.of(5));
+});

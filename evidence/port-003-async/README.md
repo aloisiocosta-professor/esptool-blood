@@ -10,3 +10,5 @@ Tests: prior native command replay (18), full native 129, pure VM 76, 27 async c
 
 ## Exact candidate rerun
 Clean committed checkout 187c1c13de5968d453a19c28095aace333afcfee, tree 00d233fe8dedc05cfe4fdc5b0571c7ea57988d0b. Fourteen per-command records: check/lint, native 129/129, VM 76/76, UBSan 129/129, native/WASM builds + hashes, async 27, serial 11, original session replay 18, browser retention regressions; all successful. Local ASan returned 1 (LeakSanitizer fatal under instrumentation); local Chrome returned 1 (wrapper binary missing, child 127), retained rather than passed. CI requires both ASan and Chrome on the final head. Verification: python3 tools/verify-async-provenance.py.
+
+Review follow-up: [two receive-pump regressions](review-fixes/README.md) correct stale buffered stream delivery at flush and queue overflow during drain. The serial suite is now 13 tests; earlier 11-test results remain historical. Drain discards immediately and tracks arrivals independently. The flush/drain task barrier does not guarantee that bytes not yet delivered by the device/OS are discarded.

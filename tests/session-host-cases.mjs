@@ -69,6 +69,8 @@ export async function runCases(wasm,baseline) {
   const serial=await openWebSerial({async requestPort(){requests++;return port;}},core,{baudRate:115200});
   try {
     const real=createSession(core,serial);
+    // Stale same-op reply must not complete the next command; no intervening tick.
+    controller.enqueue(core.slipEncode(Uint8Array.of(1,8,2,0,99,0,0,0,0,0)));
     const first=await real.command(8,Uint8Array.of(192),0,true,123);
     equal([first.value,[...first.bytes],first.reads],[192,[0,0],1],'stream end-to-end');
     equal(writesOnPort[0],[192,0,8,1,0,0,0,0,0,219,220,192],'encoded request');count++;

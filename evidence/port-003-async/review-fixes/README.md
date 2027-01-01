@@ -1,0 +1,7 @@
+# Review corrections — PR #15
+Exact reviewed head f4f9497b5223f2fea4a5b590711f030e784a1f62. Review findings 5118083189 and 5118083196 reproduced by two new fake Streams tests before production changes. Historical RED: 11/13, stale frame 4 instead of 5 and queue limit fault.
+
+- Flush enters discard mode, clears buffered bytes, gives pending read fulfillments a task turn to resume, then ends discard mode. Concurrent read/drain/flush blocked. This addresses queued stream data, not device/OS bytes that have not reached the stream. Same-op stale response is also injected before the full command test.
+- Drain discards incoming chunks immediately instead of queueing; tracks arrival timestamps separately, same nominal 100ms quiet and 400ms upper window plus task barrier/scheduling. Test nearly full queue + 5 bytes + chunk larger than queue limit, then successfully starts a new read. Existing queue overflow outside discard still fails closed.
+- No change to Blood state machine. Original 14 manifests retain their exact original candidate provenance; new verification for the corrected source follows. CI reruns native, WASM/Chrome, serial and sanitizers on the final head, no physical device access.
+- Both prior feature push workflows 53176602828 and 53176719085 failed before any job. The workflow YAML parser reproduced the colon-in-plain-scalar error at the Chrome replay step; converted only that run value to a block scalar, retaining the exact command. Local PyYAML parse now succeeds. This is syntax validation, not a substitute for Actions jobs.

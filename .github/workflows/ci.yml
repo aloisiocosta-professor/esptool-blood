@@ -82,7 +82,8 @@ jobs:
       - name: Async command state machine WASM replay
         run: bash tools/evidence-run.sh async-session node tests/session-host.test.mjs
       - name: Async command state machine Chrome replay
-        run: bash tools/evidence-run.sh async-browser bash tools/browser-test.sh session-browser.html "PASS: 27 async command checks; fake transport, Blood WASM, no hardware"
+        run: |
+          bash tools/evidence-run.sh async-browser bash tools/browser-test.sh session-browser.html "PASS: 27 async command checks; fake transport, Blood WASM, no hardware"
       - name: Replay evidence retention regression tests
         run: bash tests/replay_evidence.test.sh
       - name: BloodPort record, replay, fuzz, strict gate
