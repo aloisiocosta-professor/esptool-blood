@@ -1,0 +1,23 @@
+✔ BufferOverrunError releases old lock, signals gap, reads replacement (7.975879ms)
+✔ FramingError releases old lock, signals gap, reads replacement (4.901592ms)
+✔ BreakError releases old lock, signals gap, reads replacement (4.784736ms)
+✔ ParityError releases old lock, signals gap, reads replacement (4.70173ms)
+✔ fatal errors release lock and do not acquire replacement (0.447045ms)
+✔ clean EOF recovers only on a distinct stream (2.762877ms)
+✔ EOF with no replacement terminates without reacquiring same stream (0.226061ms)
+✔ recoverable error without replacement is terminal (0.135545ms)
+✔ stop cancels pending read exactly once and releases lock (0.37121ms)
+✔ stop during gap callback prevents any replacement acquisition (0.417189ms)
+✔ non-read callback errors are terminal even if named recoverable (0.625704ms)
+✔ 100 no-progress recoveries terminate, cannot spin forever (107.366298ms)
+✔ stop does not await a driver cancellation promise that never settles (0.471841ms)
+✔ empty chunks cannot spin indefinitely (106.982509ms)
+✔ non-byte input is terminal (0.462787ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 321.578859

@@ -1,0 +1,16 @@
+3053658c86e9fe9672ca1107727401891f17e60fdf8beae59ebef10d4bd0155b  <candidate>/evidence/replay-current/chip-observation-extra.VSghRlFU/esp32c2.json
+7a04e0b1b5102b45da66b2b2e7a14e4ca2af1e414def34d016e8d02a520b2e13  <candidate>/evidence/replay-current/chip-observation-extra.VSghRlFU/esp32c6.json
+abd715b076894f687247eb141c095fffcfdecdaeeedf45ffeaa7621e17273aaa  <candidate>/evidence/replay-current/chip-observation-extra.VSghRlFU/esp32h2.json
+784dea07b25344ee72ae4af04b250cee706b9fb45be11761ce781edee8e6cb9f  <candidate>/evidence/replay-current/chip-observation-extra.VSghRlFU/esp32h21.json
+7121b476ac43adb6d56406589b61463cd4f80b7093cc052520a802519eb6ebb8  <candidate>/evidence/replay-current/chip-observation-extra.VSghRlFU/esp32h4.json
+1388be1d6e1e831ba96168b5155f57ec25d0c73f5345589df20c24bb8f0e9702  <candidate>/evidence/replay-current/chip-observation-extra.VSghRlFU/cases.json
+ok: check
+ok: 0 lint findings
+ok listed=0 picked=7 executed=7 passed=7 failed=0 skipped=0 refused=0
+ok listed=0 picked=7 executed=7 passed=7 failed=0 skipped=0 refused=0
+ok: built esp_proto -> libprotocol.so
+ok: built esp_proto -> protocol.wasm
+{"runtime": "native", "cases": 4192, "shortOutputChecks": 4101, "unexpectedDivergences": 0, "noHardware": true}
+{"runtime":"wasm","cases":4192,"shortOutputChecks":4101,"unexpectedDivergences":0,"noHardware":true}
+f6be3ce8341cbf9578d737948a4a554cfe1fd887dee2d00128a77217853e9813  libprotocol.so
+fb6fa649834c70132c55ebde38cf2696fc364d39168679ecf4007e59082e4911  protocol.wasm

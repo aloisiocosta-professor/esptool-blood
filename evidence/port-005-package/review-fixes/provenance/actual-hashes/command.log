@@ -1,0 +1,2 @@
+{"artifact_sha256": {"libprotocol.so": "15150928b1a491bd689f401bd83502736c8ce6035a66cbc01dc8eaf33f4360ab", "protocol.wasm": "37756e2feb2c88a1354d0a4c9bc2db3d1740d75a23c42c2dc5e0dabc5349479f"}, "commit": "f8eecbe221e180f5d70fa028be924ba72b271887", "manifest_sha256": "d78749cf8a3367440fa7a2a52c8c78c553c9f1c17d6c14128bc09e9aa309696a", "tree": "aba310fbfc1dabc30838965dd8c52fce2fba403d", "verified_members": 391, "zip_sha256": "b7d75a1bcb6b3474fa5a5c041f9e8508ad547aabf4475d69ebe2435fb03ed30d"}
+PASS: corrected actual archive/member hashes

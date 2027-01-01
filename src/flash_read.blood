@@ -1,0 +1,138 @@
+namespace esp_proto.flash_read
+
+@derive(Copy)
+pub enum ReadError {
+    InvalidRange, RequiresStub, ShortOutput, InvalidFrame, EmptyBudget, DigestMismatch
+}
+@derive(Copy)
+pub struct Progress {
+    pub action: u8,
+    pub received: u32,
+    pub empty_count: u8,
+}
+fn put32(mut output:[u8],offset:u64,value:u32) {
+    for i in 0u64..4u64 {output[offset+i]=((value>>(i.to_u32()*8u32))&255u32).to_u8()}
+}
+fn valid_range(address:u32,size:u32)->bool {
+    address.to_u64()+size.to_u64()<=4294967296u64
+}
+/// Experimental 16 MiB per-read bound, matching a one-shot MD5 buffer,
+/// not a flash chip size limitation. Zero-size read still checks digest.
+pub fn read_request(address:u32,size:u32,stub:bool,mut output:[u8])->u64 fails {ReadError} {
+    if !stub {fail .RequiresStub}
+    if size>16777216u32 || !valid_range(address,size) {fail .InvalidRange}
+    if output.len()<16u64 {fail .ShortOutput}
+    put32(mut output,0u64,address)
+    put32(mut output,4u64,size)
+    put32(mut output,8u64,4096u32)
+    put32(mut output,12u64,4u32)
+    16u64
+}
+/// Called only for data frames, not initial command status or final digest.
+/// Return 0 ignore empty, 1 valid ACK/continue, 2 valid ACK/await digest.
+/// Never return ACK on invalid/oversize/early-short frame or exhausted empties.
+pub fn progress(size:u32,received:u32,empty_count:u8,frame_size:u32)->Progress fails {ReadError} {
+    if size>16777216u32 || received>=size || empty_count>16u8 {fail .InvalidRange}
+    if frame_size==0u32 {
+        if empty_count==16u8 {fail .EmptyBudget}
+        return Progress{action:0u8,received:received,empty_count:empty_count+1u8}
+    }
+    if frame_size>4096u32 || frame_size>size-received ||
+       (frame_size<4096u32 && frame_size<size-received) {fail .InvalidFrame}
+    let next=received+frame_size
+    Progress{action:if next==size {2u8} else {1u8}, received:next, empty_count:0u8}
+}
+/// Device digest is always a raw 16-byte compatibility checksum after data;
+/// mismatch remains a typed failure, no retry/resync in this pure layer.
+pub fn verify(data:[u8],expected:[u8]) fails {ReadError} {
+    if data.len()>16777216u64 {fail .InvalidRange}
+    if expected.len()!=16u64 {fail .ShortOutput}
+    let actual=esp_proto.digest.md5(data)
+    let diff=0u8
+    for i in 0u64..16u64 {diff=diff | (actual[i]^expected[i])}
+    if diff!=0u8 {fail .DigestMismatch}
+}
+/// Flash MD5 request: 16 bytes LE + u32 timeout metadata. Match upstream
+/// timeout 8000ms/decimal MB, minimum 3000ms, ceil any fractional value to
+/// avoid shortening deadline and browser's integer timeout requirement.
+pub fn md5_request(address:u32,size:u32,stub:bool,mut output:[u8])->u64 fails {ReadError} {
+    if !valid_range(address,size) {fail .InvalidRange}
+    if output.len()<20u64 {fail .ShortOutput}
+    put32(mut output,0u64,address)
+    put32(mut output,4u64,size)
+    put32(mut output,8u64,0u32)
+    put32(mut output,12u64,0u32)
+    let time=(size.to_u64()*8000u64+999999u64)/1000000u64
+    put32(mut output,16u64,if time<3000u64 {3000u32} else {time.to_u32()})
+    if stub {16u64} else {32u64}
+}
+fn hex_nibble(x:u8)->u8 {if x<10u8 {48u8+x} else {87u8+x}}
+/// Raw stub digest or ASCII ROM hex; lower-case only, reject invalid hex
+/// rather than accepting arbitrary ASCII. Prevalidate before modifying output.
+pub fn md5_normalize(data:[u8],mut output:[u8])->u64 fails {ReadError} {
+    if output.len()<32u64 || (data.len()!=16u64 && data.len()!=32u64) {fail .ShortOutput}
+    if data.len()==16u64 {
+        for i in 0u64..16u64 {
+            output[i*2u64]=hex_nibble(data[i]>>4u8)
+            output[i*2u64+1u64]=hex_nibble(data[i]&15u8)
+        }
+    } else {
+        for i in 0u64..32u64 {
+            let x=data[i]
+            if !((x>=48u8 && x<=57u8)||(x>=65u8&&x<=70u8)||(x>=97u8&&x<=102u8)) {fail .InvalidFrame}
+        }
+        for i in 0u64..32u64 {output[i]=if data[i]>=65u8&&data[i]<=70u8 {data[i]+32u8} else {data[i]}}
+    }
+    32u64
+}
+@export("esp_flash_read_request")
+pub fn read_request_abi(address:u32,size:u32,stub:i32,mut out:[u8])->i32 {
+    if stub<0 || stub>1 {return -1}
+    let n=read_request(address,size,stub==1,mut out) catch {
+        ReadError.InvalidRange=>return -1,ReadError.RequiresStub=>return -3,
+        ReadError.ShortOutput=>return -4,ReadError.InvalidFrame=>return -5,
+        ReadError.EmptyBudget=>return -6,ReadError.DigestMismatch=>return -7,
+    }
+    n.to_i32()
+}
+@export("esp_flash_read_progress")
+pub fn progress_abi(size:u32,received:u32,empty_count:i32,frame_size:u32,mut out:[u8])->i32 {
+    if out.len()<6u64 {return -4}
+    if empty_count<0 || empty_count>16 {return -1}
+    let p=progress(size,received,empty_count.to_u8(),frame_size) catch {
+        ReadError.InvalidRange=>return -1,ReadError.RequiresStub=>return -3,
+        ReadError.ShortOutput=>return -4,ReadError.InvalidFrame=>return -5,
+        ReadError.EmptyBudget=>return -6,ReadError.DigestMismatch=>return -7,
+    }
+    put32(mut out,0u64,p.received)
+    out[4]=p.empty_count;out[5]=p.action
+    p.action.to_i32()
+}
+@export("esp_flash_read_verify")
+pub fn verify_abi(data:[u8],expected:[u8])->i32 {
+    verify(data,expected) catch {
+        ReadError.InvalidRange=>return -1,ReadError.RequiresStub=>return -3,
+        ReadError.ShortOutput=>return -4,ReadError.InvalidFrame=>return -5,
+        ReadError.EmptyBudget=>return -6,ReadError.DigestMismatch=>return -7,
+    }
+    0
+}
+@export("esp_flash_md5_request")
+pub fn md5_request_abi(address:u32,size:u32,stub:i32,mut out:[u8])->i32 {
+    if stub<0 || stub>1 {return -1}
+    let n=md5_request(address,size,stub==1,mut out) catch {
+        ReadError.InvalidRange=>return -1,ReadError.RequiresStub=>return -3,
+        ReadError.ShortOutput=>return -4,ReadError.InvalidFrame=>return -5,
+        ReadError.EmptyBudget=>return -6,ReadError.DigestMismatch=>return -7,
+    }
+    n.to_i32()
+}
+@export("esp_flash_md5_normalize")
+pub fn md5_normalize_abi(data:[u8],mut out:[u8])->i32 {
+    let n=md5_normalize(data,mut out) catch {
+        ReadError.InvalidRange=>return -1,ReadError.RequiresStub=>return -3,
+        ReadError.ShortOutput=>return -4,ReadError.InvalidFrame=>return -5,
+        ReadError.EmptyBudget=>return -6,ReadError.DigestMismatch=>return -7,
+    }
+    n.to_i32()
+}

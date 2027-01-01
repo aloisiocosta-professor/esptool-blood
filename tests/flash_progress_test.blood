@@ -1,0 +1,41 @@
+namespace esp_proto.tests.flash_progress_test
+
+test "progress rejects malformed truncated trailing and wrong output before use" {
+    // zlib stream for byte sequence [0,1,2,255] from pinned actual writeFlash.
+    let stream=[120u8,218u8,99u8,96u8,100u8,250u8,15u8,0u8,1u8,10u8,1u8,3u8]
+    let prepared=[0u8,1u8,2u8,255u8]
+    let r=try esp_proto.flash_progress.preflight(prepared,stream[..11u64],4u64)
+    assert r is .Err(e) && e is .IncompleteStream
+    let malformed=[0u8,0u8,0u8,0u8]
+    let bad=try esp_proto.flash_progress.preflight(prepared,malformed,2u64)
+    assert bad is .Err(e) && e is .InvalidStream
+    let wrong=[0u8,1u8,2u8,0u8]
+    let mismatch=try esp_proto.flash_progress.preflight(wrong,stream,4u64)
+    assert mismatch is .Err(e) && e is .ContentMismatch
+    let shorter=[0u8]
+    let bomb=try esp_proto.flash_progress.preflight(shorter,stream,4u64)
+    assert bomb is .Err(e) && e is .OutputLimit
+    let long=[0u8,1u8,2u8,255u8,0u8]
+    let mismatch_len=try esp_proto.flash_progress.preflight(long,stream,4u64)
+    assert mismatch_len is .Err(e) && e is .LengthMismatch
+    let trailing=[120u8,218u8,99u8,96u8,100u8,250u8,15u8,0u8,1u8,10u8,1u8,3u8,0u8]
+    let extra=try esp_proto.flash_progress.preflight(prepared,trailing,4u64)
+    assert extra is .Err(e) && e is .TrailingData
+    stream[11]=4u8
+    let checksum=try esp_proto.flash_progress.preflight(prepared,stream,4u64)
+    assert checksum is .Err(e) && e is .InvalidStream
+}
+test "progress preflight bounds count cumulative work and lengths" {
+    let zero=try esp_proto.flash_progress.validate_bound(1u64,12u64,0u64)
+    assert zero is .Err(e) && e is .InvalidBlockSize
+    let big=try esp_proto.flash_progress.validate_bound(1048577u64,12u64,8u64)
+    assert big is .Err(e) && e is .DataLimit
+    let bigstream=try esp_proto.flash_progress.validate_bound(4u64,2098177u64,8u64)
+    assert bigstream is .Err(e) && e is .DataLimit
+    let many=try esp_proto.flash_progress.validate_bound(4u64,4097u64,1u64)
+    assert many is .Err(e) && e is .WorkLimit
+    let work=try esp_proto.flash_progress.validate_bound(1048576u64,4096u64,1u64)
+    assert work is .Err(e) && e is .WorkLimit
+    let valid=esp_proto.flash_progress.validate_bound(1048576u64,1050000u64,16384u64)?
+    assert valid.blocks==65u64 && valid.work<=134217728u64
+}

@@ -50,6 +50,26 @@ export async function loadProtocol(bytes) {
         return result;
       });
     },
+    connectStep(meta) {
+      if(!(meta instanceof Uint8Array)||meta.length!==18)throw new RangeError('invalid connect step metadata');
+      return withBuffers(meta,8,(i,o)=>{
+        const action=e.esp_connect_step(i,meta.length,o,8);
+        if(action===0||action>8||action< -4)throw new Error('invalid connect action');
+        const data=view().slice(o,o+8);
+        if(action>0&&(data[0]!==action||data[4]>1||data[7]>1))throw new Error('invalid connect output');
+        return {action,metadata:data};
+      });
+    },
+    bootDiagnostic(bytes) {
+      if(!(bytes instanceof Uint8Array)||bytes.length>262144)throw new RangeError('invalid boot log snapshot');
+      return withBuffers(bytes,66,(i,o)=>{
+        const kind=e.esp_boot_diagnostic(i,bytes.length,o,66);
+        if(kind<0||kind>2)throw new Error('invalid boot diagnostic');
+        const data=view().slice(o,o+66);
+        if(data[0]>64||data[1]>1)throw new Error('invalid boot diagnostic metadata');
+        return {kind,token:new TextDecoder().decode(data.slice(2,2+data[0])),truncated:data[1]===1};
+      },262144);
+    },
     securityFlag(flags, bit) {
       if(!Number.isInteger(flags)||flags<0||flags>0xffffffff||!Number.isInteger(bit)||bit<0||bit>10)throw new RangeError('invalid security flag');
       if(!valid)throw new Error('WASM instance retired after trap');
