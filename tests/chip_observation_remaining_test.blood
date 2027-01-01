@@ -1,0 +1,25 @@
+namespace esp_proto.tests.chip_observation_remaining_test
+
+test "E22 constants and absent stub metadata remain independent" {
+    let empty=[0u8;1]
+    assert esp_proto.chip_observation.description(.Esp32E22,empty[..0u64])?=="ESP32-E22 (revision v0.0)"
+    assert esp_proto.chip_observation.package_version(.Esp32E22,empty[..0u64])?==0u32
+}
+test "S31 fixed crystal independent of reads" {
+    let empty=[0u8;1]
+    let report=esp_proto.chip_observation.crystal(.Esp32S31,115200u32,empty[..0u64])?
+    assert report.mhz==40u32 && !report.warning
+}
+test "ESP8266 unknown OUI never returns zero-prefix invented address" {
+    let words=[0x50u8,0u8,0xf0u8,0x3fu8,0u8,0u8,0u8,0u8, 0x54u8,0u8,0xf0u8,0x3fu8,0u8,0u8,2u8,0u8, 0x5cu8,0u8,0xf0u8,0x3fu8,0u8,0u8,0u8,0u8]
+    let out=[42u8;20]
+    assert esp_proto.chip_observation.query_abi(1,2,115200u32,words,mut out)==-6
+    assert out[0]==42u8 && out[19]==42u8
+}
+test "P4 direct path and generic revision zero selection are distinct" {
+    let words=[0x4cu8,0xd0u8,0x12u8,0x50u8,0u8,0u8,0u8,0u8]
+    let out=[42u8;64]
+    assert esp_proto.chip_observation.query_abi(14,8,115200u32,words,mut out)==34
+    let generic=esp_proto.chip_profile.stub_field(.Esp32P4,0u32,1u32)
+    assert generic is .Some(v) && v==0x4ff50000u32
+}
