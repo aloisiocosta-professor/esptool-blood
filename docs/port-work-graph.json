@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "snapshot": "2027-01-01, check window approximately 18:17–18:24 UTC",
-  "scope": "Initial immutable planning/checkpoint at c7b4dcda, with append-only observations below; not live status, not completion percentage",
+  "scope": "Initial immutable planning/checkpoint at c7b4dcda, with append-only observations below; not live status, not completion percentage; later integration checkpoint appended, not live status",
   "upstream": {
     "sha": "a7d2f6ff48eafa1a51b13986d9ea4a975e565912",
     "version": "0.8.3",
@@ -622,6 +622,3174 @@
         39
       ],
       "limitations": "No new sub-issue accepted as complete, no physical hardware, no release. Live project/PR/workflow links authoritative; this record is historical."
+    },
+    {
+      "kind": "first-integration-queue-verified-checkpoint",
+      "source": "ca1afe604b5210477d65f09e19bdd362df4b98cd",
+      "tree": "02044ac6bcec0b4f0c74158b4aa7ed39dc29fba0",
+      "observed": "2027-01-01T20:13Z approximate observation window",
+      "upstream": "a7d2f6ff48eafa1a51b13986d9ea4a975e565912",
+      "main": "cecf213aa8223a2788ce4aef642cd0a35740494a",
+      "release": "none claimed; no tags in fresh clone",
+      "physical": "not tested; no authorization to issue physical commands",
+      "project": "https://github.com/users/aloisiocosta-professor/projects/14/views/1",
+      "openIssues": [
+        2,
+        3,
+        4,
+        5,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        46
+      ],
+      "issueStateNote": "GitHub issue search confirms these 19 open; board statuses in earlier checkpoint are historical, not live. No issue is closed by a partial slice.",
+      "declarativeChipProfiles": 15,
+      "stableSnapshotFamilies": [
+        "ESP32",
+        "ESP32-S3",
+        "ESP32-C3",
+        "ESP32-C2",
+        "ESP32-C6",
+        "ESP32-H2",
+        "ESP32-H21",
+        "ESP32-H4"
+      ],
+      "pendingSnapshotFamilies": [
+        "ESP8266",
+        "ESP32-S2",
+        "ESP32-S31",
+        "ESP32-C61",
+        "ESP32-C5",
+        "ESP32-E22",
+        "ESP32-P4"
+      ],
+      "compiledFfiSymbols": [
+        "esp_checksum",
+        "esp_slip_encode",
+        "esp_slip_decode_chunk",
+        "esp_md5",
+        "esp_packet_encode",
+        "esp_packet_response",
+        "esp_packet_status",
+        "esp_security_parse",
+        "esp_security_flag",
+        "esp_chip_name_by_id",
+        "esp_chip_name_by_magic",
+        "esp_session_step",
+        "esp_flash_plan_begin",
+        "esp_flash_plan_block",
+        "esp_flash_plan_finish",
+        "esp_flash_plan_compress",
+        "esp_reset_plan",
+        "esp_rom_async_step",
+        "esp_intelhex_parse",
+        "esp_chip_profile_query",
+        "esp_image_parse",
+        "esp_base64_decode",
+        "esp_chip_observation_query",
+        "esp_image_rewrite",
+        "esp_ch340_control_plan",
+        "esp_flash_progress_plan",
+        "esp_connect_step",
+        "esp_boot_diagnostic",
+        "esp_flash_read_request",
+        "esp_flash_read_progress",
+        "esp_flash_read_verify",
+        "esp_flash_md5_request",
+        "esp_flash_md5_normalize",
+        "esp_stub_guard_check"
+      ],
+      "merges": [
+        {
+          "n": 15,
+          "title": "feat(session): compartilhar máquina de estados ROM entre nativo e WASM",
+          "head": "8f2ec0ecc745b4d0a20043aa41412432b7195b7f",
+          "merge": "c7b4dcda1129aed2ab17e4eed09093d7d548665d",
+          "merged": true,
+          "date": "2027-01-01T18:15:16Z",
+          "candidatePush": [
+            {
+              "run": 53177585393,
+              "name": "Blood protocol evidence",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "candidatePR": [
+            {
+              "run": 53177591086,
+              "name": "Blood protocol evidence",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "postmerge": [
+            {
+              "run": 53179008477,
+              "name": "Blood protocol evidence",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "n": 31,
+          "title": "feat(flash): planejar payloads ROM e compressão zlib em Blood",
+          "head": "745e4d8c3ca7dacb3411ed4b70efc0f69fdc91eb",
+          "merge": "8b59fb8438d5b6ba9ceb1294210d4db080e4dd60",
+          "merged": true,
+          "date": "2027-01-01T18:25:18Z",
+          "candidatePush": [
+            {
+              "run": 53180016941,
+              "name": "Flash planning evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53180016893,
+              "name": "Blood protocol evidence",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "candidatePR": [
+            {
+              "run": 53180035566,
+              "name": "Flash planning evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53180035461,
+              "name": "Blood protocol evidence",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "postmerge": [
+            {
+              "run": 53180267066,
+              "name": "Flash planning evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53180267061,
+              "name": "Blood protocol evidence",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "n": 30,
+          "title": "feat(serial): ciclo de vida Web Serial e planejador de reset Blood",
+          "head": "c0768ceebece6f00ac563563246d0c4dbce7d86c",
+          "merge": "21fb53f6f713853d0f23bbeb4fd276a8832e8736",
+          "merged": true,
+          "date": "2027-01-01T18:36:56Z",
+          "candidatePush": [
+            {
+              "run": 53181406289,
+              "name": "Serial lifecycle evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53181406309,
+              "name": "Blood protocol evidence",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "candidatePR": [
+            {
+              "run": 53181409125,
+              "name": "Serial lifecycle evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53181409175,
+              "name": "Flash planning evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53181409021,
+              "name": "Blood protocol evidence",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "postmerge": [
+            {
+              "run": 53183493931,
+              "name": "Serial lifecycle evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53183493910,
+              "name": "Blood protocol evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53181706504,
+              "name": "Flash planning evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53181706536,
+              "name": "Serial lifecycle evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53181706530,
+              "name": "Blood protocol evidence",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "n": 33,
+          "title": "feat(rom): orquestrar SYNC, registro, segurança e identidade no WASM",
+          "head": "7e776f4f25235b0db223f75e2dda68a949b2a431",
+          "merge": "d04325e6e02794ec3bafce5451ce79973c8a106e",
+          "merged": true,
+          "date": "2027-01-01T18:41:19Z",
+          "candidatePush": [
+            {
+              "run": 53181865225,
+              "name": "Flash planning evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53181865192,
+              "name": "Blood protocol evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53181865215,
+              "name": "Serial lifecycle evidence",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "candidatePR": [
+            {
+              "run": 53181870991,
+              "name": "Serial lifecycle evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53181871016,
+              "name": "Blood protocol evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53181871037,
+              "name": "Flash planning evidence",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "postmerge": [
+            {
+              "run": 53182240106,
+              "name": "Flash planning evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53182240062,
+              "name": "Serial lifecycle evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53182240230,
+              "name": "Blood protocol evidence",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "n": 32,
+          "title": "feat(image): parser Intel HEX esparso e limitado em Blood",
+          "head": "f8a0b45c3f1e5896a9df05392d8e595432c2420f",
+          "merge": "28d5c51324ef2871aa3078d579e8a1f02a29fb26",
+          "merged": true,
+          "date": "2027-01-01T18:46:28Z",
+          "candidatePush": [
+            {
+              "run": 53182396506,
+              "name": "Intel HEX evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53182396509,
+              "name": "Flash planning evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53182396588,
+              "name": "Serial lifecycle evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53182396518,
+              "name": "Blood protocol evidence",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "candidatePR": [
+            {
+              "run": 53182401603,
+              "name": "Flash planning evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53182401497,
+              "name": "Intel HEX evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53182401438,
+              "name": "Blood protocol evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53182401493,
+              "name": "Serial lifecycle evidence",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "postmerge": [
+            {
+              "run": 53182858953,
+              "name": "Serial lifecycle evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53182858961,
+              "name": "Intel HEX evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53182859019,
+              "name": "Flash planning evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53182858907,
+              "name": "Blood protocol evidence",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "n": 34,
+          "title": "feat(chip-profiles): portar perfis declarativos dos 15 chips em Blood",
+          "head": "d1962a58eb6ec8c7032c94a22bc5db6ef3550670",
+          "merge": "f82bfa362b5d2dc1059c3e8c4f44917dcf0c85ff",
+          "merged": true,
+          "date": "2027-01-01T18:52:25Z",
+          "candidatePush": [
+            {
+              "run": 53183286610,
+              "name": "Flash planning evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53183286639,
+              "name": "Serial lifecycle evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53183286607,
+              "name": "Intel HEX evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53183286608,
+              "name": "Blood chip profile replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53183286615,
+              "name": "Blood protocol evidence",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "candidatePR": [
+            {
+              "run": 53183292259,
+              "name": "Flash planning evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53183292181,
+              "name": "Serial lifecycle evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53183292260,
+              "name": "Blood chip profile replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53183292243,
+              "name": "Intel HEX evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53183292226,
+              "name": "Blood protocol evidence",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "postmerge": [
+            {
+              "run": 53183574465,
+              "name": "Blood chip profile replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53183574422,
+              "name": "Flash planning evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53183574529,
+              "name": "Intel HEX evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53183574583,
+              "name": "Serial lifecycle evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53183574462,
+              "name": "Blood protocol evidence",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "n": 35,
+          "title": "docs(governance): política de integração e grafo de evidência",
+          "head": "1f2c00d68fa786e4fa8e3ff2297a4850e6f98d1f",
+          "merge": "ee552253a060c49bdfdd33000c36135f5865c669",
+          "merged": true,
+          "date": "2027-01-01T18:56:51Z",
+          "candidatePush": [
+            {
+              "run": 53183808446,
+              "name": "Flash planning evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53183808487,
+              "name": "Blood chip profile replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53183808426,
+              "name": "Intel HEX evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53183808420,
+              "name": "Serial lifecycle evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53183808456,
+              "name": "Blood protocol evidence",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "candidatePR": [
+            {
+              "run": 53183814028,
+              "name": "Blood chip profile replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53183813960,
+              "name": "Serial lifecycle evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53183813963,
+              "name": "Intel HEX evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53183813972,
+              "name": "Blood protocol evidence",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "postmerge": [
+            {
+              "run": 53184100216,
+              "name": "Blood protocol evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53184100161,
+              "name": "Serial lifecycle evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53184100117,
+              "name": "Blood chip profile replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53184100132,
+              "name": "Intel HEX evidence",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "n": 36,
+          "title": "feat(flash): orquestrar transferência nativa simulada e retries",
+          "head": "b5adf270ca28990b6a281c26400965686cb06857",
+          "merge": "61aa988ad19687b9a8bc1d1bd1d180278269949c",
+          "merged": true,
+          "date": "2027-01-01T19:01:03Z",
+          "candidatePush": [
+            {
+              "run": 53184285339,
+              "name": "Flash transfer evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53184285262,
+              "name": "Flash planning evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53184285237,
+              "name": "Serial lifecycle evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53184285258,
+              "name": "Intel HEX evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53184285283,
+              "name": "Blood chip profile replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53184285377,
+              "name": "Blood protocol evidence",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "candidatePR": [
+            {
+              "run": 53184289697,
+              "name": "Blood chip profile replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53184289741,
+              "name": "Serial lifecycle evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53184289699,
+              "name": "Intel HEX evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53184290034,
+              "name": "Flash transfer evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53184289753,
+              "name": "Blood protocol evidence",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "postmerge": [
+            {
+              "run": 53184605045,
+              "name": "Blood chip profile replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53184605017,
+              "name": "Flash transfer evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53184604976,
+              "name": "Intel HEX evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53184604999,
+              "name": "Serial lifecycle evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53184604982,
+              "name": "Blood protocol evidence",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "n": 37,
+          "title": "feat(image): validar imagens ESP binárias e decodificar Base64 em Blood",
+          "head": "25c87e32d16cb2cbefaf68f7a9580b0d178ef6fc",
+          "merge": "3c12bde4d4f859c70d9d2f115909634ad980e8fb",
+          "merged": true,
+          "date": "2027-01-01T19:06:42Z",
+          "candidatePush": [
+            {
+              "run": 53184896468,
+              "name": "Flash planning evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53184896448,
+              "name": "Flash transfer evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53184896470,
+              "name": "Intel HEX evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53184896464,
+              "name": "Blood chip profile replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53184896437,
+              "name": "Serial lifecycle evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53184896516,
+              "name": "Binary image and Base64 evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53184896457,
+              "name": "Blood protocol evidence",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "candidatePR": [
+            {
+              "run": 53184901102,
+              "name": "Blood chip profile replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53184901172,
+              "name": "Intel HEX evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53184901235,
+              "name": "Binary image and Base64 evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53184901155,
+              "name": "Flash planning evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53184901084,
+              "name": "Flash transfer evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53184901237,
+              "name": "Serial lifecycle evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53184901134,
+              "name": "Blood protocol evidence",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "postmerge": [
+            {
+              "run": 53185304683,
+              "name": "Flash transfer evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53185304633,
+              "name": "Blood chip profile replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53185304720,
+              "name": "Flash planning evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53185304698,
+              "name": "Intel HEX evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53185304626,
+              "name": "Serial lifecycle evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53185304723,
+              "name": "Binary image and Base64 evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53185304664,
+              "name": "Blood protocol evidence",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "n": 38,
+          "title": "feat(chip-observation): decodificar snapshots ESP32, S3 e C3 em Blood",
+          "head": "83935c3bca386ae2dab23e8f5f30d8caa5debf17",
+          "merge": "07b50d2ef5fa8606bd6bcfbb0da4c07d405938c3",
+          "merged": true,
+          "date": "2027-01-01T19:10:53Z",
+          "candidatePush": [
+            {
+              "run": 53185468002,
+              "name": "Flash transfer evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53185467910,
+              "name": "Blood chip profile replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53185467929,
+              "name": "Blood chip observation replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53185467926,
+              "name": "Intel HEX evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53185467895,
+              "name": "Serial lifecycle evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53185467919,
+              "name": "Binary image and Base64 evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53185467952,
+              "name": "Flash planning evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53185467979,
+              "name": "Blood protocol evidence",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "candidatePR": [
+            {
+              "run": 53185475166,
+              "name": "Serial lifecycle evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53185475168,
+              "name": "Flash planning evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53185475181,
+              "name": "Binary image and Base64 evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53185475154,
+              "name": "Blood chip profile replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53185475177,
+              "name": "Flash transfer evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53185475237,
+              "name": "Intel HEX evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53185475273,
+              "name": "Blood chip observation replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53185475187,
+              "name": "Blood protocol evidence",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "postmerge": [
+            {
+              "run": 53185818345,
+              "name": "Serial lifecycle evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53185818381,
+              "name": "Intel HEX evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53185818405,
+              "name": "Blood chip profile replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53185818420,
+              "name": "Flash transfer evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53185818351,
+              "name": "Flash planning evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53185818358,
+              "name": "Blood chip observation replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53185818384,
+              "name": "Binary image and Base64 evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53185818365,
+              "name": "Blood protocol evidence",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "n": 39,
+          "title": "feat(package): manifesto, ZIP determinístico e consumidor do artefato",
+          "head": "947368f0a3dbaded0cbd0d23632856f4eeccd724",
+          "merge": "cb03ee3015d833af0248ab0e3854c015a1b1f0fa",
+          "merged": true,
+          "date": "2027-01-01T19:15:10Z",
+          "candidatePush": [
+            {
+              "run": 53186060446,
+              "name": "Serial lifecycle evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53186060396,
+              "name": "Flash transfer evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53186060416,
+              "name": "Blood chip profile replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53186060408,
+              "name": "Blood protocol evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53186060414,
+              "name": "Binary image and Base64 evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53186060406,
+              "name": "Blood chip observation replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53186060431,
+              "name": "Experimental package evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53186060472,
+              "name": "Flash planning evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53186060399,
+              "name": "Intel HEX evidence",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "candidatePR": [
+            {
+              "run": 53186065702,
+              "name": "Experimental package evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53186065692,
+              "name": "Binary image and Base64 evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53186065803,
+              "name": "Blood chip observation replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53186065753,
+              "name": "Blood chip profile replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53186065716,
+              "name": "Intel HEX evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53186065713,
+              "name": "Serial lifecycle evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53186065684,
+              "name": "Blood protocol evidence",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "postmerge": [
+            {
+              "run": 53186336024,
+              "name": "Blood chip observation replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53186336048,
+              "name": "Serial lifecycle evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53186336054,
+              "name": "Binary image and Base64 evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53186336017,
+              "name": "Blood chip profile replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53186336185,
+              "name": "Experimental package evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53186336003,
+              "name": "Blood protocol evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53186336005,
+              "name": "Intel HEX evidence",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "n": 40,
+          "title": "feat(image): reescrever cabeçalho de flash validado e recalcular SHA-256",
+          "head": "392f60afdc2236a7f43fd2ae5777b42c3468b53d",
+          "merge": "223b9d33ccd003f79a15e3dae2f806ca9109c1da",
+          "merged": true,
+          "date": "2027-01-01T19:21:20Z",
+          "candidatePush": [
+            {
+              "run": 53186477650,
+              "name": "Flash transfer evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53186477551,
+              "name": "Blood chip profile replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53186477618,
+              "name": "Experimental package evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53186477697,
+              "name": "Image header rewrite evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53186477706,
+              "name": "Flash planning evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53186477695,
+              "name": "Intel HEX evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53186477810,
+              "name": "Binary image and Base64 evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53186477693,
+              "name": "Serial lifecycle evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53186477579,
+              "name": "Blood chip observation replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53186477668,
+              "name": "Blood protocol evidence",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "candidatePR": [
+            {
+              "run": 53186662809,
+              "name": "Blood chip profile replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53186662835,
+              "name": "Flash planning evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53186662926,
+              "name": "Serial lifecycle evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53186662829,
+              "name": "Flash transfer evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53186662789,
+              "name": "Blood chip observation replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53186662846,
+              "name": "Image header rewrite evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53186662949,
+              "name": "Experimental package evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53186662818,
+              "name": "Binary image and Base64 evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53186662805,
+              "name": "Blood protocol evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53186662883,
+              "name": "Intel HEX evidence",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "postmerge": [
+            {
+              "run": 53187092640,
+              "name": "Flash transfer evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53187092568,
+              "name": "Blood chip profile replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53187092634,
+              "name": "Blood chip observation replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53187092563,
+              "name": "Experimental package evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53187092694,
+              "name": "Intel HEX evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53187092549,
+              "name": "Image header rewrite evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53187092564,
+              "name": "Binary image and Base64 evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53187092631,
+              "name": "Flash planning evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53187092555,
+              "name": "Blood protocol evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53187092730,
+              "name": "Serial lifecycle evidence",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "n": 41,
+          "title": "feat(chip-observation): C2, C6, H2, H21 e H4 em snapshots Blood",
+          "head": "70a2a12bc3fc9d332b427134d3f0c6876209bc3b",
+          "merge": "01bf40b6fe4985b52332db5bd3a7bf59de26ddb9",
+          "merged": true,
+          "date": "2027-01-01T19:35:34Z",
+          "candidatePush": [
+            {
+              "run": 53187233852,
+              "name": "Flash transfer evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53187233886,
+              "name": "Blood chip observation replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53187233749,
+              "name": "Experimental package evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53187233751,
+              "name": "Serial lifecycle evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53187233856,
+              "name": "Blood chip profile replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53187233796,
+              "name": "Image header rewrite evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53187233763,
+              "name": "Intel HEX evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53187233884,
+              "name": "Binary image and Base64 evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53187233756,
+              "name": "Blood protocol evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53187233764,
+              "name": "Flash planning evidence",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "candidatePR": [
+            {
+              "run": 53187239930,
+              "name": "Image header rewrite evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53187239988,
+              "name": "Blood chip observation replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53187239989,
+              "name": "Blood chip profile replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53187239915,
+              "name": "Experimental package evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53187240096,
+              "name": "Binary image and Base64 evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53187240124,
+              "name": "Serial lifecycle evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53187239957,
+              "name": "Intel HEX evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53187240256,
+              "name": "Blood protocol evidence",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "postmerge": [
+            {
+              "run": 53188808852,
+              "name": "Serial lifecycle evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53188808876,
+              "name": "Experimental package evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53188808909,
+              "name": "Blood chip profile replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53188808895,
+              "name": "Image header rewrite evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53188808940,
+              "name": "Blood chip observation replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53188808870,
+              "name": "Intel HEX evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53188808880,
+              "name": "Binary image and Base64 evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53188808888,
+              "name": "Blood protocol evidence",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "n": 42,
+          "title": "feat(webusb): adaptador CH340/CH341 com plano de controle Blood",
+          "head": "a103e03086b128a1429afca2f2a7f09de707146c",
+          "merge": "7c41ef99802505f6ad3e3f10f44ca2cf183144bb",
+          "merged": true,
+          "date": "2027-01-01T19:40:04Z",
+          "candidatePush": [
+            {
+              "run": 53189085205,
+              "name": "Flash transfer evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53189085247,
+              "name": "WebUSB evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53189085178,
+              "name": "Blood chip observation replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53189085259,
+              "name": "Flash planning evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53189085198,
+              "name": "Binary image and Base64 evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53189085229,
+              "name": "Blood chip profile replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53189085232,
+              "name": "Image header rewrite evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53189085160,
+              "name": "Intel HEX evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53189085304,
+              "name": "Serial lifecycle evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53189085242,
+              "name": "Experimental package evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53189085209,
+              "name": "Blood protocol evidence",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "candidatePR": [
+            {
+              "run": 53189089993,
+              "name": "Flash transfer evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53189089985,
+              "name": "Flash planning evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53189090058,
+              "name": "Serial lifecycle evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53189090053,
+              "name": "WebUSB evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53189090018,
+              "name": "Experimental package evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53189090019,
+              "name": "Intel HEX evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53189090020,
+              "name": "Image header rewrite evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53189090060,
+              "name": "Binary image and Base64 evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53189090086,
+              "name": "Blood chip profile replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53189090003,
+              "name": "Blood protocol evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53189090012,
+              "name": "Blood chip observation replay",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "postmerge": [
+            {
+              "run": 53189336624,
+              "name": "Flash transfer evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53189336579,
+              "name": "Blood chip profile replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53189336571,
+              "name": "Serial lifecycle evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53189336622,
+              "name": "WebUSB evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53189336566,
+              "name": "Flash planning evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53189336582,
+              "name": "Intel HEX evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53189336600,
+              "name": "Blood chip observation replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53189336558,
+              "name": "Image header rewrite evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53189336612,
+              "name": "Binary image and Base64 evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53189336551,
+              "name": "Experimental package evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53189336636,
+              "name": "Blood protocol evidence",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "n": 43,
+          "title": "feat(flash): pré-validar progresso zlib e simular transferência comprimida",
+          "head": "1a2637368c4ee0f4838ec5760a7a0c5b6fa826a8",
+          "merge": "39e2d55e13a2705850d78742a125125066ff89ef",
+          "merged": true,
+          "date": "2027-01-01T19:43:57Z",
+          "candidatePush": [
+            {
+              "run": 53189509755,
+              "name": "Serial lifecycle evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53189509700,
+              "name": "Flash transfer evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53189509701,
+              "name": "Compressed progress evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53189509696,
+              "name": "Image header rewrite evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53189509728,
+              "name": "WebUSB evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53189509691,
+              "name": "Experimental package evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53189509746,
+              "name": "Blood chip observation replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53189509726,
+              "name": "Intel HEX evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53189509747,
+              "name": "Binary image and Base64 evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53189509878,
+              "name": "Blood chip profile replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53189509918,
+              "name": "Flash planning evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53189509791,
+              "name": "Blood protocol evidence",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "candidatePR": [
+            {
+              "run": 53189514375,
+              "name": "Compressed progress evidence",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "postmerge": [
+            {
+              "run": 53189803352,
+              "name": "Flash transfer evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53189803346,
+              "name": "Compressed progress evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53189803343,
+              "name": "WebUSB evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53189803426,
+              "name": "Blood protocol evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53189803217,
+              "name": "Flash planning evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53189803224,
+              "name": "Serial lifecycle evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53189803227,
+              "name": "Image header rewrite evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53189803201,
+              "name": "Blood chip profile replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53189803157,
+              "name": "Binary image and Base64 evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53189803173,
+              "name": "Experimental package evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53189803205,
+              "name": "Blood chip observation replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53189803166,
+              "name": "Intel HEX evidence",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "n": 44,
+          "title": "feat(connect): conectar, sincronizar, identificar e recuperar sessão no Blood/WASM",
+          "head": "d22cde3caa5f5e5da244d14cc92f2ff752f74007",
+          "merge": "9d8d04453ef40a4b2465785e239f5048d608950d",
+          "merged": true,
+          "date": "2027-01-01T19:52:56Z",
+          "candidatePush": [
+            {
+              "run": 53190561378,
+              "name": "Blood chip observation replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53190561583,
+              "name": "Intel HEX evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53190561299,
+              "name": "Binary image and Base64 evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53190561376,
+              "name": "Image header rewrite evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53190561341,
+              "name": "WebUSB evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53190561456,
+              "name": "Blood chip profile replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53190561370,
+              "name": "Serial lifecycle evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53190561301,
+              "name": "Experimental package evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53190561372,
+              "name": "Blood protocol evidence",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "candidatePR": [
+            {
+              "run": 53190567432,
+              "name": "Serial lifecycle evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53190567458,
+              "name": "Blood chip observation replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53190567420,
+              "name": "Blood chip profile replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53190567584,
+              "name": "WebUSB evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53190567441,
+              "name": "Binary image and Base64 evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53190567437,
+              "name": "Compressed progress evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53190567469,
+              "name": "Blood protocol evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53190567425,
+              "name": "Flash transfer evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53190567523,
+              "name": "Flash planning evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53190567428,
+              "name": "Experimental package evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53190567486,
+              "name": "Image header rewrite evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53190567517,
+              "name": "Intel HEX evidence",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "postmerge": [
+            {
+              "run": 53190866851,
+              "name": "Flash transfer evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53190866922,
+              "name": "Serial lifecycle evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53190866831,
+              "name": "Blood chip profile replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53190866828,
+              "name": "WebUSB evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53190866849,
+              "name": "Flash planning evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53190866854,
+              "name": "Intel HEX evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53190866917,
+              "name": "Image header rewrite evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53190866878,
+              "name": "Blood chip observation replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53190866870,
+              "name": "Compressed progress evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53190866934,
+              "name": "Blood protocol evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53190866925,
+              "name": "Experimental package evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53190866826,
+              "name": "Binary image and Base64 evidence",
+              "status": "completed",
+              "conclusion": "cancelled"
+            }
+          ]
+        },
+        {
+          "n": 45,
+          "title": "feat(serial): isolated bounded stream recovery helper and evidence",
+          "head": "a9359dd89a29d5ef10c704ce0de6d00ae20ccae5",
+          "merge": "984e357307fa42dad744e74fe3958949fac30955",
+          "merged": true,
+          "date": "2027-01-01T19:57:06Z",
+          "candidatePush": [
+            {
+              "run": 53190999637,
+              "name": "Flash transfer evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53190999615,
+              "name": "Blood chip profile replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53190999602,
+              "name": "Serial read recovery evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53190999749,
+              "name": "Serial lifecycle evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53190999751,
+              "name": "Image header rewrite evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53190999671,
+              "name": "Blood chip observation replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53190999695,
+              "name": "Flash planning evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53190999616,
+              "name": "WebUSB evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53190999681,
+              "name": "Intel HEX evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53190999739,
+              "name": "Binary image and Base64 evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53190999651,
+              "name": "Experimental package evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53190999680,
+              "name": "Compressed progress evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53190999632,
+              "name": "Blood protocol evidence",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "candidatePR": [
+            {
+              "run": 53191003725,
+              "name": "Serial read recovery evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191003648,
+              "name": "Blood chip observation replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191003547,
+              "name": "Binary image and Base64 evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191003607,
+              "name": "WebUSB evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191003815,
+              "name": "Blood chip profile replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191003629,
+              "name": "Experimental package evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191003551,
+              "name": "Intel HEX evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191003561,
+              "name": "Serial lifecycle evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191003800,
+              "name": "Image header rewrite evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191003714,
+              "name": "Blood protocol evidence",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "postmerge": [
+            {
+              "run": 53191351905,
+              "name": "Serial read recovery evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191351880,
+              "name": "Blood chip profile replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191351847,
+              "name": "Intel HEX evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191351872,
+              "name": "WebUSB evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191351859,
+              "name": "Experimental package evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191351893,
+              "name": "Blood protocol evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191351884,
+              "name": "Serial lifecycle evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191351922,
+              "name": "Binary image and Base64 evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191351846,
+              "name": "Blood chip observation replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191351855,
+              "name": "Image header rewrite evidence",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "n": 47,
+          "title": "feat(flash): bounded Blood read progression and MD5 normalization",
+          "head": "aa65df6e5d45853a0a92ba4bc20c85166c917419",
+          "merge": "843b3c4039843877fde22986dd7982102f41165a",
+          "merged": true,
+          "date": "2027-01-01T20:01:26Z",
+          "candidatePush": [
+            {
+              "run": 53191473939,
+              "name": "Serial read recovery evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191474019,
+              "name": "Blood chip observation replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191473924,
+              "name": "Image header rewrite evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191473995,
+              "name": "Flash transfer evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191473925,
+              "name": "Blood chip profile replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191473983,
+              "name": "Serial lifecycle evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191474040,
+              "name": "Compressed progress evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191474050,
+              "name": "Flash planning evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191473990,
+              "name": "Flash read evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191473989,
+              "name": "WebUSB evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191473943,
+              "name": "Experimental package evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191473921,
+              "name": "Intel HEX evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191473981,
+              "name": "Binary image and Base64 evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191474063,
+              "name": "Blood protocol evidence",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "candidatePR": [
+            {
+              "run": 53191480481,
+              "name": "WebUSB evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191480546,
+              "name": "Image header rewrite evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191480537,
+              "name": "Flash transfer evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191480580,
+              "name": "Blood chip profile replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191480569,
+              "name": "Flash planning evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191480536,
+              "name": "Flash read evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191480491,
+              "name": "Compressed progress evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191480535,
+              "name": "Blood chip observation replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191480547,
+              "name": "Binary image and Base64 evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191480600,
+              "name": "Experimental package evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191480575,
+              "name": "Intel HEX evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191480466,
+              "name": "Serial lifecycle evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191480473,
+              "name": "Blood protocol evidence",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "postmerge": [
+            {
+              "run": 53191879404,
+              "name": "Image header rewrite evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191879343,
+              "name": "WebUSB evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191879218,
+              "name": "Flash transfer evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191879326,
+              "name": "Flash read evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191879242,
+              "name": "Blood chip profile replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191879217,
+              "name": "Binary image and Base64 evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191879267,
+              "name": "Serial lifecycle evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191879265,
+              "name": "Intel HEX evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191879237,
+              "name": "Flash planning evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191879261,
+              "name": "Blood protocol evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191879216,
+              "name": "Blood chip observation replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191879211,
+              "name": "Compressed progress evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191879192,
+              "name": "Experimental package evidence",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "n": 48,
+          "title": "feat(stub): validate resident loader ranges without hardware access",
+          "head": "a5dc42c33dc35c7b4a1a009ce648216b047330c0",
+          "merge": "ca1afe604b5210477d65f09e19bdd362df4b98cd",
+          "merged": true,
+          "date": "2027-01-01T20:08:13Z",
+          "candidatePush": [
+            {
+              "run": 53191990120,
+              "name": "Serial read recovery evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191990202,
+              "name": "Intel HEX evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191990231,
+              "name": "Image header rewrite evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191990147,
+              "name": "WebUSB evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191990122,
+              "name": "Flash read evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191990218,
+              "name": "Blood chip profile replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191990184,
+              "name": "Flash planning evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191990137,
+              "name": "Blood stub guard replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191990112,
+              "name": "Flash transfer evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191990175,
+              "name": "Binary image and Base64 evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191990132,
+              "name": "Blood chip observation replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191990125,
+              "name": "Experimental package evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191990138,
+              "name": "Blood protocol evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191990205,
+              "name": "Serial lifecycle evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191991335,
+              "name": "Compressed progress evidence",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "candidatePR": [
+            {
+              "run": 53191995537,
+              "name": "Blood chip profile replay",
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "run": 53191995563,
+              "name": "Serial lifecycle evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191995680,
+              "name": "Blood protocol evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191995529,
+              "name": "Compressed progress evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191995668,
+              "name": "Intel HEX evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191995651,
+              "name": "Experimental package evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191995671,
+              "name": "Flash transfer evidence",
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "run": 53191995693,
+              "name": "Flash planning evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191995592,
+              "name": "Binary image and Base64 evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191995654,
+              "name": "Image header rewrite evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191995806,
+              "name": "WebUSB evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191995755,
+              "name": "Flash read evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191995735,
+              "name": "Blood stub guard replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53191995574,
+              "name": "Blood chip observation replay",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "postmerge": [
+            {
+              "run": 53192702296,
+              "name": "Experimental package evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53192702215,
+              "name": "Flash transfer evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53192702252,
+              "name": "Blood chip profile replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53192702220,
+              "name": "Image header rewrite evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53192702368,
+              "name": "Flash read evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53192702197,
+              "name": "Serial lifecycle evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53192702232,
+              "name": "Blood chip observation replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53192702213,
+              "name": "Compressed progress evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53192702263,
+              "name": "Blood stub guard replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53192702321,
+              "name": "Binary image and Base64 evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53192702315,
+              "name": "WebUSB evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53192702204,
+              "name": "Intel HEX evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53192702211,
+              "name": "Flash planning evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53192702189,
+              "name": "Blood protocol evidence",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "No denominator for all method-level requirements yet, no aggregate percentage.",
+        "Workflow query results are per exact SHA/event; path filters may omit workflows; absence never means passed.",
+        "#33 postmerge first protocol attempt browser readiness failed, artifact 18417754566 preserved; re-run 53182240230 succeeded artifact 18419196799.",
+        "#44 postmerge binary-image 53190866826 cancelled, install cancelled and sanitizer missing-toolchain failure, root requested one failed-job rerun; do not report passed until exact outcome. Subsequent candidate gates passed independently.",
+        "#48 15 exact push all green; 12/14 duplicate PR green, two installing at observation. 14 applicable exact postmerge runs green; serial recovery path omitted."
+      ],
+      "runtimeExportMap": [
+        {
+          "name": "ClassicReset",
+          "status": "partial",
+          "evidence": "src/reset.blood / web/reset.mjs / web/serial.mjs",
+          "issue": 16
+        },
+        {
+          "name": "CustomReset",
+          "status": "partial",
+          "evidence": "reset planner; compatibility class/validation/error parity pending",
+          "issue": 16
+        },
+        {
+          "name": "ESPError",
+          "status": "partial",
+          "evidence": "typed Blood errors + JS typed SessionError/ConnectError; exact public inheritance/messages pending",
+          "issue": 27
+        },
+        {
+          "name": "ESPLoader",
+          "status": "partial",
+          "evidence": "src/session.blood, rom*, connect*, flash*; no full compatible loader facade",
+          "issue": 27
+        },
+        {
+          "name": "ESPRESSIF_VID",
+          "status": "partial",
+          "evidence": "used in connection/WebUSB policy; public export absent",
+          "issue": 27
+        },
+        {
+          "name": "HardReset",
+          "status": "partial",
+          "evidence": "reset planner; loader after composition pending",
+          "issue": 23
+        },
+        {
+          "name": "MissingChipIdError",
+          "status": "partial",
+          "evidence": "identity paths typed; exact public export missing",
+          "issue": 27
+        },
+        {
+          "name": "ROM",
+          "status": "partial",
+          "evidence": "src/chip_profile*, chip_observation; 15 data / 8 snapshot families",
+          "issue": 18
+        },
+        {
+          "name": "SECURITY_INFO_FLAG_MAP",
+          "status": "partial",
+          "evidence": "src/security.blood; public map export parity pending",
+          "issue": 17
+        },
+        {
+          "name": "TimeoutError",
+          "status": "partial",
+          "evidence": "SerialTimeoutError/typed errors; exact public class pending",
+          "issue": 22
+        },
+        {
+          "name": "Transport",
+          "status": "partial",
+          "evidence": "web/serial.mjs + isolated recovery helper; not full Transport",
+          "issue": 22
+        },
+        {
+          "name": "USB_JTAG_SERIAL_PID",
+          "status": "partial",
+          "evidence": "used in connection policy; public export absent",
+          "issue": 27
+        },
+        {
+          "name": "UnexpectedChipIdError",
+          "status": "partial",
+          "evidence": "web/rom.mjs IdentityError; exact class missing",
+          "issue": 17
+        },
+        {
+          "name": "UnexpectedChipMagicError",
+          "status": "partial",
+          "evidence": "web/rom.mjs IdentityError; exact class missing",
+          "issue": 17
+        },
+        {
+          "name": "UnsupportedCommandError",
+          "status": "partial",
+          "evidence": "typed protocol/session status; exact public class pending",
+          "issue": 17
+        },
+        {
+          "name": "UsbJtagSerialReset",
+          "status": "partial",
+          "evidence": "src/reset.blood USB strategy; compatible class pending",
+          "issue": 16
+        },
+        {
+          "name": "WebUSBSerialPort",
+          "status": "partial",
+          "evidence": "web/webusb.mjs CH340/CH341 fake tests; public compat/physical pending",
+          "issue": 21
+        },
+        {
+          "name": "bstrToUi8",
+          "status": "pending",
+          "evidence": "public helper and binary-string contract audit needed",
+          "issue": 27
+        },
+        {
+          "name": "decodeBase64Data",
+          "status": "partial",
+          "evidence": "src/base64.blood; browser adapter pending",
+          "issue": 19
+        },
+        {
+          "name": "getStubJsonByChipName",
+          "status": "partial",
+          "evidence": "metadata/hash lookup + pure guard; payload/auth/admission orchestration pending",
+          "issue": 25
+        },
+        {
+          "name": "parseIntelHex",
+          "status": "partial",
+          "evidence": "src/intelhex.blood; browser adapter and original API return contract pending",
+          "issue": 19
+        },
+        {
+          "name": "validateCustomResetStringSequence",
+          "status": "partial",
+          "evidence": "reset planner bounded validation; upstream exact export/grammar behavior pending",
+          "issue": 16
+        }
+      ],
+      "issueProgress": [
+        {
+          "n": 16,
+          "status": "partial",
+          "evidence": "Merged #30 / reset/lifecycle; selected-port open, typed timeout/peek #44",
+          "remaining": "Complete reset class/API matrix, physical separately",
+          "dependencies": []
+        },
+        {
+          "n": 17,
+          "status": "partial",
+          "evidence": "Merged #15/#33 and guard #44; ROM sync/readReg/security/identity async replay",
+          "remaining": "Remaining register write/status/operation composition and public facade",
+          "dependencies": [
+            16
+          ]
+        },
+        {
+          "n": 18,
+          "status": "partial",
+          "evidence": "Merged #34/#38/#41: 15 declarative and 8 observation families",
+          "remaining": "Reconstruct seven remaining snapshot family methods; USB eligibility/postConnect; no hardware",
+          "dependencies": []
+        },
+        {
+          "n": 19,
+          "status": "partial",
+          "evidence": "Merged #32/#37/#40 pure Intel HEX/binary/Base64/header rewrite",
+          "remaining": "Web adapter to compiled exports; API normalization; flash composition",
+          "dependencies": [
+            18
+          ]
+        },
+        {
+          "n": 20,
+          "status": "partial",
+          "evidence": "Merged #31 and bounded zlib plan",
+          "remaining": "Exact planning integration and limits; streaming separate #46",
+          "dependencies": []
+        },
+        {
+          "n": 21,
+          "status": "partial",
+          "evidence": "Merged #42 CH340/CH341 fake WebUSB only",
+          "remaining": "CH343 unsupported and explicit no generic USB-JTAG claim; integrate loader and physical separately",
+          "dependencies": [
+            16
+          ]
+        },
+        {
+          "n": 22,
+          "status": "partial",
+          "evidence": "Merged #45 isolated helper; web/serial unchanged",
+          "remaining": "Wire discontinuity into queue/SLIP/active operations/generation, errors/logs, trace scopes",
+          "dependencies": [
+            16,
+            23
+          ]
+        },
+        {
+          "n": 23,
+          "status": "partial",
+          "evidence": "Merged #44 corrected cross-epoch connect/sync/identify/recovery",
+          "remaining": "ChangeBaud command and probe, main/after composition, USB eligibility and stub restore",
+          "dependencies": [
+            16,
+            17,
+            18,
+            22,
+            25
+          ]
+        },
+        {
+          "n": 24,
+          "status": "partial",
+          "evidence": "Merged #47 pure read request, ACK progression, MD5 normalization",
+          "remaining": "6 status+2 host paths, 25 SPI cases, actual fake transport/readback/MD5 and restore",
+          "dependencies": [
+            17,
+            23,
+            25
+          ]
+        },
+        {
+          "n": 25,
+          "status": "partial",
+          "evidence": "Merged #48 pure resident guard, 21 metadata profiles, no payload",
+          "remaining": "Actual stub validation/authentication, RAM begin/data/finish/OHAI on mocks; USB policy; no hardware",
+          "dependencies": [
+            17,
+            18,
+            19,
+            22,
+            23
+          ]
+        },
+        {
+          "n": 26,
+          "status": "partial",
+          "evidence": "Merged #36/#43 simulated transfer and bounded compressed progress",
+          "remaining": "Multi-file flash, full status/ACK, readback verification, erase and end/reset; not streaming",
+          "dependencies": [
+            19,
+            20,
+            23,
+            24,
+            25
+          ]
+        },
+        {
+          "n": 27,
+          "status": "pending",
+          "evidence": "22 original runtime exports mapped; 34 compiled FFI exports different denominator",
+          "remaining": "TypeScript public classes/types/defaults/errors and every original test equivalent",
+          "dependencies": [
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26
+          ]
+        },
+        {
+          "n": 28,
+          "status": "partial",
+          "evidence": "Merged #39 experimental manifest/ZIP/download consumer",
+          "remaining": "Fresh SHA artifact consumer, review scope, license/signing and explicit release gates; no main publication",
+          "dependencies": [
+            27
+          ]
+        },
+        {
+          "n": 29,
+          "status": "blocked",
+          "evidence": "No physical tests or permissions exercised",
+          "remaining": "Specific read-only first physical authorization and target/test plan; no automatic physical operations",
+          "dependencies": [
+            27,
+            28
+          ]
+        },
+        {
+          "n": 46,
+          "status": "pending",
+          "evidence": "Bounded repeated-prefix approach #43 NOT streaming",
+          "remaining": "Audit one-pass/resumable inflater with bounds/oracles and compiled/VM performance; 1 MiB interpreted blocked",
+          "dependencies": [
+            20,
+            26
+          ]
+        }
+      ],
+      "dependencyNote": "Dependencies express integration obligations, not scheduling DAG: #23 changeBaud first slice can proceed independently of stub restore, #25 needs admission guard from #23 not its full completion; #22 gap wiring after #44, then #23.2 recover; #26/#46 can run pure independently. Do not interpret mutual broad-issue crosslinks as cycle blockers.",
+      "reviews": {
+        "40": 8288902423,
+        "41": 8289004771,
+        "42": 8289297314,
+        "43": 8289366369,
+        "44": {
+          "blocked": 8289451314,
+          "corrected": 8289525514
+        },
+        "45": 8289602848,
+        "47": 8289674965,
+        "48": 8289756600
+      },
+      "stubBaseline": {
+        "source": "evidence/port-004-stub-orchestration/record.mjs",
+        "record": "evidence/port-004-stub-orchestration/baseline.json",
+        "cases": 18,
+        "runnerSha256": "6a72b20731c9e3550515b9e79bc9d0d74aa38412db3b446b5bec8b574b204fb6",
+        "baselineSha256": "302db98624fcb294abc13e6b51cd5e4bb274fad595affeab3ccb5f5ef5d69b2b",
+        "scope": "Reconstruction of old local-only 18-case experiment after cloud reset; different serialization/new hashes, not a recovered artifact. Actual original twice identical, no candidate implementation."
+      }
     }
   ]
 }
