@@ -1,0 +1,5 @@
+# SYNC and readReg original baseline
+Actual ESPLoader methods delivered by esptool-js a7d2f6ff48eafa1a51b13986d9ea4a975e565912, Node 24.24.0, Linux x86-64. Synthetic transport, no hardware. Ran node tools/rom-baseline.mjs ../upstream twice; observations byte-identical (cmp exit 0).
+Fixture SHA256 99896366573cf21a75d2b66920432688cafa6649a8d572d1cae2d90d9f4f27cd. Five register read cases and seven SYNC cases. The sample ESP32-S3 magic value is simulated, not a hardware identification. Register requests use opcode 0x0a and unsigned little endian address, signed response; timeout is forwarded. SYNC emits opcode 0x08, 36-byte payload, 100 ms timeout per response and exactly eight replies in success; stub detected only if all eight values are zero. Failure on last zero response retains interim stub flag true in original (recorded, not recommended as confirmed detection). Candidate must distinguish incomplete sync from successful detection; document any intentional deviation. No candidate implementation.
+
+Script SHA256: ba3af47f73372f60fa5625305d33f96b0ea122bad175adc2bd67e7cbc8de67d4
