@@ -1,0 +1,5 @@
+[check] rejected sealed_field_write: token is sealed to its own package and namespace: call a function from there that does this (esp_proto.tests.stub_async_private_probe.external caller cannot forge machine token) at tests/stub_async_private_probe.blood:7:5 (expr 27)
+ --> tests/stub_async_private_probe.blood:7:5
+  |
+7 |     machine.token=900u32
+error: 1 definition(s) refused

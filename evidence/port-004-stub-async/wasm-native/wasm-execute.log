@@ -1,0 +1,119 @@
+PASS 0 stub pure descriptor direct upstream MEM_END zero entry and MEM_DATA fixture
+PASS 1 stub pure descriptor rejects zero length or oversized chunk and invalid begin range
+PASS 2 stub admission rejects secure unknown and unverified contexts before payload
+PASS 3 stub admission policy missing/unknown profiles and unverified USB fail closed
+PASS 4 stub admission proves exact segment lengths and both full SHA256 hashes
+PASS 5 stub oracle s3-uart
+PASS 6 stub oracle s3-jtag
+PASS 7 stub oracle s3-otg
+PASS 8 stub oracle s3-unknown-ids
+PASS 9 stub oracle already-stub
+PASS 10 stub oracle secure
+PASS 11 stub oracle sync-and-secure
+PASS 12 stub oracle e22-no-stub
+PASS 13 stub oracle unknown-no-stub
+PASS 14 stub oracle bad-greeting
+PASS 15 stub oracle extra-greeting
+PASS 16 stub oracle empty-greeting
+PASS 17 stub oracle greeting-timeout
+PASS 18 stub oracle first-begin-failure
+PASS 19 stub oracle first-data-failure
+PASS 20 stub oracle finish-failure
+PASS 21 stub adversarial mode1 token1
+PASS 22 stub adversarial mode1 token2
+PASS 23 stub adversarial mode1 token3
+PASS 24 stub adversarial mode1 token4
+PASS 25 stub adversarial mode1 token5
+PASS 26 stub adversarial mode1 token6
+PASS 27 stub adversarial mode1 token7
+PASS 28 stub adversarial mode2 token1
+PASS 29 stub adversarial mode2 token2
+PASS 30 stub adversarial mode2 token3
+PASS 31 stub adversarial mode2 token4
+PASS 32 stub adversarial mode2 token5
+PASS 33 stub adversarial mode2 token6
+PASS 34 stub adversarial mode2 token7
+PASS 35 stub adversarial mode3 token1
+PASS 36 stub adversarial mode3 token2
+PASS 37 stub adversarial mode3 token3
+PASS 38 stub adversarial mode3 token4
+PASS 39 stub adversarial mode3 token5
+PASS 40 stub adversarial mode3 token6
+PASS 41 stub adversarial mode3 token7
+PASS 42 stub adversarial mode4 token1
+PASS 43 stub adversarial mode4 token2
+PASS 44 stub adversarial mode4 token3
+PASS 45 stub adversarial mode4 token4
+PASS 46 stub adversarial mode4 token5
+PASS 47 stub adversarial mode4 token6
+PASS 48 stub adversarial mode4 token7
+PASS 49 stub adversarial mode5 token1
+PASS 50 stub adversarial mode5 token2
+PASS 51 stub adversarial mode5 token3
+PASS 52 stub adversarial mode5 token4
+PASS 53 stub adversarial mode5 token5
+PASS 54 stub adversarial mode5 token6
+PASS 55 stub adversarial mode5 token7
+PASS 56 stub adversarial greeting short
+PASS 57 stub adversarial greeting oversize
+PASS 58 stub adversarial stale-before
+PASS 59 stub adversarial stale-between
+PASS 60 stub adversarial short-scratch
+PASS 61 stub adversarial mutated-text
+PASS 62 stub adversarial mutated-data
+PASS 63 stub adversarial actual P4 generic revision authenticated
+EXPECTED TRAP wrong expected command
+EXPECTED TRAP unconsumed trace event
+EXPECTED TRAP tampered pinned input cannot pass normal success fixture
+{
+  "upstream": "a7d2f6ff48eafa1a51b13986d9ea4a975e565912",
+  "originalCases": 18,
+  "originalRuntimeCases": 16,
+  "directDescriptors": 2,
+  "basePureAdmission": 3,
+  "adversarialCases": 43,
+  "executedCases": 64,
+  "repeatCases": 64,
+  "projectedOriginalEvents": 86,
+  "projectedOriginalCommands": 78,
+  "projectedOriginalReads": 8,
+  "negativeTraps": 3,
+  "typedDecodeFailure": 1,
+  "unknownIndex": 2,
+  "wasmSha256": "4dad9a0e0ffb2a155db194d24e77bab5afb59793bb3c1b7612368825aad6a868",
+  "baselineSha256": "302db98624fcb294abc13e6b51cd5e4bb274fad595affeab3ccb5f5ef5d69b2b",
+  "fixtureHashes": {
+    "s3": {
+      "text": {
+        "length": 8736,
+        "sha256": "0534931546fde041c973eb412ce2f36ef535eaa8a07ab456ca4f0f9af248c948"
+      },
+      "data": {
+        "length": 268,
+        "sha256": "5f47e1cb60648449f919b071e8185dae3532d7df6bf88ebf224138e7ef1380e1"
+      }
+    },
+    "p4": {
+      "text": {
+        "length": 8228,
+        "sha256": "1cef87ce2635c5ee4b2fe7faa6f7998913c252fc892c7e1a7e8faa17c37b284d"
+      },
+      "data": {
+        "length": 208,
+        "sha256": "94c3d298e5dfbaa223de7a58556fbfd655fe2581e89b8beacd4dfc2425e9c422"
+      }
+    },
+    "p4rev": {
+      "text": {
+        "length": 8228,
+        "sha256": "c77f0787be21865c61be23343a7eea54b1d4f5ad0ef85c5d2f406341422aff91"
+      },
+      "data": {
+        "length": 208,
+        "sha256": "35f04fb639a6386d146bd742bd60474f9bb841b6dcb454195d78770f2b8ead26"
+      }
+    }
+  },
+  "artifactCompleteAssetEmbeddingCheck": "PASS",
+  "scope": "actual compiled Blood native mock composition with fake effects; test-only WASM, no production async ABI or device"
+}

@@ -1,0 +1,10 @@
+[access] rejected linear_not_consumed: linear value `machine` must be consumed before scope exit (esp_proto:esp_proto.tests.stub_async_external_ownership_probe.external ownership compiler probe) at tests/stub_async_external_ownership_probe.blood:8:14 (expr 30)
+ --> tests/stub_async_external_ownership_probe.blood:8:14
+  |
+8 |     let step=esp_proto.stub_runtime.dispatch(mut machine,true,mut scratch)
+ at tests/stub_async_external_ownership_probe.blood:7:17 (expr 18): `machine` bound here
+ --> tests/stub_async_external_ownership_probe.blood:7:17
+  |
+7 |     let machine=esp_proto.stub_runtime.start(req,empty[..0u64],empty[..0u64],0u64)?
+  hint: consume `machine` on every exit path (e.g. `close(move machine)` or return it)
+error: 1 definition(s) refused

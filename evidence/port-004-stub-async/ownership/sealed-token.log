@@ -1,0 +1,5 @@
+[check] rejected sealed_field_write: token is sealed to its own package and namespace: call a function from there that does this (esp_proto.tests.stub_async_external_ownership_probe.external ownership compiler probe) at tests/stub_async_external_ownership_probe.blood:9:5 (expr 35)
+ --> tests/stub_async_external_ownership_probe.blood:9:5
+  |
+9 |     machine.token=900u32
+error: 1 definition(s) refused

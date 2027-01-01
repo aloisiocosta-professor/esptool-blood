@@ -1,0 +1,6 @@
+sealed-token exit=1 expected=sealed_field_write
+sealed-nested exit=1 expected=sealed_field_write
+clone exit=1 expected=not_copyable
+move exit=1 expected=use_after_move
+discard exit=1 expected=linear_not_consumed
+same-package-read exit=0 expected=ok

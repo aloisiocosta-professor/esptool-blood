@@ -1,0 +1,51 @@
+PASS 0 stub async already-running only publishes one Ready without effect
+PASS 1 stub async stale before already-running admission cannot publish Ready
+PASS 2 stub async secure wins before already-running and unknown identity
+PASS 3 stub async linear release before any emitted action is clean
+PASS 4 stub continuation actual s3-uart immutable snapshot trace
+PASS 5 stub continuation actual s3-jtag immutable snapshot trace
+PASS 6 stub continuation actual s3-otg immutable snapshot trace
+PASS 7 stub continuation actual s3-unknown-ids immutable snapshot trace
+PASS 8 stub continuation actual output shorter than admitted capacity rejects before first effect
+PASS 9 stub continuation stale before first action is no-effect rejection
+PASS 10 stub continuation unsolicited ACK before dispatch rejects with no effect
+PASS 11 stub continuation repeat dispatch cannot emit duplicate command
+PASS 12 stub continuation actual first outstanding wrong-token retires
+PASS 13 stub continuation actual first outstanding wrong-epoch retires
+PASS 14 stub continuation actual first outstanding wrong-operation retires
+PASS 15 stub continuation actual first outstanding stale-ack retires
+PASS 16 stub continuation actual first outstanding wrong-kind retires
+PASS 17 stub continuation actual first outstanding unexpected-raw retires
+PASS 18 stub continuation actual first outstanding unexpected-length retires
+PASS 19 stub continuation actual first outstanding host-failure retires
+PASS 20 stub continuation actual first outstanding host-failure-wrong-context retires
+PASS 21 stub continuation duplicate late ACK between two effects cannot advance
+PASS 22 stub continuation shorter output after acknowledged command requires recovery
+PASS 23 stub continuation actual greeting wrong-kind terminal
+PASS 24 stub continuation actual greeting reported-mismatch terminal
+PASS 25 stub continuation actual greeting short-bytes terminal
+PASS 26 stub continuation actual greeting extra-bytes terminal
+PASS 27 stub continuation release outstanding requires scoped retirement
+PASS 28 stub continuation release acknowledged requires scoped retirement
+PASS 29 stub continuation release terminal-recovery requires scoped retirement
+EXPECTED TRAP wrong original command
+{
+  "cases": 30,
+  "repeats": 30,
+  "staticPure": 4,
+  "directGenerated": 26,
+  "pinnedDirectTraceCases": 4,
+  "projectedCommandEvents": 30,
+  "projectedReadEvents": 4,
+  "wrongTraceTrap": 1,
+  "tamperedFixtureNegative": 1,
+  "unknownIndices": 2,
+  "originalBaselineSha256": "302db98624fcb294abc13e6b51cd5e4bb274fad595affeab3ccb5f5ef5d69b2b",
+  "artifactSha256": "2ba3c04220fd82389090bdfbe3d3a647d930315cc9c8bff960bf233aa63f0a9b",
+  "completeAssetEmbeddingCheck": "PASS",
+  "fixtureSha256": {
+    "text": "0534931546fde041c973eb412ce2f36ef535eaa8a07ab456ca4f0f9af248c948",
+    "data": "5f47e1cb60648449f919b071e8185dae3532d7df6bf88ebf224138e7ef1380e1"
+  },
+  "scope": "test-only actual Blood pure continuation; direct dispatch/advance and linear release, no production opaque ABI or awaited browser I/O"
+}

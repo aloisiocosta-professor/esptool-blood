@@ -1,0 +1,9 @@
+[access] rejected use_after_move: use of moved value `machine` (moved at expr 31) — `.clone()` `machine` before moving it (esp_proto:esp_proto.tests.stub_async_private_probe.external caller cannot move state and use original again) at tests/stub_async_private_probe.blood:9:15 (expr 33)
+ --> tests/stub_async_private_probe.blood:9:15
+  |
+9 |     let first=esp_proto.stub_runtime.dispatch(mut machine,true,mut scratch)
+ at tests/stub_async_private_probe.blood:8:21 (expr 31): `machine` moved here
+ --> tests/stub_async_private_probe.blood:8:21
+  |
+8 |     let second=move machine
+error: 1 definition(s) refused

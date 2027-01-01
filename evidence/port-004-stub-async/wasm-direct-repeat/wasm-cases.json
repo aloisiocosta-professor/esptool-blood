@@ -1,0 +1,152 @@
+[
+  {
+    "index": 0,
+    "scope": "stub_async",
+    "name": "stub async already-running only publishes one Ready without effect"
+  },
+  {
+    "index": 1,
+    "scope": "stub_async",
+    "name": "stub async stale before already-running admission cannot publish Ready"
+  },
+  {
+    "index": 2,
+    "scope": "stub_async",
+    "name": "stub async secure wins before already-running and unknown identity"
+  },
+  {
+    "index": 3,
+    "scope": "stub_async",
+    "name": "stub async linear release before any emitted action is clean"
+  },
+  {
+    "index": 4,
+    "scope": "stub_runtime_generated",
+    "name": "stub continuation actual s3-uart immutable snapshot trace"
+  },
+  {
+    "index": 5,
+    "scope": "stub_runtime_generated",
+    "name": "stub continuation actual s3-jtag immutable snapshot trace"
+  },
+  {
+    "index": 6,
+    "scope": "stub_runtime_generated",
+    "name": "stub continuation actual s3-otg immutable snapshot trace"
+  },
+  {
+    "index": 7,
+    "scope": "stub_runtime_generated",
+    "name": "stub continuation actual s3-unknown-ids immutable snapshot trace"
+  },
+  {
+    "index": 8,
+    "scope": "stub_runtime_generated",
+    "name": "stub continuation actual output shorter than admitted capacity rejects before first effect"
+  },
+  {
+    "index": 9,
+    "scope": "stub_runtime_generated",
+    "name": "stub continuation stale before first action is no-effect rejection"
+  },
+  {
+    "index": 10,
+    "scope": "stub_runtime_generated",
+    "name": "stub continuation unsolicited ACK before dispatch rejects with no effect"
+  },
+  {
+    "index": 11,
+    "scope": "stub_runtime_generated",
+    "name": "stub continuation repeat dispatch cannot emit duplicate command"
+  },
+  {
+    "index": 12,
+    "scope": "stub_runtime_generated",
+    "name": "stub continuation actual first outstanding wrong-token retires"
+  },
+  {
+    "index": 13,
+    "scope": "stub_runtime_generated",
+    "name": "stub continuation actual first outstanding wrong-epoch retires"
+  },
+  {
+    "index": 14,
+    "scope": "stub_runtime_generated",
+    "name": "stub continuation actual first outstanding wrong-operation retires"
+  },
+  {
+    "index": 15,
+    "scope": "stub_runtime_generated",
+    "name": "stub continuation actual first outstanding stale-ack retires"
+  },
+  {
+    "index": 16,
+    "scope": "stub_runtime_generated",
+    "name": "stub continuation actual first outstanding wrong-kind retires"
+  },
+  {
+    "index": 17,
+    "scope": "stub_runtime_generated",
+    "name": "stub continuation actual first outstanding unexpected-raw retires"
+  },
+  {
+    "index": 18,
+    "scope": "stub_runtime_generated",
+    "name": "stub continuation actual first outstanding unexpected-length retires"
+  },
+  {
+    "index": 19,
+    "scope": "stub_runtime_generated",
+    "name": "stub continuation actual first outstanding host-failure retires"
+  },
+  {
+    "index": 20,
+    "scope": "stub_runtime_generated",
+    "name": "stub continuation actual first outstanding host-failure-wrong-context retires"
+  },
+  {
+    "index": 21,
+    "scope": "stub_runtime_generated",
+    "name": "stub continuation duplicate late ACK between two effects cannot advance"
+  },
+  {
+    "index": 22,
+    "scope": "stub_runtime_generated",
+    "name": "stub continuation shorter output after acknowledged command requires recovery"
+  },
+  {
+    "index": 23,
+    "scope": "stub_runtime_generated",
+    "name": "stub continuation actual greeting wrong-kind terminal"
+  },
+  {
+    "index": 24,
+    "scope": "stub_runtime_generated",
+    "name": "stub continuation actual greeting reported-mismatch terminal"
+  },
+  {
+    "index": 25,
+    "scope": "stub_runtime_generated",
+    "name": "stub continuation actual greeting short-bytes terminal"
+  },
+  {
+    "index": 26,
+    "scope": "stub_runtime_generated",
+    "name": "stub continuation actual greeting extra-bytes terminal"
+  },
+  {
+    "index": 27,
+    "scope": "stub_runtime_generated",
+    "name": "stub continuation release outstanding requires scoped retirement"
+  },
+  {
+    "index": 28,
+    "scope": "stub_runtime_generated",
+    "name": "stub continuation release acknowledged requires scoped retirement"
+  },
+  {
+    "index": 29,
+    "scope": "stub_runtime_generated",
+    "name": "stub continuation release terminal-recovery requires scoped retirement"
+  }
+]

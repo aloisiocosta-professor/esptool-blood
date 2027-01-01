@@ -1,0 +1,17 @@
+[check] rejected untyped_literal: the integer literal has no type from its slot: suffix the first element (`[0u64, ..]`), or annotate the list's binding, field, or parameter (esp_proto.tests.stub_runtime_generated.stub continuation actual s3-uart immutable snapshot trace) at tests/stub_runtime_local_generated.blood:1285:17 (expr 84)
+    --> tests/stub_runtime_local_generated.blood:1285:17
+     |
+1285 |  let checksums=[0,227,41,0,21,0]
+[check] rejected untyped_literal: the integer literal has no type from its slot: suffix the first element (`[0u64, ..]`), or annotate the list's binding, field, or parameter (esp_proto.tests.stub_runtime_generated.stub continuation actual s3-jtag immutable snapshot trace) at tests/stub_runtime_local_generated.blood:1303:17 (expr 84)
+    --> tests/stub_runtime_local_generated.blood:1303:17
+     |
+1303 |  let checksums=[0,227,41,0,21,0]
+[check] rejected untyped_literal: the integer literal has no type from its slot: suffix the first element (`[0u64, ..]`), or annotate the list's binding, field, or parameter (esp_proto.tests.stub_runtime_generated.stub continuation actual s3-otg immutable snapshot trace) at tests/stub_runtime_local_generated.blood:1321:17 (expr 102)
+    --> tests/stub_runtime_local_generated.blood:1321:17
+     |
+1321 |  let checksums=[0,105,237,103,48,246,0,21,0]
+[check] rejected untyped_literal: the integer literal has no type from its slot: suffix the first element (`[0u64, ..]`), or annotate the list's binding, field, or parameter (esp_proto.tests.stub_runtime_generated.stub continuation actual s3-unknown-ids immutable snapshot trace) at tests/stub_runtime_local_generated.blood:1339:17 (expr 102)
+    --> tests/stub_runtime_local_generated.blood:1339:17
+     |
+1339 |  let checksums=[0,105,237,103,48,246,0,21,0]
+error: 4 definition(s) refused

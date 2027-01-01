@@ -1,0 +1,5 @@
+[access] rejected not_copyable: `.clone()` on a type parameter needs `std.Clone` in its bounds (`<T: std.Clone>`); `.copy()` needs a bitwise-copyable value: use `.clone()` for an owner, `.to_owned()` for a view, or mark the type `@derive(Copy)` when every field copies (esp_proto:esp_proto.tests.stub_async_private_probe.external caller cannot clone linear machine) at tests/stub_async_private_probe.blood:8:16 (expr 32)
+ --> tests/stub_async_private_probe.blood:8:16
+  |
+8 |     let second=machine.clone()
+error: 1 definition(s) refused

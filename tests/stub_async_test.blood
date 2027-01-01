@@ -8,6 +8,7 @@ test "stub async already-running only publishes one Ready without effect" {
     let empty=[0u8;1]
     let scratch=[0u8;1]
     let machine=esp_proto.stub_runtime.start(req,empty[..0u64],empty[..0u64],0u64)?
+    defer {let _=esp_proto.stub_runtime.release(move machine)}
     let ready=esp_proto.stub_runtime.dispatch(mut machine,true,mut scratch)
     assert ready is .Ready(v) && v.already_running && v.commands==0u32 && v.epoch==7u64 && v.operation==19u64
     let later=esp_proto.stub_runtime.dispatch(mut machine,true,mut scratch)
@@ -18,6 +19,7 @@ test "stub async stale before already-running admission cannot publish Ready" {
     let empty=[0u8;1]
     let scratch=[0u8;1]
     let machine=esp_proto.stub_runtime.start(req,empty[..0u64],empty[..0u64],0u64)?
+    defer {let _=esp_proto.stub_runtime.release(move machine)}
     let before=esp_proto.stub_runtime.dispatch(mut machine,false,mut scratch)
     assert before is .Rejected(e) && e is .StaleBeforeEffect
     let later=esp_proto.stub_runtime.dispatch(mut machine,true,mut scratch)
@@ -28,8 +30,16 @@ test "stub async secure wins before already-running and unknown identity" {
     req.security=.Secure
     let empty=[0u8;1]
     let a=try esp_proto.stub_runtime.start(req,empty[..0u64],empty[..0u64],0u64)
-    assert a is .Err(e) && e is .Rejected(p) && p is .Secure
+    match move a { .Err(e)=>{assert e is .Rejected(p) && p is .Secure},.Ok(m)=>{let _=esp_proto.stub_runtime.release(move m);assert false} }
     req.security=.Unknown
     let b=try esp_proto.stub_runtime.start(req,empty[..0u64],empty[..0u64],0u64)
-    assert b is .Err(e) && e is .Rejected(p) && p is .UnknownSecurity
+    match move b { .Err(e)=>{assert e is .Rejected(p) && p is .UnknownSecurity},.Ok(m)=>{let _=esp_proto.stub_runtime.release(move m);assert false} }
+}
+
+test "stub async linear release before any emitted action is clean" {
+    let req=request()
+    let empty=[0u8;1]
+    let machine=esp_proto.stub_runtime.start(req,empty[..0u64],empty[..0u64],0u64)?
+    let disposition=esp_proto.stub_runtime.release(move machine)
+    assert disposition is .Clean
 }

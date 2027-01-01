@@ -109,77 +109,225 @@ pub enum Cause { Host(HostError), Stale, BeforeFirstEffect, UnexpectedAck, BadGr
 @derive(Copy)
 pub struct Recovery {pub cause:Cause,pub cleanup:Option<HostError>}
 @derive(Copy)
-pub enum UploadError { Rejected(PlanError), StaleBeforeEffect, RecoveryRequired(Recovery) }
+pub enum UploadError { Rejected(PlanError), StaleBeforeEffect, UnexpectedBeforeEffect, RecoveryRequired(Recovery) }
 @derive(Copy)
 pub struct Ready {pub ram_block:u32,pub flash_block:u32,pub commands:u32,pub already_running:bool,pub epoch:u64,pub operation:u64}
 
-fn check_current(req:Request)->() needs {StubHost} fails {Cause} {
-    if !StubHost.current(req.epoch,req.operation) {fail .Stale}
+
+/// Single owned pure state machine shared by native driver and future async
+/// caller. Private fields and no Copy: never serialize forged phase/token or
+/// accept mutable segment replacements between acknowledgements.
+@derive(Copy)
+priv enum Phase { Already, TextBegin, TextData, DataBegin, DataData, Finish, Greeting }
+pub linear struct Machine {
+    priv req:Request,
+    priv p:Plan,
+    priv text:Vec<u8>,
+    priv data:Vec<u8>,
+    priv phase:Phase,
+    priv offset:u64,
+    priv seq:u32,
+    priv token:u32,
+    priv commands:u32,
+    priv last_length:u64,
+    priv outstanding:bool,
+    priv terminal:bool,
+    priv recovery:bool,
 }
-fn check_ack(req:Request,expected:Ack,actual:Ack)->() needs {StubHost} fails {Cause} {
-    check_current(req)?
-    if actual.epoch!=expected.epoch || actual.operation!=expected.operation || actual.token!=expected.token {fail .UnexpectedAck}
+@derive(Copy)
+pub struct CommandAction {pub expected:Ack,pub descriptor:Descriptor,pub payload_length:u64}
+@derive(Copy)
+pub enum EventKind { CommandAck, Greeting, HostFailure(HostError) }
+@derive(Copy)
+pub struct Event {pub kind:EventKind,pub actual:Ack,pub current:bool,pub reported_length:u64}
+@derive(Copy)
+pub enum Progress { Pending, Command(CommandAction), Greeting(Ack), Ready(Ready), Rejected(UploadError), Recovery(Cause), Terminal }
+
+fn snapshot(data:[u8])->Vec<u8> {
+    let bytes=Vec.new<u8>()
+    for b in data { bytes.push(b) }
+    bytes
 }
-fn send(req:Request,token:u32,desc:Descriptor,data:[u8],mut scratch:[u8])->() needs {StubHost} fails {Cause} {
-    let n=encode(desc,data,mut scratch) catch {e=>fail .Descriptor(e)}
-    if !StubHost.current(req.epoch,req.operation) {
-        if token==1u32 {fail .BeforeFirstEffect}
-        fail .Stale
-    }
-    let expected=Ack {epoch:req.epoch,operation:req.operation,token:token}
-    let got=StubHost.command(expected,desc.opcode,scratch[..n],desc.checksum,desc.timeout) catch {e=>fail .Host(e)}
-    check_ack(req,expected,got)?
+/// Authenticate both immutable decoded segments before owning them; the
+/// pinned profile constrains lengths. Already verified-running never copies
+/// ignored data; no host capability or memory write effect is invoked here.
+pub fn start(req:Request,text:[u8],data:[u8],scratch_capacity:u64)->Machine fails {UploadError} {
+    let p=plan(req,text,data) catch {e=>fail .Rejected(e)}
+    if !p.already_running && scratch_capacity<p.ram_block.to_u64()+16u64 {fail .Rejected(PlanError.ShortScratch)}
+    let owned_text=if p.already_running {Vec.new<u8>()}else{snapshot(text)}
+    let owned_data=if p.already_running {Vec.new<u8>()}else{snapshot(data)}
+    Machine {req:req,p:p,text:move owned_text,data:move owned_data,phase:if p.already_running {.Already}else{.TextBegin},offset:0u64,seq:0u32,token:1u32,commands:0u32,last_length:0u64,outstanding:false,terminal:false,recovery:false}
 }
-fn segment(req:Request,bytes:[u8],address:u32,block:u32,start:u32,mut scratch:[u8])->u32 needs {StubHost} fails {Cause} {
-    let empty=[0u8;1]
-    let desc=begin_descriptor(address,bytes.len().to_u32(),block) catch {e=>fail .Descriptor(e)}
-    send(req,start,desc,empty[..0u64],mut scratch)?
-    let offset=0u64
-    let seq=0u32
-    let token=start+1u32
-    while offset<bytes.len() {
-        let n=if bytes.len()-offset<block.to_u64() {bytes.len()-offset}else{block.to_u64()}
-        let chunk=bytes[offset..offset+n]
-        let d=data_descriptor(chunk,seq) catch {e=>fail .Descriptor(e)}
-        send(req,token,d,chunk,mut scratch)?
-        token+=1u32
-        seq+=1u32
-        offset+=n
-    }
-    token
-}
-fn execute(req:Request,p:Plan,text:[u8],data:[u8],mut scratch:[u8])->u32 needs {StubHost} fails {Cause} {
-    let token=segment(req,text,p.metadata.text_start,p.ram_block,1u32,mut scratch)?
-    token=segment(req,data,p.metadata.data_start,p.ram_block,token,mut scratch)?
-    let empty=[0u8;1]
-    send(req,token,finish_descriptor(p.metadata.entry),empty[..0u64],mut scratch)?
-    check_current(req)?
-    let expected=Ack {epoch:req.epoch,operation:req.operation,token:token+1u32}
-    let raw=[0u8;5]
-    let greeting=StubHost.greeting(expected,3000u64,mut raw) catch {e=>fail .Host(e)}
-    check_ack(req,expected,greeting.ack)?
-    if greeting.length!=4u64 || raw[0]!=79u8 || raw[1]!=72u8 || raw[2]!=65u8 || raw[3]!=73u8 {fail .BadGreeting}
-    token
+@derive(Copy)
+pub enum ReleaseDisposition { Clean, RecoveryRequired }
+/// Consume the linear token. If abandoned after an emitted/acknowledged
+/// effect but before terminal outcome, caller must retire the same operation.
+/// Pure release does not perform host I/O or silently claim recovery.
+pub fn release(move machine:Machine)->ReleaseDisposition {
+    let disposition:ReleaseDisposition=if machine.recovery || (!machine.terminal && (machine.outstanding || machine.commands>0u32)) {.RecoveryRequired}else{.Clean}
+    let Machine {..}=move machine
+    disposition
 }
 
-/// One acknowledged command at a time, no repeat on failure. Any attempted
-/// effect with uncertain disposition retires only this specific operation.
-/// Caller never gets `Ready` for a failed or stale GREETING. Native mock only;
-/// async WASM continuation and browser integration remain separate milestones.
-pub fn run(req:Request,text:[u8],data:[u8],mut scratch:[u8])->Ready needs {StubHost} fails {UploadError} {
-    let p=plan(req,text,data) catch {e=>fail .Rejected(e)}
-    if !p.already_running && scratch.len()<p.ram_block.to_u64()+16u64 {fail .Rejected(PlanError.ShortScratch)}
-    if !StubHost.current(req.epoch,req.operation) {fail .StaleBeforeEffect}
-    let sent=0u32
-    if !p.already_running {
-        sent=execute(req,p,text,data,mut scratch) catch {
-            cause=>{
-                if cause is .BeforeFirstEffect {fail .StaleBeforeEffect}
-                let cleanup=try StubHost.retire(req.epoch,req.operation)
-                if cleanup is .Err(e) {fail .RecoveryRequired(Recovery {cause:cause,cleanup:.Some(e)})}
-                fail .RecoveryRequired(Recovery {cause:cause,cleanup:.None})
-            }
+fn expected(machine:Machine)->Ack {
+    Ack {epoch:machine.req.epoch,operation:machine.req.operation,token:machine.token}
+}
+fn same_ack(a:Ack,b:Ack)->bool {a.epoch==b.epoch && a.operation==b.operation && a.token==b.token}
+fn first_effect(machine:Machine)->bool {machine.commands==0u32 && machine.token==1u32 && !machine.outstanding}
+fn reject(mut machine:Machine,error:UploadError)->Progress {
+    machine.terminal=true
+    machine.outstanding=false
+    .Rejected(error)
+}
+fn recover(mut machine:Machine,cause:Cause)->Progress {
+    machine.recovery=true
+    machine.terminal=true
+    machine.outstanding=false
+    .Recovery(cause)
+}
+fn finish_ready(mut machine:Machine)->Progress {
+    machine.terminal=true
+    machine.outstanding=false
+    .Ready(Ready {ram_block:machine.p.ram_block,flash_block:machine.p.flash_block,commands:machine.commands,already_running:machine.p.already_running,epoch:machine.req.epoch,operation:machine.req.operation})
+}
+fn data_action(machine:Machine,bytes:[u8],mut scratch:[u8])->CommandAction fails {PlanError} {
+    let block=machine.p.ram_block.to_u64()
+    if machine.offset>=bytes.len() {fail .InvalidDescriptor}
+    let n=if bytes.len()-machine.offset<block {bytes.len()-machine.offset}else{block}
+    let chunk=bytes[machine.offset..machine.offset+n]
+    let descriptor=data_descriptor(chunk,machine.seq)?
+    let length=encode(descriptor,chunk,mut scratch)?
+    CommandAction {expected:expected(machine),descriptor:descriptor,payload_length:length}
+}
+fn prepare_command(machine:Machine,mut scratch:[u8])->CommandAction fails {PlanError} {
+    if machine.phase is .TextData {return data_action(machine,machine.text.view_of(),mut scratch)?}
+    if machine.phase is .DataData {return data_action(machine,machine.data.view_of(),mut scratch)?}
+    let descriptor=if machine.phase is .TextBegin {
+        begin_descriptor(machine.p.metadata.text_start,machine.p.metadata.text_length,machine.p.ram_block)?
+    }else if machine.phase is .DataBegin {
+        begin_descriptor(machine.p.metadata.data_start,machine.p.metadata.data_length,machine.p.ram_block)?
+    }else if machine.phase is .Finish {finish_descriptor(machine.p.metadata.entry)}else{fail .InvalidDescriptor}
+    let empty=[0u8;1]
+    let length=encode(descriptor,empty[..0u64],mut scratch)?
+    CommandAction {expected:expected(machine),descriptor:descriptor,payload_length:length}
+}
+/// Publish one action at most. After emission the effect may have happened;
+/// unacknowledged repeat dispatch retires rather than returning duplicate I/O.
+/// The adapter must atomically bind its actual effect to expected ownership.
+pub fn dispatch(mut machine:Machine,current:bool,mut scratch:[u8])->Progress {
+    if machine.terminal {return .Terminal}
+    if machine.outstanding {return recover(mut machine,.UnexpectedAck)}
+    if !current {
+        if first_effect(machine) {return reject(mut machine,.StaleBeforeEffect)}
+        return recover(mut machine,.Stale)
+    }
+    if machine.phase is .Already {return finish_ready(mut machine)}
+    if machine.phase is .Greeting {
+        machine.outstanding=true
+        return .Greeting(expected(machine))
+    }
+    // A caller must actually supply the admitted full block scratch before
+    // any command, not merely claim its capacity at start.
+    if scratch.len()<machine.p.ram_block.to_u64()+16u64 {
+        if first_effect(machine) {return reject(mut machine,.Rejected(PlanError.ShortScratch))}
+        return recover(mut machine,.Descriptor(PlanError.ShortScratch))
+    }
+    let cmd=prepare_command(machine,mut scratch) catch {
+        e=>{
+            if first_effect(machine) {return reject(mut machine,.Rejected(e))}
+            return recover(mut machine,.Descriptor(e))
         }
     }
-    Ready {ram_block:p.ram_block,flash_block:p.flash_block,commands:sent,already_running:p.already_running,epoch:req.epoch,operation:req.operation}
+    machine.last_length=if cmd.descriptor.opcode==7u8 {cmd.descriptor.header[0].to_u64()}else{0u64}
+    machine.outstanding=true
+    .Command(cmd)
+}
+fn next_after_block(mut machine:Machine,length:u64,next:Phase) {
+    machine.offset+=machine.last_length
+    machine.seq+=1u32
+    if machine.offset==length {
+        machine.offset=0u64
+        machine.seq=0u32
+        machine.phase=next
+    }
+}
+/// Match one result to the outstanding action. No ACK means no cursor advance,
+/// any failed/malformed/stale effect is terminal recovery. Caller supplies only
+/// normalized host observation and raw greeting bytes; all policy stays here.
+pub fn advance(mut machine:Machine,event:Event,raw:[u8])->Progress {
+    if machine.terminal {return .Terminal}
+    if !machine.outstanding {
+        if first_effect(machine) {return reject(mut machine,.UnexpectedBeforeEffect)}
+        return recover(mut machine,.UnexpectedAck)
+    }
+    if event.kind is .HostFailure(e) {
+        if !same_ack(expected(machine),event.actual) {return recover(mut machine,.UnexpectedAck)}
+        return recover(mut machine,.Host(e))
+    }
+    if !event.current {return recover(mut machine,.Stale)}
+    if !same_ack(expected(machine),event.actual) {return recover(mut machine,.UnexpectedAck)}
+    if machine.phase is .Greeting {
+        if !(event.kind is .Greeting) {return recover(mut machine,.UnexpectedAck)}
+        if event.reported_length!=4u64 || raw.len()!=4u64 {return recover(mut machine,.BadGreeting)}
+        if raw[0]!=79u8 || raw[1]!=72u8 || raw[2]!=65u8 || raw[3]!=73u8 {return recover(mut machine,.BadGreeting)}
+        return finish_ready(mut machine)
+    }
+    if !(event.kind is .CommandAck) || raw.len()!=0u64 || event.reported_length!=0u64 {return recover(mut machine,.UnexpectedAck)}
+    machine.commands+=1u32
+    machine.token+=1u32
+    machine.outstanding=false
+    if machine.phase is .TextBegin {machine.phase=.TextData}
+    else if machine.phase is .TextData {next_after_block(mut machine,machine.p.metadata.text_length.to_u64(),.DataBegin)}
+    else if machine.phase is .DataBegin {machine.phase=if machine.p.metadata.data_length==0u32 {.Finish}else{.DataData}}
+    else if machine.phase is .DataData {next_after_block(mut machine,machine.p.metadata.data_length.to_u64(),.Finish)}
+    else if machine.phase is .Finish {machine.phase=.Greeting}
+    else {return recover(mut machine,.UnexpectedAck)}
+    machine.last_length=0u64
+    .Pending
+}
+
+/// Native simulated driver uses exactly the same pure dispatch/advance machine
+/// as a future async effect adapter; no duplicated segment/phase progression.
+/// Provider must verify ownership atomically. Cleanup only the scoped operation,
+/// preserving primary HostError and independent cleanup failure, no retries.
+pub fn run(req:Request,text:[u8],data:[u8],mut scratch:[u8])->Ready needs {StubHost} fails {UploadError} {
+    let machine=start(req,text,data,scratch.len())?
+    defer {let _=release(move machine)}
+    if !StubHost.current(req.epoch,req.operation) {fail .StaleBeforeEffect}
+    let current=if machine.p.already_running {true}else{StubHost.current(req.epoch,req.operation)}
+    let step=dispatch(mut machine,current,mut scratch)
+    let empty=[0u8;1]
+    while true {
+        if step is .Pending {step=dispatch(mut machine,StubHost.current(req.epoch,req.operation),mut scratch)}
+        else if step is .Command(action) {
+            let r=try StubHost.command(action.expected,action.descriptor.opcode,scratch[..action.payload_length],action.descriptor.checksum,action.descriptor.timeout)
+            let event=Event {kind:.CommandAck,actual:action.expected,current:true,reported_length:0u64}
+            if r is .Ok(got) {event.actual=got;event.current=StubHost.current(req.epoch,req.operation)}
+            if r is .Err(e) {event.kind=.HostFailure(e)}
+            step=advance(mut machine,event,empty[..0u64])
+        }
+        else if step is .Greeting(ack) {
+            let raw=[0u8;5]
+            let r=try StubHost.greeting(ack,3000u64,mut raw)
+            let event=Event {kind:.Greeting,actual:ack,current:true,reported_length:0u64}
+            let n=0u64
+            if r is .Ok(got) {
+                event.actual=got.ack
+                event.current=StubHost.current(req.epoch,req.operation)
+                event.reported_length=got.length
+                n=if got.length>5u64 {5u64}else{got.length}
+            }
+            if r is .Err(e) {event.kind=.HostFailure(e)}
+            step=advance(mut machine,event,raw[..n])
+        }
+        else if step is .Ready(v) {return v}
+        else if step is .Rejected(e) {fail e}
+        else if step is .Recovery(cause) {
+            let cleanup=try StubHost.retire(req.epoch,req.operation)
+            if cleanup is .Err(e) {fail .RecoveryRequired(Recovery {cause:cause,cleanup:.Some(e)})}
+            fail .RecoveryRequired(Recovery {cause:cause,cleanup:.None})
+        }
+        else {fail .UnexpectedBeforeEffect}
+    }
+    fail .UnexpectedBeforeEffect
 }

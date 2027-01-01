@@ -1,0 +1,5 @@
+[check] rejected unsupported_type: .RecoveryRequired has no expected type here to name its enum: write the full name, as Enum.RecoveryRequired (esp_proto.stub_runtime.release) at src/stub_runtime.blood:166:93 (expr 13)
+   --> src/stub_runtime.blood:166:93
+    |
+166 |     let disposition=if !machine.terminal && (machine.outstanding || machine.commands>0u32) {.RecoveryRequired}else{.Clean}
+error: 1 definition(s) refused

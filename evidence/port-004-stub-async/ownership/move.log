@@ -1,0 +1,9 @@
+[access] rejected use_after_move: use of moved value `machine` (moved at expr 31) — `.clone()` `machine` before moving it (esp_proto:esp_proto.tests.stub_async_external_ownership_probe.external ownership compiler probe) at tests/stub_async_external_ownership_probe.blood:10:14 (expr 38)
+  --> tests/stub_async_external_ownership_probe.blood:10:14
+   |
+10 |     let step=esp_proto.stub_runtime.dispatch(mut machine,true,mut scratch)
+ at tests/stub_async_external_ownership_probe.blood:8:21 (expr 31): `machine` moved here
+ --> tests/stub_async_external_ownership_probe.blood:8:21
+  |
+8 |     let second=move machine
+error: 1 definition(s) refused
