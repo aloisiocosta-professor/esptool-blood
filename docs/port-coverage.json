@@ -1,0 +1,445 @@
+{
+  "upstream": "a7d2f6ff48eafa1a51b13986d9ea4a975e565912",
+  "version": "0.8.3",
+  "scope": "all tracked src/*.ts recursively, upstream test/*.js and runtime public exports; TypeScript types and method-level acceptance reviewed separately",
+  "files": [
+    {
+      "path": "src/esploader.ts",
+      "sha256": "49f336d66b924f978864b7a9bdf906b554dae32c62f3fc00ef299a3a23771b10",
+      "issue": 3,
+      "status": "pending"
+    },
+    {
+      "path": "src/image/base.ts",
+      "sha256": "3f33d52841f7feab379c8cab9f9b71dffc4edde0c383a1af3f24299de7025d76",
+      "issue": 4,
+      "status": "pending"
+    },
+    {
+      "path": "src/image/esp32.ts",
+      "sha256": "e922c338a225fd15e7c6db5c35613e8ea505f8df38795eef879c0ccfcee4d095",
+      "issue": 4,
+      "status": "pending"
+    },
+    {
+      "path": "src/image/esp8266.ts",
+      "sha256": "b8ccd1048a603bcfc0ff591ed818a910cf4b1a1531c4e3a8d7b038f2f6ac9862",
+      "issue": 4,
+      "status": "pending"
+    },
+    {
+      "path": "src/image/index.ts",
+      "sha256": "6337eda1a26b83f0873d1b02c7b5b4947d4443ef4264123ab4f4abfa8d4d2f23",
+      "issue": 4,
+      "status": "pending"
+    },
+    {
+      "path": "src/image/intelHex.ts",
+      "sha256": "868928c16bd3c6d677420603c47a61c793c9c96cbcd70d48fdd3ddd953d9984d",
+      "issue": 4,
+      "status": "pending"
+    },
+    {
+      "path": "src/image/others.ts",
+      "sha256": "5c8093b701238c8fc1c1faedb219505a02003e0b978f44e186ea9a352e32150e",
+      "issue": 4,
+      "status": "pending"
+    },
+    {
+      "path": "src/index.ts",
+      "sha256": "838b06eca699f93f5be31fdf84bbb788f44f1447897444ae9373a134c823929e",
+      "issue": 5,
+      "status": "pending"
+    },
+    {
+      "path": "src/md5.ts",
+      "sha256": "c2c17eef5a6c5d6ace6c99b727551e9b7d612eb33e8e7dccd45f3b66e40b9dc1",
+      "issue": 4,
+      "status": "pending"
+    },
+    {
+      "path": "src/reset.ts",
+      "sha256": "c96394dc4ceedb91c8713c4deaa1aa9317c65da7d1d60642f925043fab43f5cd",
+      "issue": 2,
+      "status": "pending"
+    },
+    {
+      "path": "src/stubFlasher.ts",
+      "sha256": "d8e023443141a6d8aea94dc7ccf3a69b021a26dc76a26e647d7dd549058af50d",
+      "issue": 4,
+      "status": "pending"
+    },
+    {
+      "path": "src/targets/esp32.ts",
+      "sha256": "9a97c05823c9f2aa1c9ad285145e20ebb95f6920501232ef85dcd6f5c53b3a48",
+      "issue": 3,
+      "status": "pending"
+    },
+    {
+      "path": "src/targets/esp32c2.ts",
+      "sha256": "5c60d51d8161112caf222035947e88e40b7dd3783915e48d41242e1e5e1be1b7",
+      "issue": 3,
+      "status": "pending"
+    },
+    {
+      "path": "src/targets/esp32c3.ts",
+      "sha256": "99144445f8f7b2d3da22767ad6c877a2bd6aea5330787e96d7ee844cc2322a5a",
+      "issue": 3,
+      "status": "pending"
+    },
+    {
+      "path": "src/targets/esp32c5.ts",
+      "sha256": "c416338f1c78fb224b0c4c2af20b532e8290a47f4cbcc1173cd12be25f3adced",
+      "issue": 3,
+      "status": "pending"
+    },
+    {
+      "path": "src/targets/esp32c6.ts",
+      "sha256": "39d898a01ec2b4fd02b482f5dcda3a6ddaa95fd620f88f97276ae8ae07a6aebf",
+      "issue": 3,
+      "status": "pending"
+    },
+    {
+      "path": "src/targets/esp32c61.ts",
+      "sha256": "706e5893761b8801a6d2d6e5e530816dbf87d368250006fb5681582c74b3c728",
+      "issue": 3,
+      "status": "pending"
+    },
+    {
+      "path": "src/targets/esp32e22.ts",
+      "sha256": "c598b2a02246909d9dfa833d72e94b10e31bb563262552fe6b27a3d516bbfcc6",
+      "issue": 3,
+      "status": "pending"
+    },
+    {
+      "path": "src/targets/esp32h2.ts",
+      "sha256": "3c9a187e587de6d6a14e225d754122e212f79fc572cd2f507c5de30058a403ff",
+      "issue": 3,
+      "status": "pending"
+    },
+    {
+      "path": "src/targets/esp32h21.ts",
+      "sha256": "e17e5c6a3157d96cc76a989d1d20d015bc3d31f6c812cc4bf4e4edff79a57f1b",
+      "issue": 3,
+      "status": "pending"
+    },
+    {
+      "path": "src/targets/esp32h4.ts",
+      "sha256": "4845f93055598a435ac5f4eb9d8c2e438a7f377cde88516b2c04789b800b4a53",
+      "issue": 3,
+      "status": "pending"
+    },
+    {
+      "path": "src/targets/esp32p4.ts",
+      "sha256": "21ce8a1eca2a45a103aa2f7b19d8a5c5a613500456a131a2eee17b40ff2e14b1",
+      "issue": 3,
+      "status": "pending"
+    },
+    {
+      "path": "src/targets/esp32s2.ts",
+      "sha256": "a46abe056bbd05465899fe40baba0651d9d5b17c6fa5ce1a64633270bc6e1da8",
+      "issue": 3,
+      "status": "pending"
+    },
+    {
+      "path": "src/targets/esp32s3.ts",
+      "sha256": "85823553221a9899a84faceb7a62dccf7d512237d82b14db8744630dee87f560",
+      "issue": 3,
+      "status": "pending"
+    },
+    {
+      "path": "src/targets/esp32s31.ts",
+      "sha256": "8b26e8ba974ac7a43df61a4621f66c9a5fd48897d8af37ea62245749ae33c37d",
+      "issue": 3,
+      "status": "pending"
+    },
+    {
+      "path": "src/targets/esp8266.ts",
+      "sha256": "d5ccf6dbf9a4649593244717b33b4fe2b03769b5b67afd22e3f3f240c3c2c1ec",
+      "issue": 3,
+      "status": "pending"
+    },
+    {
+      "path": "src/targets/index.ts",
+      "sha256": "cdf5e95fe1101796247726202222d0082732eea50af34a96943c7d74e3eac8e8",
+      "issue": 3,
+      "status": "pending"
+    },
+    {
+      "path": "src/targets/rom.ts",
+      "sha256": "b8753f280ae6e36ce532ccc93a6786b16bd7a0f0f751352e46232f024517d0b3",
+      "issue": 3,
+      "status": "pending"
+    },
+    {
+      "path": "src/types/arguments.ts",
+      "sha256": "47cfaa0b2f905678ce1b824e9771f52cd260117fa515788ea5b455c50c56d93d",
+      "issue": 5,
+      "status": "pending"
+    },
+    {
+      "path": "src/types/error.ts",
+      "sha256": "3296787344db11b282b7ef141019087445b00ea5e3ddde0b0f1d55b36a136e41",
+      "issue": 5,
+      "status": "pending"
+    },
+    {
+      "path": "src/types/flashOptions.ts",
+      "sha256": "a2ee4f18b3707a8369f9374d9a0430f1cce9bfd37c48d157c0a1b489db8738a0",
+      "issue": 5,
+      "status": "pending"
+    },
+    {
+      "path": "src/types/loaderOptions.ts",
+      "sha256": "d7deb653f0adb1dd778e7ff484df912587c02ea07f9de53cc172867a570a75bf",
+      "issue": 5,
+      "status": "pending"
+    },
+    {
+      "path": "src/types/loaderTerminal.ts",
+      "sha256": "671fca6a07405ccbd24bdd21a57fdb691d1414417023e429c37a0e0025608b02",
+      "issue": 5,
+      "status": "pending"
+    },
+    {
+      "path": "src/types/resetModes.ts",
+      "sha256": "2a3b203bc482c882b57279f182d83ab23e215e0e4e8391509ee0f82002f02269",
+      "issue": 5,
+      "status": "pending"
+    },
+    {
+      "path": "src/types/securityInfo.ts",
+      "sha256": "ff24889adb1c436b5dcb93548cba4321879cf9629b2e0b3a6b1fadb413d8e5a7",
+      "issue": 5,
+      "status": "pending"
+    },
+    {
+      "path": "src/util.ts",
+      "sha256": "9c238b6d5a6c86e10028329645c6bf49fcbbe8244a16ccccda703061b91f43d8",
+      "issue": 1,
+      "status": "partial"
+    },
+    {
+      "path": "src/webserial.ts",
+      "sha256": "94f3a329923dc47966e6683fc12b9fd60a4d8781e548f0401b1d31db04799617",
+      "issue": 2,
+      "status": "partial"
+    },
+    {
+      "path": "src/webusb.ts",
+      "sha256": "7206b9f5ec1aee7a314ee79fced7dfcc29e01c3836416fe1b7f56942d55d8e3e",
+      "issue": 2,
+      "status": "pending"
+    },
+    {
+      "path": "test/change-baud.test.js",
+      "sha256": "471a054c6e256f32f6f33544c2028df798185334b463918334001a4a21144acd",
+      "issue": 5,
+      "status": "baseline-only"
+    },
+    {
+      "path": "test/esm-load.test.js",
+      "sha256": "03a1e072a390fb60a2124e3d95806f41fa14b4de21ead03a053f7c4c88f40260",
+      "issue": 5,
+      "status": "baseline-only"
+    },
+    {
+      "path": "test/hard-reset.test.js",
+      "sha256": "487e5826b0e38d06ec7198179851374e463b58e71dc6236242128eb7b72e09e5",
+      "issue": 5,
+      "status": "baseline-only"
+    },
+    {
+      "path": "test/intel-hex.test.js",
+      "sha256": "c61dc3ceec5ce323df6fa285cdeaf6f2fb512bbb7b88f607910eebc7929ab3fc",
+      "issue": 5,
+      "status": "baseline-only"
+    },
+    {
+      "path": "test/md5.test.js",
+      "sha256": "08045dd260c99dba7e8003b03992522dc771d319245c40c795d0767315012307",
+      "issue": 5,
+      "status": "baseline-only"
+    },
+    {
+      "path": "test/reopen-baud.test.js",
+      "sha256": "c7cdbc70f22cbc0ce9b6f116fdb8baa20e8b0189dd2640b5e292f42f7ba28280",
+      "issue": 5,
+      "status": "baseline-only"
+    },
+    {
+      "path": "test/update-image-flash-params.test.js",
+      "sha256": "587cf5cb9096e89227e9f058f1803e1511f5fd18ee6110f0529cf0beded99f96",
+      "issue": 5,
+      "status": "baseline-only"
+    },
+    {
+      "path": "test/webserial-read.test.js",
+      "sha256": "713e009876481ef43b9b63f7a0a43801db921c54721cff9502c4b1888ec742a8",
+      "issue": 5,
+      "status": "baseline-only"
+    },
+    {
+      "path": "test/write-flash-progress.test.js",
+      "sha256": "a72c699c800153d0761f64e103b6933fd09f402a108dd0cdc9cced6976c67ff1",
+      "issue": 5,
+      "status": "baseline-only"
+    }
+  ],
+  "runtimeExports": [
+    {
+      "name": "ClassicReset",
+      "status": "pending-public-api"
+    },
+    {
+      "name": "CustomReset",
+      "status": "pending-public-api"
+    },
+    {
+      "name": "ESPError",
+      "status": "pending-public-api"
+    },
+    {
+      "name": "ESPLoader",
+      "status": "pending-public-api"
+    },
+    {
+      "name": "ESPRESSIF_VID",
+      "status": "pending-public-api"
+    },
+    {
+      "name": "HardReset",
+      "status": "pending-public-api"
+    },
+    {
+      "name": "MissingChipIdError",
+      "status": "pending-public-api"
+    },
+    {
+      "name": "ROM",
+      "status": "pending-public-api"
+    },
+    {
+      "name": "SECURITY_INFO_FLAG_MAP",
+      "status": "pending-public-api"
+    },
+    {
+      "name": "TimeoutError",
+      "status": "pending-public-api"
+    },
+    {
+      "name": "Transport",
+      "status": "pending-public-api"
+    },
+    {
+      "name": "USB_JTAG_SERIAL_PID",
+      "status": "pending-public-api"
+    },
+    {
+      "name": "UnexpectedChipIdError",
+      "status": "pending-public-api"
+    },
+    {
+      "name": "UnexpectedChipMagicError",
+      "status": "pending-public-api"
+    },
+    {
+      "name": "UnsupportedCommandError",
+      "status": "pending-public-api"
+    },
+    {
+      "name": "UsbJtagSerialReset",
+      "status": "pending-public-api"
+    },
+    {
+      "name": "WebUSBSerialPort",
+      "status": "pending-public-api"
+    },
+    {
+      "name": "bstrToUi8",
+      "status": "pending-public-api"
+    },
+    {
+      "name": "decodeBase64Data",
+      "status": "pending-public-api"
+    },
+    {
+      "name": "getStubJsonByChipName",
+      "status": "pending-public-api"
+    },
+    {
+      "name": "parseIntelHex",
+      "status": "pending-public-api"
+    },
+    {
+      "name": "validateCustomResetStringSequence",
+      "status": "pending-public-api"
+    }
+  ],
+  "targets": [
+    {
+      "name": "esp32",
+      "status": "pending-hardware-and-simulation"
+    },
+    {
+      "name": "esp32c2",
+      "status": "pending-hardware-and-simulation"
+    },
+    {
+      "name": "esp32c3",
+      "status": "pending-hardware-and-simulation"
+    },
+    {
+      "name": "esp32c5",
+      "status": "pending-hardware-and-simulation"
+    },
+    {
+      "name": "esp32c6",
+      "status": "pending-hardware-and-simulation"
+    },
+    {
+      "name": "esp32c61",
+      "status": "pending-hardware-and-simulation"
+    },
+    {
+      "name": "esp32e22",
+      "status": "pending-hardware-and-simulation"
+    },
+    {
+      "name": "esp32h2",
+      "status": "pending-hardware-and-simulation"
+    },
+    {
+      "name": "esp32h21",
+      "status": "pending-hardware-and-simulation"
+    },
+    {
+      "name": "esp32h4",
+      "status": "pending-hardware-and-simulation"
+    },
+    {
+      "name": "esp32p4",
+      "status": "pending-hardware-and-simulation"
+    },
+    {
+      "name": "esp32s2",
+      "status": "pending-hardware-and-simulation"
+    },
+    {
+      "name": "esp32s3",
+      "status": "pending-hardware-and-simulation"
+    },
+    {
+      "name": "esp32s31",
+      "status": "pending-hardware-and-simulation"
+    },
+    {
+      "name": "esp8266",
+      "status": "pending-hardware-and-simulation"
+    }
+  ],
+  "notes": {
+    "partial": "only selected behaviors of module verified",
+    "baselineOnly": "original tests run, not yet transferred to equivalent candidate public API"
+  }
+}

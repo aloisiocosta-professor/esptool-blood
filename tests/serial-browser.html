@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Blood virtual serial harness</title><pre id="result">RUNNING</pre><script type="module">
+import {loadProtocol} from '../web/protocol.mjs';
+import {openWebSerial} from '../web/serial.mjs';
+const result = document.querySelector('#result');
+let host;
+try {
+  const core=await loadProtocol(await (await fetch('../protocol.wasm')).arrayBuffer());
+  let input, requests=0, closes=0, sent=[];
+  const port={readable:new ReadableStream({start(c){input=c;}}),writable:new WritableStream({write(data){sent.push([...data]);}}),async open(){},async close(){closes++;}};
+  host=await openWebSerial({async requestPort(){requests++;return port;}},core,{baudRate:115200});
+  const check=(condition,label)=>{if(!condition)throw Error(label);};
+  const p=host.read(1000);input.enqueue(Uint8Array.of(192,219));input.enqueue(Uint8Array.of(220,192,192,7,192));
+  check(String(await p)==='192','split escape');check(String(await host.read(1000))==='7','queued frame');
+  await host.write(Uint8Array.of(219));check(String(sent[0])==='192,219,221,192','write');
+  const waiting=host.read(1000).then(()=>false,error=>/disconnect/.test(error.message));
+  await host.disconnect();check(await waiting,'cancel');check(!port.readable.locked&&closes===1&&requests===1,'lock and consent');
+  check(window.isSecureContext,'localhost secure context');
+  result.textContent='PASS: 6 browser checks; fake port, Blood WASM, no hardware';
+}catch(error){result.textContent='FAIL: '+error.message;try{await host?.disconnect();}catch{}}
+</script></html>

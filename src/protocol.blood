@@ -35,3 +35,60 @@ pub fn checksum_abi(data: [u8], state: i32) -> i32 { checksum(data, state) }
 
 @export("esp_slip_encode")
 pub fn slip_encode_abi(data: [u8], mut output: [u8]) -> i32 { slip_encode(data, mut output) }
+
+@derive(Copy)
+pub enum SlipError { InvalidState, InvalidHead, InvalidEscape, ShortOutput }
+@derive(Copy)
+pub struct DecodeProgress {
+    pub state: u8,
+    pub consumed: u64,
+    pub written: u64,
+    pub complete: bool,
+}
+pub fn slip_decode_chunk(data: [u8], state: u8, mut output: [u8]) -> DecodeProgress fails { SlipError } {
+    if state > 2u8 { fail .InvalidState }
+    let phase = state
+    let consumed = 0u64
+    let written = 0u64
+    for byte in data {
+        consumed = consumed + 1u64
+        if phase == 0u8 {
+            if byte != 0xc0u8 { fail .InvalidHead }
+            phase = 1u8
+        } else if phase == 2u8 {
+            if byte != 0xdcu8 && byte != 0xddu8 { fail .InvalidEscape }
+            if written >= output.len() { fail .ShortOutput }
+            output[written] = if byte == 0xdcu8 { 0xc0u8 } else { 0xdbu8 }
+            written = written + 1u64
+            phase = 1u8
+        } else if byte == 0xc0u8 {
+            return DecodeProgress { state: 0u8, consumed: consumed, written: written, complete: true }
+        } else if byte == 0xdbu8 {
+            phase = 2u8
+        } else {
+            if written >= output.len() { fail .ShortOutput }
+            output[written] = byte
+            written = written + 1u64
+        }
+    }
+    DecodeProgress { state: phase, consumed: consumed, written: written, complete: false }
+}
+
+/// ABI: 9-byte metadata prefix (state, consumed u32 LE, written u32 LE), then decoded bytes.
+/// The caller discards output on errors; state is supplied explicitly, never global.
+@export("esp_slip_decode_chunk")
+pub fn slip_decode_chunk_abi(data: [u8], state: u8, mut output: [u8]) -> i32 {
+    if output.len() < 9u64 || data.len() > 65535u64 { return -4 }
+    let progress = slip_decode_chunk(data, state, mut output[9..]) catch {
+        SlipError.InvalidState => return -1,
+        SlipError.InvalidHead => return -2,
+        SlipError.InvalidEscape => return -3,
+        SlipError.ShortOutput => return -4,
+    }
+    output[0] = progress.state
+    for idx in 0u64..4u64 {
+        output[idx + 1u64] = ((progress.consumed >> (idx * 8u64)) & 255u64).to_u8()
+        output[idx + 5u64] = ((progress.written >> (idx * 8u64)) & 255u64).to_u8()
+    }
+    if progress.complete { 1 } else { 0 }
+}

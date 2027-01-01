@@ -48,6 +48,15 @@ jobs:
         run: blood build --emit cdylib -o libprotocol.so && blood build --target wasm32-unknown-unknown --emit cdylib -o protocol.wasm && sha256sum libprotocol.so protocol.wasm
       - name: Differential tests against actual upstream
         run: node tools/differential.mjs "$RUNNER_TEMP/upstream"
+      - name: Record and verify SLIP decoder baseline
+        run: |
+          bash tools/evidence-run.sh slip bash tools/slip-ci.sh "$RUNNER_TEMP/upstream"
+      - name: Fake Web Serial transport tests
+        run: bash tools/evidence-run.sh serial node --test tests/serial-host.test.mjs
+      - name: Execution evidence retention regression tests
+        run: bash tests/evidence-run.test.sh && bash tests/browser-evidence.test.sh
+      - name: Browser smoke test (fake port only)
+        run: bash tools/browser-test.sh
       - name: Replay evidence retention regression tests
         run: bash tests/replay_evidence.test.sh
       - name: BloodPort record, replay, fuzz, strict gate
