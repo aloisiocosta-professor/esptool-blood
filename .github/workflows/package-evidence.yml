@@ -10,6 +10,8 @@ jobs:
   package-evidence:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    outputs:
+      zip_sha256: ${{ steps.package.outputs.zip_sha256 }}
     env:
       BLOOD_NO_VERDICT_CACHE: '1'
       PYTHONDONTWRITEBYTECODE: '1'
@@ -32,8 +34,14 @@ jobs:
           echo "$RUNNER_TEMP/blood" >> "$GITHUB_PATH"
           echo "BLOOD_CC=$(command -v clang-19)" >> "$GITHUB_ENV"
           echo "BLOOD_WASM_LD=$(command -v wasm-ld-19)" >> "$GITHUB_ENV"
+      - name: Verify retained package provenance
+        run: python3 -B tools/verify-package-provenance.py
       - name: Build and consume exact candidate package
-        run: bash tools/evidence-run.sh package bash tools/package-ci.sh "$RUNNER_TEMP/esptool-package"
+        id: package
+        run: |
+          bash tools/evidence-run.sh package bash tools/package-ci.sh "$RUNNER_TEMP/esptool-package"
+          digest="$(sha256sum "$RUNNER_TEMP/esptool-package/esptool-blood-experimental.zip" | cut -d' ' -f1)"
+          echo "zip_sha256=$digest" >> "$GITHUB_OUTPUT"
       - name: Upload verified experimental candidate only
         if: success()
         uses: actions/upload-artifact@v4
@@ -49,5 +57,40 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: packaging-evidence
+          path: evidence/replay-current/
+          if-no-files-found: warn
+
+  download-consumer:
+    needs: package-evidence
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      EXPECTED_ZIP_SHA256: ${{ needs.package-evidence.outputs.zip_sha256 }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@v4
+        with:
+          name: esptool-experimental-linux-x86_64-wasm
+          path: ${{ runner.temp }}/esptool-package-download
+      - name: Verify downloaded candidate identity, then run consumer smoke
+        run: |
+          archive="$RUNNER_TEMP/esptool-package-download/esptool-blood-experimental.zip"
+          commit="$(git rev-parse HEAD)"
+          tree="$(git rev-parse HEAD^{tree})"
+          bash tools/evidence-run.sh downloaded-verify python3 -B tools/release_package.py verify "$archive" --sha256 "$EXPECTED_ZIP_SHA256" --commit "$commit" --tree "$tree"
+          bash tools/evidence-run.sh downloaded-smoke python3 -B tools/release_package.py smoke "$archive" --sha256 "$EXPECTED_ZIP_SHA256" --commit "$commit" --tree "$tree"
+          echo "PASS: Actions artifact download and independent consumer smoke; no release or hardware"
+      - name: Retain consumer evidence even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: downloaded-package-consumer-evidence
           path: evidence/replay-current/
           if-no-files-found: warn
