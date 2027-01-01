@@ -1,0 +1,76 @@
+query-v2 test scope=workspace
+refused request: [load] rejected unbound_name: esp_proto.flash_progress.preflight (tests/flash_progress_cases.blood) at tests/flash_progress_cases.blood:12:16
+  --> tests/flash_progress_cases.blood:12:16
+   |
+12 |     let result=esp_proto.flash_progress.preflight(input,stream,1u64)?
+[load] rejected unbound_name: esp_proto.flash_progress.preflight (tests/flash_progress_cases.blood) at tests/flash_progress_cases.blood:27:16
+  --> tests/flash_progress_cases.blood:27:16
+   |
+27 |     let result=esp_proto.flash_progress.preflight(input,stream,8u64)?
+[load] rejected unbound_name: esp_proto.flash_progress.preflight (tests/flash_progress_cases.blood) at tests/flash_progress_cases.blood:42:16
+  --> tests/flash_progress_cases.blood:42:16
+   |
+42 |     let result=esp_proto.flash_progress.preflight(input,stream,8u64)?
+[load] rejected unbound_name: esp_proto.flash_progress.preflight (tests/flash_progress_cases.blood) at tests/flash_progress_cases.blood:55:16
+  --> tests/flash_progress_cases.blood:55:16
+   |
+55 |     let result=esp_proto.flash_progress.preflight(input,stream,32u64)?
+[load] rejected unbound_name: esp_proto.flash_progress.preflight (tests/flash_progress_cases.blood) at tests/flash_progress_cases.blood:70:16
+  --> tests/flash_progress_cases.blood:70:16
+   |
+70 |     let result=esp_proto.flash_progress.preflight(input,stream,128u64)?
+[load] rejected unbound_name: esp_proto.flash_progress.preflight (tests/flash_progress_cases.blood) at tests/flash_progress_cases.blood:83:16
+  --> tests/flash_progress_cases.blood:83:16
+   |
+83 |     let result=esp_proto.flash_progress.preflight(input,stream,128u64)?
+[load] rejected unbound_name: esp_proto.flash_progress.preflight (tests/flash_progress_cases.blood) at tests/flash_progress_cases.blood:96:16
+  --> tests/flash_progress_cases.blood:96:16
+   |
+96 |     let result=esp_proto.flash_progress.preflight(input,stream,128u64)?
+[load] rejected unbound_name: esp_proto.flash_progress.preflight (tests/flash_progress_cases.blood) at tests/flash_progress_cases.blood:109:16
+   --> tests/flash_progress_cases.blood:109:16
+    |
+109 |     let result=esp_proto.flash_progress.preflight(input,stream,512u64)?
+[load] rejected unbound_name: esp_proto.flash_progress.preflight (tests/flash_progress_test.blood) at tests/flash_progress_test.blood:7:15
+ --> tests/flash_progress_test.blood:7:15
+  |
+7 |     let r=try esp_proto.flash_progress.preflight(prepared,stream[..11u64],4u64)
+[load] rejected unbound_name: esp_proto.flash_progress.validate_bound (tests/flash_progress_test.blood) at tests/flash_progress_test.blood:29:18
+  --> tests/flash_progress_test.blood:29:18
+   |
+29 |     let zero=try esp_proto.flash_progress.validate_bound(1u64,12u64,0u64)
+[load] rejected unbound_name: esp_proto.flash_progress.transfer_compressed (tests/flash_progress_transfer_cases.blood) at tests/flash_progress_transfer_cases.blood:20:20
+  --> tests/flash_progress_transfer_cases.blood:20:20
+   |
+20 |         let result=esp_proto.flash_progress.transfer_compressed(input,stream,8192u64,1u64,false,true,mut payload,mut tx,mut rx)?
+[load] rejected unbound_name: esp_proto.flash_progress.transfer_compressed (tests/flash_progress_transfer_cases.blood) at tests/flash_progress_transfer_cases.blood:44:20
+  --> tests/flash_progress_transfer_cases.blood:44:20
+   |
+44 |         let result=esp_proto.flash_progress.transfer_compressed(input,stream,8192u64,8u64,false,true,mut payload,mut tx,mut rx)?
+[load] rejected unbound_name: esp_proto.flash_progress.transfer_compressed (tests/flash_progress_transfer_cases.blood) at tests/flash_progress_transfer_cases.blood:68:20
+  --> tests/flash_progress_transfer_cases.blood:68:20
+   |
+68 |         let result=esp_proto.flash_progress.transfer_compressed(input,stream,8192u64,8u64,true,true,mut payload,mut tx,mut rx)?
+[load] rejected unbound_name: esp_proto.flash_progress.transfer_compressed (tests/flash_progress_transfer_cases.blood) at tests/flash_progress_transfer_cases.blood:90:20
+  --> tests/flash_progress_transfer_cases.blood:90:20
+   |
+90 |         let result=esp_proto.flash_progress.transfer_compressed(input,stream,8192u64,32u64,false,true,mut payload,mut tx,mut rx)?
+[load] rejected unbound_name: esp_proto.flash_progress.transfer_compressed (tests/flash_progress_transfer_cases.blood) at tests/flash_progress_transfer_cases.blood:114:20
+   --> tests/flash_progress_transfer_cases.blood:114:20
+    |
+114 |         let result=esp_proto.flash_progress.transfer_compressed(input,stream,8192u64,128u64,true,true,mut payload,mut tx,mut rx)?
+[load] rejected unbound_name: esp_proto.flash_progress.transfer_compressed (tests/flash_progress_transfer_cases.blood) at tests/flash_progress_transfer_cases.blood:136:20
+   --> tests/flash_progress_transfer_cases.blood:136:20
+    |
+136 |         let result=esp_proto.flash_progress.transfer_compressed(input,stream,8192u64,128u64,false,true,mut payload,mut tx,mut rx)?
+[load] rejected unbound_name: esp_proto.flash_progress.transfer_compressed (tests/flash_progress_transfer_cases.blood) at tests/flash_progress_transfer_cases.blood:158:20
+   --> tests/flash_progress_transfer_cases.blood:158:20
+    |
+158 |         let result=esp_proto.flash_progress.transfer_compressed(input,stream,8192u64,128u64,true,true,mut payload,mut tx,mut rx)?
+[load] rejected unbound_name: esp_proto.flash_progress.transfer_compressed (tests/flash_progress_transfer_cases.blood) at tests/flash_progress_transfer_cases.blood:180:20
+   --> tests/flash_progress_transfer_cases.blood:180:20
+    |
+180 |         let result=esp_proto.flash_progress.transfer_compressed(input,stream,8192u64,512u64,true,true,mut payload,mut tx,mut rx)?
+
+listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1
+exit=2

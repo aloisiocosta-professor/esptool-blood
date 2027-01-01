@@ -1,0 +1,118 @@
+namespace esp_proto.flash_progress
+
+@derive(Copy)
+pub enum ProgressError {
+    InvalidBlockSize, DataLimit, WorkLimit, IncompleteStream, InvalidStream,
+    TrailingData, OutputLimit, LengthMismatch, ContentMismatch,
+}
+@derive(Copy)
+pub struct Bound {
+    pub blocks:u64,
+    pub work:u64,
+}
+pub struct ProgressPlan {
+    pub counts:Vec<u64>,
+    pub work_bound:u64,
+}
+
+/// Re-decoding prefixes is deliberately bounded; reject before allocating.
+/// Work is a conservative sum of prefix bytes plus possible output bytes,
+/// not a wall-clock/CPU instruction guarantee.
+pub fn validate_bound(prepared_size:u64,stream_size:u64,block_size:u64)->Bound fails {ProgressError} {
+    if block_size==0u64 || block_size>65519u64 {fail .InvalidBlockSize}
+    if prepared_size>1048576u64 || stream_size>2098176u64 {fail .DataLimit}
+    if stream_size==0u64 {fail .IncompleteStream}
+    let blocks=stream_size/block_size+(if stream_size%block_size==0u64{0u64}else{1u64})
+    if blocks>4096u64 {fail .WorkLimit}
+    let work=0u64
+    for i in 0u64..blocks {
+        let end=if (i+1u64)*block_size<stream_size{(i+1u64)*block_size}else{stream_size}
+        let cost=end+prepared_size+1u64
+        if cost>134217728u64-work {fail .WorkLimit}
+        work+=cost
+    }
+    Bound {blocks:blocks,work:work}
+}
+
+/// Decode each zlib prefix to independently measure completed bytes at the
+/// transfer boundary; require exact content, checksum and consumed length on
+/// final prefix before returning any progress plan.
+pub fn preflight(prepared:[u8],stream:[u8],block_size:u64)->ProgressPlan fails {ProgressError} {
+    let bound=validate_bound(prepared.len(),stream.len(),block_size)?
+    let counts:Vec<u64>=[]
+    let prev=0u64
+    let opts=std.compress.deflate.Options {max_out:prepared.len()+1u64,max_blocks:4096u64,size_hint:prepared.len()}
+    // Reuse both scratch and output capacity across prefixes, so repeated
+    // decoding does not allocate a new large workspace at every boundary.
+    let scratch=std.compress.deflate.InflateScratch.new()
+    let out:Vec<u8>=[]
+    for i in 0u64..bound.blocks {
+        let end=if (i+1u64)*block_size<stream.len(){(i+1u64)*block_size}else{stream.len()}
+        std.compress.deflate.InflateScratch.reset(mut scratch)
+        out.clear()
+        let result=std.compress.deflate.inflate_zlib_prefix_with_scratch_into(stream[..end],opts,mut scratch,mut out) catch {
+            std.compress.deflate.Error.OutputTooLarge=>fail .OutputLimit,
+            std.compress.deflate.Error.BlockLimit=>fail .WorkLimit,
+            std.compress.deflate.Error.Truncated=>fail .IncompleteStream,
+            std.compress.deflate.Error.Malformed=>fail .InvalidStream,
+            std.compress.deflate.Error.ChecksumMismatch=>fail .InvalidStream,
+            std.compress.deflate.Error.UnsupportedDictionary=>fail .InvalidStream,
+        }
+        let written=match result {
+            .Complete {written:w,consumed:n} => {
+                if end!=stream.len() || n!=stream.len(){fail .TrailingData}
+                if w>prepared.len(){fail .OutputLimit}
+                if w!=prepared.len() || out.len()!=prepared.len(){fail .LengthMismatch}
+                for j in 0u64..prepared.len(){if out[j]!=prepared[j]{fail .ContentMismatch}}
+                w
+            },
+            .PrefixReached {written:_,consumed:_}=>{fail .OutputLimit},
+            .NeedInput {written:w,consumed:_}=>{
+                if end==stream.len(){fail .IncompleteStream}
+                w
+            },
+        }
+        if written>prepared.len(){fail .OutputLimit}
+        if written<prev || out.len()!=written {fail .InvalidStream}
+        counts.push(written)
+        prev=written
+    }
+    ProgressPlan {counts:move counts,work_bound:bound.work}
+}
+
+@derive(Copy)
+pub enum CompressedError {
+    Progress(ProgressError), Transfer(esp_proto.flash_transfer.TransferError),
+    InvalidPreparedImage, InvalidMode, ShortScratch,
+}
+
+/// Single prepared compressed image via explicit native effects. Caller
+/// supplies an already prepared image and zlib stream. Validate every boundary
+/// and complete content before issuing BEGIN. No real/provider implementation.
+pub fn transfer_compressed(prepared:[u8],stream:[u8],offset:u64,block_size:u64,mode:esp_proto.flash_plan.BeginMode,mut payload:[u8],mut tx:[u8],mut rx:[u8])->esp_proto.flash_transfer.Summary needs {esp_proto.session.Transport,esp_proto.flash_transfer.FlashHost} fails {CompressedError} {
+    if !mode.compressed {fail .InvalidMode}
+    if prepared.len()==0u64 && stream.len()==0u64 {return esp_proto.flash_transfer.Summary {blocks:0u64,written:0u64,attempts:0u64}}
+    if prepared.len()==0u64 || prepared.len()%4u64!=0u64 {fail .InvalidPreparedImage}
+    let plan=preflight(prepared,stream,block_size) catch {e=>fail .Progress(e)}
+    let need=if block_size+16u64<20u64{20u64}else{block_size+16u64}
+    if payload.len()<need || tx.len()<need+8u64 || rx.len()<10u64 {fail .ShortScratch}
+    let begin=esp_proto.flash_transfer.start(prepared.len(),stream.len(),offset,block_size,0u64,mode,mut payload,mut tx,mut rx) catch {e=>fail .Transfer(e)}
+    assert begin.blocks==plan.counts.len()
+    esp_proto.flash_transfer.FlashHost.progress(0u64,prepared.len())
+    let written=0u64
+    let attempts=0u64
+    let timeout=5000u64
+    for i in 0u64..plan.counts.len() {
+        let end=if (i+1u64)*block_size<stream.len(){(i+1u64)*block_size}else{stream.len()}
+        let next=plan.counts[i]
+        let scaled=esp_proto.flash_plan.timeout_us(next-written,true) catch {e=>fail .Transfer(esp_proto.flash_transfer.TransferError.Plan(e))}
+        let block_timeout=esp_proto.flash_transfer.ceil_ms(scaled)
+        if !mode.stub {timeout=block_timeout}
+        attempts+=esp_proto.flash_transfer.send_block(stream[i*block_size..end],i,block_size,true,timeout,mut payload,mut tx,mut rx) catch {e=>fail .Transfer(e)}
+        if mode.stub {timeout=block_timeout}
+        written=next
+        esp_proto.flash_transfer.FlashHost.progress(written,prepared.len())
+    }
+    if mode.stub {esp_proto.flash_transfer.end(esp_proto.flash_transfer.EndMode {compressed:true,reboot:false},timeout,mut payload,mut tx,mut rx) catch {e=>fail .Transfer(e)}}
+    esp_proto.flash_transfer.Summary {blocks:begin.blocks,written:written,attempts:attempts}
+}
