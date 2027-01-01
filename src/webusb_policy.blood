@@ -1,0 +1,20 @@
+namespace esp_proto.webusb_policy
+
+@derive(Copy)
+pub enum PolicyError { UnsupportedVendor, Ch343, InvalidDeviceId, MalformedDescriptor, DescriptorLimit, NoInterface, InvalidState, RetryLimit, TransferStatus, TransferSize }
+
+@derive(Copy)
+pub struct Target { pub interface_number:u8, pub alternate:u8, pub current_alternate:u8, pub input:u8, pub output:u8 }
+@derive(Copy)
+pub struct ReadStep { pub action:u8, pub count:u32 }
+
+// TDD scaffold: declarations intentionally reject every request (RED).
+pub fn admit_device(vendor:u32, product:u32) -> bool fails {PolicyError} {
+    fail .InvalidDeviceId
+}
+pub fn select_interface(descriptors:[u8]) -> Target fails {PolicyError} {
+    fail .NoInterface
+}
+pub fn read_step(count:u32, status:u8, length:u32) -> ReadStep fails {PolicyError} {
+    fail .InvalidState
+}
