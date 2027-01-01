@@ -1,4 +1,6 @@
 # PORT-002.2 / #21 — pure WebUSB host-policy WIP
+
+**Historical initial WIP results.** See [current-alternate membership correction](correction-current/README.md) for review findings, revised scope and later evidence.
 Base `f18cf6e41e27308874c3c2da6c21774d24cd52d5`; original esptool-js 0.8.3 `a7d2f6ff48eafa1a51b13986d9ea4a975e565912` (Apache-2.0). WIP, not integrated or released. No USB device opened, no hardware, driver, firmware, or real permission prompt.
 
 ## Contract

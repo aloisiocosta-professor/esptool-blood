@@ -26,7 +26,9 @@ pub fn admit_device(vendor:u32, product:u32) -> bool fails {PolicyError} {
 /// validate descriptor number/types before normalization (no lossy casts).
 /// Empty table has no target. Cap: 256 alternates, 30 endpoints each
 /// (24320 bytes). Reject truncation, duplicate endpoint/alternate, and
-/// contradictory current alternate before exposing any selection.
+/// contradictory or absent current alternate before exposing any selection.
+/// Host must emit the interface/alternate groups in configuration order;
+/// flattened interleaving is not a new supported host normalization contract.
 /// Among well-formed rows choose original first vendor alt with both
 /// directions, last *distinct* bulk endpoint in each direction.
 /// Return explicit alternate/current so host can select setting if needed.
@@ -84,6 +86,17 @@ pub fn select_interface(descriptors:[u8]) -> Target fails {PolicyError} {
             found=true
         }
         cursor=cursor+count*3u64
+    }
+    // Every represented interface must actually offer its observed current
+    // alternate. Check after the entire snapshot (the current row may occur
+    // later), including interfaces that are not chosen and have no bulk pair.
+    for iface in 0u64..256u64 {
+        if seen_iface[iface]!=0u8 {
+            let key=iface.to_u32()*256u32+current_settings[iface].to_u32()
+            let word=(key/32u32).to_u64()
+            let bit=1u32 << (key%32u32)
+            if (seen_alt[word]&bit)==0u32 { fail .MalformedDescriptor }
+        }
     }
     if !found { fail .NoInterface }
     chosen
