@@ -36,6 +36,8 @@ jobs:
           echo "BLOOD_WASM_LD=$(command -v wasm-ld-19)" >> "$GITHUB_ENV"
       - name: Verify retained package provenance
         run: python3 -B tools/verify-package-provenance.py
+      - name: Verify retained parser review corrections
+        run: python3 -B tools/verify-package-review-provenance.py
       - name: Build and consume exact candidate package
         id: package
         run: |
