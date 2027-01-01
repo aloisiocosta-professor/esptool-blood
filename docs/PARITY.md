@@ -53,3 +53,7 @@ GET_SECURITY_INFO 20/12-byte fallback via native Transport, pure parse/flags/nam
 ## PORT-003 identity and cache slice
 
 Already-synchronized native transport identification: secure info ID first, legacy magic fallback when unsupported/missing, S2 inference explicitly labeled, unknown identifiers as typed errors. Linear explicit cache must be cleared on reset/disconnect (no live backend yet). Twelve actual upstream identity traces and three cache traces; no physical device. Legacy magic without flags reports unknown, S2 known flag preserved rather than default false. Full 126 native/sanitizer tests and previous 73 pure VM tests. Async transport, connect/reset retry, chip-specific feature/profile methods and flashing remain pending.
+
+## PORT-003 async command slice
+
+Shared pure Blood transition, native effect driver and async WASM host. Fake transport and fake Web Serial Streams only; browser CI lane executes 27 checks. Native 129, pure VM 76, serial host 11. Browser request payload max 65527; no reset/connect/SYNC/identity browser orchestration or physical compatibility. See evidence/port-003-async/README.md.

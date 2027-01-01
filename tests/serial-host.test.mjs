@@ -60,3 +60,19 @@ test('frame limit rejects oversized payload even split across chunks',async t=>{
   const {host,controller}=await setup(t);const a=new Uint8Array(65535);a[0]=192;
   controller.enqueue(a);controller.enqueue(Uint8Array.of(1,2,192));await assert.rejects(host.read(1000),/frame limit/);
 });
+test('flush discards queued frames without consuming future serial input',async t=>{
+  const {host,controller}=await setup(t);
+  controller.enqueue(Uint8Array.of(192,4,192));await tick();
+  await host.flush();controller.enqueue(Uint8Array.of(192,5,192));
+  assert.deepEqual(await host.read(1000),Uint8Array.of(5));
+});
+test('drain discards repeats arriving before quiet interval; abort and disconnect reject',async t=>{
+  const {host,controller}=await setup(t);
+  controller.enqueue(Uint8Array.of(192,4,192));await tick();
+  const pending=host.drain();controller.enqueue(Uint8Array.of(192,6,192));
+  await assert.rejects(host.read(10),/read already active/);
+  await pending;controller.enqueue(Uint8Array.of(192,5,192));
+  assert.deepEqual(await host.read(1000),Uint8Array.of(5));
+  const ac=new AbortController(),aborted=assert.rejects(host.drain(ac.signal),/abort/i);ac.abort();await aborted;
+  const disconnected=assert.rejects(host.drain(),/disconnect/i);await host.disconnect();await disconnected;
+});

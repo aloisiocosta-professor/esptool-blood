@@ -23,14 +23,14 @@ function createHost(port,core) {
   let queued = 0, ended = false, closed = false, fault, activeRead = false, activeWriter, writeTask, closeTask;
   const waiters = new Set();
   function wake() { for (const waiter of [...waiters]) waiter(); }
-  function wait(timeout,signal) {
+  function wait(timeout,signal,quiet=false) {
     return new Promise((resolve,reject)=>{
       let timer;
       function cleanup(){clearTimeout(timer);waiters.delete(onWake);signal?.removeEventListener('abort',onAbort);}
       function onWake(){cleanup();resolve();}
       function onAbort(){cleanup();reject(new Error('serial read aborted'));}
       waiters.add(onWake);signal?.addEventListener('abort',onAbort,{once:true});
-      timer=setTimeout(()=>{cleanup();reject(new Error('serial read timeout'));},timeout);
+      timer=setTimeout(()=>{cleanup();if(quiet)resolve();else reject(new Error('serial read timeout'));},timeout);
       if(signal?.aborted)onAbort();
     });
   }
@@ -47,7 +47,38 @@ function createHost(port,core) {
     } catch (error) { fault=error;queue.length=0;queued=0; }
     finally {reader.releaseLock();ended=true;wake();}
   })();
+  function ensureInput(signal) {
+    if(closed)throw new Error('serial disconnected');
+    if(signal?.aborted)throw new Error('serial read aborted');
+    if(fault)throw fault;
+    if(ended)throw new Error('serial stream ended');
+  }
   return Object.freeze({
+    async flush(signal) {
+      ensureInput(signal);
+      if(activeRead)throw new Error('read already active');
+      queue.length=0;queued=0;
+    },
+    async drain(signal) {
+      ensureInput(signal);
+      if(activeRead)throw new Error('read already active');
+      activeRead=true;
+      try {
+        // Upstream waits for 100ms of quiet, at most 400ms total.
+        // Discard queued bytes only after the wait; never read protocol frames here.
+        const deadline=performance.now()+400;
+        let quietDeadline=performance.now()+100, last=queued;
+        while(true) {
+          ensureInput(signal);
+          const now=performance.now();
+          if(queued!==last){last=queued;quietDeadline=now+100;}
+          const remaining=Math.min(deadline,quietDeadline)-now;
+          if(remaining<=0)break;
+          await wait(remaining,signal,true);
+        }
+        queue.length=0;queued=0;
+      } finally {activeRead=false;}
+    },
     async read(timeout, signal) {
       if (!Number.isFinite(timeout) || timeout <= 0 || timeout > 2147483647) throw new RangeError('invalid timeout');
       if (activeRead) throw new Error('read already active');

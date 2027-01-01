@@ -3,7 +3,7 @@ import {spawn} from 'node:child_process';
 import {readFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {setTimeout as sleep} from 'node:timers/promises';
-const [chrome, profile, page]=process.argv.slice(2);
+const [chrome, profile, page, expected="PASS: 6 browser checks; fake port, Blood WASM, no hardware"]=process.argv.slice(2);
 const child=spawn(chrome,['--headless','--disable-gpu','--no-sandbox','--disable-dev-shm-usage',`--user-data-dir=${profile}`,'--remote-debugging-port=0','about:blank'],{stdio:['ignore','ignore','inherit']});
 let exit, socket, failure;
 const closed=new Promise(resolve=>child.once("close",()=>resolve(true)));
@@ -22,7 +22,7 @@ try{
   await cdp('Runtime.enable');await cdp('Page.enable');await cdp('Page.navigate',{url:page});
   const until=Date.now()+20000;let last='RUNNING';
   while(Date.now()<until){const r=await cdp('Runtime.evaluate',{expression:'document.querySelector("#result")?.textContent',returnByValue:true});last=r?.result?.value??last;if(last.startsWith('PASS:')||last.startsWith('FAIL:'))break;await sleep(100);}
-  if(last!=='PASS: 6 browser checks; fake port, Blood WASM, no hardware')throw Error('browser result: '+last);
+  if(last!==expected)throw Error('browser result: '+last);
   console.log(last);
 }catch(error){failure=error;throw error;}
 finally{

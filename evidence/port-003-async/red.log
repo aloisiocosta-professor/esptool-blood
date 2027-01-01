@@ -1,0 +1,17 @@
+blood: ignoring cache directory "<home>/.cache" (parent directory is not writable); using "/tmp/blood-cache-1000"
+query-v2 test scope=workspace
+refused request: [load] rejected unbound_name: esp_proto.session.begin is not bound; did you mean std.url.begin or std.perf.Span.begin or std.sys.ShBuilder.begin? (tests/session_machine_test.blood) at tests/session_machine_test.blood:4:17
+ --> tests/session_machine_test.blood:4:17
+  |
+4 |     let start = esp_proto.session.begin(8, true)?
+[load] rejected unbound_name: esp_proto.session.begin is not bound; did you mean std.url.begin or std.perf.Span.begin or std.sys.ShBuilder.begin? (tests/session_machine_test.blood) at tests/session_machine_test.blood:19:12
+  --> tests/session_machine_test.blood:19:12
+   |
+19 |     assert esp_proto.session.begin(-1, true)?.action == 3u8
+[load] rejected unbound_name: esp_proto.session.advance is not bound; did you mean std.sim.Env.advance or std.sys.Clock.Test.advance? (tests/session_machine_test.blood) at tests/session_machine_test.blood:31:16
+  --> tests/session_machine_test.blood:31:16
+   |
+31 |     let last = esp_proto.session.advance(3u8,8,true,98u64,empty)?
+
+listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1
+exit=2

@@ -32,4 +32,4 @@ cleanup() {
 trap cleanup EXIT
 for _ in {1..50}; do [[ -s "$portfile" ]] && break; sleep .1; done
 [[ -s "$portfile" ]]
-timeout 60s node "$root/tools/browser-drive.mjs" "$chrome" "$work/chrome" "http://127.0.0.1:$(cat "$portfile")/tests/serial-browser.html"
+timeout 60s node "$root/tools/browser-drive.mjs" "$chrome" "$work/chrome" "http://127.0.0.1:$(cat "$portfile")/tests/${1:-serial-browser.html}" "${2:-PASS: 6 browser checks; fake port, Blood WASM, no hardware}"
