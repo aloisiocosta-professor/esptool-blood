@@ -1,0 +1,12 @@
+eb3777a600c357cee8df8b99b1e5fdebc3acfc85b06feca6bdeeda2ef7aeaf09  <candidate>/evidence/replay-current/intelhex.wXekuDrz/original.json
+aa563efbb74f3fa863b5e615bc22669cba91ef304c04e281e609083e4c7a7c7d  <candidate>/evidence/replay-current/intelhex.wXekuDrz/cases.blood.txt
+ok: check
+ok: 0 lint findings
+ok listed=0 picked=99 executed=99 passed=99 failed=0 skipped=0 refused=0
+ok listed=0 picked=99 executed=99 passed=99 failed=0 skipped=0 refused=0
+ok: built esp_proto -> libprotocol.so
+ok: built esp_proto -> protocol.wasm
+caffe356275e10beaf449d6efd17a4e7967c356ebed6937059ec6519343301e9  libprotocol.so
+cea7cc1d5802ad3aafe31128467712989b7da874e50e6ff63ba0e9520ead0ca7  protocol.wasm
+{"runtime": "native", "cases": 94, "parityMatches": 85, "documentedDifferences": 9, "boundaryChecks": 4, "unexpected": 0}
+{"runtime":"WASM in Node","cases":94,"parityMatches":85,"documentedDifferences":9,"boundaryChecks":4,"unexpected":0}
