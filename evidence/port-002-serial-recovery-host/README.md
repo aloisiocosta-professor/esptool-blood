@@ -25,6 +25,9 @@ SLIP replies. This port deliberately rejects cross-stream fragments.
 - An observed stream gap during a reset signal or wait aborts the remaining
   reset plan and any RTS-to-DTR workaround. Lifecycle generation is compared
   before and after asynchronous effects, preserving explicit disconnect/abort.
+  An observed gap during an optional in-place baud change likewise rejects the
+  result and retires the port, including when cleanup fails; explicit reconnect
+  is required.
 - Raw command session checks generation around each async effect and before
   next Blood step, preserving caller-supplied connection guards. A multi-command
   transaction also retains its initial epoch; catching a stale command does not
@@ -41,7 +44,7 @@ SLIP replies. This port deliberately rejects cross-stream fragments.
 Initial host RED reproduced 7 failures against the base. Real WASM RED separately
 rejected the expected discontinuity assertion against the base (see logs).
 Pending writer lifecycle RED reproduced against initial implementation; corrected
-with explicit busy guard. Transaction catch-and-continue RED reproduced and corrected. Reset-plan/RTS gap RED also reproduced and corrected. Green: 16 host unit/integration tests plus four real
+with explicit busy guard. Transaction catch-and-continue RED reproduced and corrected. Reset-plan/RTS gap RED also reproduced and corrected. Direct baud gap and cleanup RED reproduced and corrected. Green: 18 host unit/integration tests plus four real
 Blood WASM ROM cases, actual pinned identity/connect fixture packets. The
 real WASM test rejects split stale frame; verifies no automatic replay or
 fallback, cache invalidation after idle EOF, and connected facade retirement

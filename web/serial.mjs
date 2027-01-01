@@ -116,11 +116,17 @@ function createLifecycle(port,core,initial) {
       if(overrides===undefined)overrides={};
       if(!overrides||typeof overrides!=='object'||Array.isArray(overrides)||typeof restoreSignals!=='boolean')throw TypeError('invalid baud options');
       return exclusive(async()=>{
-        generation++;
+        const owned=++generation;
         // Nonstandard capability used by some transports, not ordinary SerialPort.
         if(typeof port.setBaudRate==='function'){
-          try{await port.setBaudRate(baud);baudRate=baud;options={...options,baudRate:baud};return false;}
-          catch(error){await inner.disconnect();inner=undefined;baudRate=0;throw error;}
+          try{verifyLifecycle(owned);await port.setBaudRate(baud);verifyLifecycle(owned);baudRate=baud;options={...options,baudRate:baud};return false;}
+          catch(error){
+            // Do not publish a successful new baud or reuse an uncertain port,
+            // even when driver cleanup itself fails.
+            const failed=inner;inner=undefined;baudRate=0;
+            try{await failed.disconnect();}catch(cleanup){throw new AggregateError([error,cleanup],'serial baud change and cleanup failed',{cause:error});}
+            throw error;
+          }
         }
         const previous=inner;
         await previous.disconnect();

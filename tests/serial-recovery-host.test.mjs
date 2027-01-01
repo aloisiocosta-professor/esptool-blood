@@ -113,3 +113,21 @@ test('reset wait gap prevents next signal dispatch',async t=>{
  }}),{name:'SerialDiscontinuityError'});
  assert.deepEqual(effects,[]);assert.equal(f.host.generation,2);
 });
+test('direct baud capability rejects observed stream gap and retires uncertain host',async t=>{
+ const f=await fixture(t);let calls=0;
+ f.port.setBaudRate=async baud=>{
+   assert.equal(baud,460800);calls++;
+   const n=f.replace();f.first.controller.error(new DOMException('fake','ParityError'));await until(()=>n.stream.locked);
+ };
+ await assert.rejects(f.host.changeBaudrate(460800),{name:'SerialDiscontinuityError'});
+ assert.equal(calls,1);assert.equal(f.host.baudRate,0);assert.equal(f.host.generation,2);
+ await assert.rejects(f.host.rawRead(1000),/serial disconnected/);
+ assert.equal(f.port.readable.locked,false);
+});
+test('uncertain direct baud host stays retired even when cleanup fails',async t=>{
+ const f=await fixture(t);
+ f.port.setBaudRate=async()=>{const n=f.replace();f.first.controller.error(new DOMException('fake','ParityError'));await until(()=>n.stream.locked);};
+ const cleanup=Error('fake close failure');f.port.close=async()=>{throw cleanup;};
+ await assert.rejects(f.host.changeBaudrate(460800),error=>error instanceof AggregateError&&error.cause?.name==='SerialDiscontinuityError'&&error.errors[1]===cleanup);
+ assert.equal(f.host.baudRate,0);await assert.rejects(f.host.rawRead(1000),/serial disconnected/);
+});
