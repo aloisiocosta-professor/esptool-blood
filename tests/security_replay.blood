@@ -1,0 +1,41 @@
+namespace esp_proto.tests.security_replay
+
+pub layer Recorded(move wire: Vec<u8>, move lengths: Vec<u64>, move fail_at: i32): esp_proto.session.Transport {
+    let phase: std.sync.Atomic<u8> = std.sync.Atomic.new(0u8)
+    let flushes: std.sync.Atomic<u8> = std.sync.Atomic.new(0u8)
+    let writes: std.sync.Atomic<u8> = std.sync.Atomic.new(0u8)
+    let reads: std.sync.Atomic<u64> = std.sync.Atomic.new(0u64)
+    let drains: std.sync.Atomic<u8> = std.sync.Atomic.new(0u8)
+    fn flush() -> () fails { esp_proto.session.TransportError } {
+        assert phase.load(.SeqCst) != 1u8
+        let _ = flushes.fetch_add(1u8, .SeqCst)
+        phase.store(1u8, .SeqCst)
+    }
+    fn write(data: [u8]) -> () fails { esp_proto.session.TransportError } {
+        assert phase.load(.SeqCst) == 1u8 && data.len() == 8u64
+        assert data[0] == 0u8 && data[1] == 0x14u8
+        for i in 2u64..8u64 { assert data[i] == 0u8 }
+        let _ = writes.fetch_add(1u8, .SeqCst)
+        phase.store(2u8, .SeqCst)
+    }
+    fn read(timeout: u64, mut out: [u8]) -> u64 fails { esp_proto.session.TransportError } {
+        if timeout == 18446744073709551615u64 {
+            out[0] = flushes.load(.SeqCst)
+            out[1] = writes.load(.SeqCst)
+            out[2] = reads.load(.SeqCst).to_u8()
+            out[3] = drains.load(.SeqCst)
+            return 4u64
+        }
+        assert timeout == 3000u64 && phase.load(.SeqCst) == 2u8
+        let i = reads.fetch_add(1u64, .SeqCst)
+        if i.to_i32() == fail_at { fail .Timeout }
+        assert i < lengths.len()
+        let n = lengths[i]
+        let offset = 0u64
+        for j in 0u64..i { offset += lengths[j] }
+        assert n <= out.len() && offset+n <= wire.len()
+        for j in 0u64..n { out[j] = wire[offset+j] }
+        n
+    }
+    fn drain() -> () fails { esp_proto.session.TransportError } { let _ = drains.fetch_add(1u8, .SeqCst) }
+}

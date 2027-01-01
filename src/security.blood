@@ -1,0 +1,131 @@
+namespace esp_proto.security
+
+@derive(Copy)
+pub enum Chip {
+    Unknown, Esp8266, Esp32, Esp32S2, Esp32S3, Esp32S31, Esp32C3, Esp32C2,
+    Esp32C6, Esp32C61, Esp32C5, Esp32E22, Esp32H2, Esp32H21, Esp32P4, Esp32H4
+}
+/// Map only IDs accepted by the original's ROM_LIST identification method.
+/// Older ESP8266/ESP32/ESP32-S2 intentionally use the magic-register path.
+pub fn by_id(id: u32) -> Chip {
+    match id {
+        9u32 => .Esp32S3, 32u32 => .Esp32S31, 5u32 => .Esp32C3,
+        12u32 => .Esp32C2, 13u32 => .Esp32C6, 20u32 => .Esp32C61,
+        23u32 => .Esp32C5, 31u32 => .Esp32E22, 16u32 => .Esp32H2,
+        25u32 => .Esp32H21, 18u32 => .Esp32P4, 28u32 => .Esp32H4,
+        _ => .Unknown,
+    }
+}
+/// Magic aliases from the pinned upstream magic2Chip switch.
+pub fn by_magic(magic: u32) -> Chip {
+    match magic {
+        0x00f01d83u32 => .Esp32,
+        0x0c21e06fu32 | 0x6f51306fu32 | 0x7c41a06fu32 => .Esp32C2,
+        0x6921506fu32 | 0x1b31506fu32 | 0x4881606fu32 | 0x4361606fu32 => .Esp32C3,
+        0x2ce0806fu32 => .Esp32C6,
+        0x2421606fu32 | 0x33f0206fu32 | 0x4f81606fu32 => .Esp32C61,
+        0x1101406fu32 | 0x63e1406fu32 | 0x5fd1406fu32 | 0x30e1706fu32 => .Esp32C5,
+        0xd7b73e80u32 | 0x97e30068u32 => .Esp32H2,
+        9u32 => .Esp32S3,
+        0x000007c6u32 => .Esp32S2,
+        0xfff0c101u32 => .Esp8266,
+        0u32 | 0x0addbad0u32 | 0x07039ad9u32 => .Esp32P4,
+        _ => .Unknown,
+    }
+}
+pub fn chip_name(chip: Chip) -> str {
+    match chip {
+        .Unknown => "", .Esp8266 => "ESP8266", .Esp32 => "ESP32",
+        .Esp32S2 => "ESP32-S2", .Esp32S3 => "ESP32-S3", .Esp32S31 => "ESP32-S31",
+        .Esp32C3 => "ESP32-C3", .Esp32C2 => "ESP32-C2", .Esp32C6 => "ESP32-C6",
+        .Esp32C61 => "ESP32-C61", .Esp32C5 => "ESP32-C5", .Esp32E22 => "ESP32-E22",
+        .Esp32H2 => "ESP32-H2", .Esp32H21 => "ESP32-H21", .Esp32P4 => "ESP32-P4", .Esp32H4 => "ESP32-H4",
+    }
+}
+/// Original security flag positions 0..10. Higher bits remain in the raw word,
+/// but are not assigned a meaning by this version.
+pub fn flag_set(flags: u32, bit: u8) -> bool {
+    if bit > 10u8 { return false }
+    (flags & (1u32 << bit.to_u32())) != 0u32
+}
+@derive(Copy)
+pub struct SecurityInfo {
+    pub flags: u32,
+    pub flash_crypt_count: u8,
+    pub key_purposes: [u8; 7],
+    pub chip_id: Option<u32>,
+    pub api_version: Option<u32>,
+}
+@derive(Copy)
+pub enum SecurityParseError { InvalidLength }
+priv fn read_le(data: [u8], offset: u64) -> u32 {
+    data[offset].to_u32() | (data[offset+1u64].to_u32() << 8u32) |
+    (data[offset+2u64].to_u32() << 16u32) | (data[offset+3u64].to_u32() << 24u32)
+}
+/// Exact response payload, without the two status bytes.
+pub fn parse_security_info(data: [u8]) -> SecurityInfo fails { SecurityParseError } {
+    if data.len() != 12u64 && data.len() != 20u64 { fail .InvalidLength }
+    let purposes = [0u8; 7]
+    for i in 0u64..7u64 { purposes[i] = data[5u64+i] }
+    SecurityInfo {
+        flags: read_le(data, 0u64), flash_crypt_count: data[4], key_purposes: purposes,
+        chip_id: if data.len() == 20u64 { .Some(read_le(data,12u64)) } else { .None },
+        api_version: if data.len() == 20u64 { .Some(read_le(data,16u64)) } else { .None },
+    }
+}
+/// Read without caching. Original tries 20-byte layout, then 12-byte,
+/// except an unsupported command. No flash writes or eFuse modifications.
+pub fn get_security_info(mut tx: [u8], mut rx: [u8]) -> SecurityInfo needs { esp_proto.session.Transport } fails { esp_proto.session.SessionError } {
+    let data = [0u8; 1]
+    let length = try {
+        let _ = esp_proto.session.check_command(0x14, data[..0], 0, 20u64, 3000u64, mut tx, mut rx)?
+        20u64
+    } catch {
+        esp_proto.session.SessionError.Unsupported => fail .Unsupported,
+        esp_proto.session.SessionError.InvalidOp | esp_proto.session.SessionError.Oversize |
+        esp_proto.session.SessionError.ShortOutput | esp_proto.session.SessionError.InvalidResponse |
+        esp_proto.session.SessionError.InvalidLength | esp_proto.session.SessionError.Disconnected |
+        esp_proto.session.SessionError.Timeout | esp_proto.session.SessionError.Io |
+        esp_proto.session.SessionError.StatusFailed | esp_proto.session.SessionError.ShortStatus => {
+            let _ = esp_proto.session.check_command(0x14, data[..0], 0, 12u64, 3000u64, mut tx, mut rx)?
+            12u64
+        },
+    }
+    parse_security_info(rx[8u64..8u64+length]) catch {
+        SecurityParseError.InvalidLength => fail .InvalidLength,
+    }
+}
+
+/// ABI fields: raw flags (LE u32), count, seven key purpose bytes, has_id,
+/// LE chip ID and API version. Null fields have zero payload and has_id == 0.
+@export("esp_security_parse")
+pub fn parse_abi(data: [u8], mut output: [u8]) -> i32 {
+    if output.len() < 21u64 { return -2 }
+    let info = parse_security_info(data) catch { SecurityParseError.InvalidLength => return -1 }
+    for i in 0u64..4u64 { output[i] = ((info.flags >> (i.to_u32()*8u32)) & 255u32).to_u8() }
+    output[4] = info.flash_crypt_count
+    for i in 0u64..7u64 { output[5u64+i] = info.key_purposes[i] }
+    output[12] = if info.chip_id is .Some(_) { 1u8 } else { 0u8 }
+    let id = info.chip_id ?? 0u32
+    let version = info.api_version ?? 0u32
+    for i in 0u64..4u64 {
+        output[13u64+i] = ((id >> (i.to_u32()*8u32)) & 255u32).to_u8()
+        output[17u64+i] = ((version >> (i.to_u32()*8u32)) & 255u32).to_u8()
+    }
+    21
+}
+@export("esp_security_flag")
+pub fn flag_abi(flags: u32, bit: u8) -> i32 { if flag_set(flags,bit) { 1 } else { 0 } }
+
+priv fn write_name(chip: Chip, mut out: [u8]) -> i32 {
+    let name = chip_name(chip)
+    let bytes = std.text.into_bytes(move name)
+    let view = bytes.view_of()
+    if view.len() > out.len() { return -2 }
+    for i in 0u64..view.len() { out[i] = view[i] }
+    view.len().to_i32()
+}
+@export("esp_chip_name_by_id")
+pub fn id_abi(id: u32, mut out: [u8]) -> i32 { write_name(by_id(id), mut out) }
+@export("esp_chip_name_by_magic")
+pub fn magic_abi(magic: u32, mut out: [u8]) -> i32 { write_name(by_magic(magic), mut out) }

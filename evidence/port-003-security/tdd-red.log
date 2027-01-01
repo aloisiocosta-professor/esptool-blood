@@ -1,0 +1,261 @@
+blood: ignoring cache directory "<cache>" (parent directory is not writable); using "<fallback-cache>"
+query-v2 test scope=workspace
+refused request: [load] rejected unbound_name: esp_proto.security.by_id (tests/chip_replay_cases.blood) at tests/chip_replay_cases.blood:5:16
+ --> tests/chip_replay_cases.blood:5:16
+  |
+5 |     let chip = esp_proto.security.by_id(0u32)
+[load] rejected unbound_name: esp_proto.security.by_id (tests/chip_replay_cases.blood) at tests/chip_replay_cases.blood:9:16
+ --> tests/chip_replay_cases.blood:9:16
+  |
+9 |     let chip = esp_proto.security.by_id(2u32)
+[load] rejected unbound_name: esp_proto.security.by_id (tests/chip_replay_cases.blood) at tests/chip_replay_cases.blood:13:16
+  --> tests/chip_replay_cases.blood:13:16
+   |
+13 |     let chip = esp_proto.security.by_id(9u32)
+[load] rejected unbound_name: esp_proto.security.by_id (tests/chip_replay_cases.blood) at tests/chip_replay_cases.blood:17:16
+  --> tests/chip_replay_cases.blood:17:16
+   |
+17 |     let chip = esp_proto.security.by_id(32u32)
+[load] rejected unbound_name: esp_proto.security.by_id (tests/chip_replay_cases.blood) at tests/chip_replay_cases.blood:21:16
+  --> tests/chip_replay_cases.blood:21:16
+   |
+21 |     let chip = esp_proto.security.by_id(5u32)
+[load] rejected unbound_name: esp_proto.security.by_id (tests/chip_replay_cases.blood) at tests/chip_replay_cases.blood:25:16
+  --> tests/chip_replay_cases.blood:25:16
+   |
+25 |     let chip = esp_proto.security.by_id(12u32)
+[load] rejected unbound_name: esp_proto.security.by_id (tests/chip_replay_cases.blood) at tests/chip_replay_cases.blood:29:16
+  --> tests/chip_replay_cases.blood:29:16
+   |
+29 |     let chip = esp_proto.security.by_id(13u32)
+[load] rejected unbound_name: esp_proto.security.by_id (tests/chip_replay_cases.blood) at tests/chip_replay_cases.blood:33:16
+  --> tests/chip_replay_cases.blood:33:16
+   |
+33 |     let chip = esp_proto.security.by_id(20u32)
+[load] rejected unbound_name: esp_proto.security.by_id (tests/chip_replay_cases.blood) at tests/chip_replay_cases.blood:37:16
+  --> tests/chip_replay_cases.blood:37:16
+   |
+37 |     let chip = esp_proto.security.by_id(23u32)
+[load] rejected unbound_name: esp_proto.security.by_id (tests/chip_replay_cases.blood) at tests/chip_replay_cases.blood:41:16
+  --> tests/chip_replay_cases.blood:41:16
+   |
+41 |     let chip = esp_proto.security.by_id(31u32)
+[load] rejected unbound_name: esp_proto.security.by_id (tests/chip_replay_cases.blood) at tests/chip_replay_cases.blood:45:16
+  --> tests/chip_replay_cases.blood:45:16
+   |
+45 |     let chip = esp_proto.security.by_id(16u32)
+[load] rejected unbound_name: esp_proto.security.by_id (tests/chip_replay_cases.blood) at tests/chip_replay_cases.blood:49:16
+  --> tests/chip_replay_cases.blood:49:16
+   |
+49 |     let chip = esp_proto.security.by_id(25u32)
+[load] rejected unbound_name: esp_proto.security.by_id (tests/chip_replay_cases.blood) at tests/chip_replay_cases.blood:53:16
+  --> tests/chip_replay_cases.blood:53:16
+   |
+53 |     let chip = esp_proto.security.by_id(18u32)
+[load] rejected unbound_name: esp_proto.security.by_id (tests/chip_replay_cases.blood) at tests/chip_replay_cases.blood:57:16
+  --> tests/chip_replay_cases.blood:57:16
+   |
+57 |     let chip = esp_proto.security.by_id(28u32)
+[load] rejected unbound_name: esp_proto.security.by_id (tests/chip_replay_cases.blood) at tests/chip_replay_cases.blood:61:16
+  --> tests/chip_replay_cases.blood:61:16
+   |
+61 |     let chip = esp_proto.security.by_id(4294967295u32)
+[load] rejected unbound_name: esp_proto.security.by_id (tests/chip_replay_cases.blood) at tests/chip_replay_cases.blood:65:16
+  --> tests/chip_replay_cases.blood:65:16
+   |
+65 |     let chip = esp_proto.security.by_id(1u32)
+[load] rejected unbound_name: esp_proto.security.by_magic (tests/chip_replay_cases.blood) at tests/chip_replay_cases.blood:69:16
+  --> tests/chip_replay_cases.blood:69:16
+   |
+69 |     let chip = esp_proto.security.by_magic(15736195u32)
+[load] rejected unbound_name: esp_proto.security.by_magic (tests/chip_replay_cases.blood) at tests/chip_replay_cases.blood:73:16
+  --> tests/chip_replay_cases.blood:73:16
+   |
+73 |     let chip = esp_proto.security.by_magic(203546735u32)
+[load] rejected unbound_name: esp_proto.security.by_magic (tests/chip_replay_cases.blood) at tests/chip_replay_cases.blood:77:16
+  --> tests/chip_replay_cases.blood:77:16
+   |
+77 |     let chip = esp_proto.security.by_magic(1867591791u32)
+[load] rejected unbound_name: esp_proto.security.by_magic (tests/chip_replay_cases.blood) at tests/chip_replay_cases.blood:81:16
+  --> tests/chip_replay_cases.blood:81:16
+   |
+81 |     let chip = esp_proto.security.by_magic(2084675695u32)
+[load] rejected unbound_name: esp_proto.security.by_magic (tests/chip_replay_cases.blood) at tests/chip_replay_cases.blood:85:16
+  --> tests/chip_replay_cases.blood:85:16
+   |
+85 |     let chip = esp_proto.security.by_magic(1763790959u32)
+[load] rejected unbound_name: esp_proto.security.by_magic (tests/chip_replay_cases.blood) at tests/chip_replay_cases.blood:89:16
+  --> tests/chip_replay_cases.blood:89:16
+   |
+89 |     let chip = esp_proto.security.by_magic(456216687u32)
+[load] rejected unbound_name: esp_proto.security.by_magic (tests/chip_replay_cases.blood) at tests/chip_replay_cases.blood:93:16
+  --> tests/chip_replay_cases.blood:93:16
+   |
+93 |     let chip = esp_proto.security.by_magic(1216438383u32)
+[load] rejected unbound_name: esp_proto.security.by_magic (tests/chip_replay_cases.blood) at tests/chip_replay_cases.blood:97:16
+  --> tests/chip_replay_cases.blood:97:16
+   |
+97 |     let chip = esp_proto.security.by_magic(1130455151u32)
+[load] rejected unbound_name: esp_proto.security.by_magic (tests/chip_replay_cases.blood) at tests/chip_replay_cases.blood:101:16
+   --> tests/chip_replay_cases.blood:101:16
+    |
+101 |     let chip = esp_proto.security.by_magic(752910447u32)
+[load] rejected unbound_name: esp_proto.security.by_magic (tests/chip_replay_cases.blood) at tests/chip_replay_cases.blood:105:16
+   --> tests/chip_replay_cases.blood:105:16
+    |
+105 |     let chip = esp_proto.security.by_magic(606167151u32)
+[load] rejected unbound_name: esp_proto.security.by_magic (tests/chip_replay_cases.blood) at tests/chip_replay_cases.blood:109:16
+   --> tests/chip_replay_cases.blood:109:16
+    |
+109 |     let chip = esp_proto.security.by_magic(871374959u32)
+[load] rejected unbound_name: esp_proto.security.by_magic (tests/chip_replay_cases.blood) at tests/chip_replay_cases.blood:113:16
+   --> tests/chip_replay_cases.blood:113:16
+    |
+113 |     let chip = esp_proto.security.by_magic(1333878895u32)
+[load] rejected unbound_name: esp_proto.security.by_magic (tests/chip_replay_cases.blood) at tests/chip_replay_cases.blood:117:16
+   --> tests/chip_replay_cases.blood:117:16
+    |
+117 |     let chip = esp_proto.security.by_magic(285294703u32)
+[load] rejected unbound_name: esp_proto.security.by_magic (tests/chip_replay_cases.blood) at tests/chip_replay_cases.blood:121:16
+   --> tests/chip_replay_cases.blood:121:16
+    |
+121 |     let chip = esp_proto.security.by_magic(1675706479u32)
+[load] rejected unbound_name: esp_proto.security.by_magic (tests/chip_replay_cases.blood) at tests/chip_replay_cases.blood:125:16
+   --> tests/chip_replay_cases.blood:125:16
+    |
+125 |     let chip = esp_proto.security.by_magic(1607549039u32)
+[load] rejected unbound_name: esp_proto.security.by_magic (tests/chip_replay_cases.blood) at tests/chip_replay_cases.blood:129:16
+   --> tests/chip_replay_cases.blood:129:16
+    |
+129 |     let chip = esp_proto.security.by_magic(820080751u32)
+[load] rejected unbound_name: esp_proto.security.by_magic (tests/chip_replay_cases.blood) at tests/chip_replay_cases.blood:133:16
+   --> tests/chip_replay_cases.blood:133:16
+    |
+133 |     let chip = esp_proto.security.by_magic(3619110528u32)
+[load] rejected unbound_name: esp_proto.security.by_magic (tests/chip_replay_cases.blood) at tests/chip_replay_cases.blood:137:16
+   --> tests/chip_replay_cases.blood:137:16
+    |
+137 |     let chip = esp_proto.security.by_magic(2548236392u32)
+[load] rejected unbound_name: esp_proto.security.by_magic (tests/chip_replay_cases.blood) at tests/chip_replay_cases.blood:141:16
+   --> tests/chip_replay_cases.blood:141:16
+    |
+141 |     let chip = esp_proto.security.by_magic(9u32)
+[load] rejected unbound_name: esp_proto.security.by_magic (tests/chip_replay_cases.blood) at tests/chip_replay_cases.blood:145:16
+   --> tests/chip_replay_cases.blood:145:16
+    |
+145 |     let chip = esp_proto.security.by_magic(1990u32)
+[load] rejected unbound_name: esp_proto.security.by_magic (tests/chip_replay_cases.blood) at tests/chip_replay_cases.blood:149:16
+   --> tests/chip_replay_cases.blood:149:16
+    |
+149 |     let chip = esp_proto.security.by_magic(4293968129u32)
+[load] rejected unbound_name: esp_proto.security.by_magic (tests/chip_replay_cases.blood) at tests/chip_replay_cases.blood:153:16
+   --> tests/chip_replay_cases.blood:153:16
+    |
+153 |     let chip = esp_proto.security.by_magic(0u32)
+[load] rejected unbound_name: esp_proto.security.by_magic (tests/chip_replay_cases.blood) at tests/chip_replay_cases.blood:157:16
+   --> tests/chip_replay_cases.blood:157:16
+    |
+157 |     let chip = esp_proto.security.by_magic(182303440u32)
+[load] rejected unbound_name: esp_proto.security.by_magic (tests/chip_replay_cases.blood) at tests/chip_replay_cases.blood:161:16
+   --> tests/chip_replay_cases.blood:161:16
+    |
+161 |     let chip = esp_proto.security.by_magic(117676761u32)
+[load] rejected unbound_name: esp_proto.security.by_magic (tests/chip_replay_cases.blood) at tests/chip_replay_cases.blood:165:16
+   --> tests/chip_replay_cases.blood:165:16
+    |
+165 |     let chip = esp_proto.security.by_magic(4294967295u32)
+[load] rejected unbound_name: esp_proto.security.by_magic (tests/chip_replay_cases.blood) at tests/chip_replay_cases.blood:169:16
+   --> tests/chip_replay_cases.blood:169:16
+    |
+169 |     let chip = esp_proto.security.by_magic(305419896u32)
+[load] rejected unbound_name: esp_proto.security.flag_set (tests/chip_replay_cases.blood) at tests/chip_replay_cases.blood:173:12
+   --> tests/chip_replay_cases.blood:173:12
+    |
+173 |     assert esp_proto.security.flag_set(0u32, 0u8) == false
+[load] rejected unbound_name: esp_proto.security.flag_set (tests/chip_replay_cases.blood) at tests/chip_replay_cases.blood:186:12
+   --> tests/chip_replay_cases.blood:186:12
+    |
+186 |     assert esp_proto.security.flag_set(4294967295u32, 0u8) == true
+[load] rejected unbound_name: esp_proto.security.flag_set (tests/chip_replay_cases.blood) at tests/chip_replay_cases.blood:199:12
+   --> tests/chip_replay_cases.blood:199:12
+    |
+199 |     assert esp_proto.security.flag_set(2147483648u32, 0u8) == false
+[load] rejected unbound_name: esp_proto.security.flag_set (tests/chip_replay_cases.blood) at tests/chip_replay_cases.blood:212:12
+   --> tests/chip_replay_cases.blood:212:12
+    |
+212 |     assert esp_proto.security.flag_set(1u32, 0u8) == true
+[load] rejected unbound_name: esp_proto.security.flag_set (tests/chip_replay_cases.blood) at tests/chip_replay_cases.blood:225:12
+   --> tests/chip_replay_cases.blood:225:12
+    |
+225 |     assert esp_proto.security.flag_set(2u32, 0u8) == false
+[load] rejected unbound_name: esp_proto.security.flag_set (tests/chip_replay_cases.blood) at tests/chip_replay_cases.blood:238:12
+   --> tests/chip_replay_cases.blood:238:12
+    |
+238 |     assert esp_proto.security.flag_set(4u32, 0u8) == false
+[load] rejected unbound_name: esp_proto.security.flag_set (tests/chip_replay_cases.blood) at tests/chip_replay_cases.blood:251:12
+   --> tests/chip_replay_cases.blood:251:12
+    |
+251 |     assert esp_proto.security.flag_set(8u32, 0u8) == false
+[load] rejected unbound_name: esp_proto.security.flag_set (tests/chip_replay_cases.blood) at tests/chip_replay_cases.blood:264:12
+   --> tests/chip_replay_cases.blood:264:12
+    |
+264 |     assert esp_proto.security.flag_set(16u32, 0u8) == false
+[load] rejected unbound_name: esp_proto.security.flag_set (tests/chip_replay_cases.blood) at tests/chip_replay_cases.blood:277:12
+   --> tests/chip_replay_cases.blood:277:12
+    |
+277 |     assert esp_proto.security.flag_set(32u32, 0u8) == false
+[load] rejected unbound_name: esp_proto.security.flag_set (tests/chip_replay_cases.blood) at tests/chip_replay_cases.blood:290:12
+   --> tests/chip_replay_cases.blood:290:12
+    |
+290 |     assert esp_proto.security.flag_set(64u32, 0u8) == false
+[load] rejected unbound_name: esp_proto.security.flag_set (tests/chip_replay_cases.blood) at tests/chip_replay_cases.blood:303:12
+   --> tests/chip_replay_cases.blood:303:12
+    |
+303 |     assert esp_proto.security.flag_set(128u32, 0u8) == false
+[load] rejected unbound_name: esp_proto.security.flag_set (tests/chip_replay_cases.blood) at tests/chip_replay_cases.blood:316:12
+   --> tests/chip_replay_cases.blood:316:12
+    |
+316 |     assert esp_proto.security.flag_set(256u32, 0u8) == false
+[load] rejected unbound_name: esp_proto.security.flag_set (tests/chip_replay_cases.blood) at tests/chip_replay_cases.blood:329:12
+   --> tests/chip_replay_cases.blood:329:12
+    |
+329 |     assert esp_proto.security.flag_set(512u32, 0u8) == false
+[load] rejected unbound_name: esp_proto.security.flag_set (tests/chip_replay_cases.blood) at tests/chip_replay_cases.blood:342:12
+   --> tests/chip_replay_cases.blood:342:12
+    |
+342 |     assert esp_proto.security.flag_set(1024u32, 0u8) == false
+[load] rejected unbound_name: esp_proto.security.get_security_info (tests/security_replay_cases.blood) at tests/security_replay_cases.blood:10:17
+  --> tests/security_replay_cases.blood:10:17
+   |
+10 |         let r = esp_proto.security.get_security_info(mut tx, mut rx)?
+[load] rejected unbound_name: esp_proto.security.get_security_info (tests/security_replay_cases.blood) at tests/security_replay_cases.blood:42:17
+  --> tests/security_replay_cases.blood:42:17
+   |
+42 |         let r = esp_proto.security.get_security_info(mut tx, mut rx)?
+[load] rejected unbound_name: esp_proto.security.get_security_info (tests/security_replay_cases.blood) at tests/security_replay_cases.blood:74:17
+  --> tests/security_replay_cases.blood:74:17
+   |
+74 |         let r = esp_proto.security.get_security_info(mut tx, mut rx)?
+[load] rejected unbound_name: esp_proto.security.get_security_info (tests/security_replay_cases.blood) at tests/security_replay_cases.blood:106:17
+   --> tests/security_replay_cases.blood:106:17
+    |
+106 |         let r = esp_proto.security.get_security_info(mut tx, mut rx)?
+[load] rejected unbound_name: esp_proto.security.get_security_info (tests/security_replay_cases.blood) at tests/security_replay_cases.blood:138:21
+   --> tests/security_replay_cases.blood:138:21
+    |
+138 |         let r = try esp_proto.security.get_security_info(mut tx, mut rx)
+[load] rejected unbound_name: esp_proto.security.get_security_info (tests/security_replay_cases.blood) at tests/security_replay_cases.blood:151:21
+   --> tests/security_replay_cases.blood:151:21
+    |
+151 |         let r = try esp_proto.security.get_security_info(mut tx, mut rx)
+[load] rejected unbound_name: esp_proto.security.get_security_info (tests/security_replay_cases.blood) at tests/security_replay_cases.blood:164:17
+   --> tests/security_replay_cases.blood:164:17
+    |
+164 |         let r = esp_proto.security.get_security_info(mut tx, mut rx)?
+[load] rejected unbound_name: esp_proto.security.get_security_info (tests/security_replay_cases.blood) at tests/security_replay_cases.blood:196:21
+   --> tests/security_replay_cases.blood:196:21
+    |
+196 |         let r = try esp_proto.security.get_security_info(mut tx, mut rx)
+
+listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1
+exit=2
