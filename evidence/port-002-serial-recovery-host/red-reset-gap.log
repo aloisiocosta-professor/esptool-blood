@@ -1,0 +1,68 @@
+✔ raw pending read rejects discontinuity, replacement remains usable (6.027574ms)
+✔ idle queue cleared before replacement acquisition (7.924285ms)
+✔ fatal stream end invalidates generation and stale queue (6.027784ms)
+✔ gap during a pending write rejects before driver resolves, lock released only afterwards (3.096782ms)
+✔ gap while draining fails closed rather than silently completing (1.966597ms)
+✔ disconnect while reacquiring cancels replacement and does not add generation (0.558473ms)
+✔ default session generation guard rejects gap between awaited effects (0.313773ms)
+✔ session rejects gap after flush without replay (0.208945ms)
+✔ session rejects gap after write without replay (0.067903ms)
+✔ session rejects gap after read without replay (0.127642ms)
+✔ session rejects gap after drain without replay (0.111247ms)
+✔ explicit connection guard still runs and preserves its error (0.151969ms)
+✔ a transaction cannot catch a stream gap and issue a second command (0.336958ms)
+✖ reset plan stops remaining DTR/RTS effects after observed gap (2.976121ms)
+✖ standalone RTS skips DTR workaround after observed stream gap (3.116582ms)
+✖ reset wait gap prevents next signal dispatch (2.195142ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 13
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 393.416479
+
+✖ failing tests:
+
+test at tests/serial-recovery-host.test.mjs:90:1
+✖ reset plan stops remaining DTR/RTS effects after observed gap (2.976121ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection (SerialDiscontinuityError).
+      at async TestContext.<anonymous> (file://<candidate>/tests/serial-recovery-host.test.mjs:96:2)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: { name: 'SerialDiscontinuityError' },
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests/serial-recovery-host.test.mjs:99:1
+✖ standalone RTS skips DTR workaround after observed stream gap (3.116582ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection (SerialDiscontinuityError).
+      at async TestContext.<anonymous> (file://<candidate>/tests/serial-recovery-host.test.mjs:105:2)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: { name: 'SerialDiscontinuityError' },
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests/serial-recovery-host.test.mjs:108:1
+✖ reset wait gap prevents next signal dispatch (2.195142ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection (SerialDiscontinuityError).
+      at async TestContext.<anonymous> (file://<candidate>/tests/serial-recovery-host.test.mjs:111:2)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: { name: 'SerialDiscontinuityError' },
+    operator: 'rejects',
+    diff: 'simple'
+  }

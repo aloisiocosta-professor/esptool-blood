@@ -384,5 +384,249 @@
     "#33 postmerge first protocol attempt browser readiness failed, artifact 18417754566 preserved; re-run 53182240230 succeeded artifact 18419196799.",
     "#44 postmerge binary-image 53190866826 cancelled, install cancelled and sanitizer missing-toolchain failure, root requested one failed-job rerun; do not report passed until exact outcome. Subsequent candidate gates passed independently.",
     "#48 15 exact push all green; 12/14 duplicate PR green, two installing at observation. 14 applicable exact postmerge runs green; serial recovery path omitted."
+  ],
+  "subsequentObservations": [
+    {
+      "kind": "second-queue-first-integration",
+      "source": "f18cf6e41e27308874c3c2da6c21774d24cd52d5",
+      "tree": "8ccbe6065d1beb55ce4ce41e65f8a1956b603772",
+      "pr": 49,
+      "candidate": "6f9f263a7046bb69fc440084f144cc5d32f2a082",
+      "priorBase": "ca1afe604b5210477d65f09e19bdd362df4b98cd",
+      "mergedAt": "2027-01-01T21:56:40Z",
+      "runs": [
+        {
+          "event": "push",
+          "sha": "6f9f263a7046bb69fc440084f144cc5d32f2a082",
+          "items": [
+            {
+              "run": 53194253966,
+              "name": "Binary image and Base64 evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53194253957,
+              "name": "Blood chip observation replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53194253985,
+              "name": "Blood protocol evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53194253953,
+              "name": "Serial read recovery evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53194253948,
+              "name": "Serial lifecycle evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53194253924,
+              "name": "Intel HEX evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53194253931,
+              "name": "Blood stub guard replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53194253935,
+              "name": "Experimental package evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53194253987,
+              "name": "WebUSB evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53194253954,
+              "name": "Blood chip profile replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53194254000,
+              "name": "Image header rewrite evidence",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "event": "pull_request",
+          "sha": "6f9f263a7046bb69fc440084f144cc5d32f2a082",
+          "items": [
+            {
+              "run": 53194260215,
+              "name": "Blood chip profile replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53194260128,
+              "name": "Serial read recovery evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53194260057,
+              "name": "WebUSB evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53194260149,
+              "name": "Serial lifecycle evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53194260123,
+              "name": "Blood protocol evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53194260098,
+              "name": "Binary image and Base64 evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53194260195,
+              "name": "Image header rewrite evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53194260196,
+              "name": "Blood stub guard replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53194260119,
+              "name": "Blood chip observation replay",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53194260127,
+              "name": "Intel HEX evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "run": 53194260142,
+              "name": "Experimental package evidence",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "event": "push",
+          "sha": "f18cf6e41e27308874c3c2da6c21774d24cd52d5",
+          "items": [
+            {
+              "run": 53205651575,
+              "name": "Blood protocol evidence",
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "run": 53205651436,
+              "name": "Experimental package evidence",
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "run": 53205651486,
+              "name": "Intel HEX evidence",
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "run": 53205651506,
+              "name": "Image header rewrite evidence",
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "run": 53205651428,
+              "name": "Serial read recovery evidence",
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "run": 53205651484,
+              "name": "Serial lifecycle evidence",
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "run": 53205651519,
+              "name": "WebUSB evidence",
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "run": 53205651491,
+              "name": "Blood stub guard replay",
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "run": 53205651583,
+              "name": "Blood chip profile replay",
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "run": 53205651446,
+              "name": "Blood chip observation replay",
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "run": 53205651547,
+              "name": "Binary image and Base64 evidence",
+              "status": "in_progress",
+              "conclusion": null
+            }
+          ]
+        }
+      ],
+      "reviews": {
+        "interim": [
+          8290018184,
+          8290065814
+        ],
+        "final": 8290117918
+      },
+      "scope": "Serial receive helper integrated into host, generation/queue/partial frame/transaction/reset/baud capability fencing. 18 host tests, 4 compiled WASM recovery, 53 connect, 44 ROM, 26 lifecycle and 18 additional independent synthetic cases; no physical serial or full loader. #22 remains partial, #23.2 high-level baud policy still separate.",
+      "newGovernanceIssue": {
+        "n": 55,
+        "p": 5,
+        "status": "Backlog",
+        "scope": "CI efficiency proposal with no lost gates; not implemented"
+      },
+      "notes": "Postmerge exact run statuses observed in progress, not passed. First-queue checkpoint remains historical. Historical generated docs/port-coverage.json was restored byte-identical after RED run 53193574276; observed mapping lives separately. No source or workflow changes in #50."
+    }
   ]
 }

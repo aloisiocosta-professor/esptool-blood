@@ -5,6 +5,8 @@ on:
     paths:
       - 'web/read-stream-recovery.mjs'
       - 'web/serial.mjs'
+      - 'web/session.mjs'
+      - 'evidence/port-002-serial-recovery-host/**'
       - 'tests/serial-recovery*'
       - 'tools/serial-recovery-baseline.mjs'
       - 'evidence/port-002-serial-recovery/**'
@@ -14,6 +16,8 @@ on:
     paths:
       - 'web/read-stream-recovery.mjs'
       - 'web/serial.mjs'
+      - 'web/session.mjs'
+      - 'evidence/port-002-serial-recovery-host/**'
       - 'tests/serial-recovery*'
       - 'tools/serial-recovery-baseline.mjs'
       - 'evidence/port-002-serial-recovery/**'
@@ -23,12 +27,24 @@ permissions:
 jobs:
   read-recovery:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
+      - name: Install pinned Blood and LLVM
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang-19 lld-19 libclang-rt-19-dev
+          mkdir -p "$RUNNER_TEMP/blood"
+          curl --fail --location --retry 3 -o "$RUNNER_TEMP/blood.tar.gz" https://github.com/anomalyco/blood/releases/download/v0.0.30/blood-0.0.30-linux-x86_64.tar.gz
+          echo "634709a5df3dcea0b6922ad6d48c426cfe92987f1457c4a13e678ab4915cf1ab  $RUNNER_TEMP/blood.tar.gz" | sha256sum -c
+          tar -xzf "$RUNNER_TEMP/blood.tar.gz" -C "$RUNNER_TEMP/blood"
+          echo "$RUNNER_TEMP/blood" >> "$GITHUB_PATH"
+          echo "BLOOD_CC=$(command -v clang-19)" >> "$GITHUB_ENV"
+          echo "BLOOD_WASM_LD=$(command -v wasm-ld-19)" >> "$GITHUB_ENV"
+          echo "BLOOD_NO_VERDICT_CACHE=1" >> "$GITHUB_ENV"
       - name: Pin and build actual upstream
         run: |
           git init "$RUNNER_TEMP/upstream"
@@ -40,6 +56,23 @@ jobs:
         run: bash tools/evidence-run.sh serial-recovery-baseline bash -c 'set -o pipefail; node tools/serial-recovery-baseline.mjs "$1" | diff -u evidence/port-002-serial-recovery/upstream.json -' bash "$RUNNER_TEMP/upstream"
       - name: Isolated fake stream tests
         run: bash tools/evidence-run.sh serial-recovery-node node --test tests/serial-recovery.test.mjs
+      - name: Host integration RED regressions
+        run: bash tools/evidence-run.sh serial-recovery-host node --test tests/serial-recovery-host.test.mjs
+      - name: Compile Blood WASM
+        run: blood build --target wasm32-unknown-unknown --emit cdylib -o protocol.wasm
+      - name: Actual pinned fixture ROM replay (Node)
+        run: bash tools/evidence-run.sh serial-recovery-host-wasm node tests/serial-recovery-host-wasm.test.mjs
+      - name: Actual pinned fixture ROM replay (Chrome)
+        run: |
+          bash tools/evidence-run.sh serial-recovery-host-browser bash tools/browser-test.sh serial-recovery-host-browser.html "PASS: 4 recovery host ROM checks; actual pinned fixtures, Blood WASM, fake port, no hardware"
+      - name: Previous serial and connection regression suites
+        run: |
+          bash tools/evidence-run.sh serial-recovery-old-serial node --test tests/serial-host.test.mjs
+          bash tools/evidence-run.sh serial-recovery-old-lifecycle node tests/serial-lifecycle.test.mjs
+          bash tools/evidence-run.sh serial-recovery-old-webusb node tests/webusb.test.mjs
+          bash tools/evidence-run.sh serial-recovery-old-session node tests/session-host.test.mjs
+          bash tools/evidence-run.sh serial-recovery-old-rom node tests/rom-async.test.mjs
+          bash tools/evidence-run.sh serial-recovery-old-connect node tests/connect.test.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

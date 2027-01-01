@@ -62,3 +62,9 @@ As issues abertas verificadas são #2–#5, #16–#29 e #46 (19). Nenhuma issue 
 
 ## Especificação próxima de stub
 [Oracle reconstruído](../evidence/port-004-stub-orchestration/README.md) e [contrato de implementação](../evidence/port-004-stub-orchestration/SPEC.md). Nada neste documento autoriza uma operação física.
+
+## Atualização posterior — PR #49 integrado
+
+Develop `f18cf6e41e27308874c3c2da6c21774d24cd52d5`, árvore `8ccbe6065d1beb55ce4ce41e65f8a1956b603772`. Candidato `6f9f263a7046bb69fc440084f144cc5d32f2a082`: 11/11 push e 11/11 PR verdes; 11 pós-merge ainda em andamento na consulta inicial. [Revisão independente](https://github.com/aloisiocosta-professor/esptool-blood/pull/49#issuecomment-8290117918) e achados históricos preservados. #22 passou de helper isolado para integração simulada: descarte de filas/frames parciais, invalidação de epoch, comandos/reset/baud direto, sem retry automático. 18 host, 4 WASM e Chromium, 53 connect, 44 ROM, 26 lifecycle e 18 casos independentes. A API completa, baud de alto nível, drivers/hardware não comprovados. #22 permanece parcial. [#55](https://github.com/aloisiocosta-professor/esptool-blood/issues/55) é nova proposta Backlog para eficiência CI sem perder gates, não implementação.
+
+A falha de reprodutibilidade do inventário gerado no candidato inicial de #50 (run 53193574276) foi preservada. O arquivo `docs/port-coverage.json` permanece idêntico à base e ao gerador; mapeamento observado em arquivo separado.

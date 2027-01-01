@@ -1,0 +1,55 @@
+✔ raw pending read rejects discontinuity, replacement remains usable (10.336271ms)
+✔ idle queue cleared before replacement acquisition (8.473152ms)
+✔ fatal stream end invalidates generation and stale queue (6.240015ms)
+✔ gap during a pending write rejects before driver resolves, lock released only afterwards (4.208694ms)
+✔ gap while draining fails closed rather than silently completing (2.296501ms)
+✔ disconnect while reacquiring cancels replacement and does not add generation (0.860467ms)
+✔ default session generation guard rejects gap between awaited effects (0.493324ms)
+✔ session rejects gap after flush without replay (0.344008ms)
+✔ session rejects gap after write without replay (0.133081ms)
+✔ session rejects gap after read without replay (0.146901ms)
+✔ session rejects gap after drain without replay (0.12559ms)
+✔ explicit connection guard still runs and preserves its error (0.184318ms)
+✔ a transaction cannot catch a stream gap and issue a second command (0.555417ms)
+✔ reset plan stops remaining DTR/RTS effects after observed gap (4.009864ms)
+✔ standalone RTS skips DTR workaround after observed stream gap (2.95198ms)
+✔ reset wait gap prevents next signal dispatch (1.756568ms)
+✖ direct baud capability rejects observed stream gap and retires uncertain host (2.501971ms)
+✖ uncertain direct baud host stays retired even when cleanup fails (3.255698ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 16
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 460.354317
+
+✖ failing tests:
+
+test at tests/serial-recovery-host.test.mjs:116:1
+✖ direct baud capability rejects observed stream gap and retires uncertain host (2.501971ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection (SerialDiscontinuityError).
+      at async TestContext.<anonymous> (file://<candidate>/tests/serial-recovery-host.test.mjs:122:2)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: { name: 'SerialDiscontinuityError' },
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests/serial-recovery-host.test.mjs:127:1
+✖ uncertain direct baud host stays retired even when cleanup fails (3.255698ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (file://<candidate>/tests/serial-recovery-host.test.mjs:131:2)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'rejects',
+    diff: 'simple'
+  }
