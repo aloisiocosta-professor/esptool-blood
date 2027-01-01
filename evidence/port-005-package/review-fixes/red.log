@@ -1,0 +1,30 @@
+F....../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/zipfile/__init__.py:1650: UserWarning: Duplicate name: 'source/README.md'
+  return self._open_to_write(zinfo, force_zip64=force_zip64)
+........
+======================================================================
+FAIL: test_actual_central_records_bounded_before_zipfile_construction (__main__.PackageTests.test_actual_central_records_bounded_before_zipfile_construction)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>/tests/release_package_test.py", line 163, in test_actual_central_records_bounded_before_zipfile_construction
+    verify(bad)
+  File "<checkout>/tests/release_package_test.py", line 54, in verify
+    return rp.verify_archive(data, expected_sha256=digest or hashlib.sha256(data).hexdigest(), expected_commit=commit, expected_tree=tree)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<checkout>/tools/release_package.py", line 222, in verify_archive
+    with zipfile.ZipFile(io.BytesIO(data)) as archive:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/mock.py", line 1139, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/mock.py", line 1143, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/mock.py", line 1198, in _execute_mock_call
+    raise effect
+AssertionError: unbounded parser invoked
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.020s
+
+FAILED (failures=1)
+exit=1
