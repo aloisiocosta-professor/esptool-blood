@@ -1,0 +1,8 @@
+[load] rejected unbound_name: esp_proto.stub_runtime.finish_descriptor (tests/stub_runtime_test.blood) at tests/stub_runtime_test.blood:4:13
+ --> tests/stub_runtime_test.blood:4:13
+  |
+4 |     let end=esp_proto.stub_runtime.finish_descriptor(0u32)
+[load] rejected unbound_name: esp_proto.stub_runtime.data_descriptor (tests/stub_runtime_test.blood) at tests/stub_runtime_test.blood:13:19
+  --> tests/stub_runtime_test.blood:13:19
+   |
+13 |     let empty=try esp_proto.stub_runtime.data_descriptor(input[..0u64],0u32)

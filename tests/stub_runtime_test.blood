@@ -1,0 +1,19 @@
+namespace esp_proto.tests.stub_runtime
+
+test "stub pure descriptor direct upstream MEM_END zero entry and MEM_DATA fixture" {
+    let end=esp_proto.stub_runtime.finish_descriptor(0u32)
+    assert end.opcode==6u8 && end.header_words==2u8 && end.header[0]==1u32 && end.header[1]==0u32 && end.timeout==200u64
+    let data=[1u8,2u8,3u8,254u8]
+    let block=esp_proto.stub_runtime.data_descriptor(data,11u32)?
+    assert block.opcode==7u8 && block.header_words==4u8 && block.header[0]==4u32 && block.header[1]==11u32 && block.header[2]==0u32 && block.header[3]==0u32
+    assert block.checksum==17 && block.timeout==3000u64
+}
+test "stub pure descriptor rejects zero length or oversized chunk and invalid begin range" {
+    let input=[1u8;1]
+    let empty=try esp_proto.stub_runtime.data_descriptor(input[..0u64],0u32)
+    assert empty is .Err(e) && e is .InvalidDescriptor
+    let over=try esp_proto.stub_runtime.begin_descriptor(0xffffffffu32,2u32,2048u32)
+    assert over is .Err(e) && e is .InvalidDescriptor
+    let good=esp_proto.stub_runtime.begin_descriptor(0x40378000u32,8736u32,6144u32)?
+    assert good.header[0]==8736u32 && good.header[1]==2u32 && good.header[2]==6144u32 && good.header[3]==0x40378000u32
+}
