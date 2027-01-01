@@ -1,0 +1,29 @@
+namespace esp_proto.tests.flash_multi_test
+
+fn options()->esp_proto.flash_multi.Options {
+    esp_proto.flash_multi.Options {capacity:1048576u64,block_size:8u64,stub:false,compressed:false,extended:false,erase_all:false,verify:false,family:1u8,boot_offset:4096u32,mode:-1,frequency:-1,size:-1}
+}
+fn file(start:u64,len:u64,address:u32)->esp_proto.flash_multi.File {
+    esp_proto.flash_multi.File {start:start,length:len,address:address,erase_size:8u64,stream_start:0u64,stream_length:0u64}
+}
+test "all files pad in order and skip empties retaining indexes" {
+    let raw=[1u8,2u8,3u8,4u8,5u8,6u8,7u8,8u8]
+    let files=[file(0u64,3u64,4096u32),file(3u64,0u64,8192u32),file(3u64,5u64,12288u32)]
+    let prep=[0u8;16]
+    let result=try esp_proto.flash_multi.prepare(files,raw,raw[..0u64],options(),mut prep)
+    assert result is .Ok(p) && p.len()==2u64 && p[0].index==0u64 && p[1].index==2u64 && p[1].length==8u64
+    assert prep[0]==1u8 && prep[3]==255u8 && prep[4]==4u8 && prep[11]==255u8
+}
+test "reject overlap padded crossing and late invalid file before effects" {
+    let raw=[1u8;8]
+    let prep=[0u8;16]
+    let overlap=[file(0u64,4u64,4096u32),file(4u64,4u64,4098u32)]
+    let bad=try esp_proto.flash_multi.prepare(overlap,raw,raw[..0u64],options(),mut prep)
+    assert bad is .Err(e)&&e is .Overlap
+    let crossing=[file(0u64,1u64,1048575u32)]
+    let bad2=try esp_proto.flash_multi.prepare(crossing,raw,raw[..0u64],options(),mut prep)
+    assert bad2 is .Err(e)&&e is .Range
+    let invalid=[file(0u64,4u64,4096u32),file(9u64,1u64,8192u32)]
+    let bad3=try esp_proto.flash_multi.prepare(invalid,raw,raw[..0u64],options(),mut prep)
+    assert bad3 is .Err(e)&&e is .InputRange
+}
