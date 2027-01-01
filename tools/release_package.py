@@ -204,6 +204,43 @@ def no_duplicates(pairs):
     return result
 
 
+def preflight_zip_directory(data):
+    """Bound actual central directory records before zipfile allocates ZipInfo."""
+    require(len(data)>=22 and data[-22:-18]==b"PK\x05\x06","invalid ZIP end record")
+    disk,central_disk,disk_count,total_count,central_size,central_offset,comment_size=struct.unpack("<4H2IH",data[-18:])
+    require(disk==central_disk==comment_size==0 and disk_count==total_count and
+            1<=total_count<=MAX_ENTRIES and central_offset+central_size==len(data)-22,
+            "invalid ZIP central directory")
+    # EOCD count alone is not a resource bound: Python's ZipFile walks the
+    # entire advertised central_size. Validate each fixed header + variable
+    # record length without constructing any ZipInfo or allocating payload.
+    pos,end=central_offset,central_offset+central_size
+    names=[]
+    total=0
+    while pos<end:
+        require(len(names)<total_count and len(names)<MAX_ENTRIES,"too many actual central directory records")
+        require(pos+46<=end,"truncated central directory header")
+        signature,made,needed,flags,method,mtime,mdate,crc,compressed,size,nlen,xlen,clen,disk_number,internal,external,local_offset=struct.unpack_from("<4s6H3I5H2I",data,pos)
+        require(signature==b"PK\x01\x02" and disk_number==0 and flags==0 and method==zipfile.ZIP_STORED and
+                xlen==clen==0 and compressed==size and 1<=nlen<=240 and local_offset<central_offset,
+                "unsupported central directory record")
+        next_pos=pos+46+nlen+xlen+clen
+        require(next_pos<=end,"truncated central directory name")
+        try:
+            name=data[pos+46:pos+46+nlen].decode("ascii")
+        except UnicodeError as exc:
+            raise PackageError("unsafe member path") from exc
+        safe_name(name)
+        limit=MAX_MANIFEST if name=="manifest.json" else MAX_MEMBER
+        total+=size
+        require(size<=limit and total<=MAX_TOTAL,"central directory exceeds size limit")
+        names.append(name)
+        pos=next_pos
+    require(pos==end and len(names)==total_count,"central directory record count mismatch")
+    checked_names(names)
+    return total_count
+
+
 def verify_archive(data, *, expected_sha256, expected_commit, expected_tree):
     """Read-only verification; trusted digest/commit/tree must be supplied externally."""
     exact_hex(expected_sha256,HEX64,"trusted ZIP hash")
@@ -211,13 +248,7 @@ def verify_archive(data, *, expected_sha256, expected_commit, expected_tree):
     exact_hex(expected_tree,HEX40,"trusted tree")
     require(isinstance(data,bytes) and len(data)<=MAX_ZIP,"ZIP exceeds size limit")
     require(sha(data)==expected_sha256,"trusted ZIP hash mismatch")
-    # Canonical writer emits an ordinary no-comment, single-disk EOCD.
-    # Read its bounded member count before letting zipfile allocate records.
-    require(len(data)>=22 and data[-22:-18]==b"PK\x05\x06","invalid ZIP end record")
-    disk,central_disk,disk_count,total_count,central_size,central_offset,comment_size=struct.unpack("<4H2IH",data[-18:])
-    require(disk==central_disk==comment_size==0 and disk_count==total_count and
-            1<=total_count<=MAX_ENTRIES and central_offset+central_size==len(data)-22,
-            "invalid ZIP central directory")
+    total_count=preflight_zip_directory(data)
     try:
         with zipfile.ZipFile(io.BytesIO(data)) as archive:
             infos=archive.infolist()

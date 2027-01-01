@@ -1,0 +1,7 @@
+# Bound actual ZIP central records before parser allocation
+
+Review finding on exact head `3fab030419562f58cb891aa6a779a3fb8aadcaba`: EOCD's declared entry count did not constrain the allocation count inside Python ZipFile, which walks central-directory bytes. A crafted archive with a small declared count and many actual records could allocate many objects before rejection.
+
+Regressão RED: constructed a standard-format central directory with a matching supplied SHA-256, one declared entry and MAX_ENTRIES+1 actual copies of a central record. A mock intercepting ZipFile construction proves it was invoked before central-directory count validation (15 tests, one failure). This harness avoids allocating excessive memory; it does not reproduce the reviewer's full 100,000-object workload. No crafted archive executed.
+
+Correction: preflight actual central records directly in bytes with fixed 46-byte headers and bounded range checks, require canonical stored method and record fields, bound actual count by declared and MAX_ENTRIES before constructing ZipFile, validate actual paths/name lengths and per-member/total size; require exact count/position and duplicate/case/path checks. Two tests intercept ZipFile and confirm it is never invoked for excess actual records or truncated central names. Existing canonical/hash/tree and smoke checks remain. Exact corrected candidate evidence follows; no release or hardware.

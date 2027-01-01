@@ -5,6 +5,8 @@ import io
 import json
 from pathlib import Path
 import tempfile
+import struct
+from unittest.mock import patch
 import unittest
 import zipfile
 
@@ -145,6 +147,32 @@ class PackageTests(unittest.TestCase):
         for bad in [data+b"trailing", data[:-12], data[:-14]+b"\xff\xff"+data[-12:]]:
             with self.assertRaises(rp.PackageError):
                 verify(bad)
+
+    def test_actual_central_records_bounded_before_zipfile_construction(self):
+        data=build()
+        _,_,_,_,central_size,offset,_=struct.unpack("<4H2IH",data[-18:])
+        directory=data[offset:offset+central_size]
+        name_len,extra_len,comment_len=struct.unpack_from("<3H",directory,28)
+        first=directory[:46+name_len+extra_len+comment_len]
+        # Matching externally supplied digest and small declared count; actual
+        # central records exceed MAX_ENTRIES, so parsing cannot rely on EOCD.
+        oversized=first*(rp.MAX_ENTRIES+1)
+        bad=data[:offset]+oversized+b"PK\x05\x06"+struct.pack("<4H2IH",0,0,1,1,len(oversized),offset,0)
+        with patch.object(rp.zipfile,"ZipFile",side_effect=AssertionError("unbounded parser invoked")) as parser:
+            with self.assertRaises(rp.PackageError):
+                verify(bad)
+            parser.assert_not_called()
+
+    def test_truncated_actual_central_record_rejected_before_zipfile(self):
+        data=build()
+        _,_,_,_,_,offset,_=struct.unpack("<4H2IH",data[-18:])
+        header=bytearray(data[offset:offset+46])
+        struct.pack_into("<H",header,28,100)  # no name bytes actually supplied
+        bad=data[:offset]+bytes(header)+b"PK\x05\x06"+struct.pack("<4H2IH",0,0,1,1,46,offset,0)
+        with patch.object(rp.zipfile,"ZipFile",side_effect=AssertionError("parser invoked")) as parser:
+            with self.assertRaises(rp.PackageError):
+                verify(bad)
+            parser.assert_not_called()
 
     def test_duplicate_manifest_key_and_missing_manifest(self):
         for dat in [
