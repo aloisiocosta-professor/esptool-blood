@@ -48,6 +48,13 @@ jobs:
         run: blood build --emit cdylib -o libprotocol.so && blood build --target wasm32-unknown-unknown --emit cdylib -o protocol.wasm && sha256sum libprotocol.so protocol.wasm
       - name: Differential tests against actual upstream
         run: node tools/differential.mjs "$RUNNER_TEMP/upstream"
+      - name: MD5 native and WASM compatibility
+        run: |
+          mkdir -p evidence/replay-current
+          node tools/md5-baseline.mjs "$RUNNER_TEMP/upstream" evidence/replay-current/md5-baseline.json
+          diff -u evidence/port-004-md5/baseline.json evidence/replay-current/md5-baseline.json
+          node tools/md5-differential.mjs "$RUNNER_TEMP/upstream"
+          python3 tools/native-md5.py
       - name: Replay evidence retention regression tests
         run: bash tests/replay_evidence.test.sh
       - name: BloodPort record, replay, fuzz, strict gate

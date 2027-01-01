@@ -1,0 +1,11 @@
+import {createHash} from 'node:crypto';
+import {writeFile} from 'node:fs/promises';
+import {resolve} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import assert from 'node:assert/strict';
+const root=resolve(process.argv[2]??'../upstream');
+const {md5}=await import(pathToFileURL(resolve(root,'lib/md5.js')));
+const sizes=[0,1,55,56,57,63,64,65,119,120,127,128,255,256,4097,65535,65536,1048576,16777216];
+const fixtures=sizes.map(n=>{const data=Uint8Array.from({length:n},(_,i)=>(i*29+17)&255);const output=Buffer.from(md5(data)).toString('hex');assert.equal(output,createHash('md5').update(data).digest('hex'));return {length:n,pattern:'(i*29+17)&255',sha256:createHash('sha256').update(data).digest('hex'),md5:output};});
+const json=JSON.stringify({upstream:'a7d2f6ff48eafa1a51b13986d9ea4a975e565912',fixtures},null,2)+'\n';
+if(process.argv[3])await writeFile(process.argv[3],json);else console.log(json);

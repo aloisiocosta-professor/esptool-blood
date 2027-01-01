@@ -1,0 +1,35 @@
+blood: ignoring cache directory "<home>/.cache" (parent directory is not writable); using "/tmp/blood-cache-1000"
+blood: warning: shared object cache lease unavailable for <home>/.cache/blood/objs; using local store
+query-v2 test scope=workspace sanitizer=asan
+esp_proto.tests.digest_test.digest short output is rejected and unchanged (depth 0, Direct) native
+  fail cases=1: ==133==LeakSanitizer has encountered a fatal error.
+==133==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==133==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.digest_test.digest short output is rejected and unchanged' --engine native --asan
+esp_proto.tests.digest_test.upstream RFC1321 empty and abc (depth 0, Direct) native
+  fail cases=1: ==134==LeakSanitizer has encountered a fatal error.
+==134==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==134==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.digest_test.upstream RFC1321 empty and abc' --engine native --asan
+esp_proto.tests.protocol_test.SLIP frame escapes reserved bytes (depth 0, Direct) native
+  fail cases=1: ==140==LeakSanitizer has encountered a fatal error.
+==140==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==140==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.protocol_test.SLIP frame escapes reserved bytes' --engine native --asan
+esp_proto.tests.protocol_test.SLIP short output does not mutate (depth 0, Direct) native
+  fail cases=1: ==136==LeakSanitizer has encountered a fatal error.
+==136==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==136==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.protocol_test.SLIP short output does not mutate' --engine native --asan
+esp_proto.tests.protocol_test.checksum default and continuation (depth 0, Direct) native
+  fail cases=1: ==135==LeakSanitizer has encountered a fatal error.
+==135==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==135==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.protocol_test.checksum default and continuation' --engine native --asan
+listed=0 picked=5 executed=5 passed=0 failed=5 skipped=0 refused=0
+exit=1

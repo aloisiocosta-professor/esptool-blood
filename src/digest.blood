@@ -1,0 +1,21 @@
+namespace esp_proto.digest
+
+/// Compatibility digest only, never a security or authenticity guarantee.
+pub fn md5(data: [u8]) -> [u8; 16] {
+    std.crypto.md5(data)
+}
+
+@derive(Copy)
+pub enum DigestError { InvalidOutputLength }
+
+pub fn md5_into(data: [u8], mut output: [u8]) fails { DigestError } {
+    if output.len() != 16u64 { fail .InvalidOutputLength }
+    let digest = md5(data)
+    for idx in 0u64..16u64 { output[idx] = digest[idx] }
+}
+
+@export("esp_md5")
+pub fn md5_abi(data: [u8], mut output: [u8]) -> i32 {
+    md5_into(data, mut output) catch { DigestError.InvalidOutputLength => return -1 }
+    0
+}

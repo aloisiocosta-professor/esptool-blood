@@ -1,0 +1,13 @@
+blood: ignoring cache directory "<home>/.cache" (parent directory is not writable); using "/tmp/blood-cache-1000"
+query-v2 test scope=workspace
+refused request: [load] rejected unbound_name: esp_proto.digest.md5 is not bound; did you mean std.crypto.md5? (tests/digest_test.blood) at tests/digest_test.blood:7:13
+ --> tests/digest_test.blood:7:13
+  |
+7 |     let a = esp_proto.digest.md5(empty)
+[load] rejected unbound_name: esp_proto.digest.md5_into is not bound; did you mean std.crypto.md5_into? (tests/digest_test.blood) at tests/digest_test.blood:16:22
+  --> tests/digest_test.blood:16:22
+   |
+16 |     let result = try esp_proto.digest.md5_into(input, mut output)
+
+listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1
+exit=2

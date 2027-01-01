@@ -1,0 +1,7 @@
+# PORT-004 — MD5 compatibility slice
+
+Refs #4, independent of serial transport. Original `src/md5.ts` from esptool-js at `a7d2f6ff48eafa1a51b13986d9ea4a975e565912` computes a 16-byte MD5 digest for device readback compatibility. Candidate `src/digest.blood` uses the pinned Blood standard library `std.crypto.md5`; the writer has a typed `fails { DigestError }` output-length contract. JS `web/digest.mjs` only marshals bytes to WASM. No security/authenticity claim, no flash operations. Blood pre-alpha crypto is unaudited; MD5 is not a cryptographic integrity mechanism against adversarial manipulation.
+
+Recorded 19 original fixtures from empty to 16 MiB, including padding/block boundaries; each stores deterministic input reconstruction, SHA-256, and original MD5 independently cross-checked by Node crypto. 256 deterministic random inputs tested against original and independent Node crypto in WASM, and 256 against Python hashlib in native ABI, zero observed divergences. Tests include upstream RFC1321 empty/abc and typed rejection for short output. Host cap 64 MiB is explicit; only up to 16 MiB validated here, larger inputs and streaming/incremental digest remain open. Full readFlash/flashMd5sum integration is not yet implemented.
+
+Reproduce with pinned toolchain and built native `libprotocol.so`/WASM `protocol.wasm`: `node tools/md5-differential.mjs ../upstream` and `python3 tools/native-md5.py`. Baseline may be independently regenerated with `node tools/md5-baseline.mjs ../upstream`. CI required for final approval. This slice does not close #4.
