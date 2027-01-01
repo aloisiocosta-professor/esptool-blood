@@ -1,0 +1,3 @@
+usage: provenance-run.py [-h] --repo REPO --baseline BASELINE --out OUT ...
+provenance-run.py: error: candidate must be a clean checkout
+dirty refusal exit=2

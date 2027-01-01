@@ -1,0 +1,13 @@
+19b4ea87ab2806a001f97b7fbc00daa426e9250d35bf5c8fe3898a9eba125591  <candidate>/evidence/replay-current/packet.lXUt93bB/packet-baseline.json
+{
+  "requestMatches": 6,
+  "documentedSafetyDivergences": 2,
+  "sessionNullPending": 1,
+  "responseSequences": 11,
+  "statusCases": 7,
+  "randomRequests": 512,
+  "seed": 6502,
+  "unexpectedDivergences": 0,
+  "scope": "pure ABI; response orchestration test-only, no hardware or session parity"
+}
+{"requestMatches": 6, "documentedSafetyDivergences": 2, "sessionNullPending": 1, "responseSequences": 11, "statusCases": 7, "randomRequests": 512, "seed": 6502, "unexpectedDivergences": 0, "scope": "native pure ABI; no hardware or session parity"}

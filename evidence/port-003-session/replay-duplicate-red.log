@@ -1,0 +1,14 @@
+blood: ignoring cache directory "<cache>" (parent directory is not writable); using "<fallback-cache>"
+query-v2 test scope=workspace
+refused request: [load] rejected duplicate_definition: `esp_proto.tests.session_replay.actual readPacket baseline: negative-value` is declared in evidence/replay-current/session.pmjbHVlS/session_cases.blood and tests/session_replay_cases.blood (tests/session_replay_cases.blood) at tests/session_replay_cases.blood:4:1
+  --> tests/session_replay_cases.blood:4:1
+   |
+ 4 | test "actual readPacket baseline: negative-value" {
+ 5 |     let wire: Vec<u8> = [1u8, 8u8, 2u8, 0u8, 255u8, 255u8, 255u8, 255u8, 1u8, 2u8]
+   ...
+15 |     }
+16 | }
+[load] rejected duplicate_definition: `esp_proto.tests.session_replay.actual readPacket baseline: minimum-signed` is declared in evidence/replay-current/session.pmjbHVlS/session_cases.blood and tests/session_replay_cases.blood (tests/session_replay_cases.blood) at tests/session_replay_cases.blood:18:1
+  --> tests/session_replay_cases.blood:18:1
+   |
+18 | test "actual readPacket baseline: minimum-signed" {

@@ -1,0 +1,17 @@
+blood: ignoring cache directory "<cache>" (parent directory is not writable); using "<fallback-cache>"
+ok: check
+blood: ignoring cache directory "<cache>" (parent directory is not writable); using "<fallback-cache>"
+ok: 0 lint findings
+blood: ignoring cache directory "<cache>" (parent directory is not writable); using "<fallback-cache>"
+ok listed=0 picked=15 executed=15 passed=15 failed=0 skipped=0 refused=0
+blood: ignoring cache directory "<cache>" (parent directory is not writable); using "<fallback-cache>"
+blood: warning: shared object cache lease unavailable for <cache>/blood/objs; using local store
+ok listed=0 picked=33 executed=33 passed=33 failed=0 skipped=0 refused=0
+blood: ignoring cache directory "<cache>" (parent directory is not writable); using "<fallback-cache>"
+blood: warning: shared object cache lease unavailable for <cache>/blood/objs; using local store
+ok listed=0 picked=33 executed=33 passed=33 failed=0 skipped=0 refused=0
+19b4ea87ab2806a001f97b7fbc00daa426e9250d35bf5c8fe3898a9eba125591  <workspace>
+5ff7e535c18155128e4d225d9ca65d51c666b6e536b3bd3a924f81c3ff9e7f2d  <workspace>
+blood: ignoring cache directory "<cache>" (parent directory is not writable); using "<fallback-cache>"
+blood: warning: shared object cache lease unavailable for <cache>/blood/objs; using local store
+ok listed=0 picked=18 executed=18 passed=18 failed=0 skipped=0 refused=0

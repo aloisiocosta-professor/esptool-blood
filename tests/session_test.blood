@@ -1,0 +1,134 @@
+namespace esp_proto.tests.session_test
+
+pub layer Fake(move mode: u8): esp_proto.session.Transport {
+    let phase: std.sync.Atomic<u8> = std.sync.Atomic.new(0u8)
+    let reads: std.sync.Atomic<u64> = std.sync.Atomic.new(0u64)
+    fn flush() -> () fails { esp_proto.session.TransportError } {
+        assert mode != 3u8 && phase.load(.SeqCst) == 0u8
+        phase.store(1u8, .SeqCst)
+    }
+    fn write(data: [u8]) -> () fails { esp_proto.session.TransportError } {
+        assert phase.load(.SeqCst) == 1u8 && data.len() == 9u64
+        assert data[0] == 0u8 && data[1] == 8u8 && data[2] == 1u8 && data[8] == 42u8
+        phase.store(2u8, .SeqCst)
+    }
+    fn read(timeout: u64, mut output: [u8]) -> u64 fails { esp_proto.session.TransportError } {
+        assert timeout == 123u64
+        assert phase.load(.SeqCst) == 2u8 || mode == 3u8 || phase.load(.SeqCst) == 4u8
+        let count = reads.fetch_add(1u64, .SeqCst) + 1u64
+        if mode == 1u8 && count < 100u64 { return 0u64 }
+        if mode == 4u8 { assert count <= 100u64; return 0u64 }
+        if mode == 5u8 { fail .Disconnected }
+        if mode == 6u8 { return output.len()+1u64 }
+        if mode == 7u8 { fail .Timeout }
+        if mode == 8u8 { assert false }
+        output[0] = 1u8
+        output[1] = if mode == 2u8 && phase.load(.SeqCst) != 4u8 { 9u8 } else { 8u8 }
+        output[2] = 2u8
+        output[3] = 0u8
+        output[4] = 0xffu8
+        output[5] = 0xffu8
+        output[6] = 0xffu8
+        output[7] = 0xffu8
+        output[8] = if mode == 2u8 && phase.load(.SeqCst) != 4u8 { 1u8 } else { 0u8 }
+        output[9] = if mode == 2u8 && phase.load(.SeqCst) != 4u8 { 5u8 } else { 0u8 }
+        10u64
+    }
+    fn drain() -> () fails { esp_proto.session.TransportError } {
+        assert mode == 2u8 && phase.load(.SeqCst) == 2u8
+        phase.store(4u8, .SeqCst)
+    }
+}
+
+test "session flushes writes and accepts hundredth packet" {
+    provide { Fake(1u8) } {
+        let tx = [0u8; 16]
+        let rx = [0u8; 16]
+        let data = [42u8]
+        let r = esp_proto.session.command(8, data, 0, true, 123u64, mut tx, mut rx)?
+        assert r.value == -1 && r.payload_length == 2u64 && r.reads == 100u64
+    }
+}
+test "session drains mismatched unsupported response" {
+    provide { Fake(2u8) } {
+        let tx = [0u8; 16]
+        let rx = [0u8; 16]
+        let data = [42u8]
+        let r = try esp_proto.session.command(8, data, 0, true, 123u64, mut tx, mut rx)
+        assert r is .Err(e) && e is .Unsupported
+        let x = esp_proto.session.Transport.read(123u64, mut rx)?
+        assert x == 10u64 && rx[1] == 8u8
+    }
+}
+test "session null op does not flush or write" {
+    provide { Fake(3u8) } {
+        let tx = [0u8; 1]
+        let rx = [0u8; 16]
+        let data = [42u8]
+        let r = esp_proto.session.command(-1, data, 0, true, 123u64, mut tx, mut rx)?
+        assert r.value == -1 && r.reads == 1u64
+        assert tx[0] == 0u8
+    }
+}
+test "session caps reads and propagates transport errors" {
+    let tx = [0u8; 16]
+    let rx = [0u8; 16]
+    let data = [42u8]
+    provide { Fake(4u8) } {
+        let r = try esp_proto.session.command(8, data, 0, true, 123u64, mut tx, mut rx)
+        assert r is .Err(e) && e is .InvalidResponse
+    }
+    provide { Fake(5u8) } {
+        let r = try esp_proto.session.command(8, data, 0, true, 123u64, mut tx, mut rx)
+        assert r is .Err(e) && e is .Disconnected
+    }
+    provide { Fake(6u8) } {
+        let r = try esp_proto.session.command(8, data, 0, true, 123u64, mut tx, mut rx)
+        assert r is .Err(e) && e is .InvalidLength
+    }
+    provide { Fake(7u8) } {
+        let r = try esp_proto.session.command(8, data, 0, true, 123u64, mut tx, mut rx)
+        assert r is .Err(e) && e is .Timeout
+    }
+}
+test "session fire and forget has no read" {
+    provide { Fake(8u8) } {
+        let tx = [0u8; 16]
+        let rx = [0u8; 16]
+        let data = [42u8]
+        let r = esp_proto.session.command(8, data, 0, false, 123u64, mut tx, mut rx)?
+        assert r.value == 0 && r.reads == 0u64 && r.payload_length == 0u64
+    }
+}
+
+test "session check_command uses packet status and preserves payload" {
+    provide { Fake(0u8) } {
+        let tx = [0u8; 16]
+        let rx = [0u8; 16]
+        let data = [42u8]
+        let r = esp_proto.session.check_command(8, data, 0, 0u64, 123u64, mut tx, mut rx)?
+        assert r.value == -1 && r.payload_length == 2u64 && rx[8] == 0u8
+    }
+    provide { Fake(0u8) } {
+        let tx = [0u8; 16]
+        let rx = [0u8; 16]
+        let data = [42u8]
+        let r = try esp_proto.session.check_command(8, data, 0, 1u64, 123u64, mut tx, mut rx)
+        assert r is .Err(e) && e is .ShortStatus
+    }
+}
+
+test "invalid request is rejected before transport side effects" {
+    provide { Fake(3u8) } {
+        let tx = [42u8; 8]
+        let rx = [42u8; 16]
+        let data = [42u8]
+        let op = try esp_proto.session.command(256, data, 0, false, 123u64, mut tx, mut rx)
+        assert op is .Err(e) && e is .InvalidOp
+        let short = try esp_proto.session.command(8, data, 0, false, 123u64, mut tx, mut rx)
+        assert short is .Err(e) && e is .ShortOutput
+        assert tx[0] == 42u8 && rx[0] == 42u8
+        let null = esp_proto.session.command(-1, data, 0, false, 123u64, mut tx, mut rx)?
+        assert null.value == 0 && null.reads == 0u64
+    }
+}
