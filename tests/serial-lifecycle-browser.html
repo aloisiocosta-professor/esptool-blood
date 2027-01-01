@@ -1,10 +1,10 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><title>Blood serial lifecycle evidence</title><pre id="result">RUNNING</pre><script type="module">
-import {runLifecycleCases,runReviewCases} from './serial-lifecycle-cases.mjs';
+import {runLifecycleCases,runReviewCases,runDispatchCases,runAbortCase} from './serial-lifecycle-cases.mjs';
 try {
  const wasm=await (await fetch('../protocol.wasm')).arrayBuffer();
  const baseline=await (await fetch('../evidence/port-002-lifecycle/baseline.json')).json();
- const count=await runLifecycleCases(wasm,baseline)+await runReviewCases(wasm);
- if(count!==20)throw Error('unexpected lifecycle check count '+count);
- document.querySelector('#result').textContent='PASS: 20 lifecycle and reset checks; fake port, Blood WASM, no hardware';
+ const count=await runLifecycleCases(wasm,baseline)+await runReviewCases(wasm)+await runDispatchCases(wasm)+await runAbortCase(wasm);
+ if(count!==26)throw Error('unexpected lifecycle check count '+count);
+ document.querySelector('#result').textContent='PASS: 26 lifecycle and reset checks; fake port, Blood WASM, no hardware';
 }catch(e){document.querySelector('#result').textContent='FAIL: '+e.message;}
 </script></html>

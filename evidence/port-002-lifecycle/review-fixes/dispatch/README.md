@@ -1,0 +1,4 @@
+# Queued lifecycle review correction and related abort edge
+Reviewed 7e8ff2df1d9718ee9450ac7339914965f5ff0b6f, finding 5118238704. On fake port, synchronous disconnect after scheduling exclusive operation still allowed DTR/RTS/combined/baud-capability effect after disconnect before the deferred microtask. red.log records four failing and one already-passing (reset) cases. Guard terminal/inner immediately within queued transition callback; no new operation dispatched.
+Additional audit found caller abort during an explicit reset RTS: abort-red.log reproduces the avoidable DTR workaround after abort (without disconnect). Pass combined AbortSignal into updateRTS and check it between browser promises.
+26 Node/Chrome cases now exercise 20 prior plus five queued dispatch checks and abort during RTS. Existing serial13 and session27 retained. Non-abortable browser call in flight cannot be undone; no physical access.

@@ -33,13 +33,18 @@ function createLifecycle(port,core,initial) {
     try{ensure();if(active)throw Error('serial operation active');}catch(e){return Promise.reject(e);}
     // Assign the promise before running fn: synchronous capability methods cannot
     // race with a second lifecycle request, and callers see the transition guard.
-    const task=Promise.resolve().then(fn);
+    const task=Promise.resolve().then(()=>{
+      // The synchronous guard reserved the transition, but disconnect may have
+      // made the host terminal before this microtask starts. Do not call fn.
+      if(terminal||!inner)throw Error('serial disconnected');
+      return fn();
+    });
     transition=task;
     return task.finally(()=>{if(transition===task)transition=undefined;});
   }
   function flag(value){if(typeof value!=='boolean')throw TypeError('signal must be boolean');}
   async function updateDTR(value){await port.setSignals({dataTerminalReady:value});dtr=value;}
-  async function updateRTS(value){await port.setSignals({requestToSend:value});rts=value;if(terminal)throw Error('serial disconnected');await updateDTR(dtr);}
+  async function updateRTS(value,signal){await port.setSignals({requestToSend:value});rts=value;if(terminal)throw Error('serial disconnected');signal?.throwIfAborted();await updateDTR(dtr);}
   return Object.freeze({
     get generation(){return generation;},get baudRate(){return baudRate;},
     read:(...args)=>io('read',...args),write:(...args)=>io('write',...args),
@@ -73,7 +78,7 @@ function createLifecycle(port,core,initial) {
           combined.throwIfAborted();
           if(kind==='both'){await port.setSignals({dataTerminalReady:value,requestToSend:other});dtr=value;rts=other;}
           else if(kind==='dtr')await updateDTR(value);
-          else if(kind==='rts')await updateRTS(value);
+          else if(kind==='rts')await updateRTS(value,combined);
           else await wait(value,combined);
           combined.throwIfAborted();
         }

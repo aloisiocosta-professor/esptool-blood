@@ -116,3 +116,45 @@ export async function runReviewCases(bytes){
   if(failures.length)throw Error(failures.join('; '));
   return count;
 }
+
+// Check queued exclusive work is not dispatched after synchronous disconnect request.
+export async function runDispatchCases(bytes){
+  const core=await loadProtocol(bytes);
+  const ops=[
+    ['DTR',h=>h.setDTR(true)],
+    ['RTS',h=>h.setRTS(true)],
+    ['combined',h=>h.setSignals(true,false,true)],
+    ['baud capability',h=>h.changeBaudrate(230400)],
+    ['reset',h=>h.resetPlan([['dtr',true]])],
+  ];
+  let count=0;const failures=[];
+  for(const [name,invoke] of ops){
+    const f=fake(true),h=await openWebSerial(f.serial,core,{baudRate:9600});
+    const pending=invoke(h).then(()=>undefined,e=>e);
+    const before=f.events.length,close=h.disconnect();
+    try{
+      const [error]=await Promise.all([pending,close]);
+      eq(f.events.slice(before),[['close']],'no queued '+name+' dispatch after disconnect');
+      if(!error||!/disconnect/.test(error.message))throw Error('queued '+name+' did not reject');
+      count++;console.log('PASS: queued',name);
+    }catch(e){failures.push(name+': '+e.message);console.error('RED: queued',name,e.message);}
+  }
+  if(failures.length)throw Error(failures.join('; '));
+  return count;
+}
+
+// A caller can abort an explicit reset without disconnecting the transport.
+export async function runAbortCase(bytes){
+  const core=await loadProtocol(bytes),f=fake(),h=await openWebSerial(f.serial,core,{baudRate:9600});
+  try{
+    await h.setDTR(true);
+    let notify,release;const entered=new Promise(resolve=>{notify=resolve}),barrier=new Promise(resolve=>{release=resolve});
+    const original=f.port.setSignals;
+    f.port.setSignals=async signals=>{await original(signals);if(Object.hasOwn(signals,'requestToSend')){notify();await barrier;}};
+    const ac=new AbortController(),pending=h.resetPlan([['rts',true],['dtr',false]],{signal:ac.signal}).then(()=>undefined,e=>e);
+    await entered;const before=f.events.length;ac.abort();release();const error=await pending;
+    eq(f.events.slice(before),[],'no new DTR after reset abort');
+    if(!error||error.name!=='AbortError')throw Error('reset did not reject on abort');
+    console.log('PASS: reset abort while RTS pending');return 1;
+  }finally{await h.disconnect();}
+}
