@@ -1,0 +1,157 @@
+/** Actual compiled production Blood and fake USBDevice/Streams only. */
+import {loadWebUSBPlanner,WebUSBSerialPort,requestWebUSBSerialPort} from '../web/webusb.mjs';
+const check=(v,label)=>{if(!v)throw Error(label);};
+const equal=(a,b,label)=>check(JSON.stringify(a)===JSON.stringify(b),label+': '+JSON.stringify(a)+' != '+JSON.stringify(b));
+const capture=async fn=>{try{return {ok:await fn()};}catch(error){return {error};}};
+const tick=()=>new Promise(r=>setTimeout(r,0));
+async function waitFor(fn){for(let i=0;i<100;i++){if(fn())return;await tick();}throw Error('fake transfer timeout');}
+function fake(interfaces,sequence=[],{vendorId=0x1a86,productId=0x7523}={}){
+  const control=[],reads=[],writes=[],clears=[];let pending,consumed=0;
+  const configuration={configurationValue:1,interfaces};
+  const device={vendorId,productId,opened:false,configuration,
+    async open(){control.push(['open']);this.opened=true;},
+    async selectConfiguration(n){control.push(['configuration',n]);this.configuration=configuration;},
+    async claimInterface(n){control.push(['claim',n]);},
+    async selectAlternateInterface(n,a){control.push(['alternate',n,a]);},
+    async releaseInterface(n){control.push(['release',n]);},
+    async close(){control.push(['close']);this.opened=false;if(pending){pending({status:'ok',data:new DataView(new ArrayBuffer(0))});pending=undefined;}},
+    async controlTransferOut(req){control.push(['control',req.request]);return {status:'ok',bytesWritten:0};},
+    async transferIn(ep,n){
+      reads.push([ep,n]);
+      if(consumed<sequence.length){
+        const [status,length]=sequence[consumed++];
+        const backing=Uint8Array.from({length:length+2},(_,i)=>i===0||i===length+1?7:42);
+        return {status,data:new DataView(backing.buffer,1,length)};
+      }
+      return new Promise(resolve=>{pending=resolve;});
+    },
+    async clearHalt(d,ep){clears.push([d,ep]);},
+    async transferOut(ep,bytes){writes.push([ep,[...bytes]]);return {status:'ok',bytesWritten:bytes.length};}
+  };
+  return {device,control,reads,writes,clears,consumed:()=>consumed};
+}
+const nominal=()=>[{interfaceNumber:4,alternate:{alternateSetting:0},alternates:[{alternateSetting:0,interfaceClass:255,endpoints:[{type:'bulk',direction:'in',endpointNumber:2},{type:'bulk',direction:'out',endpointNumber:3}]}]}];
+const observed=(planner,events)=>Object.freeze({
+  ...planner,
+  requestVendor(...a){events.push(['requestVendor',...a]);return planner.requestVendor(...a);},
+  admitDevice(...a){events.push(['admitDevice',...a]);return planner.admitDevice(...a);},
+  descriptorBounds(...a){events.push(['descriptorBounds',...a]);return planner.descriptorBounds(...a);},
+  selectInterface(input){events.push(['selectInterface',[...input]]);return planner.selectInterface(input);},
+  readLimit(...a){events.push(['readLimit',...a]);return planner.readLimit(...a);},
+  readStep(...a){events.push(['readStep',...a]);return planner.readStep(...a);}
+});
+const newPort=(f,planner)=>new WebUSBSerialPort(f.device,planner,{wait:async()=>{}});
+const absentCurrent=new Set(['skip-nonvendor-and-partial','max-ids']);
+export async function runWebUSBPolicyHostCases(bytes,fixture){
+  const planner=await loadWebUSBPlanner(bytes);let matched=0,deliberate=0,guards=0;
+  check(typeof planner.admitDevice==='function'&&typeof planner.selectInterface==='function'&&typeof planner.readStep==='function','production Blood policy exports required');
+  for(const record of fixture.descriptorCases){
+    const f=fake(record.interfaces),events=[],port=newPort(f,observed(planner,events));
+    const malformed=Boolean(record.divergence||absentCurrent.has(record.name));
+    const result=await capture(()=>port.open());
+    equal(events.filter(x=>x[0]==='admitDevice'),[['admitDevice',0x1a86,0x7523]],record.name+' Blood device policy');
+    equal(events.filter(x=>x[0]==='selectInterface'),[['selectInterface',record.bytes]],record.name+' exact normalized descriptor bytes to Blood');
+    if(malformed||!record.original){
+      check(result.error,record.name+' invalid/no target must reject');
+      equal(f.control,[['open'],['close']],record.name+' no claim/control on failure');
+      check(!f.device.opened&&!port.readable&&!port.writable,record.name+' no live streams');
+      await port.close();
+      if(malformed)deliberate++;else matched++;
+      continue;
+    }
+    check(!result.error,record.name+' open success '+result.error);
+    const [iface,input,output]=record.original;
+    const row=record.interfaces.find(i=>i.interfaceNumber===iface),alt=row.alternates.find(a=>a.interfaceClass===255&&a.endpoints.some(x=>x.type==='bulk'&&x.direction==='in')&&a.endpoints.some(x=>x.type==='bulk'&&x.direction==='out'));
+    equal(f.control.filter(x=>x[0]==='claim'),[['claim',iface]],record.name+' original first interface');
+    equal(f.control.filter(x=>x[0]==='alternate'),alt.alternateSetting!==row.alternate.alternateSetting?[['alternate',iface,alt.alternateSetting]]:[],record.name+' explicit alternate only as needed');
+    await waitFor(()=>f.reads.length>0);
+    equal(f.reads[0],[input,64],record.name+' original endpoint + Blood read limit');
+    const writer=port.writable.getWriter();await writer.write(Uint8Array.of(6));writer.releaseLock();
+    equal(f.writes,[[output,[6]]],record.name+' original output endpoint');
+    await port.close();check(!f.device.opened,record.name+' closed');
+    matched++;
+  }
+  for(const d of fixture.devices){
+    const f=fake(nominal(),[],d),events=[],requested=[];
+    const result=await capture(()=>requestWebUSBSerialPort({async requestDevice(opts){requested.push(opts);return f.device;}},observed(planner,events),{wait:async()=>{}}));
+    equal(requested,d.requested,'actual original permission filter');
+    equal(events.filter(x=>x[0]==='requestVendor'),[['requestVendor']],'Blood filter invoked once');
+    equal(events.filter(x=>x[0]==='admitDevice'),[['admitDevice',d.vendorId,d.productId]],'Blood admission invoked once');
+    const accepted=d.vendorId===0x1a86&&d.productId!==0x55d3;
+    equal(Boolean(result.ok),accepted,'admission result');
+    check(!f.device.opened,'no open during permission');
+    if(d.vendorId!==0x1a86)deliberate++;else{equal(accepted,d.accepted,'original acceptance');matched++;}
+  }
+  for(const r of fixture.reads){
+    const f=fake(nominal(),r.sequence),events=[],port=newPort(f,observed(planner,events));
+    await port.open();const reader=port.readable.getReader();
+    const result=await capture(()=>reader.read());
+    const calls=events.filter(x=>x[0]==='readStep');
+    if(r.divergence){
+      check(result.error,r.name+' hardening rejects');
+      const n=r.divergence==='bounded-retry'?101:1;
+      const cleared=r.divergence==='bounded-retry'?r.sequence.slice(0,100).filter(x=>x[0]==='stall').length:0;
+      equal(calls.length,n,r.name+' Blood terminal bound');
+      equal(f.clears.length,cleared,r.name+' no excess clear effects');
+      equal(f.consumed(),n,r.name+' no excess transfers');
+      deliberate++;
+    }else{
+      check(result.ok&&!result.ok.done,r.name+' data delivered');
+      equal([...result.ok.value],Array(r.original.length).fill(42),r.name+' exact DataView slice');
+      equal(calls.length,r.original.consumed,r.name+' actual original observations');
+      equal(f.clears.length,r.original.clears,r.name+' exact clears');
+      matched++;
+    }
+    await reader.cancel().catch(()=>{});reader.releaseLock();await port.close();
+    check(!f.device.opened,r.name+' closed');
+  }
+  // Host-specific admission/marshalling: malformed before any claim/control,
+  // even if valid first target would otherwise be selected.
+  for(const make of [
+    ()=>[{...nominal()[0],interfaceNumber:256}],
+    ()=>[{...nominal()[0],alternate:undefined}],
+    ()=>[{...nominal()[0],alternates:[]}],
+    ()=>[{...nominal()[0],alternates:[{...nominal()[0].alternates[0],endpoints:[{type:'bulk',direction:'in',endpointNumber:258}]}]}],
+    ()=>[{...nominal()[0],alternates:[{...nominal()[0].alternates[0],endpoints:[{type:'mystery',direction:'in',endpointNumber:2}]}]}],
+    ()=>[...nominal(),{...nominal()[0],alternate:{alternateSetting:1},alternates:[{...nominal()[0].alternates[0],alternateSetting:1}]}],
+    ()=>[...nominal(),{interfaceNumber:7,alternate:{alternateSetting:0},alternates:[]}],
+    ()=>[{...nominal()[0],alternates:[{...nominal()[0].alternates[0],endpoints:Array(31).fill({type:'bulk',direction:'in',endpointNumber:1})}]}],
+    ()=>Array.from({length:257},(_,i)=>({...nominal()[0],interfaceNumber:i%256}))
+  ]){
+    const f=fake(make()),port=newPort(f,planner),result=await capture(()=>port.open());
+    check(result.error,'malformed JS descriptor rejected');equal(f.control,[['open'],['close']],'no claim/control after malformed normalization');guards++;
+  }
+  {
+    const f=fake(nominal());let port;
+    const wrapped={...planner,selectInterface(bytes){const t=planner.selectInterface(bytes);void port.close();return t;}};
+    port=newPort(f,wrapped);const result=await capture(()=>port.open());
+    check(result.error,'close during pure selection fences claim');equal(f.control,[['open'],['close']],'no stale claim after planner close');guards++;
+  }
+  {
+    const f=fake(nominal(),[['stall',0]]);let port,triggered=false;
+    const wrapped={...planner,readStep(...args){const r=planner.readStep(...args);triggered=true;void port.close();return r;}};
+    port=newPort(f,wrapped);const opened=await capture(()=>port.open());
+    if(!opened.error&&port.readable){const reader=port.readable.getReader();await reader.read().catch(()=>{});reader.releaseLock();}
+    await waitFor(()=>triggered);await port.close();
+    equal(f.clears,[],'no stale clearHalt after planner closes');guards++;
+  }
+  {
+    const f=fake(nominal());const events=[],port=newPort(f,observed(planner,events));
+    await port.open();await waitFor(()=>f.reads.length>0);await port.close();
+    equal(events.filter(x=>x[0]==='readStep'),[],'no Blood action on stale pending result after close');guards++;
+  }
+  {
+    const f=fake(nominal());f.device.transferIn=async()=>({status:'ok',data:{byteLength:1,buffer:new ArrayBuffer(1),byteOffset:0}});
+    const port=newPort(f,planner);await port.open();const reader=port.readable.getReader();const r=await capture(()=>reader.read());
+    check(r.error,'spoofed DataView rejected');reader.releaseLock();await port.close();guards++;
+  }
+  const missing=await capture(()=>loadWebUSBPlanner(Uint8Array.of(0,97,115,109,1,0,0,0)));
+  check(missing.error,'missing compiled policy exports never fall back to JS');guards++;
+  return {matched,deliberate,guards};
+}
+export async function reproduceMembershipBypass(bytes){
+  const planner=await loadWebUSBPlanner(bytes),f=fake([{...nominal()[0],alternate:{alternateSetting:99}}]),port=newPort(f,planner);
+  const result=await capture(()=>port.open());await port.close();
+  check(result.error,'missing current alternate must never be claimed');
+  equal(f.control,[['open'],['close']],'invalid current no effects');
+}

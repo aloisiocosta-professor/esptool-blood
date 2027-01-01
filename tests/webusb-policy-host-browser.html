@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><title>Blood WebUSB policy evidence</title><pre id="result">RUNNING</pre><script type="module">
+import {runWebUSBPolicyHostCases,reproduceMembershipBypass} from './webusb-policy-host-cases.mjs';
+try{
+  const bytes=await(await fetch('../protocol.wasm')).arrayBuffer();
+  const fixture=await(await fetch('../evidence/port-002-webusb-policy/baseline.json')).json();
+  await reproduceMembershipBypass(bytes);
+  const result=await runWebUSBPolicyHostCases(bytes,fixture);
+  if(JSON.stringify(result)!=='{"matched":140,"deliberate":11,"guards":14}')throw Error(JSON.stringify(result));
+  document.querySelector('#result').textContent='PASS: 140 original WebUSB policy outcomes; 11 intentional hardenings; 14 host guards; actual Blood WASM, fake USB only';
+}catch(e){document.querySelector('#result').textContent='FAIL: '+e.message;}
+</script>
