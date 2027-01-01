@@ -7,3 +7,7 @@ Scope: descriptions, ordered feature lists, MAC, crystal MHz+warning, package/re
 RED 0/4 focused tests before source implementation. New differential replay 5772 each native/WASM (5728 original outcomes +44 declared input-domain guards), 5629 one-byte-short output checks each, zero unexpected outcomes relative to explicit contract. Retained earlier first-family oracle now 1764/1708; five-family 4192/4101. Earlier unsupported-family assertions replaced by actual source fixtures; all original outcomes retained and historical candidate manifests untouched. Exact committed source candidate evidence will follow.
 
 Reproduce using pinned Blood 0.0.30/LLVM19 and built original: `bash tools/evidence-run.sh chip-observation-remaining bash tools/chip-observation-remaining-ci.sh ../upstream`. This extends existing observation workflow with only two new steps. All prior workflows retained.
+
+## Exact committed source candidate evidence
+
+Clean separate checkout of `36bab4a23ac2d4fc85d2d3f7ed309fdd3fb0f2d7`, tree `5c39b82ad152c8a6e5f65e7d70a47be9e378716f`, seven exact per-command records: three observation replays, full native 507/507, full UBSan 507/507, focused VM 17/17, YAML gate retaining both earlier and new replay steps. Native/WASM artifacts hashes preserved in remaining replay log. Current source proof does not claim ASan/Chrome (hosted existing protocol gate required). Final commit adds retained manifests and their verifier only, replacing intentional failing placeholder; final CI runs all. `python3 tools/verify-chip-observation-remaining-provenance.py`.

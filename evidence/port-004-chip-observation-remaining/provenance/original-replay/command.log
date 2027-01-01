@@ -1,0 +1,14 @@
+b27d58464f9fd1035a1ab02548ddd2d9be73404c4ef9da4d2de95b47b1c6fc04  <candidate>/evidence/replay-current/chip-observation.7CxHlnQL/esp32.json
+1796e4dd2e8e1e7e09ade428b7b22d4b8070cca1e8ea30aaa743df974cbe7479  <candidate>/evidence/replay-current/chip-observation.7CxHlnQL/esp32s3.json
+21f6dd1bd68926c872cba43f4dc542ff8980947b091ae0300a8a2ffd5258c78e  <candidate>/evidence/replay-current/chip-observation.7CxHlnQL/esp32c3.json
+a191f7f0c82fae2889891c532d1a468c014c294830cc0d0354a5a205c65a9634  <candidate>/evidence/replay-current/chip-observation.7CxHlnQL/cases.json
+ok: check
+ok: 0 lint findings
+ok listed=0 picked=6 executed=6 passed=6 failed=0 skipped=0 refused=0
+ok listed=0 picked=6 executed=6 passed=6 failed=0 skipped=0 refused=0
+ok: built esp_proto -> libprotocol.so
+ok: built esp_proto -> protocol.wasm
+{"runtime": "native", "cases": 1764, "shortOutputChecks": 1708, "unexpectedDivergences": 0, "noHardware": true}
+{"runtime":"wasm","cases":1764,"shortOutputChecks":1708,"unexpectedDivergences":0,"noHardware":true}
+0d45c85781e17d7a11fca1be2a7422c68ea510006184aae1abad0a70a0888998  libprotocol.so
+d026814ac51b16ac35b499f2169d15a9bb1a7e8c5b8d6ba76fa40f6383ff68ee  protocol.wasm

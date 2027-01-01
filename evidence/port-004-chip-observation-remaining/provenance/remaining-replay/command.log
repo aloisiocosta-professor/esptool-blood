@@ -1,0 +1,19 @@
+f8d5addb25a9aeb9f190626876fc77f40001448dfb4845b3c94b1cace300ceaf  <candidate>/evidence/replay-current/chip-observation-remaining.Kr1os7GJ/esp32c5.json
+1d0f1fb9c7627b38c59038a16875369819ce53be90d5d310006c5e6731540370  <candidate>/evidence/replay-current/chip-observation-remaining.Kr1os7GJ/esp32c61.json
+244b7b2683adba91ccf8c3c18b42f740a37a0082bc273b2680afe55284b042a5  <candidate>/evidence/replay-current/chip-observation-remaining.Kr1os7GJ/esp32e22.json
+3fc9e48bc2cd5f7843275d9fc0686a4c13cce8b73f28de22f0bc8c305e5ca2ae  <candidate>/evidence/replay-current/chip-observation-remaining.Kr1os7GJ/esp32p4.json
+b6aae1999839633b8bd91fd850de405a62e55b49554e52ab0146f11cc17f7bbf  <candidate>/evidence/replay-current/chip-observation-remaining.Kr1os7GJ/esp32s31.json
+d40d0d2ef7a5c1193c5fe699622b9059c27820e7246fb1a6997b6449822b3f3a  <candidate>/evidence/replay-current/chip-observation-remaining.Kr1os7GJ/esp32s2.json
+419a3f8a381649d7944378e39c5509bd3afe1809655ff5c37bc4c880b8ff0b24  <candidate>/evidence/replay-current/chip-observation-remaining.Kr1os7GJ/esp8266.json
+{"sourceOutcomes":5728,"intentionalUnknownOUI":3,"guardCases":44}
+2e21ba90b5a9b2ab0c86c725e88ac5edf00062145defe3aeb214eefac4cf23f9  <candidate>/evidence/replay-current/chip-observation-remaining.Kr1os7GJ/cases.json
+ok: check
+ok: 0 lint findings
+ok listed=0 picked=4 executed=4 passed=4 failed=0 skipped=0 refused=0
+ok listed=0 picked=4 executed=4 passed=4 failed=0 skipped=0 refused=0
+ok: built esp_proto -> libprotocol.so
+ok: built esp_proto -> protocol.wasm
+{"runtime": "native", "cases": 5772, "shortOutputChecks": 5629, "unexpectedDivergences": 0, "noHardware": true}
+{"runtime":"wasm","cases":5772,"shortOutputChecks":5629,"unexpectedDivergences":0,"noHardware":true}
+0d45c85781e17d7a11fca1be2a7422c68ea510006184aae1abad0a70a0888998  libprotocol.so
+d026814ac51b16ac35b499f2169d15a9bb1a7e8c5b8d6ba76fa40f6383ff68ee  protocol.wasm
