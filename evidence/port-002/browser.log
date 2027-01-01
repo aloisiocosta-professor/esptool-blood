@@ -1,0 +1,1 @@
+BLOCKED: local Chromium launcher points to a missing binary (/usr/lib/chromium/chromium); Chrome CI still required.

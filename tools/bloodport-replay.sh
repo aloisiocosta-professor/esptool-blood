@@ -43,10 +43,11 @@ run_step() {
 cd "$work"
 run_step bridge "$bp" bridge esp_proto --effects Pure --file upstream/src/util.ts
 cp "$root/src/protocol.blood" blood/esp_proto/src/protocol.blood
+cp "$root/src/digest.blood" blood/esp_proto/src/digest.blood
 cp "$root/tools/bloodport-stdio.blood.in" blood/esp_proto/src/port.blood
 mkdir -p blood/esp_proto/tests
-cp "$root/tests/protocol_test.blood" blood/esp_proto/tests/
-sed -i '/entry:/a\    ffi: Ffi { symbols: ["esp_checksum", "esp_slip_encode"] }' blood/esp_proto/package.blood
+cp "$root/tests/"*.blood blood/esp_proto/tests/
+sed -i '/entry:/a\    ffi: Ffi { symbols: ["esp_checksum", "esp_slip_encode", "esp_slip_decode_chunk", "esp_md5"] }' blood/esp_proto/package.blood
 printf -v oracle 'node %q %q' "$root/tools/checksum-oracle.mjs" "$upstream"
 run_step record "$bp" record esp_proto --cmd "$oracle"
 run_step build "$bp" build esp_proto

@@ -1,0 +1,35 @@
+# Full-port acceptance specification (esptool-js 0.8.3)
+
+Normative baseline: `espressif/esptool-js@a7d2f6ff48eafa1a51b13986d9ea4a975e565912`, original public runtime and TypeScript API, all 15 chip families exposed by `CHIP_LIST`. The version is fixed until parity is assessed. This is an independent Apache-2.0 port, not an upstream-supported implementation.
+
+## Scope and gates
+
+- The protocol, image parsing, checksum/digest, compression, reset sequence decisions, device logic, command/session state and flash workflow must be Blood. JS may implement browser APIs/permissions, stream and timer calls, ABI marshalling, and compatibility exports; no JavaScript fallback may compute protocol results. Native backends and WASM are to be evidenced separately, not inferred from compilation.
+- Declare `fails` for typed domain errors and `needs` for actual service dependencies (serial, clock, storage, logging) at the Blood boundary when implementation is ready. Do not impose fake effects on pure math. Host capabilities must be injectable in tests. No real transport, writes, erases, or eFuse changes in automated tests.
+- For every upstream public export, class method, option/default, error type, observable output and chip-specific behavior, implement a testable contract, baseline an original operation and run the same test against the candidate. Original passing tests alone do not count as candidate tests. Document intentional divergences (including safety limits, permission requirements and unsupported environments); any functional divergence prevents a claim of unqualified parity.
+- Preserve raw input/output fixtures, seed, version/hash, exit status, exact CI SHA, runtime logs and failure cases. Run the pinned native compiler, VM and native test suites, WASM, differential tests, security checks, and applicable browser/fake-device/physical-device tests. Compiler remains pre-alpha. Never present MD5 as a security guarantee.
+- Reproduce original test suite, and adapt each of its 8 test files as candidate conformance tests. Add differential/property tests for edge cases. Test browser with fake port, then physical device separately and only after specific authorization. Hardware for all 15 families may not be available; untested hardware stays explicitly unknown.
+
+## Work graph
+
+| Gate | Depends on | Issue | Acceptance |
+|---|---|---|---|
+| P01 baseline | none | #1 | pinned upstream, checksum, encoder, replay evidence (initial scope accepted) |
+| P02 SLIP & serial | P01 | #2 | streaming decoder, error categories and fragmentation; Web Serial lifecycle, drain, raw read, baud, trace/clipboard, port errors, reset, WebUSB controls and cancellation; fake-port parity, tested browser |
+| P03 wire/session | P02 | #3 | LE request/response codec, status/length/op checks, retries, sync, packet parsing, register reads, security info, chip detection and read-only commands; deterministic ROM emulator and traces |
+| P04 targets | P03 | #3/#4 | all 15 chip profiles, memory maps, addresses, features and flash parameters; data provenance and per-family simulated scenarios |
+| P05 images & helpers | P01 | #4 | MD5 compatibility, base64/stubs (license checks), binary image formats and Intel HEX, disjoint ranges/sector overlaps, flash parameter transformations, compression; exact reference fixtures and boundary tests |
+| P06 flashing | P03–P05 | #4 | ROM/stub flows, offsets, checksums, progress/retries, write/readback/erase/reset, compressed/uncompressed and unsupported commands; validate against fake device; explicit physical approval separately |
+| P07 distribution | P02–P06 | #5 | runtime exports and typed API audited, native/WASM build artifacts, browser/device matrix, reproducible release; CI+review+owner approval for merge/publish |
+
+`port-coverage.json` is a machine-readable **baseline inventory with slice-level progress** of tracked source/test files, 22 runtime exports and 15 chip families (the file does not claim all method-level behaviors are counted). Generated from Git blobs and upstream imports: `node tools/coverage-inventory.mjs ../upstream docs/port-coverage.json`. Method-level contracts must be added per issue. Never infer complete parity from percentages of source files or line count. No release until the gates required for that release scope pass.
+
+## PORT-002 incremental candidate
+
+Decoder state 0 expects END, 1 collects bytes, 2 expects escaped value. Native typed `SlipError` covers invalid state/head/escape or insufficient output; the WASM boundary reports status and 9-byte metadata (state, consumed and written). Upstream emits an empty packet for consecutive END bytes; a complete packet consumes only its prefix. Split escape is resumed using the returned state. Output is discarded on any error. Tests compare 8 recorded original cases (including partial/silent end-of-stream), 1,024 deterministic random frames at varied fragmentation and exact error categories, not full upstream exception messages. Existing checksum/encode regression tests remain mandatory.
+
+`web/serial.mjs` is an **experimental host adapter**, not a drop-in `Transport` class. It requests explicit permission, opens the port, pumps chunks, calls Blood for framing, exposes single pending read, timeout/abort and disconnect; no real device used in tests. Explicit 65,535-byte frame and 262,144-byte queue limits, no auto-recovery of stream, panic detector, raw read, drain, baud change, signals, clipboard, or WebUSB yet. Browser test injects fake `SerialPort`. The actual user gesture and USB device remain unvalidated. Timeouts/abort discard any partially assembled frame. Full lifecycle parity and the policy/services in Blood remain open under #2.
+
+## PORT-004 MD5 slice
+
+MD5 is implemented in Blood and tested for compatibility (not authentication). See [MD5 evidence](MD5.md). Flash readback integration and incremental digest remain pending.

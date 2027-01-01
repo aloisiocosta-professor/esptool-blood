@@ -1,0 +1,1 @@
+CI run 53161142589: browser process dumped DOM before async WASM module finished (#result RUNNING), exit 1. Sanitizers passed, protocol and fake Node transport passed. Replaced DOM snapshot with CDP readiness and bounded terminal result polling; retest required.

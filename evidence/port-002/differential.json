@@ -1,0 +1,7 @@
+{
+  "recordedCases": 8,
+  "randomCases": 1024,
+  "seed": "0x65c02",
+  "divergences": 0,
+  "scope": "SLIP payloads and error categories; no serial lifecycle, panic detection, or hardware"
+}

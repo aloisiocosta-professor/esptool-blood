@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+set -euo pipefail
+root="$(cd "$(dirname "$0")/.." && pwd)"
+# Always use the failure-safe wrapper, even when launched outside Actions.
+if [[ -z "${ESPT_EVIDENCE_DIR:-}" ]]; then
+  exec bash "$root/tools/evidence-run.sh" browser bash "$root/tools/browser-test.sh" "$@"
+fi
+chrome="${CHROME_BIN:-$(command -v google-chrome || command -v chromium)}"
+work="$(mktemp -d)"
+portfile="$work/port"
+python3 - "$root" "$portfile" <<'PY' > "$ESPT_EVIDENCE_DIR/server.log" 2>&1 &
+import os,sys,http.server
+os.chdir(sys.argv[1]); server=http.server.ThreadingHTTPServer(('127.0.0.1',0),http.server.SimpleHTTPRequestHandler)
+with open(sys.argv[2],'w') as f: f.write(str(server.server_port))
+server.serve_forever()
+PY
+server=$!
+trap 'kill "$server" 2>/dev/null || true; rm -rf -- "$work"' EXIT
+for _ in {1..50}; do [[ -s "$portfile" ]] && break; sleep .1; done
+[[ -s "$portfile" ]]
+timeout 60s node "$root/tools/browser-drive.mjs" "$chrome" "$work/chrome" "http://127.0.0.1:$(cat "$portfile")/tests/serial-browser.html"

@@ -1,0 +1,21 @@
+Evidence: <workspace>/evidence/replay-current/run.zj6RWh2o
+Scaffolded Blood unit 'esp_proto' at blood/esp_proto (effects: Pure)
+Recorded 7 case(s) for 'esp_proto' (total: 7) -> blood/esp_proto/cases/cases.jsonl
+Built Blood unit 'esp_proto' in 760 ms
+DIFF PASS: 'esp_proto' matched 7/7 recorded case(s).
+FUZZ PASS: 'esp_proto' matched original across 50 generated input(s).
+# Gate: esp_proto — PASS
+  package.blood : ok
+  src/port.blood: ok
+  cases.jsonl   : ok
+  binary        : ok
+  blood check   : ok
+# Gate: esp_proto — FAIL
+  package.blood : ok
+  src/port.blood: ok
+  cases.jsonl   : ok
+  binary        : ok
+  blood check   : ok
+  blood lint    : ok
+  sanitizers    : failed
+exit=1
