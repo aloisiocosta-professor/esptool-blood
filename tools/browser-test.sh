@@ -14,5 +14,4 @@ server=$!
 trap 'kill "$server" 2>/dev/null || true; rm -rf -- "$work"' EXIT
 for _ in {1..50}; do [[ -s "$portfile" ]] && break; sleep .1; done
 [[ -s "$portfile" ]]
-"$chrome" --headless --disable-gpu --no-sandbox --disable-dev-shm-usage --user-data-dir="$work/chrome" --virtual-time-budget=5000 --dump-dom "http://127.0.0.1:$(cat "$portfile")/tests/serial-browser.html" > "$work/dom" 2> "$work/chrome.log" || { cat "$work/chrome.log"; exit 1; }
-grep -F '<pre id="result">PASS: 6 browser checks; fake port, Blood WASM, no hardware</pre>' "$work/dom" || { cat "$work/dom"; exit 1; }
+timeout 60s node "$root/tools/browser-drive.mjs" "$chrome" "$work/chrome" "http://127.0.0.1:$(cat "$portfile")/tests/serial-browser.html"
