@@ -1,0 +1,67 @@
+namespace esp_proto.tests.flash_transfer_replay
+
+pub service Trace {
+    fn event(kind:u8,a:u64,b:u64,bytes:[u8])->()
+    fn read(timeout:u64,mut output:[u8])->u64 fails {esp_proto.session.TransportError}
+    fn done()->()
+}
+fn offset(lengths:[u64], i:u64)->u64 {
+    let pos=0u64
+    for j in 0u64..i {pos += lengths[j]}
+    pos
+}
+pub layer Records(move kinds:Vec<u8>, move args1:Vec<u64>, move args2:Vec<u64>, move lengths:Vec<u64>, move wire:Vec<u8>, move count:u64): Trace {
+    let cursor: std.sync.Atomic<u64> = std.sync.Atomic.new(0u64)
+    fn event(kind:u8,a:u64,b:u64,bytes:[u8])->() {
+        let i=cursor.fetch_add(1u64,.SeqCst)
+        assert i<count && kind==kinds[i] && a==args1[i] && b==args2[i] && bytes.len()==lengths[i]
+        let pos=offset(lengths,i)
+        for j in 0u64..bytes.len(){assert bytes[j]==wire[pos+j]}
+    }
+    fn read(timeout:u64,mut output:[u8])->u64 fails {esp_proto.session.TransportError} {
+        let i=cursor.fetch_add(1u64,.SeqCst)
+        assert i<count && kinds[i]==3u8 && args1[i]==timeout
+        if args2[i]==1u64 {fail .Timeout}
+        let n=lengths[i]
+        let pos=offset(lengths,i)
+        assert n<=output.len()
+        for j in 0u64..n{output[j]=wire[pos+j]}
+        n
+    }
+    fn done()->(){assert cursor.load(.SeqCst)==count}
+}
+pub layer FakeTransport: esp_proto.session.Transport needs {Trace} {
+    fn flush()->() {let empty=[0u8;1]; Trace.event(1u8,0u64,0u64,empty[..0u64])}
+    fn write(data:[u8])->(){Trace.event(2u8,0u64,0u64,data)}
+    fn read(timeout:u64,mut output:[u8])->u64 fails {esp_proto.session.TransportError}{Trace.read(timeout,mut output)?}
+    fn drain()->(){let empty=[0u8;1];Trace.event(4u8,0u64,0u64,empty[..0u64])}
+}
+pub layer FakeHost: esp_proto.flash_transfer.FlashHost needs {Trace} {
+    fn sleep(ms:u64)->(){let empty=[0u8;1];Trace.event(5u8,ms,0u64,empty[..0u64])}
+    fn progress(written:u64,total:u64)->(){let empty=[0u8;1];Trace.event(6u8,written,total,empty[..0u64])}
+}
+
+test "preflight guards prevent any transport or host event" {
+    let kinds:Vec<u8>=[0u8]
+    let args1:Vec<u64>=[0u64]
+    let args2:Vec<u64>=[0u64]
+    let lengths:Vec<u64>=[0u64]
+    let wire:Vec<u8>=[0u8]
+    let input=[1u8,2u8,3u8,4u8]
+    let payload=[0u8;64]
+    let tx=[0u8;72]
+    let rx=[0u8;64]
+    provide {Records(move kinds,move args1,move args2,move lengths,move wire,0u64),FakeTransport,FakeHost} {
+        let bad=try esp_proto.flash_transfer.transfer_prepared(input[..3u64],8192u64,8u64,4u64,true,mut payload,mut tx,mut rx)
+        assert bad is .Err(e) && e is .InvalidPreparedImage
+        let short=try esp_proto.flash_transfer.transfer_prepared(input,8192u64,64u64,4u64,true,mut payload,mut tx,mut rx)
+        assert short is .Err(e) && e is .ShortScratch
+        let bad_address=try esp_proto.flash_transfer.transfer_prepared(input,4294967295u64,8u64,4u64,false,mut payload,mut tx,mut rx)
+        assert bad_address is .Err(e) && e is .Plan(p) && p is .AddressOverflow
+        let invalid_timeout=try esp_proto.flash_transfer.send_block(input,0u64,8u64,true,0u64,mut payload,mut tx,mut rx)
+        assert invalid_timeout is .Err(e) && e is .InvalidTimeout
+        let short_rx=try esp_proto.flash_transfer.send_block(input,0u64,8u64,true,3000u64,mut payload,mut tx,mut rx[..9u64])
+        assert short_rx is .Err(e) && e is .ShortScratch
+        Trace.done()
+    }
+}
