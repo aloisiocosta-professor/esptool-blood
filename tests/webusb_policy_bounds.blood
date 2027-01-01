@@ -3,6 +3,7 @@ namespace esp_proto.tests.webusb_policy_bounds
 test "WUSB policy selected alternate and current are explicit" {
     // CDC first, split incomplete vendor alternatives, then complete alt 3.
     let input=[1u8,0u8,0u8,2u8,2u8,0u8,0u8,2u8,0u8,1u8,3u8,
+               4u8,0u8,0u8,2u8,0u8,
                4u8,1u8,0u8,255u8,1u8,0u8,0u8,2u8,
                4u8,2u8,0u8,255u8,1u8,0u8,1u8,3u8,
                4u8,3u8,0u8,255u8,2u8,0u8,0u8,2u8,0u8,1u8,3u8]

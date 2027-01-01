@@ -15,8 +15,8 @@ test "WUSB policy descriptor nominal" {
 
 test "WUSB policy descriptor skip-nonvendor-and-partial" {
     let input=[1u8,0u8,0u8,2u8,3u8,0u8,0u8,2u8,1u8,0u8,1u8,0u8,1u8,3u8,1u8,1u8,0u8,255u8,1u8,0u8,0u8,1u8,1u8,2u8,0u8,255u8,1u8,0u8,1u8,2u8,8u8,3u8,0u8,255u8,3u8,0u8,0u8,2u8,1u8,0u8,1u8,0u8,1u8,3u8]
-    let result=esp_proto.webusb_policy.select_interface(input)?
-    assert result.interface_number==8u8 && result.input==2u8 && result.output==3u8
+    let result=try esp_proto.webusb_policy.select_interface(input)
+    assert result is .Err(e) && e is .MalformedDescriptor
 }
 
 test "WUSB policy descriptor first-complete-no-second" {
@@ -39,8 +39,8 @@ test "WUSB policy descriptor nonbulk-ignored" {
 
 test "WUSB policy descriptor max-ids" {
     let input=[255u8,255u8,254u8,255u8,2u8,0u8,0u8,15u8,0u8,1u8,15u8]
-    let result=esp_proto.webusb_policy.select_interface(input)?
-    assert result.interface_number==255u8 && result.input==15u8 && result.output==15u8
+    let result=try esp_proto.webusb_policy.select_interface(input)
+    assert result is .Err(e) && e is .MalformedDescriptor
 }
 
 test "WUSB policy descriptor endpoint-zero" {

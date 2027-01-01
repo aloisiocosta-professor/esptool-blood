@@ -19,10 +19,13 @@ function invoke(input,outLength,call){
   }finally{if(o)e.blood_free(o,m);if(i)e.blood_free(i,n);}
 }
 let matched=0,deliberate=0,short=0,additional=0;
+const knownAbsentCurrent=new Set(["skip-nonvendor-and-partial","max-ids"]);
 for(const c of fixture.descriptorCases){
+  const absentCurrent=c.interfaces.some(i=>!i.alternates.some(a=>a.alternateSetting===i.alternate.alternateSetting));
+  assert.equal(absentCurrent,knownAbsentCurrent.has(c.name),"unexpected current membership classification: "+c.name);
   const input=Uint8Array.from(c.bytes);
   const {rc,result}=invoke(input,5,(i,n,o,m)=>e.wp_select(i,n,o,m));
-  if(c.divergence){assert.equal(rc,-4,c.name);deliberate++;}
+  if(c.divergence||absentCurrent){assert.equal(rc,-4,c.name);deliberate++;}
   else if(!c.original){assert.equal(rc,-6,c.name);matched++;}
   else{
     assert.equal(rc,5,c.name);assert.deepEqual([result[0],result[3],result[4]],c.original,c.name);
@@ -98,6 +101,19 @@ for(let i=0;i<2048;i++){
   assert.equal(invoke(input,4,(p,n,o,m)=>e.wp_select(p,n,o,m)).rc,-11);
   fuzz++;fuzzCanaries++;
 }
+// Exact independent review failures and membership order, through real Wasm.
+for(const malformed of [
+  [4,3,99,255,2,0,0,2,0,1,3],
+  [4,0,0,255,2,0,0,2,0,1,3,7,1,99,2,0],
+  [7,1,99,2,0]
+]){
+  const input=Uint8Array.from(malformed);
+  assert.equal(invoke(input,5,(i,n,o,m)=>e.wp_select(i,n,o,m)).rc,-4);
+  additional++;
+}
+const currentLater=Uint8Array.of(4,3,0,255,2,0,0,2,0,1,3,4,0,0,2,0);
+const later=invoke(currentLater,5,(i,n,o,m)=>e.wp_select(i,n,o,m));
+assert.equal(later.rc,5);assert.deepEqual(later.result,[4,3,0,2,3]);additional++;
 const maximum=[];
 for(let i=0;i<256;i++){
   maximum.push(255,i,255,i===255?255:2,30);

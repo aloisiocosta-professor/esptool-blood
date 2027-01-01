@@ -1,0 +1,22 @@
+query-v2 test scope=workspace
+esp_proto.tests.webusb_policy_membership.WUSB policy current membership precedes no interface classification (depth 0, Direct) native
+  fail cases=1: blood failure: assert failed in esp_proto:esp_proto.tests.webusb_policy_membership.WUSB policy current membership precedes no interface classification (tests/webusb_policy_membership.blood:18)
+
+  rerun: blood test 'esp_proto.tests.webusb_policy_membership.WUSB policy current membership precedes no interface classification' --engine native
+esp_proto.tests.webusb_policy_membership.WUSB policy current membership rejects impossible selected target (depth 0, Direct) native
+  fail cases=1: blood failure: assert failed in esp_proto:esp_proto.tests.webusb_policy_membership.WUSB policy current membership rejects impossible selected target (tests/webusb_policy_membership.blood:7)
+
+  rerun: blood test 'esp_proto.tests.webusb_policy_membership.WUSB policy current membership rejects impossible selected target' --engine native
+esp_proto.tests.webusb_policy_membership.WUSB policy current membership validates non-selected later interface (depth 0, Direct) native
+  fail cases=1: blood failure: assert failed in esp_proto:esp_proto.tests.webusb_policy_membership.WUSB policy current membership validates non-selected later interface (tests/webusb_policy_membership.blood:13)
+
+  rerun: blood test 'esp_proto.tests.webusb_policy_membership.WUSB policy current membership validates non-selected later interface' --engine native
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor max-ids (depth 0, Direct) native
+  fail cases=1: blood failure: assert failed in esp_proto:esp_proto.tests.webusb_policy_replay.WUSB policy descriptor max-ids (tests/webusb_policy_replay.blood:43)
+
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor max-ids' --engine native
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor skip-nonvendor-and-partial (depth 0, Direct) native
+  fail cases=1: blood failure: assert failed in esp_proto:esp_proto.tests.webusb_policy_replay.WUSB policy descriptor skip-nonvendor-and-partial (tests/webusb_policy_replay.blood:19)
+
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor skip-nonvendor-and-partial' --engine native
+listed=0 picked=161 executed=161 passed=156 failed=5 skipped=0 refused=0

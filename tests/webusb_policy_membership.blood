@@ -1,0 +1,25 @@
+namespace esp_proto.tests.webusb_policy_membership
+
+test "WUSB policy current membership rejects impossible selected target" {
+    // Independent reviewer exact counterexample: iface 4 only offers alt3.
+    let packed=[4u8,3u8,99u8,255u8,2u8,0u8,0u8,2u8,0u8,1u8,3u8]
+    let result=try esp_proto.webusb_policy.select_interface(packed)
+    assert result is .Err(e) && e is .MalformedDescriptor
+}
+test "WUSB policy current membership validates non-selected later interface" {
+    // Even a first complete valid target cannot hide invalid iface7.
+    let packed=[4u8,0u8,0u8,255u8,2u8,0u8,0u8,2u8,0u8,1u8,3u8,7u8,1u8,99u8,2u8,0u8]
+    let result=try esp_proto.webusb_policy.select_interface(packed)
+    assert result is .Err(e) && e is .MalformedDescriptor
+}
+test "WUSB policy current membership precedes no interface classification" {
+    let packed=[7u8,1u8,99u8,2u8,0u8]
+    let result=try esp_proto.webusb_policy.select_interface(packed)
+    assert result is .Err(e) && e is .MalformedDescriptor
+}
+test "WUSB policy current membership can appear later within interface" {
+    let packed=[4u8,3u8,0u8,255u8,2u8,0u8,0u8,2u8,0u8,1u8,3u8,4u8,0u8,0u8,2u8,0u8]
+    let result=esp_proto.webusb_policy.select_interface(packed)?
+    assert result.interface_number==4u8 && result.alternate==3u8 && result.current_alternate==0u8
+    assert result.input==2u8 && result.output==3u8
+}

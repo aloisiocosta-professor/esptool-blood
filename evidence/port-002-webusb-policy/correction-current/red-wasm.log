@@ -1,0 +1,21 @@
+ok: check
+ok: built wp_harness -> policy.wasm
+1cf4a70baf20bf7768e20ababdc6019d857fb1abb074350c004c41179d82aa5d  /tmp/tmp.ZXgQ4iMuU5/policy.wasm
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: skip-nonvendor-and-partial
+
+5 !== -4
+
+    at file:///workspace/scratch/43789acd8537/esptool-blood-work/host-policy/tools/webusb-policy-wasm.mjs:28:42 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 5,
+  expected: -4,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

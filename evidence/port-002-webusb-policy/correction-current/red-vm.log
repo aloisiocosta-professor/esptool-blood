@@ -1,0 +1,60 @@
+query-v2 test scope=workspace
+esp_proto.tests.webusb_policy_membership.WUSB policy current membership precedes no interface classification (depth 0, Direct) vm
+  fail cases=1: assertion_failed
+  rerun: blood test 'esp_proto.tests.webusb_policy_membership.WUSB policy current membership precedes no interface classification' --engine vm
+  stack:
+  esp_proto:esp_proto.tests.webusb_policy_membership.WUSB policy current membership precedes no interface classification
+    local0 = bytes(len=5)
+    local1 = {0 fields}
+    local2 = {1 fields}
+    local3 = {0 fields}
+    local4 = {1 fields}
+    local5 = {0 fields}
+    arg8 = bytes(len=5)
+  entry.report
+    idx = 0
+esp_proto.tests.webusb_policy_membership.WUSB policy current membership rejects impossible selected target (depth 0, Direct) vm
+  fail cases=1: assertion_failed
+  rerun: blood test 'esp_proto.tests.webusb_policy_membership.WUSB policy current membership rejects impossible selected target' --engine vm
+  stack:
+  esp_proto:esp_proto.tests.webusb_policy_membership.WUSB policy current membership rejects impossible selected target
+    local0 = bytes(len=11)
+    local2 = {1 fields}
+    local4 = {1 fields}
+    arg8 = bytes(len=11)
+  entry.report
+    idx = 0
+esp_proto.tests.webusb_policy_membership.WUSB policy current membership validates non-selected later interface (depth 0, Direct) vm
+  fail cases=1: assertion_failed
+  rerun: blood test 'esp_proto.tests.webusb_policy_membership.WUSB policy current membership validates non-selected later interface' --engine vm
+  stack:
+  esp_proto:esp_proto.tests.webusb_policy_membership.WUSB policy current membership validates non-selected later interface
+    local0 = bytes(len=16)
+    local2 = {1 fields}
+    local4 = {1 fields}
+    arg8 = bytes(len=16)
+  entry.report
+    idx = 0
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor max-ids (depth 0, Direct) vm
+  fail cases=1: assertion_failed
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor max-ids' --engine vm
+  stack:
+  esp_proto:esp_proto.tests.webusb_policy_replay.WUSB policy descriptor max-ids
+    local0 = bytes(len=11)
+    local2 = {1 fields}
+    local4 = {1 fields}
+    arg8 = bytes(len=11)
+  entry.report
+    idx = 0
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor skip-nonvendor-and-partial (depth 0, Direct) vm
+  fail cases=1: assertion_failed
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor skip-nonvendor-and-partial' --engine vm
+  stack:
+  esp_proto:esp_proto.tests.webusb_policy_replay.WUSB policy descriptor skip-nonvendor-and-partial
+    local0 = bytes(len=44)
+    local2 = {1 fields}
+    local4 = {1 fields}
+    arg8 = bytes(len=44)
+  entry.report
+    idx = 0
+listed=0 picked=161 executed=161 passed=156 failed=5 skipped=0 refused=0
