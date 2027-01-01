@@ -1,0 +1,188 @@
+// Independent behavioral port of esptool-js src/image/{base,esp32,esp8266,index}.ts.
+// Original copyright Espressif Systems and contributors, Apache-2.0.
+namespace esp_proto.binary_image
+
+@derive(Copy)
+pub enum ImageError {
+    InputLimit, UnknownFamily, BadMagic, TruncatedHeader, TruncatedExtendedHeader,
+    InvalidDigestFlag, SegmentCount, TruncatedSegmentHeader, TruncatedSegment,
+    SegmentAlignment, AddressOverflow, TruncatedChecksum, Checksum, TruncatedDigest,
+}
+@derive(Copy)
+pub struct Segment {
+    pub address: u32,
+    pub file_offset: u64,
+    pub data_offset: u64,
+    pub length: u64,
+    pub include_checksum: bool,
+}
+pub struct ImageInfo {
+    pub family: u8,
+    pub version: u8,
+    pub flash_mode: u8,
+    pub flash_size_freq: u8,
+    pub entrypoint: u32,
+    pub wp_pin: u8,
+    pub drive_config: [u8; 3],
+    pub chip_id: u8,
+    pub min_rev: u8,
+    pub min_rev_full: u16,
+    pub max_rev_full: u16,
+    pub digest_state: u8,
+    pub checksum: u8,
+    pub checksum_end: u64,
+    pub segments: Vec<Segment>,
+    pub v2_count_unexpected: bool,
+    pub v2_header_disagrees: bool,
+}
+@derive(Copy)
+priv struct Header { count: u8, flash_mode: u8, flash_size_freq: u8, entrypoint: u32 }
+
+priv fn le32(data: [u8], at: u64) -> u32 {
+    data[at].to_u32() | (data[at+1u64].to_u32()<<8u32) | (data[at+2u64].to_u32()<<16u32) | (data[at+3u64].to_u32()<<24u32)
+}
+priv fn le16(data: [u8], at: u64) -> u16 {
+    data[at].to_u16() | (data[at+1u64].to_u16()<<8u16)
+}
+priv fn header(data: [u8], at: u64, magic: u8) -> Header fails { ImageError } {
+    if at > data.len() || data.len()-at < 8u64 { fail .TruncatedHeader }
+    if data[at] != magic { fail .BadMagic }
+    Header { count: data[at+1u64], flash_mode: data[at+2u64], flash_size_freq: data[at+3u64], entrypoint: le32(data,at+4u64) }
+}
+/// Length is the on-wire byte count. Nonzero addresses require 4-byte
+/// alignment; reject malformed images instead of silently advancing over padding.
+priv fn segment(data: [u8], at: u64, irom: bool) -> Segment fails { ImageError } {
+    if at > data.len() || data.len()-at < 8u64 { fail .TruncatedSegmentHeader }
+    let address = le32(data,at)
+    let length = le32(data,at+4u64).to_u64()
+    let start = at+8u64
+    if length > data.len()-start { fail .TruncatedSegment }
+    if address != 0u32 && length%4u64 != 0u64 { fail .SegmentAlignment }
+    if address.to_u64()+length > 4294967296u64 { fail .AddressOverflow }
+    Segment { address: if irom { 0u32 } else { address }, file_offset: at, data_offset: start, length: length, include_checksum: !irom }
+}
+/// family = 0 ESP8266 (V1 and V2), 1 ESP32-style (all extended-header variants).
+/// Bounded 32 MiB input, 16 segment descriptors, no copied firmware payload.
+/// Digest state: 0 absent, 1 matches, 2 mismatches. A matching digest is not
+/// authenticity evidence and cannot authorize flashing. Trailing data preserved
+/// by caller, not interpreted here.
+pub fn parse_image(data: [u8], family: u8) -> ImageInfo fails { ImageError } {
+    if data.len() > 33554432u64 { fail .InputLimit }
+    if family > 1u8 { fail .UnknownFamily }
+    let version = 1u8
+    let cursor = 0u64
+    let common = header(data,0u64,if family == 0u8 && data.len()>0u64 && data[0]==0xeau8 { 0xeau8 } else { 0xe9u8 })?
+    cursor += 8u64
+    let segments = Vec.new<Segment>()
+    let unexpected = false
+    let disagrees = false
+    let wp_pin=0u8
+    let drive_config=[0u8;3]
+    let chip_id=0u8
+    let min_rev=0u8
+    let min_rev_full=0u16
+    let max_rev_full=0u16
+    let append_digest=false
+    if family == 0u8 && data[0]==0xeau8 {
+        version=2u8
+        unexpected=common.count != 4u8
+        let irom=segment(data,cursor,true)?
+        cursor=irom.data_offset+irom.length
+        segments.push(irom)
+        let second=header(data,cursor,0xe9u8)?
+        disagrees=common.flash_mode!=second.flash_mode || common.flash_size_freq!=second.flash_size_freq || common.entrypoint!=second.entrypoint
+        common=second
+        cursor+=8u64
+    } else if family == 1u8 {
+        if data.len()-cursor < 16u64 { fail .TruncatedExtendedHeader }
+        wp_pin=data[cursor]
+        for j in 0u64..3u64 { drive_config[j]=data[cursor+1u64+j] }
+        // Mirrors pinned upstream interpretation: chip ID and min revision
+        // each occupy one byte, full revision limits are LE u16.
+        chip_id=data[cursor+4u64]
+        min_rev=data[cursor+5u64]
+        min_rev_full=le16(data,cursor+6u64)
+        max_rev_full=le16(data,cursor+8u64)
+        let flag=data[cursor+15u64]
+        if flag > 1u8 { fail .InvalidDigestFlag }
+        append_digest=flag==1u8
+        cursor+=16u64
+    }
+    if common.count.to_u64()+segments.len()>16u64 { fail .SegmentCount }
+    let calculated=0xefu8
+    for _ in 0u64..common.count.to_u64() {
+        let desc=segment(data,cursor,false)?
+        for i in desc.data_offset..desc.data_offset+desc.length { calculated=calculated^data[i] }
+        cursor=desc.data_offset+desc.length
+        segments.push(desc)
+    }
+    let checksum_at=(cursor/16u64)*16u64+15u64
+    if checksum_at>=data.len() { fail .TruncatedChecksum }
+    let checksum=data[checksum_at]
+    let checksum_end=checksum_at+1u64
+    if checksum!=calculated { fail .Checksum }
+    let digest_state=0u8
+    if append_digest {
+        if data.len()-checksum_end < 32u64 { fail .TruncatedDigest }
+        let digest=std.crypto.sha256(data[..checksum_end])
+        digest_state=1u8
+        for i in 0u64..32u64 {
+            if digest[i]!=data[checksum_end+i] { digest_state=2u8 }
+        }
+    }
+    ImageInfo { family: family, version: version, flash_mode: common.flash_mode, flash_size_freq: common.flash_size_freq, entrypoint: common.entrypoint, wp_pin: wp_pin, drive_config: drive_config, chip_id: chip_id, min_rev: min_rev, min_rev_full: min_rev_full, max_rev_full: max_rev_full, digest_state: digest_state, checksum: checksum, checksum_end: checksum_end, segments: move segments, v2_count_unexpected: unexpected, v2_header_disagrees: disagrees }
+}
+
+/// ABI fixed header bytes: family, version, flash mode, size/freq, entry LE32,
+/// WP pin, 3 drive-config bytes, chip id, min rev, min/max full rev LE16,
+/// digest state, checksum, checksum-end LE32, segment count, V2 warning flags.
+/// Each 17-byte segment descriptor is address/header-offset/data-offset/length
+/// (four LE32 words) and include-checksum (0/1). Positive result length <=298;
+/// negative codes leave output unchanged. Caller validates buffers.
+priv fn put32(mut out: [u8], at: u64, n: u32) {
+    for i in 0u64..4u64 { out[at+i]=((n>>(8u32*i.to_u32()))&255u32).to_u8() }
+}
+priv fn put16(mut out: [u8], at: u64, n: u16) {
+    out[at]=(n&255u16).to_u8()
+    out[at+1u64]=(n>>8u16).to_u8()
+}
+@export("esp_image_parse")
+pub fn parse_abi(data: [u8], family: u8, mut out: [u8]) -> i32 {
+    let info=parse_image(data,family) catch {
+        ImageError.InputLimit=>return -1, ImageError.UnknownFamily=>return -2,
+        ImageError.BadMagic=>return -3, ImageError.TruncatedHeader=>return -4,
+        ImageError.TruncatedExtendedHeader=>return -5, ImageError.InvalidDigestFlag=>return -6,
+        ImageError.SegmentCount=>return -7, ImageError.TruncatedSegmentHeader=>return -8,
+        ImageError.TruncatedSegment=>return -9, ImageError.SegmentAlignment=>return -10,
+        ImageError.AddressOverflow=>return -11, ImageError.TruncatedChecksum=>return -12,
+        ImageError.Checksum=>return -13, ImageError.TruncatedDigest=>return -14,
+    }
+    let needed=26u64+17u64*info.segments.len()
+    if out.len()<needed { return -15 }
+    out[0]=info.family
+    out[1]=info.version
+    out[2]=info.flash_mode
+    out[3]=info.flash_size_freq
+    put32(mut out,4u64,info.entrypoint)
+    out[8]=info.wp_pin
+    for j in 0u64..3u64 { out[9u64+j]=info.drive_config[j] }
+    out[12]=info.chip_id
+    out[13]=info.min_rev
+    put16(mut out,14u64,info.min_rev_full)
+    put16(mut out,16u64,info.max_rev_full)
+    out[18]=info.digest_state
+    out[19]=info.checksum
+    put32(mut out,20u64,info.checksum_end.to_u32())
+    out[24]=info.segments.len().to_u8()
+    out[25]=(if info.v2_count_unexpected {1u8} else {0u8})|(if info.v2_header_disagrees {2u8} else {0u8})
+    let cursor=26u64
+    for item in info.segments {
+        put32(mut out,cursor,item.address)
+        put32(mut out,cursor+4u64,item.file_offset.to_u32())
+        put32(mut out,cursor+8u64,item.data_offset.to_u32())
+        put32(mut out,cursor+12u64,item.length.to_u32())
+        out[cursor+16u64]=if item.include_checksum {1u8} else {0u8}
+        cursor+=17u64
+    }
+    needed.to_i32()
+}

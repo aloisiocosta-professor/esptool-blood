@@ -2,9 +2,18 @@
 - Preserve upstream Apache-2.0 attribution and pinned commit; do not claim full API compatibility.
 - Spec-driven per issue: baseline -> failing regression -> minimal Blood implementation -> differential replay -> independent review -> CI. Keep source hashes, cases, logs, exit status and limitations.
 - No JS fallback masquerading as Blood. JS host boundary only; test executable WASM.
-- GitFlow feature/* -> develop -> main, Conventional Commits, SemVer; approval before each merge. Do not bypass checks. No tag/release for an unvalidated candidate.
+- GitFlow feature/* -> develop -> main, Conventional Commits, SemVer; merge only under the project-specific standing owner authorization below and after all gates pass. Do not bypass checks. No tag/release for an unvalidated candidate.
 - Use synthetic test data; all physical flash writes, erasures and eFuse changes require explicit hardware test authorization.
 - Report stages independently: source, compilation, tests, browser, physical result.
+
+## Project-specific integration authorization (2027-01-01)
+
+The repository owner authorized all merges and full project management on 2027-01-01 15:14 BRT, recorded in [issue #3 decision](https://github.com/aloisiocosta-professor/esptool-blood/issues/3#issuecomment-8287698511). This is standing merge approval for **this repository only**; no need to ask for a separate merge approval, unless the owner revokes or changes it. It does not change global instructions or permissions and does not authorize physical device access, firmware writes/erase/eFuse changes, or publishing private data/secrets.
+
+- One integration coordinator serializes merges; parallel workers own independent branches and issues and never merge concurrently. Reconcile current base, preserve all gates and re-review after any candidate SHA change. Do not override branch protection or required checks, force-push protected branches, or use bypass.
+- Merge only a PR with current base and exact head SHA, acceptance evidence, successful required and feature-specific CI, independent code review and resolved findings/threads. Verify CI after each merge; report failures and fix via PR. A passing CI alone is not full portage, physical validation or release authorization.
+- Track issue/PR/commit/CI/evidence/limitations in the repository. Keep incomplete epics and sub-issues open. Use release criteria in #5/#28 and distinguish an experimental artifact from a hardware-validated implementation. Before publishing confirm scope, permissions, licenses, exact checks, hashes and documented limitations.
+- If the general cycle below calls for owner approval of a merge in this repository, this recorded standing authorization satisfies only that merge approval; all other approval boundaries and stricter gates continue to apply.
 
 ## Protocolo de engenharia verificável — v1.0 (2027-01-01)
 

@@ -1,0 +1,12 @@
+7220d6e4ab028426c89dad2a6151ad05ad195b82d32923e5155c8e423803c3d1  <candidate>/evidence/replay-current/binary-image.tPoWDTe1/original.json
+dc805d30b57e12b1ce6a60cff9e0fd37761823e69b2965945102299ab2c25962  <candidate>/evidence/replay-current/binary-image.tPoWDTe1/cases.blood.txt
+ok: check
+ok: 0 lint findings
+ok listed=0 picked=167 executed=167 passed=167 failed=0 skipped=0 refused=0
+ok listed=0 picked=167 executed=167 passed=167 failed=0 skipped=0 refused=0
+ok: built esp_proto -> libprotocol.so
+ok: built esp_proto -> protocol.wasm
+cf9e1493b18d527d1ff2805af9da2e22c60f7a76480800e76be5784f4a4bf433  libprotocol.so
+d2b49203310d422edd447ab2431d1d6b1cacf7badbfe8d14cc8ff8e457565aef  protocol.wasm
+{"runtime": "native", "images": 78, "imageParity": 74, "imageDifferences": 4, "base64BrowserEntry": 84, "base64NodeDifferences": 18, "stubHashes": 30, "boundaryChecks": 4, "unexpected": 0}
+{"runtime":"WASM in Node","images":78,"imageParity":74,"imageDifferences":4,"base64BrowserEntry":84,"base64NodeDifferences":18,"stubHashes":30,"boundaryChecks":4,"unexpected":0}

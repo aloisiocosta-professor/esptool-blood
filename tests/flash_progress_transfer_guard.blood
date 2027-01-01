@@ -1,0 +1,24 @@
+namespace esp_proto.tests.flash_progress_transfer_cases
+
+test "compressed transfer rejects invalid stream and scratch without transport or progress" {
+    let kinds:Vec<u8>=[0u8]
+    let a:Vec<u64>=[0u64]
+    let b:Vec<u64>=[0u64]
+    let lengths:Vec<u64>=[0u64]
+    let wire:Vec<u8>=[0u8]
+    let prepared=[0u8,1u8,2u8,255u8]
+    let stream=[120u8,218u8,99u8,96u8,100u8,250u8,15u8,0u8,1u8,10u8,1u8,3u8]
+    let mode=esp_proto.flash_plan.BeginMode {stub:true,compressed:true,extended:true}
+    let payload=[0u8;64]
+    let tx=[0u8;72]
+    let rx=[0u8;64]
+    provide {esp_proto.tests.flash_transfer_replay.Records(move kinds,move a,move b,move lengths,move wire,0u64),esp_proto.tests.flash_transfer_replay.FakeTransport,esp_proto.tests.flash_transfer_replay.FakeHost} {
+        let malformed=try esp_proto.flash_progress.transfer_compressed(prepared,stream[..11u64],8192u64,8u64,mode,mut payload,mut tx,mut rx)
+        assert malformed is .Err(e) && e is .Progress(p) && p is .IncompleteStream
+        let short=try esp_proto.flash_progress.transfer_compressed(prepared,stream,8192u64,64u64,mode,mut payload,mut tx,mut rx)
+        assert short is .Err(e) && e is .ShortScratch
+        let address=try esp_proto.flash_progress.transfer_compressed(prepared,stream,4294967295u64,8u64,mode,mut payload,mut tx,mut rx)
+        assert address is .Err(e) && e is .Transfer(t) && t is .Plan(p) && p is .AddressOverflow
+        esp_proto.tests.flash_transfer_replay.Trace.done()
+    }
+}

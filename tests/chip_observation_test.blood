@@ -1,0 +1,46 @@
+namespace esp_proto.tests.chip_observation_test
+
+test "ESP32-S3 decode stable snapshot and ECO0 workaround" {
+    // (address,value) little endian records: word3/block version minor, word5, block2 word4.
+    let words=[0x50u8,0x70u8,0x00u8,0x60u8,0u8,0u8,0u8,1u8,
+        0x58u8,0x70u8,0u8,0x60u8,0u8,0u8,0x80u8,3u8,
+        0x6cu8,0x70u8,0u8,0x60u8,1u8,0u8,0u8,0u8]
+    let description=esp_proto.chip_observation.description(.Esp32S3,words)?
+    assert description=="ESP32-S3 (QFN56) (revision v0.0)"
+}
+test "missing register is not interpreted as zero" {
+    let filler=[0u8;1]
+    let empty=filler[..0u64]
+    let result=try esp_proto.chip_observation.description(.Esp32C3,empty)
+    assert result is .Err(e) && e is .MissingRegister(a) && a==0x60008850u32
+}
+test "C3 fixed crystal is independent of register snapshot" {
+    let filler=[0u8;1]
+    let report=esp_proto.chip_observation.crystal(.Esp32C3,0u32,filler[..0u64])?
+    assert report.mhz==40u32 && !report.warning
+}
+
+test "observation snapshot is bounded and rejects duplicate addresses" {
+    let bytes=[0u8;16]
+    let out=[42u8;20]
+    assert esp_proto.chip_observation.query_abi(4,0,0u32,bytes,mut out)==-4
+    assert esp_proto.chip_observation.query_abi(4,0,0u32,bytes[..15],mut out)==-3
+    assert esp_proto.chip_observation.query_abi(1,0,0u32,bytes,mut out)==-1
+    assert out[0]==42u8 && out[19]==42u8
+}
+test "synthetic C3 MAC high bits masked and lowercase formatting" {
+    let words=[0x44u8,0x88u8,0x00u8,0x60u8,0x67u8,0x45u8,0x23u8,0x01u8,
+        0x48u8,0x88u8,0x00u8,0x60u8,0xcdu8,0xabu8,0x89u8,0xffu8]
+    let mac=esp_proto.chip_observation.read_mac(.Esp32C3,words)?
+    assert mac=="ab:cd:01:23:45:67"
+    let out=[42u8;16]
+    assert esp_proto.chip_observation.query_abi(6,2,0u32,words,mut out)==-2
+    assert out[0]==42u8 && out[15]==42u8
+}
+test "ESP32 crystal normalization and warning boundary remains explicit" {
+    let words=[0x14u8,0x00u8,0xf4u8,0x3fu8,40u8,0u8,0u8,0u8]
+    let nominal=esp_proto.chip_observation.crystal(.Esp32,1000000u32,words)?
+    assert nominal.mhz==40u32 && !nominal.warning
+    let warning=esp_proto.chip_observation.crystal(.Esp32,900000u32,words)?
+    assert warning.mhz==40u32 && warning.warning
+}
