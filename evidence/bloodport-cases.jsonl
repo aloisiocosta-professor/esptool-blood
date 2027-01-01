@@ -1,0 +1,7 @@
+{"id":"edge_1","input":"","stdout":"239\n","stderr":"","exit_code":0}
+{"id":"edge_2","input":"\n","stdout":"229\n","stderr":"","exit_code":0}
+{"id":"edge_3","input":"hello\n","stdout":"135\n","stderr":"","exit_code":0}
+{"id":"edge_4","input":"0\n","stdout":"213\n","stderr":"","exit_code":0}
+{"id":"edge_5","input":"-1\n","stdout":"249\n","stderr":"","exit_code":0}
+{"id":"edge_6","input":"42\n","stdout":"227\n","stderr":"","exit_code":0}
+{"id":"edge_7","input":"   spaces   \n","stdout":"242\n","stderr":"","exit_code":0}

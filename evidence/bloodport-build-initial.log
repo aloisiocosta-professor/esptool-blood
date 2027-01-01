@@ -1,0 +1,3 @@
+Build failed for 'esp_proto':
+blood: ignoring cache directory "[user-cache]" (parent directory is not writable); using "[temp-cache]"
+error: package.blood: a package that names C symbol esp_checksum (named in src/protocol.blood) must declare the `ffi` it writes: `ffi: Ffi { symbols: ["esp_checksum"] }`

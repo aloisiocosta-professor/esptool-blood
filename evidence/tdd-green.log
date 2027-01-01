@@ -1,0 +1,2 @@
+blood: ignoring cache directory "[user-cache]" (parent directory is not writable); using "[temp-cache]"
+ok listed=0 picked=3 executed=3 passed=3 failed=0 skipped=0 refused=0

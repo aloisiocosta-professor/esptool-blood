@@ -1,0 +1,11 @@
+{
+  "date": "2027-01-01",
+  "candidate": "0.1.0-dev.1",
+  "environment": "Debian 13 x86-64, Node v24.24.0, Clang/LLD 19.1.7",
+  "upstream": {"url":"https://github.com/espressif/esptool-js", "sha":"a7d2f6ff48eafa1a51b13986d9ea4a975e565912", "version":"0.8.3", "testsPassed":42},
+  "bloodport":{"url":"https://github.com/KnightShadows/BloodPort", "sha":"b900a65033ab251343fac626aa549789e2c2e45f", "version":"0.1.4", "nativeTestsPassed":43,"replayPassed":7,"fuzzPassed":50,"simpleGate":"PASS","strictGate":"FAIL_LOCAL_LEAKSANITIZER"},
+  "compiler":{"version":"0.0.30","releaseArchiveSha256":"634709a5df3dcea0b6922ad6d48c426cfe92987f1457c4a13e678ab4915cf1ab"},
+  "wasm":{"sha256":"84f3c2150691686eef1d6248c35948b8c9ce7b0c02da73d4cd98178f31f4ffa1","bytes":4864,"imports":0},
+  "native":{"sha256":"83be046f8e50cfe0e78acfe8061d49290dadd3cfdb26d5823cd65c06c7191f18"},
+  "gates":{"nativeUnit":"PASS_3","vmUnit":"PASS_3","lint":"PASS_0","wasmDifferential":"PASS_6174","ubsan":"PASS_3","asan":"FAIL_ENVIRONMENT_LEAKSANITIZER","browser":"NOT_RUN","physical":"NOT_RUN","fullPort":"INCOMPLETE"}
+}

@@ -1,0 +1,37 @@
+namespace esp_proto.protocol
+
+/// Byte-wise XOR; preserves the signed 32-bit state of esptool-js checksum.
+pub fn checksum(data: [u8], state: i32) -> i32 {
+    let result = state
+    for byte in data { result = result ^ byte.to_i32() }
+    result
+}
+
+/// Encode one SLIP frame, returning the length, or -1 if the buffer is too small.
+/// Preflight the whole length before changing output; input and output are disjoint.
+pub fn slip_encode(data: [u8], mut output: [u8]) -> i32 {
+    let required = 2u64
+    for byte in data {
+        if required > 2147483645u64 { return -1 }
+        required = required + (if byte == 0xc0u8 || byte == 0xdbu8 { 2u64 } else { 1u64 })
+    }
+    if output.len() < required { return -1 }
+    output[0] = 0xc0u8
+    let pos = 1u64
+    for byte in data {
+        if byte == 0xc0u8 || byte == 0xdbu8 {
+            output[pos] = 0xdbu8
+            pos = pos + 1u64
+            output[pos] = if byte == 0xc0u8 { 0xdcu8 } else { 0xddu8 }
+        } else { output[pos] = byte }
+        pos = pos + 1u64
+    }
+    output[pos] = 0xc0u8
+    required.to_i32()
+}
+
+@export("esp_checksum")
+pub fn checksum_abi(data: [u8], state: i32) -> i32 { checksum(data, state) }
+
+@export("esp_slip_encode")
+pub fn slip_encode_abi(data: [u8], mut output: [u8]) -> i32 { slip_encode(data, mut output) }

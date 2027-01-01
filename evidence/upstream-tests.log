@@ -1,0 +1,121 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @espressif/esptool-js@0.8.3 test
+> node --test "test/**/*.test.js"
+
+esptool.js
+Serial port fake
+Changing baudrate to 460800
+Chip acknowledged the baud-rate change.
+No response at 460800 baud after reopening the serial port. Reconnecting at 115200 baud.
+esptool.js
+Serial port fake
+Changing baudrate to 460800
+Chip acknowledged the baud-rate change.
+✔ changeBaud reconnect runs chip.postConnect before reloading the stub (102.919628ms)
+No response at 460800 baud after reopening the serial port. Reconnecting at 115200 baud.
+esptool.js
+Serial port fake
+Changing baudrate to 460800
+Chip acknowledged the baud-rate change.
+✔ changeBaud reconnect works for chips without postConnect (99.984231ms)
+Register read confirmed at 460800 baud.
+esptool.js
+Serial port fake
+USB-OTG does not support changing the baud rate. Forcing 115200 baud.
+esptool.js
+Serial port fake
+Changing baudrate to 460800
+Chip acknowledged the baud-rate change.
+✔ changeBaud probes the UART date register (54.787561ms)
+✔ changeBaud on USB-OTG keeps 115200 and does not reopen the port (0.847918ms)
+Register read confirmed at 460800 baud.
+esptool.js
+Serial port fake
+Changing baudrate to 460800
+Chip acknowledged the baud-rate change.
+✔ changeBaud probes the magic register when the UART date address is 0 (51.022893ms)
+Unable to use 460800 baud. Continuing at 115200 baud.
+✔ changeBaud does not probe when the host baud change throws (101.466692ms)
+✔ compiled lib loads as native ESM (0.671092ms)
+✔ package.json declares ESM (0.104287ms)
+✔ relative specifiers in lib use .js extensions (8.664642ms)
+✔ stub JSON imports use import attributes (2.041878ms)
+✔ HardReset pulses RTS: EN low, then released (102.88165ms)
+✔ HardReset pulses RTS for USB-OTG too (403.128886ms)
+✔ HardReset after ClassicReset holds EN low with IO0 high, then releases both (203.699438ms)
+✔ HardReset deasserts DTR even if DTR was left true (100.932216ms)
+✔ splits Intel HEX on a gap at a sector boundary (1.979425ms)
+✔ applies extended linear address records above 64 KiB (0.1858ms)
+✔ applies extended segment address records (0.177518ms)
+✔ rejects a record with a bad checksum (0.504881ms)
+✔ accepts records written out of address order (0.333522ms)
+✔ rejects regions that share a 4 KiB sector (0.19937ms)
+✔ md5 matches RFC 1321 vectors (1.112687ms)
+✔ md5 hashes raw bytes across multiple blocks (0.209456ms)
+TRACE 102.000 Serial port done
+TRACE 102.000 readLoop exited
+✔ reopen after classic reset restores RTS, then DTR, as separate transfers (102.680167ms)
+TRACE 102.000 Serial port done
+TRACE 102.000 readLoop exited
+✔ USB-OTG reopen leaves RTS and DTR alone (102.016677ms)
+TRACE 103.000 Serial port done
+TRACE 103.000 readLoop exited
+✔ reopen with hardware flow control does not touch RTS or DTR (103.562275ms)
+✔ in-place setBaudRate does not reopen the port or touch the lines (102.236907ms)
+WARNING: Suspicious segment 0x3ffb0000, length 8
+WARNING: Suspicious segment 0x3ffb0000, length 8
+WARNING: Suspicious segment 0x3ffb0000, length 8
+WARNING: Suspicious segment 0x3ffb0000, length 8
+✔ _updateImageFlashParams updates header and SHA-256 on ESP32 and ESP32-S3, preserving trailing bytes and subarray byteOffset (8.75664ms)
+WARNING: Suspicious segment 0x3ffb0000, length 16
+WARNING: Suspicious segment 0x3ffb0000, length 16
+WARNING: Suspicious segment 0x0, length 15
+WARNING: Suspicious segment 0x0, length 15
+WARNING: Suspicious segment 0x3ffb0000, length 4
+WARNING: Suspicious segment 0x3ffb0000, length 4
+WARNING: Suspicious segment 0x3ffb0000, length 8
+✔ _updateImageFlashParams handles 16-byte alignment boundaries around checksum (1.714525ms)
+WARNING: Suspicious segment 0x3ffb0000, length 8
+✔ _updateImageFlashParams skips SHA-256 when append_digest is 0, params match, or address is not bootloader (0.446172ms)
+WARNING: Suspicious segment 0x3ffb0000, length 8
+WARNING: Suspicious segment 0x3ffb0000, length 8
+WARNING: Suspicious segment 0x3ffb0000, length 8
+WARNING: Suspicious segment 0x3ffb0000, length 8
+WARNING: Suspicious segment 0x3ffb0000, length 8
+✔ _updateImageFlashParams warns and leaves invalid images untouched (0.820076ms)
+✔ _updateImageFlashParams updates ESP8266 V1 header and warns on bad checksum (0.326802ms)
+✔ writeFlash runs _updateImageFlashParams before 4-byte padding and aborts on invalid flashFreq before erase (2.801603ms)
+✔ loadFirmwareImage rejects short buffers with ESPError and _updateImageFlashParams rethrows non-ESPError (0.51691ms)
+WARNING: Suspicious segment 0x3ffb0000, length 8
+WARNING: Suspicious segment 0x3ffb0000, length 8
+WARNING: Suspicious segment 0x3ffb0000, length 8
+TRACE 0.000 Serial port done
+TRACE 0.000 readLoop exited
+TRACE 100.000 Serial port done
+TRACE 100.000 readLoop exited
+TRACE 0.000 Serial port done
+TRACE 0.000 readLoop exited
+TRACE 0.000 Serial port done
+TRACE 0.000 readLoop exited
+✔ serial data wakes a pending read without a timer tick (8.227533ms)
+✔ a silent read times out and the next read can receive data (0.842871ms)
+✔ disconnect rejects a pending read without a timer tick (0.49094ms)
+✔ closing the readable stream rejects a pending read without a timer tick (0.27892ms)
+TRACE 100.000 Serial port done
+TRACE 100.000 readLoop exited
+✔ drainInput notices new bytes without a quiet-timer tick (0.959477ms)
+TRACE 0.000 Serial port done
+TRACE 0.000 readLoop exited
+✔ waitForUnlock resolves when the read loop releases the lock (0.475096ms)
+✔ writeFlash reports uncompressed prepared-image bytes when compression is enabled (6.379648ms)
+✔ writeFlash reports uncompressed prepared-image bytes when compression is disabled (0.277939ms)
+✔ writeFlash progress total uses the 4-byte padded image length (0.481526ms)
+ℹ tests 42
+ℹ suites 0
+ℹ pass 42
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 918.615561

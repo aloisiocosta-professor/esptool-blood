@@ -1,2 +1,42 @@
 # esptool-blood
-Experimental Blood/WebAssembly port of Espressif esptool-js; differential tests and browser Web Serial transport.
+
+Port experimental, público e independente do [esptool-js](https://github.com/espressif/esptool-js) para a linguagem Blood e WebAssembly. O objetivo é preservar o comportamento do original e deixar somente a integração com as APIs do navegador na camada host. **Não é um gravador de firmware utilizável ainda.**
+
+## Estado do candidato 0.1.0-dev.1
+- Upstream: esptool-js 0.8.3, commit `a7d2f6ff48eafa1a51b13986d9ea4a975e565912`; 42 testes originais aprovados (Node 24.24.0).
+- [BloodPort](https://github.com/KnightShadows/BloodPort) 0.1.4, commit `b900a65033ab251343fac626aa549789e2c2e45f`; 43 testes nativos aprovados em Debian 13 x86-64. Ferramenta compilada e usada para análise, scaffold, record, build, diff, fuzz e gate.
+- Blood 0.0.30; Clang/LLD 19.1.7. O módulo de protocolo compila como biblioteca nativa e WASM. WASM sem imports: 4.864 bytes, executado em Node/V8.
+- Checksum XOR (estado i32) e codificação SLIP: 1.029 entradas (incluindo 65.535 bytes reservados), 6.174 comparações correspondentes com os métodos reais upstream. 7 replays e 50 fuzz cases do checksum via BloodPort. Nenhum chip conectado.
+- TDD: 3 falhas esperadas e depois 3 testes aprovados no VM e no nativo. Lint 0; UBSan 3/3. ASan local recusado inicialmente por ausência de runtime, depois executado mas LeakSanitizer falhou no ambiente. A [primeira CI](https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53155552864) aprovou ASan e UBSan separadamente, mas falhou no gate estrito de BloodPort: a versão 0.1.4 chama ambos em uma única invocação, rejeitada pelo Blood 0.0.30. O patch de compatibilidade em patches/ preserva os dois testes separados e falha caso qualquer um falhe. A CI corrigida [passou inclusive o gate estrito](https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53155992640). A revisão seguinte encontrou perda de evidência em caso de falha; correção preserva os casos de cada execução, códigos de saída e logs de replay em diretórios únicos, com upload na CI mesmo quando falha.
+- O gate simples do BloodPort verifica estrutura e compilação, não substitui `diff`, `fuzz` nem teste independente. Seu ranking também não é uma análise completa de segurança.
+
+## Arquitetura pretendida
+```mermaid
+flowchart LR
+    Browser[Browser] --> Host[JS: consentimento Web Serial/WebUSB]
+    Host --> Core[Blood/WASM: protocolo]
+    Core --> Codec[Checksum e SLIP encode: implementados]
+    Core --> Session[Decodificação, sessão ROM e comandos: pendentes]
+    Host -. transporte pendente .-> Device[ESP32-S3]
+    Oracle[esptool-js fixado] --> Tests[Teste diferencial]
+    Core --> Tests
+```
+
+## Reproduzir
+Requer Blood 0.0.30, Clang/LLD 19+ com compiler-rt, Node 24, Git. Veja [workflow](.github/workflows/ci.yml). No clone deste projeto, com upstream e BloodPort compilado conforme o workflow:
+
+```sh
+blood check
+blood lint
+blood test
+blood build --target wasm32-unknown-unknown --emit cdylib -o protocol.wasm
+node tools/differential.mjs ../upstream
+bash tests/replay_evidence.test.sh
+bash tools/bloodport-replay.sh ../upstream ../bloodport-bin
+```
+
+A ponte experimental em `web/protocol.mjs` recebe `Uint8Array` (máx. 65.535 bytes, limitação explícita do protótipo), preserva o estado i32 e devolve bytes gerados por Blood. A API pública completa de esptool-js não está portada; não usa a porta serial nem implementa flash.
+
+## Próximas etapas
+[#1](https://github.com/aloisiocosta-professor/esptool-blood/issues/1) núcleo com evidências; [#2](https://github.com/aloisiocosta-professor/esptool-blood/issues/2) transporte, chunking e erros; [#3](https://github.com/aloisiocosta-professor/esptool-blood/issues/3) sessão ROM e identificação ESP32-S3; [#4](https://github.com/aloisiocosta-professor/esptool-blood/issues/4) paridade posterior; [#5](https://github.com/aloisiocosta-professor/esptool-blood/issues/5) governança e CI/CD. Sem operações físicas destrutivas por padrão.
+Licença Apache-2.0, créditos em NOTICE. Evidência local em `evidence/`; logs isolados, sem dados de hardware ou credenciais.

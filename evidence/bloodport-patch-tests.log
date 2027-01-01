@@ -1,0 +1,8 @@
+blood: ignoring cache directory "[user-cache]" (parent directory is not writable); using "[temp-cache]"
+ok: check
+blood: ignoring cache directory "[user-cache]" (parent directory is not writable); using "[temp-cache]"
+blood: warning: shared object cache lease unavailable for [user-cache]/blood/objs; using local store
+ok listed=0 picked=43 executed=43 passed=43 failed=0 skipped=0 refused=0
+blood: ignoring cache directory "[user-cache]" (parent directory is not writable); using "[temp-cache]"
+blood: warning: shared object cache lease unavailable for [user-cache]/blood/objs; using local store
+ok: built bloodport.main -> ../bloodport-patched

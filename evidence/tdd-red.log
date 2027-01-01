@@ -1,0 +1,32 @@
+blood: ignoring cache directory "[user-cache]" (parent directory is not writable); using "[temp-cache]"
+query-v2 test scope=workspace
+esp_proto.tests.protocol_test.SLIP frame escapes reserved bytes (depth 0, Direct) vm
+  fail cases=1: assertion_failed: 0 != 7
+  rerun: blood test 'esp_proto.tests.protocol_test.SLIP frame escapes reserved bytes' --engine vm
+  stack:
+  esp_proto:esp_proto.tests.protocol_test.SLIP frame escapes reserved bytes
+    local0 = bytes(len=3)
+    local1 = bytes(len=7)
+    arg3 = bytes(len=3)
+  entry.report
+    idx = 0
+esp_proto.tests.protocol_test.SLIP short output does not mutate (depth 0, Direct) vm
+  fail cases=1: assertion_failed: 0 != -1
+  rerun: blood test 'esp_proto.tests.protocol_test.SLIP short output does not mutate' --engine vm
+  stack:
+  esp_proto:esp_proto.tests.protocol_test.SLIP short output does not mutate
+    local0 = bytes(len=1)
+    local1 = bytes(len=3)
+    arg4 = bytes(len=1)
+  entry.report
+    idx = 0
+esp_proto.tests.protocol_test.checksum default and continuation (depth 0, Direct) vm
+  fail cases=1: assertion_failed: 239 != 16
+  rerun: blood test 'esp_proto.tests.protocol_test.checksum default and continuation' --engine vm
+  stack:
+  esp_proto:esp_proto.tests.protocol_test.checksum default and continuation
+    local0 = bytes(len=4)
+    arg1 = bytes(len=4)
+  entry.report
+    idx = 0
+listed=0 picked=3 executed=3 passed=0 failed=3 skipped=0 refused=0

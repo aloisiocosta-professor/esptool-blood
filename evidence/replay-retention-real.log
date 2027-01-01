@@ -1,0 +1,22 @@
+local real BloodPort replay (strict gate failed due to local sanitizer environment)
+recorded cases: 7
+exit status: 1
+bridge	0
+record	0
+build	0
+diff	0
+fuzz	0
+gate	0
+strict-gate	1
+retained files:
+audit.jsonl
+bridge.log
+build.log
+cases/cases.jsonl
+diff.log
+exit-code.txt
+fuzz.log
+gate.log
+record.log
+steps.tsv
+strict-gate.log

@@ -1,0 +1,9 @@
+blood: ignoring cache directory "[user-cache]" (parent directory is not writable); using "[temp-cache]"
+query-v2 test scope=workspace sanitizer=asan
+esp_proto.tests.protocol_test.SLIP frame escapes reserved bytes (depth 0, Direct) native
+esp_proto.tests.protocol_test.SLIP short output does not mutate (depth 0, Direct) native
+esp_proto.tests.protocol_test.checksum default and continuation (depth 0, Direct) native
+refused esp_proto.tests.protocol_test.SLIP frame escapes reserved bytes: [lower] rejected emit: no Clang with libclang_rt.asan for x86_64-unknown-linux-gnu; install the matching compiler-rt package or set BLOOD_CC (clang)
+refused esp_proto.tests.protocol_test.SLIP short output does not mutate: [lower] rejected emit: no Clang with libclang_rt.asan for x86_64-unknown-linux-gnu; install the matching compiler-rt package or set BLOOD_CC (clang)
+refused esp_proto.tests.protocol_test.checksum default and continuation: [lower] rejected emit: no Clang with libclang_rt.asan for x86_64-unknown-linux-gnu; install the matching compiler-rt package or set BLOOD_CC (clang)
+listed=0 picked=3 executed=0 passed=0 failed=0 skipped=0 refused=3

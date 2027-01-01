@@ -1,0 +1,9 @@
+{
+  "cases": 1029,
+  "matched": 6174,
+  "divergences": 0,
+  "expectedRejections": 2,
+  "seed": "0x65c02",
+  "wasmBytes": 4864,
+  "scope": "checksum + SLIP encoding only"
+}

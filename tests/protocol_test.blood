@@ -1,0 +1,27 @@
+namespace esp_proto.tests.protocol_test
+
+test "checksum default and continuation" {
+    let data = [0x01u8, 0x02u8, 0x03u8, 0xffu8]
+    assert esp_proto.protocol.checksum(data, 0xef) == 0x10
+    assert esp_proto.protocol.checksum(data, -1) == -256
+}
+
+test "SLIP frame escapes reserved bytes" {
+    let data = [0xc0u8, 0xdbu8, 0x42u8]
+    let output = [0u8; 7]
+    assert esp_proto.protocol.slip_encode(data, mut output) == 7
+    assert output[0] == 0xc0u8
+    assert output[1] == 0xdbu8
+    assert output[2] == 0xdcu8
+    assert output[3] == 0xdbu8
+    assert output[4] == 0xddu8
+    assert output[5] == 0x42u8
+    assert output[6] == 0xc0u8
+}
+
+test "SLIP short output does not mutate" {
+    let data = [0xc0u8]
+    let output = [0x42u8; 3]
+    assert esp_proto.protocol.slip_encode(data, mut output) == -1
+    assert output[0] == 0x42u8 && output[1] == 0x42u8 && output[2] == 0x42u8
+}
