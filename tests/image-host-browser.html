@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Blood image host browser harness</title>
+<pre id="result">RUNNING</pre><script type="module">
+import {runImageCases} from './image-host-cases.mjs';
+const result=document.querySelector('#result');
+try{
+ const load=async name=>(await fetch('../evidence/port-004-'+name+'/baseline.json')).json();
+ const [hex,binary,rewrite]=await Promise.all(['intelhex','binary','rewrite'].map(load));
+ const n=await runImageCases(await(await fetch('../protocol.wasm')).arrayBuffer(),{hex,binary,rewrite});
+ result.textContent='PASS: '+n+' image host checks; Blood WASM, no hardware';
+}catch(error){result.textContent='FAIL: '+error.stack;}
+</script></html>
