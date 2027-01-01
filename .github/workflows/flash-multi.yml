@@ -73,6 +73,8 @@ jobs:
           (cd "$RUNNER_TEMP/upstream" && npm ci --ignore-scripts && npm run build)
       - name: Verify retained source candidate provenance
         run: python3 tools/flash-multi-verify-provenance.py
+      - name: Verify retained erase coverage review provenance
+        run: python3 tools/flash-multi-verify-review-provenance.py
       - name: Reproduce native multi-file composition differential replay
         run: bash tools/evidence-run.sh flash-multi bash tools/flash-multi-ci.sh "$RUNNER_TEMP/upstream"
       - name: Upload multi-file composition evidence
