@@ -5,7 +5,7 @@ import {createSession} from '../web/session.mjs';
 const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 async function until(fn){for(let i=0;i<100;i++){if(fn())return;await delay(1);}throw Error('fixture timeout');}
 async function fixture(t,writer=()=>{}){
- let controller;const port={readable:null,writable:new WritableStream({write:writer}),async open(){},async close(){assert.equal(port.readable?.locked??false,false);}};
+ let controller;const port={readable:null,writable:new WritableStream({write:writer}),async open(){},async setSignals(){},async close(){assert.equal(port.readable?.locked??false,false);}};
  function replace(){const stream=new ReadableStream({start(c){controller=c;}});port.readable=stream;return {stream,controller};}
  const first=replace(),core={slipEncode:data=>data};
  const host=await openWebSerial({async requestPort(){return port;}},core,{baudRate:115200});
@@ -21,7 +21,7 @@ test('raw pending read rejects discontinuity, replacement remains usable',async 
 });
 test('idle queue cleared before replacement acquisition',async t=>{
  const f=await fixture(t);f.first.controller.enqueue(Uint8Array.of(1,2));
- await until(async()=>true);await delay(5);assert.deepEqual(await f.host.peek(),Uint8Array.of(1,2));
+ await delay(5);assert.deepEqual(await f.host.peek(),Uint8Array.of(1,2));
  const n=f.replace();f.first.controller.close();await until(()=>n.stream.locked);
  assert.deepEqual(await f.host.peek(),new Uint8Array());assert.equal(f.host.generation,1);
 });
@@ -37,7 +37,7 @@ test('gap during a pending write rejects before driver resolves, lock released o
    const pending=assert.rejects(f.host.write(Uint8Array.of(1)),{name:'SerialDiscontinuityError'});
    await writing;const n=f.replace();f.first.controller.error(new DOMException('fake','ParityError'));
    await Promise.race([pending,delay(300).then(()=>assert.fail('write did not reject on gap'))]);
-   assert.equal(f.port.writable.locked,true);await until(()=>n.stream.locked);
+   assert.equal(f.port.writable.locked,true);await assert.rejects(f.host.setDTR(true),/operation active/);await until(()=>n.stream.locked);
  }finally{release();await until(()=>!f.port.writable.locked);}
 });
 test('gap while draining fails closed rather than silently completing',async t=>{
@@ -56,4 +56,20 @@ test('default session generation guard rejects gap between awaited effects',asyn
  const core={packetEncode:()=>new Uint8Array(),sessionStep:phase=>({action:phase+1,error:0})};
  await assert.rejects(createSession(core,transport).command(1),{name:'StaleSessionError'});
  assert.equal(writes,0);assert.equal(reads,0);
+});
+
+for(const effect of ['flush','write','read','drain'])test('session rejects gap after '+effect+' without replay',async()=>{
+ const events=[];
+ const transport={generation:0};
+ for(const name of ['flush','write','read','drain'])transport[name]=async function(){events.push(name);if(name===effect)this.generation++;return new Uint8Array();};
+ const core={packetEncode:()=>new Uint8Array(),sessionStep:phase=>({action:phase+1,error:0,payloadLength:0})};
+ await assert.rejects(createSession(core,transport).command(1),{name:'StaleSessionError'});
+ assert.deepEqual(events,['flush','write','read','drain'].slice(0,['flush','write','read','drain'].indexOf(effect)+1));
+});
+test('explicit connection guard still runs and preserves its error',async()=>{
+ const expected=new Error('explicit guard');let checks=0,writes=0;
+ const transport={generation:0,async flush(){this.generation++;},async write(){writes++;},async read(){},async drain(){}};
+ const core={packetEncode:()=>new Uint8Array(),sessionStep:phase=>({action:phase+1,error:0})};
+ await assert.rejects(createSession(core,transport,()=>{if(++checks>2)throw expected;}).command(1),e=>e===expected);
+ assert.equal(writes,0);
 });

@@ -20,12 +20,12 @@ test at tests/serial-recovery-host.test.mjs:14:1
 ✖ raw pending read rejects discontinuity, replacement remains usable (7.420206ms)
   AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
   + actual - expected
-  
+
     Comparison {
   +   name: 'BreakError'
   -   name: 'SerialDiscontinuityError'
     }
-  
+
       at async TestContext.<anonymous> (file://<candidate>/tests/serial-recovery-host.test.mjs:18:2)
       at async Test.run (node:internal/test_runner/test:1439:7)
       at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
@@ -52,9 +52,9 @@ test at tests/serial-recovery-host.test.mjs:22:1
 test at tests/serial-recovery-host.test.mjs:28:1
 ✖ fatal stream end invalidates generation and stale queue (7.282468ms)
   AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
-  
+
   0 !== 1
-  
+
       at TestContext.<anonymous> (file://<candidate>/tests/serial-recovery-host.test.mjs:31:9)
       at async Test.run (node:internal/test_runner/test:1439:7)
       at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
@@ -85,12 +85,12 @@ test at tests/serial-recovery-host.test.mjs:43:1
 ✖ gap while draining fails closed rather than silently completing (4.649109ms)
   AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
   + actual - expected
-  
+
     Comparison {
   +   name: 'FramingError'
   -   name: 'SerialDiscontinuityError'
     }
-  
+
       at async TestContext.<anonymous> (file://<candidate>/tests/serial-recovery-host.test.mjs:45:88)
       at async Test.run (node:internal/test_runner/test:1439:7)
       at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
@@ -110,12 +110,12 @@ test at tests/serial-recovery-host.test.mjs:47:1
 ✖ disconnect while reacquiring cancels replacement and does not add generation (0.998255ms)
   AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
   + actual - expected
-  
+
     Comparison {
   +   name: 'BufferOverrunError'
   -   name: 'SerialDiscontinuityError'
     }
-  
+
       at async TestContext.<anonymous> (file://<candidate>/tests/serial-recovery-host.test.mjs:50:74)
       at async Test.run (node:internal/test_runner/test:1439:7)
       at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {

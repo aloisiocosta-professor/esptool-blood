@@ -1,0 +1,62 @@
+ok: check
+ok: 0 lint findings
+ok listed=0 picked=503 executed=503 passed=503 failed=0 skipped=0 refused=0
+ok listed=0 picked=503 executed=503 passed=503 failed=0 skipped=0 refused=0
+✔ BufferOverrunError releases old lock, signals gap, reads replacement (6.952247ms)
+✔ FramingError releases old lock, signals gap, reads replacement (4.870731ms)
+✔ BreakError releases old lock, signals gap, reads replacement (4.781957ms)
+✔ ParityError releases old lock, signals gap, reads replacement (4.721876ms)
+✔ fatal errors release lock and do not acquire replacement (0.395796ms)
+✔ clean EOF recovers only on a distinct stream (2.338966ms)
+✔ EOF with no replacement terminates without reacquiring same stream (0.236997ms)
+✔ recoverable error without replacement is terminal (0.11262ms)
+✔ stop cancels pending read exactly once and releases lock (0.282555ms)
+✔ stop during gap callback prevents any replacement acquisition (0.236677ms)
+✔ non-read callback errors are terminal even if named recoverable (0.160592ms)
+✔ 100 no-progress recoveries terminate, cannot spin forever (109.471ms)
+✔ stop does not await a driver cancellation promise that never settles (0.49775ms)
+✔ empty chunks cannot spin indefinitely (124.680849ms)
+✔ non-byte input is terminal (1.046687ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 319.374694
+PASS: 23 WebUSB checks; fake device, Blood WASM, no hardware
+PASS: sparse reset preflight
+PASS: disconnect during baud restore
+PASS: disconnect during RTS workaround
+PASS: queued DTR
+PASS: queued RTS
+PASS: queued combined
+PASS: queued baud capability
+PASS: queued reset
+PASS: reset abort while RTS pending
+PASS: 26 lifecycle and reset checks; fake port, Blood WASM, no hardware
+✔ explicit port selection rejection never opens another port (3.03221ms)
+✔ split escape, queued frames, native Blood encoded output (5.707992ms)
+✔ timeout then new packet (11.344058ms)
+✔ invalid bytes do not retire WASM or consume future chunks (4.456446ms)
+✔ disconnect cancels pending read and releases lock exactly once (0.945886ms)
+✔ closing stream rejects pending read (1.251075ms)
+✔ concurrent read rejected; abort signal affects only that read (0.994659ms)
+✔ queue limit fails closed and releases read lock (0.838493ms)
+✔ frame limit rejects oversized payload even split across chunks (1.168881ms)
+✔ flush discards queued frames without consuming future serial input (2.210972ms)
+✔ drain discards repeats arriving before quiet interval; abort and disconnect reject (103.832398ms)
+✔ flush discards pending pump deliveries without an intervening tick (2.439787ms)
+✔ drain discards excess traffic without poisoning bounded receive queue (103.908041ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 311.797335
+PASS: 27 async command checks; fake transport, Blood WASM, no hardware
+PASS: 44 async ROM checks; actual original traces, fake port, Blood WASM, no hardware
+PASS: 53 connect checks; actual original traces, fake port, Blood WASM, no hardware

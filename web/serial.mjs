@@ -46,7 +46,7 @@ function createLifecycle(port,core,initial) {
     return (async()=>{try{return await inner[method](...args);}finally{active--;}})();
   }
   function exclusive(fn){
-    try{ensure();if(active)throw Error('serial operation active');}catch(e){return Promise.reject(e);}
+    try{ensure();if(active||inner.busyWriting)throw Error('serial operation active');}catch(e){return Promise.reject(e);}
     // Assign the promise before running fn: synchronous capability methods cannot
     // race with a second lifecycle request, and callers see the transition guard.
     const task=Promise.resolve().then(()=>{
@@ -205,6 +205,7 @@ function createHost(port,core,invalidate) {
     if(ended)throw new Error('serial stream ended');
   }
   return Object.freeze({
+    get busyWriting(){return activeWriter!==undefined;},
     peek(signal) {
       ensureInput(signal);
       if(activeRead)throw new Error('read already active');
