@@ -78,3 +78,41 @@ export async function runLifecycleCases(bytes,baseline){
   count++;
   return count;
 }
+
+// Review-derived regression tests, each independently executable for RED.
+export async function runReviewCases(bytes){
+  const core=await loadProtocol(bytes);
+  const cases=[
+    ['sparse reset preflight',async()=>{
+      const f=fake(),h=await openWebSerial(f.serial,core,{baudRate:9600});
+      try{const before=f.events.length;let error;try{await h.resetPlan([['dtr',true], ,['dtr',false]])}catch(e){error=e}eq(f.events.slice(before),[],'sparse reset had no effects');if(!error||!/invalid reset action/.test(error.message))throw Error('invalid reset did not reject during preflight');}finally{await h.disconnect();}
+    }],
+    ['disconnect during baud restore',async()=>{
+      const f=fake(),h=await openWebSerial(f.serial,core,{baudRate:9600});
+      await h.setDTR(true);await h.setRTS(false);
+      let notify,release;const entered=new Promise(resolve=>{notify=resolve}),barrier=new Promise(resolve=>{release=resolve});
+      const original=f.port.setSignals;
+      f.port.setSignals=async signals=>{await original(signals);if(Object.hasOwn(signals,'requestToSend')){notify();await barrier;}};
+      const pending=rejects(()=>h.changeBaudrate(230400),/disconnect/);await entered;
+      const before=f.events.length,closed=h.disconnect();release();await Promise.all([pending,closed]);
+      eq(f.events.slice(before),[['close']],'no new control effects after disconnect');
+    }],
+    ['disconnect during RTS workaround',async()=>{
+      const f=fake(),h=await openWebSerial(f.serial,core,{baudRate:9600});
+      await h.setDTR(true);
+      let notify,release;const entered=new Promise(resolve=>{notify=resolve}),barrier=new Promise(resolve=>{release=resolve});
+      const original=f.port.setSignals;
+      f.port.setSignals=async signals=>{await original(signals);if(Object.hasOwn(signals,'requestToSend')){notify();await barrier;}};
+      const pending=h.setRTS(true).then(()=>undefined,e=>e);await entered;
+      const before=f.events.length,closed=h.disconnect();release();const [error]=await Promise.all([pending,closed]);
+      eq(f.events.slice(before),[['close']],'no workaround DTR after disconnect');if(!error||!/disconnect/.test(error.message))throw Error('RTS did not reject on disconnect');
+    }],
+  ];
+  let count=0;const failures=[];
+  for(const [name,run] of cases){
+    try{await run();count++;console.log('PASS:',name);}
+    catch(e){failures.push(name+': '+e.message);console.error('RED:',name,e.message);}
+  }
+  if(failures.length)throw Error(failures.join('; '));
+  return count;
+}

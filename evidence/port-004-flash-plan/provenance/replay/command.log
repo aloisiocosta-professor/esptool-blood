@@ -1,0 +1,9 @@
+fb299e9494efdf2cd8dd136627a563c1687875cb3814782023703fa8d89bb78d  <candidate>/evidence/replay-current/flash-plan.g9YahzhV/flash-original.json
+ok listed=0 picked=8 executed=8 passed=8 failed=0 skipped=0 refused=0
+ok listed=0 picked=8 executed=8 passed=8 failed=0 skipped=0 refused=0
+ok: built esp_proto -> libprotocol.so
+ok: built esp_proto -> protocol.wasm
+15150928b1a491bd689f401bd83502736c8ce6035a66cbc01dc8eaf33f4360ab  libprotocol.so
+37756e2feb2c88a1354d0a4c9bc2db3d1740d75a23c42c2dc5e0dabc5349479f  protocol.wasm
+{"beginCases":68,"exactBlocks":60,"finishCases":4,"compressionCases":12,"byteIdenticalCompression":10,"fuzzCompression":32,"guardCases":6,"seed":6502,"scope":"simulated pure WASM payloads; no transport or physical write"}
+{"beginCases": 68, "exactBlocks": 60, "finishCases": 4, "compressionCases": 12, "byteIdenticalCompression": 10, "fuzzCompression": 32, "boundaryCompression": 1048576, "seed": 6502}

@@ -36,7 +36,7 @@ jobs:
           (cd "$RUNNER_TEMP/upstream" && npm ci --ignore-scripts && npm run build)
       - name: Re-record baseline and verify exact traces
         run: |
-          bash tools/evidence-run.sh lifecycle-baseline bash -c 'node tools/serial-lifecycle-baseline.mjs "$1" | diff -u evidence/port-002-lifecycle/baseline.json -' bash "$RUNNER_TEMP/upstream"
+          bash tools/evidence-run.sh lifecycle-baseline bash -c 'set -o pipefail; node tools/serial-lifecycle-baseline.mjs "$1" | diff -u evidence/port-002-lifecycle/baseline.json -' bash "$RUNNER_TEMP/upstream"
       - name: Verify retained lifecycle candidate evidence
         run: python3 tools/verify-lifecycle-provenance.py
       - name: Pure Blood unit tests and compile
@@ -51,7 +51,7 @@ jobs:
         run: bash tools/evidence-run.sh lifecycle-node node tests/serial-lifecycle.test.mjs
       - name: Fake port lifecycle and reset replay in Chrome
         run: |
-          bash tools/evidence-run.sh lifecycle-browser bash tools/browser-test.sh serial-lifecycle-browser.html "PASS: 17 lifecycle and reset checks; fake port, Blood WASM, no hardware"
+          bash tools/evidence-run.sh lifecycle-browser bash tools/browser-test.sh serial-lifecycle-browser.html "PASS: 20 lifecycle and reset checks; fake port, Blood WASM, no hardware"
       - name: Existing asynchronous session regressions
         run: |
           bash tools/evidence-run.sh lifecycle-serial node --test tests/serial-host.test.mjs

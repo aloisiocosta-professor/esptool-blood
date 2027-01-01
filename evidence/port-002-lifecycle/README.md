@@ -12,3 +12,5 @@ Contracts:
 CI: dedicated serial-lifecycle workflow re-records baseline, compiles Blood, runs Node + Chromium fake-port checks and existing serial/session tests, retains logs. Existing shared CI gates still required. No merge by worker.
 
 Exact clean candidate 7a7b504423a77e7faf83766dd2cba0041807a4df, tree 65a8f8529cc9916fad0cc484d9a6691baee4afb5: thirteen separately hashed command records (12 exit 0, Chrome exit 1: local Chromium wrapper binary missing, underlying 127). Native 132/132, UBSan 132/132, pure VM reset 3/3, lifecycle 17, existing serial 13, existing async session 27, baseline byte-identical. Chrome must pass hosted CI; this is not a local browser success claim. Validate with `python3 tools/verify-lifecycle-provenance.py`.
+
+Review follow-up: [three fake-port regressions](review-fixes/README.md) reproduce both review findings and a related RTS workaround race; corrected suite is 20 checks. Original 17-check candidate evidence remains historical and verifiable. Terminal guard prevents a newly scheduled DTR after disconnect, and reset-plan validation visits sparse indices.

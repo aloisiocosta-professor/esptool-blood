@@ -39,7 +39,7 @@ function createLifecycle(port,core,initial) {
   }
   function flag(value){if(typeof value!=='boolean')throw TypeError('signal must be boolean');}
   async function updateDTR(value){await port.setSignals({dataTerminalReady:value});dtr=value;}
-  async function updateRTS(value){await port.setSignals({requestToSend:value});rts=value;await updateDTR(dtr);}
+  async function updateRTS(value){await port.setSignals({requestToSend:value});rts=value;if(terminal)throw Error('serial disconnected');await updateDTR(dtr);}
   return Object.freeze({
     get generation(){return generation;},get baudRate(){return baudRate;},
     read:(...args)=>io('read',...args),write:(...args)=>io('write',...args),
@@ -57,7 +57,8 @@ function createLifecycle(port,core,initial) {
     async resetPlan(actions,{signal,wait=resetDelay}={}){
       if(!Array.isArray(actions)||!actions.length||actions.length>64||typeof wait!=='function')throw TypeError('invalid reset plan');
       // Snapshot and validate all actions before any control-line side effects.
-      const plan=actions.map(a=>{
+      const plan=Array.from({length:actions.length},(_,index)=>{
+        const a=actions[index];
         if(!Array.isArray(a))throw TypeError('invalid reset action');
         const [kind,value,other]=a;
         if(kind==='both'&&a.length===3){flag(value);flag(other);}
@@ -102,6 +103,7 @@ function createLifecycle(port,core,initial) {
             // Preserve upstream UART ordering (RTS then DTR); never toggle if
             // caller disables restoration (e.g. USB-OTG).
             await port.setSignals({requestToSend:rts});
+            if(terminal)throw Error('serial disconnected');
             await updateDTR(dtr);
           }
           if(terminal)throw Error('serial disconnected');
