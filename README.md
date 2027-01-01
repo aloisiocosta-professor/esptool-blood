@@ -7,7 +7,7 @@ Port experimental, público e independente do [esptool-js](https://github.com/es
 - [BloodPort](https://github.com/KnightShadows/BloodPort) 0.1.4, commit `b900a65033ab251343fac626aa549789e2c2e45f`; 43 testes nativos aprovados em Debian 13 x86-64. Ferramenta compilada e usada para análise, scaffold, record, build, diff, fuzz e gate.
 - Blood 0.0.30; Clang/LLD 19.1.7. O módulo de protocolo compila como biblioteca nativa e WASM. WASM sem imports: 4.864 bytes, executado em Node/V8.
 - Checksum XOR (estado i32) e codificação SLIP: 1.029 entradas (incluindo 65.535 bytes reservados), 6.174 comparações correspondentes com os métodos reais upstream. 7 replays e 50 fuzz cases do checksum via BloodPort. Nenhum chip conectado.
-- TDD: 3 falhas esperadas e depois 3 testes aprovados no VM e no nativo. Lint 0; UBSan 3/3. ASan local recusado inicialmente por ausência de runtime, depois executado mas LeakSanitizer falhou no ambiente. A [primeira CI](https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53155552864) aprovou ASan e UBSan separadamente, mas falhou no gate estrito de BloodPort: a versão 0.1.4 chama ambos em uma única invocação, rejeitada pelo Blood 0.0.30. O patch de compatibilidade em patches/ preserva os dois testes separados e falha caso qualquer um falhe. Nova CI e revisão exigidas; não suprimir erros.
+- TDD: 3 falhas esperadas e depois 3 testes aprovados no VM e no nativo. Lint 0; UBSan 3/3. ASan local recusado inicialmente por ausência de runtime, depois executado mas LeakSanitizer falhou no ambiente. A [primeira CI](https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53155552864) aprovou ASan e UBSan separadamente, mas falhou no gate estrito de BloodPort: a versão 0.1.4 chama ambos em uma única invocação, rejeitada pelo Blood 0.0.30. O patch de compatibilidade em patches/ preserva os dois testes separados e falha caso qualquer um falhe. A CI corrigida [passou inclusive o gate estrito](https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53155992640). A revisão seguinte encontrou perda de evidência em caso de falha; correção preserva os casos de cada execução, códigos de saída e logs de replay em diretórios únicos, com upload na CI mesmo quando falha.
 - O gate simples do BloodPort verifica estrutura e compilação, não substitui `diff`, `fuzz` nem teste independente. Seu ranking também não é uma análise completa de segurança.
 
 ## Arquitetura pretendida
@@ -31,6 +31,7 @@ blood lint
 blood test
 blood build --target wasm32-unknown-unknown --emit cdylib -o protocol.wasm
 node tools/differential.mjs ../upstream
+bash tests/replay_evidence.test.sh
 bash tools/bloodport-replay.sh ../upstream ../bloodport-bin
 ```
 

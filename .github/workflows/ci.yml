@@ -48,6 +48,8 @@ jobs:
         run: blood build --emit cdylib -o libprotocol.so && blood build --target wasm32-unknown-unknown --emit cdylib -o protocol.wasm && sha256sum libprotocol.so protocol.wasm
       - name: Differential tests against actual upstream
         run: node tools/differential.mjs "$RUNNER_TEMP/upstream"
+      - name: Replay evidence retention regression tests
+        run: bash tests/replay_evidence.test.sh
       - name: BloodPort record, replay, fuzz, strict gate
         run: bash tools/bloodport-replay.sh "$RUNNER_TEMP/upstream" "$RUNNER_TEMP/bloodport-bin"
       - name: AddressSanitizer
@@ -63,4 +65,10 @@ jobs:
           path: |
             protocol.wasm
             libprotocol.so
-            evidence/
+      - name: Upload replay evidence even on failure
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: replay-evidence
+          path: evidence/replay-current/
+          if-no-files-found: warn
