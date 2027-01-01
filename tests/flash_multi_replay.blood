@@ -1,0 +1,23 @@
+namespace esp_proto.tests.flash_multi_replay
+
+pub layer FakeMulti(move digests:Vec<u8>,move erase_fails:bool,move verify_fails:bool): esp_proto.flash_multi.MultiHost needs {esp_proto.tests.flash_transfer_replay.Trace} {
+    let cursor:std.sync.Atomic<u64>=std.sync.Atomic.new(0u64)
+    fn erase()->() fails {esp_proto.flash_multi.HostError} {
+        let empty=[0u8;1]
+        esp_proto.tests.flash_transfer_replay.Trace.event(7u8,if erase_fails{1u64}else{0u64},0u64,empty[..0u64])
+        if erase_fails {fail .Failed}
+    }
+    fn read_md5(address:u32,length:u32,mut result:[u8])->u64 fails {esp_proto.flash_multi.HostError} {
+        let i=cursor.fetch_add(32u64,.SeqCst)
+        assert i+32u64<=digests.len()&&result.len()>=32u64
+        esp_proto.tests.flash_transfer_replay.Trace.event(8u8,address.to_u64(),length.to_u64(),digests[i..i+32u64])
+        if verify_fails {fail .Unsupported}
+        for j in 0u64..32u64 {result[j]=digests[i+j]}
+        32u64
+    }
+    fn progress(index:u64,written:u64,total:u64)->(){
+        let tag=[index.to_u8()]
+        esp_proto.tests.flash_transfer_replay.Trace.event(6u8,written,total,tag)
+    }
+    fn sleep(ms:u64)->(){let empty=[0u8;1];esp_proto.tests.flash_transfer_replay.Trace.event(5u8,ms,0u64,empty[..0u64])}
+}
