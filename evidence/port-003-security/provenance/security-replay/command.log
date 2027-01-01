@@ -1,0 +1,8 @@
+9eb7690fc1ba05c12f777427e4f8c324d7a3e27d606f95171c24096a69d8283f  <candidate>/evidence/replay-current/security.3OVqYnH4/security-baseline.json
+ff2326eca4014b7ec879ac6869818abea01691867546d76bbfdb0ec388b49a52  <candidate>/evidence/replay-current/security.3OVqYnH4/chip_cases.blood.txt
+6cf7be21aefe9c522e3a808a65b30786ae551753191354c068dd43becd5702b6  <candidate>/evidence/replay-current/security.3OVqYnH4/security_cases.blood.txt
+blood: ignoring cache directory "<home>/.cache" (parent directory is not writable); using "<fallback-cache>"
+blood: warning: shared object cache lease unavailable for <home>/.cache/blood/objs; using local store
+ok listed=0 picked=66 executed=66 passed=66 failed=0 skipped=0 refused=0
+{"idCases":16,"magicCases":26,"flagWords":14,"parsedSecurityCases":5,"unexpectedDivergences":0,"scope":"WASM pure exports, not transport or actual identification"}
+{"idCases": 16, "magicCases": 26, "flagWords": 14, "parsedSecurityCases": 5, "unexpectedDivergences": 0, "scope": "native pure ABI, no hardware"}
