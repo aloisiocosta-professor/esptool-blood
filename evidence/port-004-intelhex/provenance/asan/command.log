@@ -1,0 +1,596 @@
+query-v2 test scope=reaching sanitizer=asan
+esp_proto.tests.intelhex_replay_cases.intelhex address-overflow (depth 0, Direct) native
+  fail cases=1: ==780==LeakSanitizer has encountered a fatal error.
+==780==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==780==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex address-overflow' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex after-eof (depth 0, Direct) native
+  fail cases=1: ==956==LeakSanitizer has encountered a fatal error.
+==956==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==956==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex after-eof' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex bad-address-length (depth 0, Direct) native
+  fail cases=1: ==831==LeakSanitizer has encountered a fatal error.
+==831==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==831==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex bad-address-length' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex bad-base-offset (depth 0, Direct) native
+  fail cases=1: ==805==LeakSanitizer has encountered a fatal error.
+==805==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==805==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex bad-base-offset' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex bad-colon (depth 0, Direct) native
+  fail cases=1: ==832==LeakSanitizer has encountered a fatal error.
+==832==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==832==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex bad-colon' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex bad-hex (depth 0, Direct) native
+  fail cases=1: ==860==LeakSanitizer has encountered a fatal error.
+==860==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==860==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex bad-hex' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex bad-length (depth 0, Direct) native
+  fail cases=1: ==916==LeakSanitizer has encountered a fatal error.
+==916==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==916==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex bad-length' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex bad-start-shape (depth 0, Direct) native
+  fail cases=1: ==806==LeakSanitizer has encountered a fatal error.
+==806==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==806==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex bad-start-shape' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex base-switch (depth 0, Direct) native
+  fail cases=1: ==958==LeakSanitizer has encountered a fatal error.
+==958==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==958==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex base-switch' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex bom (depth 0, Direct) native
+  fail cases=1: ==808==LeakSanitizer has encountered a fatal error.
+==808==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==808==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex bom' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex cross-sector-contiguous (depth 0, Direct) native
+  fail cases=1: ==862==LeakSanitizer has encountered a fatal error.
+==862==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==862==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex cross-sector-contiguous' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex empty-missing-eof (depth 0, Direct) native
+  fail cases=1: ==961==LeakSanitizer has encountered a fatal error.
+==961==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==961==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex empty-missing-eof' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex empty-with-eof (depth 0, Direct) native
+  fail cases=1: ==920==LeakSanitizer has encountered a fatal error.
+==920==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==920==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex empty-with-eof' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex eof-with-data (depth 0, Direct) native
+  fail cases=1: ==786==LeakSanitizer has encountered a fatal error.
+==786==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==786==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex eof-with-data' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex fuzz-0 (depth 0, Direct) native
+  fail cases=1: ==811==LeakSanitizer has encountered a fatal error.
+==811==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==811==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex fuzz-0' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex fuzz-1 (depth 0, Direct) native
+  fail cases=1: ==921==LeakSanitizer has encountered a fatal error.
+==921==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==921==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex fuzz-1' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex fuzz-10 (depth 0, Direct) native
+  fail cases=1: ==812==LeakSanitizer has encountered a fatal error.
+==812==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==812==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex fuzz-10' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex fuzz-11 (depth 0, Direct) native
+  fail cases=1: ==922==LeakSanitizer has encountered a fatal error.
+==922==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==922==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex fuzz-11' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex fuzz-12 (depth 0, Direct) native
+  fail cases=1: ==925==LeakSanitizer has encountered a fatal error.
+==925==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==925==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex fuzz-12' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex fuzz-13 (depth 0, Direct) native
+  fail cases=1: ==798==LeakSanitizer has encountered a fatal error.
+==798==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==798==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex fuzz-13' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex fuzz-14 (depth 0, Direct) native
+  fail cases=1: ==818==LeakSanitizer has encountered a fatal error.
+==818==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==818==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex fuzz-14' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex fuzz-15 (depth 0, Direct) native
+  fail cases=1: ==788==LeakSanitizer has encountered a fatal error.
+==788==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==788==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex fuzz-15' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex fuzz-16 (depth 0, Direct) native
+  fail cases=1: ==864==LeakSanitizer has encountered a fatal error.
+==864==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==864==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex fuzz-16' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex fuzz-17 (depth 0, Direct) native
+  fail cases=1: ==866==LeakSanitizer has encountered a fatal error.
+==866==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==866==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex fuzz-17' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex fuzz-18 (depth 0, Direct) native
+  fail cases=1: ==927==LeakSanitizer has encountered a fatal error.
+==927==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==927==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex fuzz-18' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex fuzz-19 (depth 0, Direct) native
+  fail cases=1: ==781==LeakSanitizer has encountered a fatal error.
+==781==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==781==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex fuzz-19' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex fuzz-2 (depth 0, Direct) native
+  fail cases=1: ==782==LeakSanitizer has encountered a fatal error.
+==782==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==782==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex fuzz-2' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex fuzz-20 (depth 0, Direct) native
+  fail cases=1: ==962==LeakSanitizer has encountered a fatal error.
+==962==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==962==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex fuzz-20' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex fuzz-21 (depth 0, Direct) native
+  fail cases=1: ==868==LeakSanitizer has encountered a fatal error.
+==868==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==868==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex fuzz-21' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex fuzz-22 (depth 0, Direct) native
+  fail cases=1: ==834==LeakSanitizer has encountered a fatal error.
+==834==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==834==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex fuzz-22' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex fuzz-23 (depth 0, Direct) native
+  fail cases=1: ==928==LeakSanitizer has encountered a fatal error.
+==928==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==928==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex fuzz-23' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex fuzz-24 (depth 0, Direct) native
+  fail cases=1: ==814==LeakSanitizer has encountered a fatal error.
+==814==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==814==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex fuzz-24' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex fuzz-25 (depth 0, Direct) native
+  fail cases=1: ==966==LeakSanitizer has encountered a fatal error.
+==966==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==966==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex fuzz-25' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex fuzz-26 (depth 0, Direct) native
+  fail cases=1: ==837==LeakSanitizer has encountered a fatal error.
+==837==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==837==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex fuzz-26' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex fuzz-27 (depth 0, Direct) native
+  fail cases=1: ==792==LeakSanitizer has encountered a fatal error.
+==792==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==792==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex fuzz-27' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex fuzz-28 (depth 0, Direct) native
+  fail cases=1: ==838==LeakSanitizer has encountered a fatal error.
+==838==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==838==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex fuzz-28' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex fuzz-29 (depth 0, Direct) native
+  fail cases=1: ==871==LeakSanitizer has encountered a fatal error.
+==871==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==871==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex fuzz-29' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex fuzz-3 (depth 0, Direct) native
+  fail cases=1: ==873==LeakSanitizer has encountered a fatal error.
+==873==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==873==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex fuzz-3' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex fuzz-30 (depth 0, Direct) native
+  fail cases=1: ==875==LeakSanitizer has encountered a fatal error.
+==875==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==875==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex fuzz-30' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex fuzz-31 (depth 0, Direct) native
+  fail cases=1: ==799==LeakSanitizer has encountered a fatal error.
+==799==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==799==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex fuzz-31' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex fuzz-32 (depth 0, Direct) native
+  fail cases=1: ==877==LeakSanitizer has encountered a fatal error.
+==877==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==877==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex fuzz-32' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex fuzz-33 (depth 0, Direct) native
+  fail cases=1: ==967==LeakSanitizer has encountered a fatal error.
+==967==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==967==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex fuzz-33' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex fuzz-34 (depth 0, Direct) native
+  fail cases=1: ==794==LeakSanitizer has encountered a fatal error.
+==794==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==794==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex fuzz-34' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex fuzz-35 (depth 0, Direct) native
+  fail cases=1: ==840==LeakSanitizer has encountered a fatal error.
+==840==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==840==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex fuzz-35' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex fuzz-36 (depth 0, Direct) native
+  fail cases=1: ==878==LeakSanitizer has encountered a fatal error.
+==878==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==878==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex fuzz-36' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex fuzz-37 (depth 0, Direct) native
+  fail cases=1: ==930==LeakSanitizer has encountered a fatal error.
+==930==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==930==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex fuzz-37' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex fuzz-38 (depth 0, Direct) native
+  fail cases=1: ==800==LeakSanitizer has encountered a fatal error.
+==800==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==800==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex fuzz-38' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex fuzz-39 (depth 0, Direct) native
+  fail cases=1: ==842==LeakSanitizer has encountered a fatal error.
+==842==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==842==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex fuzz-39' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex fuzz-4 (depth 0, Direct) native
+  fail cases=1: ==803==LeakSanitizer has encountered a fatal error.
+==803==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==803==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex fuzz-4' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex fuzz-40 (depth 0, Direct) native
+  fail cases=1: ==793==LeakSanitizer has encountered a fatal error.
+==793==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==793==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex fuzz-40' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex fuzz-41 (depth 0, Direct) native
+  fail cases=1: ==787==LeakSanitizer has encountered a fatal error.
+==787==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==787==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex fuzz-41' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex fuzz-42 (depth 0, Direct) native
+  fail cases=1: ==820==LeakSanitizer has encountered a fatal error.
+==820==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==820==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex fuzz-42' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex fuzz-43 (depth 0, Direct) native
+  fail cases=1: ==880==LeakSanitizer has encountered a fatal error.
+==880==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==880==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex fuzz-43' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex fuzz-44 (depth 0, Direct) native
+  fail cases=1: ==822==LeakSanitizer has encountered a fatal error.
+==822==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==822==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex fuzz-44' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex fuzz-45 (depth 0, Direct) native
+  fail cases=1: ==845==LeakSanitizer has encountered a fatal error.
+==845==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==845==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex fuzz-45' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex fuzz-46 (depth 0, Direct) native
+  fail cases=1: ==884==LeakSanitizer has encountered a fatal error.
+==884==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==884==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex fuzz-46' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex fuzz-47 (depth 0, Direct) native
+  fail cases=1: ==817==LeakSanitizer has encountered a fatal error.
+==817==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==817==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex fuzz-47' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex fuzz-48 (depth 0, Direct) native
+  fail cases=1: ==885==LeakSanitizer has encountered a fatal error.
+==885==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==885==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex fuzz-48' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex fuzz-49 (depth 0, Direct) native
+  fail cases=1: ==968==LeakSanitizer has encountered a fatal error.
+==968==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==968==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex fuzz-49' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex fuzz-5 (depth 0, Direct) native
+  fail cases=1: ==933==LeakSanitizer has encountered a fatal error.
+==933==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==933==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex fuzz-5' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex fuzz-50 (depth 0, Direct) native
+  fail cases=1: ==934==LeakSanitizer has encountered a fatal error.
+==934==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==934==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex fuzz-50' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex fuzz-51 (depth 0, Direct) native
+  fail cases=1: ==972==LeakSanitizer has encountered a fatal error.
+==972==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==972==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex fuzz-51' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex fuzz-52 (depth 0, Direct) native
+  fail cases=1: ==973==LeakSanitizer has encountered a fatal error.
+==973==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==973==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex fuzz-52' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex fuzz-53 (depth 0, Direct) native
+  fail cases=1: ==974==LeakSanitizer has encountered a fatal error.
+==974==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==974==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex fuzz-53' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex fuzz-54 (depth 0, Direct) native
+  fail cases=1: ==936==LeakSanitizer has encountered a fatal error.
+==936==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==936==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex fuzz-54' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex fuzz-55 (depth 0, Direct) native
+  fail cases=1: ==939==LeakSanitizer has encountered a fatal error.
+==939==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==939==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex fuzz-55' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex fuzz-56 (depth 0, Direct) native
+  fail cases=1: ==940==LeakSanitizer has encountered a fatal error.
+==940==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==940==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex fuzz-56' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex fuzz-57 (depth 0, Direct) native
+  fail cases=1: ==886==LeakSanitizer has encountered a fatal error.
+==886==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==886==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex fuzz-57' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex fuzz-58 (depth 0, Direct) native
+  fail cases=1: ==824==LeakSanitizer has encountered a fatal error.
+==824==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==824==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex fuzz-58' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex fuzz-59 (depth 0, Direct) native
+  fail cases=1: ==846==LeakSanitizer has encountered a fatal error.
+==846==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==846==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex fuzz-59' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex fuzz-6 (depth 0, Direct) native
+  fail cases=1: ==848==LeakSanitizer has encountered a fatal error.
+==848==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==848==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex fuzz-6' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex fuzz-60 (depth 0, Direct) native
+  fail cases=1: ==852==LeakSanitizer has encountered a fatal error.
+==852==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==852==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex fuzz-60' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex fuzz-61 (depth 0, Direct) native
+  fail cases=1: ==890==LeakSanitizer has encountered a fatal error.
+==890==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==890==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex fuzz-61' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex fuzz-62 (depth 0, Direct) native
+  fail cases=1: ==891==LeakSanitizer has encountered a fatal error.
+==891==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==891==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex fuzz-62' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex fuzz-63 (depth 0, Direct) native
+  fail cases=1: ==892==LeakSanitizer has encountered a fatal error.
+==892==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==892==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex fuzz-63' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex fuzz-7 (depth 0, Direct) native
+  fail cases=1: ==853==LeakSanitizer has encountered a fatal error.
+==853==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==853==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex fuzz-7' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex fuzz-8 (depth 0, Direct) native
+  fail cases=1: ==854==LeakSanitizer has encountered a fatal error.
+==854==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==854==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex fuzz-8' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex fuzz-9 (depth 0, Direct) native
+  fail cases=1: ==942==LeakSanitizer has encountered a fatal error.
+==942==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==942==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex fuzz-9' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex high-unsigned-address (depth 0, Direct) native
+  fail cases=1: ==895==LeakSanitizer has encountered a fatal error.
+==895==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==895==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex high-unsigned-address' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex last-record-wins (depth 0, Direct) native
+  fail cases=1: ==897==LeakSanitizer has encountered a fatal error.
+==897==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==897==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex last-record-wins' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex last-u32-address (depth 0, Direct) native
+  fail cases=1: ==898==LeakSanitizer has encountered a fatal error.
+==898==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==898==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex last-u32-address' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex max-record-255 (depth 0, Direct) native
+  fail cases=1: ==826==LeakSanitizer has encountered a fatal error.
+==826==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==826==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex max-record-255' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex missing-eof (depth 0, Direct) native
+  fail cases=1: ==901==LeakSanitizer has encountered a fatal error.
+==901==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==901==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex missing-eof' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex mixed-line-endings (depth 0, Direct) native
+  fail cases=1: ==828==LeakSanitizer has encountered a fatal error.
+==828==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==828==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex mixed-line-endings' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex start-records-valid (depth 0, Direct) native
+  fail cases=1: ==902==LeakSanitizer has encountered a fatal error.
+==902==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==902==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex start-records-valid' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex unicode-trimming (depth 0, Direct) native
+  fail cases=1: ==904==LeakSanitizer has encountered a fatal error.
+==904==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==904==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex unicode-trimming' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex unsupported (depth 0, Direct) native
+  fail cases=1: ==857==LeakSanitizer has encountered a fatal error.
+==857==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==857==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex unsupported' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex upstream-checksum (depth 0, Direct) native
+  fail cases=1: ==907==LeakSanitizer has encountered a fatal error.
+==907==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==907==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex upstream-checksum' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex upstream-linear (depth 0, Direct) native
+  fail cases=1: ==945==LeakSanitizer has encountered a fatal error.
+==945==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==945==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex upstream-linear' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex upstream-sector-overlap (depth 0, Direct) native
+  fail cases=1: ==909==LeakSanitizer has encountered a fatal error.
+==909==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==909==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex upstream-sector-overlap' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex upstream-segment (depth 0, Direct) native
+  fail cases=1: ==859==LeakSanitizer has encountered a fatal error.
+==859==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==859==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex upstream-segment' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex upstream-sparse (depth 0, Direct) native
+  fail cases=1: ==910==LeakSanitizer has encountered a fatal error.
+==910==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==910==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex upstream-sparse' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex upstream-unordered (depth 0, Direct) native
+  fail cases=1: ==914==LeakSanitizer has encountered a fatal error.
+==914==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==914==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex upstream-unordered' --engine native --asan
+esp_proto.tests.intelhex_replay_cases.intelhex zero-data (depth 0, Direct) native
+  fail cases=1: ==915==LeakSanitizer has encountered a fatal error.
+==915==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==915==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_replay_cases.intelhex zero-data' --engine native --asan
+esp_proto.tests.intelhex_test.Intel HEX ABI emits bounded region metadata and exact bytes (depth 0, Direct) native
+  fail cases=1: ==946==LeakSanitizer has encountered a fatal error.
+==946==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==946==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_test.Intel HEX ABI emits bounded region metadata and exact bytes' --engine native --asan
+esp_proto.tests.intelhex_test.Intel HEX ABI leaves output unchanged on failures (depth 0, Direct) native
+  fail cases=1: ==949==LeakSanitizer has encountered a fatal error.
+==949==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==949==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_test.Intel HEX ABI leaves output unchanged on failures' --engine native --asan
+esp_proto.tests.intelhex_test.Intel HEX contiguous records and sparse regions are sorted (depth 0, Direct) native
+  fail cases=1: ==950==LeakSanitizer has encountered a fatal error.
+==950==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==950==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_test.Intel HEX contiguous records and sparse regions are sorted' --engine native --asan
+esp_proto.tests.intelhex_test.Intel HEX rejects checksum failures before returning any region (depth 0, Direct) native
+  fail cases=1: ==952==LeakSanitizer has encountered a fatal error.
+==952==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==952==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_test.Intel HEX rejects checksum failures before returning any region' --engine native --asan
+esp_proto.tests.intelhex_test.Intel HEX rejects sparse regions sharing an erase sector (depth 0, Direct) native
+  fail cases=1: ==955==LeakSanitizer has encountered a fatal error.
+==955==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==955==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.intelhex_test.Intel HEX rejects sparse regions sharing an erase sector' --engine native --asan
+listed=0 picked=99 executed=99 passed=0 failed=99 skipped=0 refused=0

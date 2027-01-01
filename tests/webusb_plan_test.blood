@@ -1,0 +1,28 @@
+namespace esp_proto.tests.webusb_plan_test
+
+test "CH340 baud control records exact upstream 115200" {
+    let output = [0u8; 14]
+    let n = esp_proto.webusb.control_plan(1,115200,mut output)?
+    assert n == 2u64
+    let expected = [0x9au8,0x12u8,0x13u8,0x03u8,0xccu8,0u8,0u8,0x9au8,0x2cu8,0x0fu8,0x08u8,0u8,50u8,0u8]
+    for i in 0u64..14u64 { assert output[i] == expected[i] }
+}
+
+test "CH340 initial and handshake plans" {
+    let output = [0u8; 7]
+    assert esp_proto.webusb.control_plan_abi(0,0,mut output) == 1
+    assert output[0]==0xa1u8 && output[1]==0u8
+    assert esp_proto.webusb.control_plan_abi(2,3,mut output) == 1
+    assert output[0]==0xa4u8 && output[1]==0x9fu8 && output[2]==0xffu8
+}
+
+test "CH340 invalid requests preserve output" {
+    let output = [0x42u8; 7]
+    assert esp_proto.webusb.control_plan_abi(1,115200,mut output) == -4
+    assert esp_proto.webusb.control_plan_abi(1,0,mut output) == -2
+    assert esp_proto.webusb.control_plan_abi(1,1,mut output) == -2
+    assert esp_proto.webusb.control_plan_abi(1,2147483647,mut output) == -2
+    assert esp_proto.webusb.control_plan_abi(2,4,mut output) == -3
+    assert esp_proto.webusb.control_plan_abi(3,0,mut output) == -1
+    for i in 0u64..7u64 { assert output[i] == 0x42u8 }
+}
