@@ -50,15 +50,11 @@ jobs:
         run: node tools/differential.mjs "$RUNNER_TEMP/upstream"
       - name: Record and verify SLIP decoder baseline
         run: |
-          mkdir -p evidence/replay-current
-          node tools/decode-baseline.mjs "$RUNNER_TEMP/upstream" evidence/replay-current/slip-baseline.json
-          diff -u evidence/port-002/decode-baseline.json evidence/replay-current/slip-baseline.json
-          node tools/coverage-inventory.mjs "$RUNNER_TEMP/upstream" evidence/replay-current/port-coverage.json
-          diff -u docs/port-coverage.json evidence/replay-current/port-coverage.json
-          node tools/decode-differential.mjs "$RUNNER_TEMP/upstream"
-          python3 tools/native-decode.py
+          bash tools/evidence-run.sh slip bash tools/slip-ci.sh "$RUNNER_TEMP/upstream"
       - name: Fake Web Serial transport tests
-        run: node --test tests/serial-host.test.mjs
+        run: bash tools/evidence-run.sh serial node --test tests/serial-host.test.mjs
+      - name: Execution evidence retention regression tests
+        run: bash tests/evidence-run.test.sh && bash tests/browser-evidence.test.sh
       - name: Browser smoke test (fake port only)
         run: bash tools/browser-test.sh
       - name: Replay evidence retention regression tests
