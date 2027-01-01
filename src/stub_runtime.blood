@@ -1,0 +1,185 @@
+namespace esp_proto.stub_runtime
+
+/// Simulated ROM/stub upload only. This namespace has no physical provider.
+/// Admission uses only the pinned profile, decoded lengths and SHA-256 of
+/// immutable bytes; correspondence to the pinned fixture is not device trust.
+@derive(Copy)
+pub enum Security { Unknown, Secure, Unsecured }
+@derive(Copy)
+pub enum PortKind { Other, Jtag, Otg, MissingIds, Unverified }
+@derive(Copy)
+pub struct Request {
+    pub chip:esp_proto.security.Chip,
+    pub revision:u32,
+    pub security:Security,
+    pub port:PortKind,
+    pub verified_identity:bool,
+    pub verified_running_stub:bool,
+    pub epoch:u64,
+    pub operation:u64,
+}
+@derive(Copy)
+pub enum PlanError { UnknownSecurity, Secure, UnverifiedIdentity, InvalidContext, InvalidPort, Guard(esp_proto.stub_guard.StubGuardError), HashMismatch, InvalidDescriptor, ShortScratch }
+@derive(Copy)
+pub struct Plan { pub metadata:esp_proto.stub_guard.Metadata, pub ram_block:u32, pub flash_block:u32, pub already_running:bool }
+@derive(Copy)
+pub struct Descriptor { pub opcode:u8, pub header:[u32;4], pub header_words:u8, pub checksum:i32, pub timeout:u64 }
+
+fn hash_matches(data:[u8],move expected:str)->bool {
+    let bytes=std.text.into_bytes(move expected)
+    let view=bytes.view_of()
+    if view.len()!=64u64 {return false}
+    let digest=std.crypto.sha256(data)
+    let pair=[0u8;2]
+    for i in 0u64..32u64 {
+        let _=esp_proto.chip_profile.hex_byte(digest[i],mut pair)
+        if pair[0]!=view[2u64*i] || pair[1]!=view[2u64*i+1u64] {return false}
+    }
+    true
+}
+
+/// Pure gate: no transport calls or output allocation before both segments
+/// are verified. USB eligibility comes from pinned profile and proven/normalized
+/// port evidence supplied by caller; do not infer it from arbitrary VID/PID.
+pub fn plan(req:Request,text:[u8],data:[u8])->Plan fails {PlanError} {
+    if req.security is .Secure {fail .Secure}
+    if req.security is .Unknown {fail .UnknownSecurity}
+    if !req.verified_identity {fail .UnverifiedIdentity}
+    if req.epoch==0u64 || req.operation==0u64 {fail .InvalidContext}
+    if req.port is .Unverified {fail .InvalidPort}
+    let m=esp_proto.stub_guard.metadata(req.chip,req.revision) catch {e=>fail .Guard(e)}
+    let support=esp_proto.chip_profile.field(req.chip,16u32)
+    let can_otg=support is .Some(x) && x==1u32
+    let actual_otg=req.port is .Otg
+    let missing=req.port is .MissingIds
+    if actual_otg && !can_otg {fail .InvalidPort}
+    let ram=if !req.verified_running_stub && can_otg && (actual_otg || missing) {2048u32}else{6144u32}
+    let flash=16384u32
+    if actual_otg {
+        let block=esp_proto.chip_profile.field(req.chip,15u32)
+        if block is .Some(v) && v>0u32 {flash=v} else {fail .InvalidPort}
+    }
+    if !req.verified_running_stub {
+        esp_proto.stub_guard.check_lengths(m,text.len(),data.len()) catch {e=>fail .Guard(e)}
+        if !hash_matches(text,move esp_proto.chip_profile.stub_hash(req.chip,req.revision,0u32)) || !hash_matches(data,move esp_proto.chip_profile.stub_hash(req.chip,req.revision,1u32)) {fail .HashMismatch}
+    }
+    Plan {metadata:m,ram_block:ram,flash_block:flash,already_running:req.verified_running_stub}
+}
+
+/// Pinned RAM descriptor contract; explicit bounded block sizes for this slice.
+pub fn begin_descriptor(address:u32,length:u32,block:u32)->Descriptor fails {PlanError} {
+    if block==0u32 || block>6144u32 || address.to_u64()+length.to_u64()>4294967296u64 {fail .InvalidDescriptor}
+    let count=length/block + (if length%block==0u32 {0u32}else{1u32})
+    Descriptor {opcode:5u8,header:[length,count,block,address],header_words:4u8,checksum:0,timeout:3000u64}
+}
+pub fn data_descriptor(data:[u8],seq:u32)->Descriptor fails {PlanError} {
+    if data.len()==0u64 || data.len()>6144u64 {fail .InvalidDescriptor}
+    Descriptor {opcode:7u8,header:[data.len().to_u32(),seq,0u32,0u32],header_words:4u8,checksum:esp_proto.protocol.checksum(data,239),timeout:3000u64}
+}
+pub fn finish_descriptor(entry:u32)->Descriptor {
+    Descriptor {opcode:6u8,header:[if entry==0u32 {1u32}else{0u32},entry,0u32,0u32],header_words:2u8,checksum:0,timeout:200u64}
+}
+fn encode(desc:Descriptor,data:[u8],mut out:[u8])->u64 fails {PlanError} {
+    let n=desc.header_words.to_u64()*4u64
+    if out.len()<n+data.len() {fail .ShortScratch}
+    for i in 0u64..desc.header_words.to_u64() {
+        for b in 0u64..4u64 {out[i*4u64+b]=((desc.header[i]>>(b.to_u32()*8u32))&255u32).to_u8()}
+    }
+    for i in 0u64..data.len(){out[n+i]=data[i]}
+    n+data.len()
+}
+
+@derive(Copy)
+pub enum HostError { Timeout, Disconnected, StatusFailed, Io }
+@derive(Copy)
+pub struct Ack { pub epoch:u64,pub operation:u64,pub token:u32 }
+@derive(Copy)
+pub struct Greeting {pub ack:Ack,pub length:u64}
+/// Provider must own a specific connection/operation and reject requests with
+/// stale identity atomically. `current` includes cancellation. No default
+/// implementation exists: tests inject fake ACKs and greeting only.
+pub service StubHost {
+    fn current(epoch:u64,operation:u64)->bool
+    fn command(expected:Ack,opcode:u8,payload:[u8],checksum:i32,timeout:u64)->Ack fails {HostError}
+    fn greeting(expected:Ack,timeout:u64,mut bytes:[u8])->Greeting fails {HostError}
+    fn retire(epoch:u64,operation:u64)->() fails {HostError}
+}
+@derive(Copy)
+pub enum Cause { Host(HostError), Stale, BeforeFirstEffect, UnexpectedAck, BadGreeting, Descriptor(PlanError) }
+@derive(Copy)
+pub struct Recovery {pub cause:Cause,pub cleanup:Option<HostError>}
+@derive(Copy)
+pub enum UploadError { Rejected(PlanError), StaleBeforeEffect, RecoveryRequired(Recovery) }
+@derive(Copy)
+pub struct Ready {pub ram_block:u32,pub flash_block:u32,pub commands:u32,pub already_running:bool,pub epoch:u64,pub operation:u64}
+
+fn check_current(req:Request)->() needs {StubHost} fails {Cause} {
+    if !StubHost.current(req.epoch,req.operation) {fail .Stale}
+}
+fn check_ack(req:Request,expected:Ack,actual:Ack)->() needs {StubHost} fails {Cause} {
+    check_current(req)?
+    if actual.epoch!=expected.epoch || actual.operation!=expected.operation || actual.token!=expected.token {fail .UnexpectedAck}
+}
+fn send(req:Request,token:u32,desc:Descriptor,data:[u8],mut scratch:[u8])->() needs {StubHost} fails {Cause} {
+    let n=encode(desc,data,mut scratch) catch {e=>fail .Descriptor(e)}
+    if !StubHost.current(req.epoch,req.operation) {
+        if token==1u32 {fail .BeforeFirstEffect}
+        fail .Stale
+    }
+    let expected=Ack {epoch:req.epoch,operation:req.operation,token:token}
+    let got=StubHost.command(expected,desc.opcode,scratch[..n],desc.checksum,desc.timeout) catch {e=>fail .Host(e)}
+    check_ack(req,expected,got)?
+}
+fn segment(req:Request,bytes:[u8],address:u32,block:u32,start:u32,mut scratch:[u8])->u32 needs {StubHost} fails {Cause} {
+    let empty=[0u8;1]
+    let desc=begin_descriptor(address,bytes.len().to_u32(),block) catch {e=>fail .Descriptor(e)}
+    send(req,start,desc,empty[..0u64],mut scratch)?
+    let offset=0u64
+    let seq=0u32
+    let token=start+1u32
+    while offset<bytes.len() {
+        let n=if bytes.len()-offset<block.to_u64() {bytes.len()-offset}else{block.to_u64()}
+        let chunk=bytes[offset..offset+n]
+        let d=data_descriptor(chunk,seq) catch {e=>fail .Descriptor(e)}
+        send(req,token,d,chunk,mut scratch)?
+        token+=1u32
+        seq+=1u32
+        offset+=n
+    }
+    token
+}
+fn execute(req:Request,p:Plan,text:[u8],data:[u8],mut scratch:[u8])->u32 needs {StubHost} fails {Cause} {
+    let token=segment(req,text,p.metadata.text_start,p.ram_block,1u32,mut scratch)?
+    token=segment(req,data,p.metadata.data_start,p.ram_block,token,mut scratch)?
+    let empty=[0u8;1]
+    send(req,token,finish_descriptor(p.metadata.entry),empty[..0u64],mut scratch)?
+    check_current(req)?
+    let expected=Ack {epoch:req.epoch,operation:req.operation,token:token+1u32}
+    let raw=[0u8;5]
+    let greeting=StubHost.greeting(expected,3000u64,mut raw) catch {e=>fail .Host(e)}
+    check_ack(req,expected,greeting.ack)?
+    if greeting.length!=4u64 || raw[0]!=79u8 || raw[1]!=72u8 || raw[2]!=65u8 || raw[3]!=73u8 {fail .BadGreeting}
+    token
+}
+
+/// One acknowledged command at a time, no repeat on failure. Any attempted
+/// effect with uncertain disposition retires only this specific operation.
+/// Caller never gets `Ready` for a failed or stale GREETING. Native mock only;
+/// async WASM continuation and browser integration remain separate milestones.
+pub fn run(req:Request,text:[u8],data:[u8],mut scratch:[u8])->Ready needs {StubHost} fails {UploadError} {
+    let p=plan(req,text,data) catch {e=>fail .Rejected(e)}
+    if !p.already_running && scratch.len()<p.ram_block.to_u64()+16u64 {fail .Rejected(PlanError.ShortScratch)}
+    if !StubHost.current(req.epoch,req.operation) {fail .StaleBeforeEffect}
+    let sent=0u32
+    if !p.already_running {
+        sent=execute(req,p,text,data,mut scratch) catch {
+            cause=>{
+                if cause is .BeforeFirstEffect {fail .StaleBeforeEffect}
+                let cleanup=try StubHost.retire(req.epoch,req.operation)
+                if cleanup is .Err(e) {fail .RecoveryRequired(Recovery {cause:cause,cleanup:.Some(e)})}
+                fail .RecoveryRequired(Recovery {cause:cause,cleanup:.None})
+            }
+        }
+    }
+    Ready {ram_block:p.ram_block,flash_block:p.flash_block,commands:sent,already_running:p.already_running,epoch:req.epoch,operation:req.operation}
+}

@@ -17,3 +17,127 @@ test "stub pure descriptor rejects zero length or oversized chunk and invalid be
     let good=esp_proto.stub_runtime.begin_descriptor(0x40378000u32,8736u32,6144u32)?
     assert good.header[0]==8736u32 && good.header[1]==2u32 && good.header[2]==6144u32 && good.header[3]==0x40378000u32
 }
+
+pub fn standard_request()->esp_proto.stub_runtime.Request {
+    esp_proto.stub_runtime.Request {chip:.Esp32S3,revision:0u32,security:.Unsecured,port:.Other,verified_identity:true,verified_running_stub:false,epoch:7u64,operation:19u64}
+}
+
+test "stub admission rejects secure unknown and unverified contexts before payload" {
+    let req=standard_request()
+    let empty=[0u8;1]
+    req.security=.Secure
+    req.verified_running_stub=true
+    let a=try esp_proto.stub_runtime.plan(req,empty[..0u64],empty[..0u64])
+    assert a is .Err(e) && e is .Secure
+    req.security=.Unknown
+    let b=try esp_proto.stub_runtime.plan(req,empty[..0u64],empty[..0u64])
+    assert b is .Err(e) && e is .UnknownSecurity
+    req.security=.Unsecured
+    req.verified_identity=false
+    let c=try esp_proto.stub_runtime.plan(req,empty[..0u64],empty[..0u64])
+    assert c is .Err(e) && e is .UnverifiedIdentity
+    req.verified_identity=true
+    req.operation=0u64
+    let d=try esp_proto.stub_runtime.plan(req,empty[..0u64],empty[..0u64])
+    assert d is .Err(e) && e is .InvalidContext
+}
+test "stub admission policy missing/unknown profiles and unverified USB fail closed" {
+    let req=standard_request()
+    let empty=[0u8;1]
+    req.chip=.Unknown
+    let a=try esp_proto.stub_runtime.plan(req,empty[..0u64],empty[..0u64])
+    assert a is .Err(e) && e is .Guard(g) && g is .UnknownChip
+    req.chip=.Esp32E22
+    let b=try esp_proto.stub_runtime.plan(req,empty[..0u64],empty[..0u64])
+    assert b is .Err(e) && e is .Guard(g) && g is .MissingStub
+    req.chip=.Esp32C3
+    req.port=.Otg
+    let c=try esp_proto.stub_runtime.plan(req,empty[..0u64],empty[..0u64])
+    assert c is .Err(e) && e is .InvalidPort
+    req.chip=.Esp32S3
+    req.port=.Unverified
+    let d=try esp_proto.stub_runtime.plan(req,empty[..0u64],empty[..0u64])
+    assert d is .Err(e) && e is .InvalidPort
+}
+test "stub admission proves exact segment lengths and both full SHA256 hashes" {
+    let req=standard_request()
+    let text=[0u8;8736]
+    let data=[0u8;268]
+    let a=try esp_proto.stub_runtime.plan(req,text[..8735u64],data)
+    assert a is .Err(e) && e is .Guard(g) && g is .LengthMismatch
+    let b=try esp_proto.stub_runtime.plan(req,text,data[..267u64])
+    assert b is .Err(e) && e is .Guard(g) && g is .LengthMismatch
+    let c=try esp_proto.stub_runtime.plan(req,text,data)
+    assert c is .Err(e) && e is .HashMismatch
+}
+
+// Actual baseline fixtures are generated locally, never stored with vendor bytes.
+// Trace is an independent mock: compare wire payload/header and data SHA; only
+// expected values from pinned upstream recorder are provided by the fixture.
+pub service Trace {
+    fn command(expected:esp_proto.stub_runtime.Ack,opcode:u8,payload:[u8],checksum:i32,timeout:u64)->esp_proto.stub_runtime.Ack fails {esp_proto.stub_runtime.HostError}
+    fn greeting(expected:esp_proto.stub_runtime.Ack,timeout:u64,mut bytes:[u8])->esp_proto.stub_runtime.Greeting fails {esp_proto.stub_runtime.HostError}
+    fn active(epoch:u64,operation:u64)->bool
+    fn retire(epoch:u64,operation:u64)->() fails {esp_proto.stub_runtime.HostError}
+    fn done(attempts:u32,retired:u32)->()
+}
+fn read32(bytes:[u8],i:u64)->u32 {
+    bytes[i].to_u32() | (bytes[i+1u64].to_u32()<<8u32) | (bytes[i+2u64].to_u32()<<16u32) | (bytes[i+3u64].to_u32()<<24u32)
+}
+/// mode 0 success, 1 injected status/timeout, 2 stale/duplicate token,
+/// 3 generation/abort observed after effect, 4 wrong epoch, 5 wrong operation.
+pub layer Records(move commands:Vec<u8>,move header:Vec<u32>,move sizes:Vec<u64>,move checksums:Vec<i32>,move timeouts:Vec<u64>,move digests:Vec<u8>,move raw:Vec<u8>,move bad_mode:u8,move bad_token:u32,move cleanup_fails:bool,move start_stale:u32):Trace {
+    let cursor:std.sync.Atomic<u32>=std.sync.Atomic.new(0u32)
+    let retired:std.sync.Atomic<u32>=std.sync.Atomic.new(0u32)
+    let stale:std.sync.Atomic<u32>=std.sync.Atomic.new(0u32)
+    let checks:std.sync.Atomic<u32>=std.sync.Atomic.new(0u32)
+    fn command(expected:esp_proto.stub_runtime.Ack,opcode:u8,payload:[u8],checksum:i32,timeout:u64)->esp_proto.stub_runtime.Ack fails {esp_proto.stub_runtime.HostError} {
+        let idx=cursor.fetch_add(1u32,.SeqCst).to_u64()
+        assert expected.epoch==7u64 && expected.operation==19u64 && expected.token==idx.to_u32()+1u32
+        assert idx<commands.len() && commands[idx]==opcode && sizes[idx]==payload.len() && checksums[idx]==checksum && timeouts[idx]==timeout
+        let header_size=if opcode==6u8 {2u64}else{4u64}
+        for i in 0u64..header_size {assert read32(payload,i*4u64)==header[idx*4u64+i]}
+        let empty=[0u8;1]
+        let digest=if opcode==7u8 {std.crypto.sha256(payload[16u64..])}else{std.crypto.sha256(empty[..0u64])}
+        for i in 0u64..32u64 {assert digest[i]==digests[32u64*idx+i]}
+        if expected.token==bad_token {
+            if bad_mode==1u8 {fail .StatusFailed}
+            if bad_mode==2u8 {return esp_proto.stub_runtime.Ack {epoch:expected.epoch,operation:expected.operation,token:expected.token-1u32}}
+            if bad_mode==3u8 {let _=stale.fetch_add(1u32,.SeqCst)}
+            if bad_mode==4u8 {return esp_proto.stub_runtime.Ack {epoch:expected.epoch+1u64,operation:expected.operation,token:expected.token}}
+            if bad_mode==5u8 {return esp_proto.stub_runtime.Ack {epoch:expected.epoch,operation:expected.operation+1u64,token:expected.token}}
+        }
+        expected
+    }
+    fn greeting(expected:esp_proto.stub_runtime.Ack,timeout:u64,mut bytes:[u8])->esp_proto.stub_runtime.Greeting fails {esp_proto.stub_runtime.HostError} {
+        let idx=cursor.fetch_add(1u32,.SeqCst).to_u64()
+        assert idx==commands.len() && expected.epoch==7u64 && expected.operation==19u64 && expected.token==idx.to_u32()+1u32 && timeout==3000u64
+        if expected.token==bad_token && bad_mode==1u8 {fail .Timeout}
+        let ack=expected
+        if expected.token==bad_token && bad_mode==2u8 {ack.token-=1u32}
+        if expected.token==bad_token && bad_mode==3u8 {let _=stale.fetch_add(1u32,.SeqCst)}
+        if expected.token==bad_token && bad_mode==4u8 {ack.epoch+=1u64}
+        if expected.token==bad_token && bad_mode==5u8 {ack.operation+=1u64}
+        let n=if raw.len()>bytes.len() {bytes.len()}else{raw.len()}
+        for i in 0u64..n {bytes[i]=raw[i]}
+        esp_proto.stub_runtime.Greeting {ack:ack,length:raw.len()}
+    }
+    fn active(epoch:u64,operation:u64)->bool {
+        assert epoch==7u64 && operation==19u64
+        let count=checks.fetch_add(1u32,.SeqCst)
+        if start_stale==1u32 || (start_stale==2u32 && count>0u32) {return false}
+        stale.load(.SeqCst)==0u32
+    }
+    fn retire(epoch:u64,operation:u64)->() fails {esp_proto.stub_runtime.HostError} {
+        assert epoch==7u64 && operation==19u64
+        let _=retired.fetch_add(1u32,.SeqCst)
+        if cleanup_fails {fail .Io}
+    }
+    fn done(attempts:u32,retire_count:u32)->(){assert cursor.load(.SeqCst)==attempts && retired.load(.SeqCst)==retire_count}
+}
+pub layer FakeHost:esp_proto.stub_runtime.StubHost needs {Trace} {
+    fn current(epoch:u64,operation:u64)->bool {Trace.active(epoch,operation)}
+    fn command(expected:esp_proto.stub_runtime.Ack,opcode:u8,payload:[u8],checksum:i32,timeout:u64)->esp_proto.stub_runtime.Ack fails {esp_proto.stub_runtime.HostError}{Trace.command(expected,opcode,payload,checksum,timeout)?}
+    fn greeting(expected:esp_proto.stub_runtime.Ack,timeout:u64,mut bytes:[u8])->esp_proto.stub_runtime.Greeting fails {esp_proto.stub_runtime.HostError}{Trace.greeting(expected,timeout,mut bytes)?}
+    fn retire(epoch:u64,operation:u64)->() fails {esp_proto.stub_runtime.HostError}{Trace.retire(epoch,operation)?}
+}

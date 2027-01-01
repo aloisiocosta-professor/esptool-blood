@@ -1,0 +1,25 @@
+{
+  "upstream": "a7d2f6ff48eafa1a51b13986d9ea4a975e565912",
+  "dependency": {
+    "version": "1.5.0",
+    "integrity": "sha512-EzT5sZXggqUB+yHeSPhKXKfmpzSaTtND7xbBEO19JTDnIfOhT6LA/yKYDmD12IDd6ZCGBpCb7pp15i3VXgqmNw==",
+    "license": "Apache-2.0 OR MIT"
+  },
+  "originalTraceSha256": "302db98624fcb294abc13e6b51cd5e4bb274fad595affeab3ccb5f5ef5d69b2b",
+  "originalCases": 18,
+  "nativeOracles": 16,
+  "directDescriptors": 2,
+  "additionalNativeAdversarial": 43,
+  "generatedTestSource": "temporary source; never commit/upload vendor bytes; local compiler cache not a distribution artifact",
+  "scope": "fake host, compiled Blood; no hardware/physical provider"
+}
+check exit=0
+ok: check
+lint exit=0
+ok: 0 lint findings
+native exit=0
+ok listed=0 picked=64 executed=64 passed=64 failed=0 skipped=0 refused=0
+ubsan exit=0
+ok listed=0 picked=64 executed=64 passed=64 failed=0 skipped=0 refused=0
+pure_vm exit=0
+ok listed=0 picked=5 executed=5 passed=5 failed=0 skipped=0 refused=0

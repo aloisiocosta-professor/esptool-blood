@@ -1,0 +1,386 @@
+query-v2 test scope=workspace sanitizer=asan
+esp_proto.tests.stub_runtime.stub admission policy missing/unknown profiles and unverified USB fail closed (depth 0, Direct) native
+  fail cases=1: ==1438==LeakSanitizer has encountered a fatal error.
+==1438==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==1438==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.stub_runtime.stub admission policy missing/unknown profiles and unverified USB fail closed' --engine native --asan
+esp_proto.tests.stub_runtime.stub admission proves exact segment lengths and both full SHA256 hashes (depth 0, Direct) native
+  fail cases=1: ==1444==LeakSanitizer has encountered a fatal error.
+==1444==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==1444==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.stub_runtime.stub admission proves exact segment lengths and both full SHA256 hashes' --engine native --asan
+esp_proto.tests.stub_runtime.stub admission rejects secure unknown and unverified contexts before payload (depth 0, Direct) native
+  fail cases=1: ==1440==LeakSanitizer has encountered a fatal error.
+==1440==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==1440==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.stub_runtime.stub admission rejects secure unknown and unverified contexts before payload' --engine native --asan
+esp_proto.tests.stub_runtime.stub pure descriptor direct upstream MEM_END zero entry and MEM_DATA fixture (depth 0, Direct) native
+  fail cases=1: ==1442==LeakSanitizer has encountered a fatal error.
+==1442==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==1442==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.stub_runtime.stub pure descriptor direct upstream MEM_END zero entry and MEM_DATA fixture' --engine native --asan
+esp_proto.tests.stub_runtime.stub pure descriptor rejects zero length or oversized chunk and invalid begin range (depth 0, Direct) native
+  fail cases=1: ==1446==LeakSanitizer has encountered a fatal error.
+==1446==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==1446==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.stub_runtime.stub pure descriptor rejects zero length or oversized chunk and invalid begin range' --engine native --asan
+esp_proto.tests.stub_runtime_generated.stub adversarial actual P4 generic revision authenticated (depth 0, Direct) native
+  fail cases=1: ==1450==LeakSanitizer has encountered a fatal error.
+==1450==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==1450==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.stub_runtime_generated.stub adversarial actual P4 generic revision authenticated' --engine native --asan
+esp_proto.tests.stub_runtime_generated.stub adversarial greeting oversize (depth 0, Direct) native
+  fail cases=1: ==1452==LeakSanitizer has encountered a fatal error.
+==1452==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==1452==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.stub_runtime_generated.stub adversarial greeting oversize' --engine native --asan
+esp_proto.tests.stub_runtime_generated.stub adversarial greeting short (depth 0, Direct) native
+  fail cases=1: ==1454==LeakSanitizer has encountered a fatal error.
+==1454==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==1454==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.stub_runtime_generated.stub adversarial greeting short' --engine native --asan
+esp_proto.tests.stub_runtime_generated.stub adversarial mode1 token1 (depth 0, Direct) native
+  fail cases=1: ==1456==LeakSanitizer has encountered a fatal error.
+==1456==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==1456==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.stub_runtime_generated.stub adversarial mode1 token1' --engine native --asan
+esp_proto.tests.stub_runtime_generated.stub adversarial mode1 token2 (depth 0, Direct) native
+  fail cases=1: ==1458==LeakSanitizer has encountered a fatal error.
+==1458==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==1458==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.stub_runtime_generated.stub adversarial mode1 token2' --engine native --asan
+esp_proto.tests.stub_runtime_generated.stub adversarial mode1 token3 (depth 0, Direct) native
+  fail cases=1: ==1460==LeakSanitizer has encountered a fatal error.
+==1460==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==1460==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.stub_runtime_generated.stub adversarial mode1 token3' --engine native --asan
+esp_proto.tests.stub_runtime_generated.stub adversarial mode1 token4 (depth 0, Direct) native
+  fail cases=1: ==1462==LeakSanitizer has encountered a fatal error.
+==1462==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==1462==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.stub_runtime_generated.stub adversarial mode1 token4' --engine native --asan
+esp_proto.tests.stub_runtime_generated.stub adversarial mode1 token5 (depth 0, Direct) native
+  fail cases=1: ==1464==LeakSanitizer has encountered a fatal error.
+==1464==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==1464==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.stub_runtime_generated.stub adversarial mode1 token5' --engine native --asan
+esp_proto.tests.stub_runtime_generated.stub adversarial mode1 token6 (depth 0, Direct) native
+  fail cases=1: ==1466==LeakSanitizer has encountered a fatal error.
+==1466==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==1466==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.stub_runtime_generated.stub adversarial mode1 token6' --engine native --asan
+esp_proto.tests.stub_runtime_generated.stub adversarial mode1 token7 (depth 0, Direct) native
+  fail cases=1: ==1468==LeakSanitizer has encountered a fatal error.
+==1468==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==1468==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.stub_runtime_generated.stub adversarial mode1 token7' --engine native --asan
+esp_proto.tests.stub_runtime_generated.stub adversarial mode2 token1 (depth 0, Direct) native
+  fail cases=1: ==1470==LeakSanitizer has encountered a fatal error.
+==1470==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==1470==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.stub_runtime_generated.stub adversarial mode2 token1' --engine native --asan
+esp_proto.tests.stub_runtime_generated.stub adversarial mode2 token2 (depth 0, Direct) native
+  fail cases=1: ==1472==LeakSanitizer has encountered a fatal error.
+==1472==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==1472==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.stub_runtime_generated.stub adversarial mode2 token2' --engine native --asan
+esp_proto.tests.stub_runtime_generated.stub adversarial mode2 token3 (depth 0, Direct) native
+  fail cases=1: ==1474==LeakSanitizer has encountered a fatal error.
+==1474==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==1474==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.stub_runtime_generated.stub adversarial mode2 token3' --engine native --asan
+esp_proto.tests.stub_runtime_generated.stub adversarial mode2 token4 (depth 0, Direct) native
+  fail cases=1: ==1476==LeakSanitizer has encountered a fatal error.
+==1476==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==1476==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.stub_runtime_generated.stub adversarial mode2 token4' --engine native --asan
+esp_proto.tests.stub_runtime_generated.stub adversarial mode2 token5 (depth 0, Direct) native
+  fail cases=1: ==1478==LeakSanitizer has encountered a fatal error.
+==1478==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==1478==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.stub_runtime_generated.stub adversarial mode2 token5' --engine native --asan
+esp_proto.tests.stub_runtime_generated.stub adversarial mode2 token6 (depth 0, Direct) native
+  fail cases=1: ==1480==LeakSanitizer has encountered a fatal error.
+==1480==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==1480==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.stub_runtime_generated.stub adversarial mode2 token6' --engine native --asan
+esp_proto.tests.stub_runtime_generated.stub adversarial mode2 token7 (depth 0, Direct) native
+  fail cases=1: ==1482==LeakSanitizer has encountered a fatal error.
+==1482==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==1482==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.stub_runtime_generated.stub adversarial mode2 token7' --engine native --asan
+esp_proto.tests.stub_runtime_generated.stub adversarial mode3 token1 (depth 0, Direct) native
+  fail cases=1: ==1484==LeakSanitizer has encountered a fatal error.
+==1484==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==1484==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.stub_runtime_generated.stub adversarial mode3 token1' --engine native --asan
+esp_proto.tests.stub_runtime_generated.stub adversarial mode3 token2 (depth 0, Direct) native
+  fail cases=1: ==1486==LeakSanitizer has encountered a fatal error.
+==1486==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==1486==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.stub_runtime_generated.stub adversarial mode3 token2' --engine native --asan
+esp_proto.tests.stub_runtime_generated.stub adversarial mode3 token3 (depth 0, Direct) native
+  fail cases=1: ==1488==LeakSanitizer has encountered a fatal error.
+==1488==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==1488==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.stub_runtime_generated.stub adversarial mode3 token3' --engine native --asan
+esp_proto.tests.stub_runtime_generated.stub adversarial mode3 token4 (depth 0, Direct) native
+  fail cases=1: ==1490==LeakSanitizer has encountered a fatal error.
+==1490==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==1490==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.stub_runtime_generated.stub adversarial mode3 token4' --engine native --asan
+esp_proto.tests.stub_runtime_generated.stub adversarial mode3 token5 (depth 0, Direct) native
+  fail cases=1: ==1492==LeakSanitizer has encountered a fatal error.
+==1492==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==1492==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.stub_runtime_generated.stub adversarial mode3 token5' --engine native --asan
+esp_proto.tests.stub_runtime_generated.stub adversarial mode3 token6 (depth 0, Direct) native
+  fail cases=1: ==1494==LeakSanitizer has encountered a fatal error.
+==1494==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==1494==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.stub_runtime_generated.stub adversarial mode3 token6' --engine native --asan
+esp_proto.tests.stub_runtime_generated.stub adversarial mode3 token7 (depth 0, Direct) native
+  fail cases=1: ==1496==LeakSanitizer has encountered a fatal error.
+==1496==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==1496==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.stub_runtime_generated.stub adversarial mode3 token7' --engine native --asan
+esp_proto.tests.stub_runtime_generated.stub adversarial mode4 token1 (depth 0, Direct) native
+  fail cases=1: ==1498==LeakSanitizer has encountered a fatal error.
+==1498==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==1498==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.stub_runtime_generated.stub adversarial mode4 token1' --engine native --asan
+esp_proto.tests.stub_runtime_generated.stub adversarial mode4 token2 (depth 0, Direct) native
+  fail cases=1: ==1500==LeakSanitizer has encountered a fatal error.
+==1500==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==1500==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.stub_runtime_generated.stub adversarial mode4 token2' --engine native --asan
+esp_proto.tests.stub_runtime_generated.stub adversarial mode4 token3 (depth 0, Direct) native
+  fail cases=1: ==1502==LeakSanitizer has encountered a fatal error.
+==1502==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==1502==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.stub_runtime_generated.stub adversarial mode4 token3' --engine native --asan
+esp_proto.tests.stub_runtime_generated.stub adversarial mode4 token4 (depth 0, Direct) native
+  fail cases=1: ==1504==LeakSanitizer has encountered a fatal error.
+==1504==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==1504==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.stub_runtime_generated.stub adversarial mode4 token4' --engine native --asan
+esp_proto.tests.stub_runtime_generated.stub adversarial mode4 token5 (depth 0, Direct) native
+  fail cases=1: ==1506==LeakSanitizer has encountered a fatal error.
+==1506==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==1506==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.stub_runtime_generated.stub adversarial mode4 token5' --engine native --asan
+esp_proto.tests.stub_runtime_generated.stub adversarial mode4 token6 (depth 0, Direct) native
+  fail cases=1: ==1508==LeakSanitizer has encountered a fatal error.
+==1508==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==1508==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.stub_runtime_generated.stub adversarial mode4 token6' --engine native --asan
+esp_proto.tests.stub_runtime_generated.stub adversarial mode4 token7 (depth 0, Direct) native
+  fail cases=1: ==1510==LeakSanitizer has encountered a fatal error.
+==1510==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==1510==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.stub_runtime_generated.stub adversarial mode4 token7' --engine native --asan
+esp_proto.tests.stub_runtime_generated.stub adversarial mode5 token1 (depth 0, Direct) native
+  fail cases=1: ==1512==LeakSanitizer has encountered a fatal error.
+==1512==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==1512==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.stub_runtime_generated.stub adversarial mode5 token1' --engine native --asan
+esp_proto.tests.stub_runtime_generated.stub adversarial mode5 token2 (depth 0, Direct) native
+  fail cases=1: ==1514==LeakSanitizer has encountered a fatal error.
+==1514==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==1514==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.stub_runtime_generated.stub adversarial mode5 token2' --engine native --asan
+esp_proto.tests.stub_runtime_generated.stub adversarial mode5 token3 (depth 0, Direct) native
+  fail cases=1: ==1516==LeakSanitizer has encountered a fatal error.
+==1516==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==1516==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.stub_runtime_generated.stub adversarial mode5 token3' --engine native --asan
+esp_proto.tests.stub_runtime_generated.stub adversarial mode5 token4 (depth 0, Direct) native
+  fail cases=1: ==1518==LeakSanitizer has encountered a fatal error.
+==1518==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==1518==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.stub_runtime_generated.stub adversarial mode5 token4' --engine native --asan
+esp_proto.tests.stub_runtime_generated.stub adversarial mode5 token5 (depth 0, Direct) native
+  fail cases=1: ==1520==LeakSanitizer has encountered a fatal error.
+==1520==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==1520==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.stub_runtime_generated.stub adversarial mode5 token5' --engine native --asan
+esp_proto.tests.stub_runtime_generated.stub adversarial mode5 token6 (depth 0, Direct) native
+  fail cases=1: ==1448==LeakSanitizer has encountered a fatal error.
+==1448==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==1448==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.stub_runtime_generated.stub adversarial mode5 token6' --engine native --asan
+esp_proto.tests.stub_runtime_generated.stub adversarial mode5 token7 (depth 0, Direct) native
+  fail cases=1: ==1522==LeakSanitizer has encountered a fatal error.
+==1522==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==1522==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.stub_runtime_generated.stub adversarial mode5 token7' --engine native --asan
+esp_proto.tests.stub_runtime_generated.stub adversarial mutated-data (depth 0, Direct) native
+  fail cases=1: ==1524==LeakSanitizer has encountered a fatal error.
+==1524==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==1524==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.stub_runtime_generated.stub adversarial mutated-data' --engine native --asan
+esp_proto.tests.stub_runtime_generated.stub adversarial mutated-text (depth 0, Direct) native
+  fail cases=1: ==1526==LeakSanitizer has encountered a fatal error.
+==1526==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==1526==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.stub_runtime_generated.stub adversarial mutated-text' --engine native --asan
+esp_proto.tests.stub_runtime_generated.stub adversarial short-scratch (depth 0, Direct) native
+  fail cases=1: ==1528==LeakSanitizer has encountered a fatal error.
+==1528==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==1528==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.stub_runtime_generated.stub adversarial short-scratch' --engine native --asan
+esp_proto.tests.stub_runtime_generated.stub adversarial stale-before (depth 0, Direct) native
+  fail cases=1: ==1530==LeakSanitizer has encountered a fatal error.
+==1530==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==1530==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.stub_runtime_generated.stub adversarial stale-before' --engine native --asan
+esp_proto.tests.stub_runtime_generated.stub adversarial stale-between (depth 0, Direct) native
+  fail cases=1: ==1532==LeakSanitizer has encountered a fatal error.
+==1532==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==1532==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.stub_runtime_generated.stub adversarial stale-between' --engine native --asan
+esp_proto.tests.stub_runtime_generated.stub oracle already-stub (depth 0, Direct) native
+  fail cases=1: ==1534==LeakSanitizer has encountered a fatal error.
+==1534==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==1534==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.stub_runtime_generated.stub oracle already-stub' --engine native --asan
+esp_proto.tests.stub_runtime_generated.stub oracle bad-greeting (depth 0, Direct) native
+  fail cases=1: ==1536==LeakSanitizer has encountered a fatal error.
+==1536==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==1536==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.stub_runtime_generated.stub oracle bad-greeting' --engine native --asan
+esp_proto.tests.stub_runtime_generated.stub oracle e22-no-stub (depth 0, Direct) native
+  fail cases=1: ==1538==LeakSanitizer has encountered a fatal error.
+==1538==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==1538==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.stub_runtime_generated.stub oracle e22-no-stub' --engine native --asan
+esp_proto.tests.stub_runtime_generated.stub oracle empty-greeting (depth 0, Direct) native
+  fail cases=1: ==1540==LeakSanitizer has encountered a fatal error.
+==1540==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==1540==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.stub_runtime_generated.stub oracle empty-greeting' --engine native --asan
+esp_proto.tests.stub_runtime_generated.stub oracle extra-greeting (depth 0, Direct) native
+  fail cases=1: ==1542==LeakSanitizer has encountered a fatal error.
+==1542==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==1542==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.stub_runtime_generated.stub oracle extra-greeting' --engine native --asan
+esp_proto.tests.stub_runtime_generated.stub oracle finish-failure (depth 0, Direct) native
+  fail cases=1: ==1544==LeakSanitizer has encountered a fatal error.
+==1544==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==1544==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.stub_runtime_generated.stub oracle finish-failure' --engine native --asan
+esp_proto.tests.stub_runtime_generated.stub oracle first-begin-failure (depth 0, Direct) native
+  fail cases=1: ==1546==LeakSanitizer has encountered a fatal error.
+==1546==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==1546==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.stub_runtime_generated.stub oracle first-begin-failure' --engine native --asan
+esp_proto.tests.stub_runtime_generated.stub oracle first-data-failure (depth 0, Direct) native
+  fail cases=1: ==1548==LeakSanitizer has encountered a fatal error.
+==1548==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==1548==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.stub_runtime_generated.stub oracle first-data-failure' --engine native --asan
+esp_proto.tests.stub_runtime_generated.stub oracle greeting-timeout (depth 0, Direct) native
+  fail cases=1: ==1550==LeakSanitizer has encountered a fatal error.
+==1550==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==1550==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.stub_runtime_generated.stub oracle greeting-timeout' --engine native --asan
+esp_proto.tests.stub_runtime_generated.stub oracle s3-jtag (depth 0, Direct) native
+  fail cases=1: ==1552==LeakSanitizer has encountered a fatal error.
+==1552==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==1552==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.stub_runtime_generated.stub oracle s3-jtag' --engine native --asan
+esp_proto.tests.stub_runtime_generated.stub oracle s3-otg (depth 0, Direct) native
+  fail cases=1: ==1554==LeakSanitizer has encountered a fatal error.
+==1554==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==1554==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.stub_runtime_generated.stub oracle s3-otg' --engine native --asan
+esp_proto.tests.stub_runtime_generated.stub oracle s3-uart (depth 0, Direct) native
+  fail cases=1: ==1556==LeakSanitizer has encountered a fatal error.
+==1556==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==1556==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.stub_runtime_generated.stub oracle s3-uart' --engine native --asan
+esp_proto.tests.stub_runtime_generated.stub oracle s3-unknown-ids (depth 0, Direct) native
+  fail cases=1: ==1558==LeakSanitizer has encountered a fatal error.
+==1558==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==1558==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.stub_runtime_generated.stub oracle s3-unknown-ids' --engine native --asan
+esp_proto.tests.stub_runtime_generated.stub oracle secure (depth 0, Direct) native
+  fail cases=1: ==1560==LeakSanitizer has encountered a fatal error.
+==1560==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==1560==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.stub_runtime_generated.stub oracle secure' --engine native --asan
+esp_proto.tests.stub_runtime_generated.stub oracle sync-and-secure (depth 0, Direct) native
+  fail cases=1: ==1562==LeakSanitizer has encountered a fatal error.
+==1562==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==1562==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.stub_runtime_generated.stub oracle sync-and-secure' --engine native --asan
+esp_proto.tests.stub_runtime_generated.stub oracle unknown-no-stub (depth 0, Direct) native
+  fail cases=1: ==1564==LeakSanitizer has encountered a fatal error.
+==1564==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==1564==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.stub_runtime_generated.stub oracle unknown-no-stub' --engine native --asan
+listed=0 picked=64 executed=64 passed=0 failed=64 skipped=0 refused=0

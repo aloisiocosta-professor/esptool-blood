@@ -1,0 +1,6 @@
+query-v2 test scope=workspace
+esp_proto.tests.stub_runtime_generated.stub adversarial stale-between (depth 0, Direct) native
+  fail cases=1: blood failure: assert failed in esp_proto:esp_proto.tests.stub_runtime_generated.stub adversarial stale-between (tests/stub_runtime_local_generated.blood:1141)
+
+  rerun: blood test 'esp_proto.tests.stub_runtime_generated.stub adversarial stale-between' --engine native
+listed=0 picked=1 executed=1 passed=0 failed=1 skipped=0 refused=0
