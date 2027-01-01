@@ -1,0 +1,2 @@
+PASS: failed Chrome output, server log, SHA and exit code persist
+PASS: transient profile cleanup retried, persistent cleanup fails and original failure preserved
