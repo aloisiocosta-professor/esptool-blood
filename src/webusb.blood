@@ -1,0 +1,60 @@
+namespace esp_proto.webusb
+
+@derive(Copy)
+pub enum ControlPlanError { InvalidMode, InvalidBaud, InvalidFlags, ShortOutput }
+
+/// Record: bRequest, wValue LE, wIndex LE, delay-ms LE.
+fn record(mut output: [u8], at: u64, request: u8, value: u32, index: u32, delay: u32) {
+    output[at] = request
+    output[at+1u64] = (value & 255u32).to_u8()
+    output[at+2u64] = ((value >> 8u32) & 255u32).to_u8()
+    output[at+3u64] = (index & 255u32).to_u8()
+    output[at+4u64] = ((index >> 8u32) & 255u32).to_u8()
+    output[at+5u64] = (delay & 255u32).to_u8()
+    output[at+6u64] = ((delay >> 8u32) & 255u32).to_u8()
+}
+
+/// Pure CH340/CH341 control planner from pinned esptool-js.
+/// mode 0=initialize; 1=baud rate (positive signed integer); 2=handshake
+/// (bit0 DTR, bit1 RTS). No transport effects. Fail before touching output.
+pub fn control_plan(mode: i32, arg: i32, mut output: [u8]) -> u64 fails { ControlPlanError } {
+    if mode == 0 {
+        if output.len() < 7u64 { fail .ShortOutput }
+        record(mut output,0u64,0xa1u8,0u32,0u32,0u32)
+        return 1u64
+    }
+    if mode == 1 {
+        if arg <= 0 { fail .InvalidBaud }
+        let factor = 1532620800u32 / arg.to_u32()
+        let divisor = 3u32
+        while factor > 0xfff0u32 && divisor > 0u32 { factor = factor >> 3u32; divisor = divisor-1u32 }
+        if factor == 0u32 || factor > 0xfff0u32 { fail .InvalidBaud }
+        if output.len() < 14u64 { fail .ShortOutput }
+        factor = 65536u32 - factor
+        let a = (factor & 0xff00u32) | divisor
+        let b = factor & 255u32
+        record(mut output,0u64,0x9au8,0x1312u32,a,0u32)
+        record(mut output,7u64,0x9au8,0x0f2cu32,b,50u32)
+        return 2u64
+    }
+    if mode == 2 {
+        if arg < 0 || arg > 3 { fail .InvalidFlags }
+        if output.len() < 7u64 { fail .ShortOutput }
+        let bits = ((arg.to_u32() & 1u32) << 5u32) | ((arg.to_u32() & 2u32) << 5u32)
+        let value = 65535u32 ^ bits
+        record(mut output,0u64,0xa4u8,value,0u32,0u32)
+        return 1u64
+    }
+    fail .InvalidMode
+}
+
+@export("esp_ch340_control_plan")
+pub fn control_plan_abi(mode: i32, arg: i32, mut output: [u8]) -> i32 {
+    let count = control_plan(mode,arg,mut output) catch {
+        ControlPlanError.InvalidMode => return -1,
+        ControlPlanError.InvalidBaud => return -2,
+        ControlPlanError.InvalidFlags => return -3,
+        ControlPlanError.ShortOutput => return -4,
+    }
+    count.to_i32()
+}
