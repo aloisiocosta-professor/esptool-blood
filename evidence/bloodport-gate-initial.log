@@ -1,0 +1,6 @@
+# Gate: esp_proto — FAIL
+  package.blood : ok
+  src/port.blood: ok
+  cases.jsonl   : ok
+  binary        : missing
+  blood check   : ok

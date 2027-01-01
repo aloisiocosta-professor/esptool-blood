@@ -1,0 +1,8 @@
+/protocol.wasm
+/libprotocol.so
+/blood/
+/.blood/
+/.blood-cache/
+/target/
+*.exe
+*.o

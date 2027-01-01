@@ -1,0 +1,26 @@
+# bloodport Analysis
+Root: upstream
+Source files: 24 (5113 lines)
+Risk findings: 0
+
+Top migration candidates:
+  1. [score 170] upstream/test/hard-reset.test.js (JavaScript, 78 lines, effects: Pure, risks: 0)
+  2. [score 170] upstream/test/intel-hex.test.js (JavaScript, 87 lines, effects: Pure, risks: 0)
+  3. [score 170] upstream/test/md5.test.js (JavaScript, 25 lines, effects: Pure, risks: 0)
+  4. [score 170] upstream/test/webserial-read.test.js (JavaScript, 94 lines, effects: Pure, risks: 0)
+  5. [score 170] upstream/test/write-flash-progress.test.js (JavaScript, 105 lines, effects: Pure, risks: 0)
+  6. [score 170] upstream/src/index.ts (TypeScript, 35 lines, effects: Pure, risks: 0)
+  7. [score 170] upstream/src/md5.ts (TypeScript, 83 lines, effects: Pure, risks: 0)
+  8. [score 170] upstream/src/stubFlasher.ts (TypeScript, 101 lines, effects: Pure, risks: 0)
+  9. [score 170] upstream/src/util.ts (TypeScript, 55 lines, effects: Pure, risks: 0)
+  10. [score 170] upstream/src/types/arguments.ts (TypeScript, 31 lines, effects: Pure, risks: 0)
+  11. [score 170] upstream/src/types/error.ts (TypeScript, 63 lines, effects: Pure, risks: 0)
+  12. [score 170] upstream/src/types/flashOptions.ts (TypeScript, 61 lines, effects: Pure, risks: 0)
+  13. [score 170] upstream/src/types/loaderOptions.ts (TypeScript, 66 lines, effects: Pure, risks: 0)
+  14. [score 170] upstream/src/types/loaderTerminal.ts (TypeScript, 22 lines, effects: Pure, risks: 0)
+  15. [score 130] upstream/bundle.js (JavaScript, 2 lines, effects: Fs,Net,Console,Error, risks: 0)
+  16. [score 130] upstream/rollup.config.mjs (JavaScript, 91 lines, effects: Fs, risks: 0)
+  17. [score 130] upstream/test/change-baud.test.js (JavaScript, 135 lines, effects: Error, risks: 0)
+  18. [score 130] upstream/test/esm-load.test.js (JavaScript, 70 lines, effects: Fs, risks: 0)
+  19. [score 130] upstream/test/reopen-baud.test.js (JavaScript, 113 lines, effects: Fs, risks: 0)
+  20. [score 130] upstream/test/update-image-flash-params.test.js (JavaScript, 247 lines, effects: Error, risks: 0)
