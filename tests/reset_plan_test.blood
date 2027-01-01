@@ -1,0 +1,27 @@
+namespace esp_proto.tests.reset_plan_test
+
+test "classic reset exact actions" {
+    let output = [0u8; 15]
+    let sequence = [0u8; 1]
+    let n = esp_proto.reset.plan(0,50,sequence[..0u64],mut output)?
+    assert(n == 5u64)
+    let expected = [1u8,2u8,0u8,4u8,100u8,0u8,1u8,1u8,0u8,4u8,50u8,0u8,1u8,0u8,0u8]
+    for i in 0u64..15u64 { assert(output[i] == expected[i]) }
+}
+
+test "reset short output and bad mode" {
+    let output = [0u8; 2]
+    let sequence = [0u8; 1]
+    assert(esp_proto.reset.plan_abi(0,50,sequence[..0u64],mut output) == -4)
+    assert(esp_proto.reset.plan_abi(-1,50,sequence[..0u64],mut output) == -1)
+    assert(esp_proto.reset.plan_abi(0,-1,sequence[..0u64],mut output) == -2)
+}
+
+test "custom reset strict decimal" {
+    let out = [0u8; 192]
+    let good = [68u8,49u8,124u8,87u8,49u8,48u8,48u8]
+    assert(esp_proto.reset.plan_abi(4,0,good,mut out) == 2)
+    assert(out[0]==2u8 && out[1]==1u8 && out[3]==4u8 && out[4]==100u8)
+    let bad = [87u8,49u8,120u8]
+    assert(esp_proto.reset.plan_abi(4,0,bad,mut out) == -3)
+}

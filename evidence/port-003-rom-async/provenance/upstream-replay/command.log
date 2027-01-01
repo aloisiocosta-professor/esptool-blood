@@ -1,0 +1,6 @@
+99896366573cf21a75d2b66920432688cafa6649a8d572d1cae2d90d9f4f27cd  <candidate>/evidence/replay-current/rom-async.ME4HTvRL/rom-original.json
+9eb7690fc1ba05c12f777427e4f8c324d7a3e27d606f95171c24096a69d8283f  <candidate>/evidence/replay-current/rom-async.ME4HTvRL/security-original.json
+02c2c16153e6adbc5141b7ef806aa6c6637bc8394c7a28236a4c1225409f61cb  <candidate>/evidence/replay-current/rom-async.ME4HTvRL/identity-original.json
+ok listed=0 picked=4 executed=4 passed=4 failed=0 skipped=0 refused=0
+ok listed=0 picked=4 executed=4 passed=4 failed=0 skipped=0 refused=0
+PASS: 44 async ROM checks; actual original traces, fake port, Blood WASM, no hardware

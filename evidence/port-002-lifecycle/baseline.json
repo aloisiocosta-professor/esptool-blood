@@ -1,0 +1,490 @@
+{
+  "upstream": "a7d2f6ff48eafa1a51b13986d9ea4a975e565912",
+  "scope": "actual Transport and reset classes, simulated Streams; reset clock mocked to record delays",
+  "cases": [
+    {
+      "name": "reopen-restore",
+      "inPlace": false,
+      "restore": true,
+      "flow": "none",
+      "explicitRts": true,
+      "reopened": true,
+      "events": [
+        [
+          "open",
+          {
+            "baudRate": 115200,
+            "dataBits": 8,
+            "stopBits": 1,
+            "bufferSize": 4096,
+            "parity": "none",
+            "flowControl": "none"
+          }
+        ],
+        [
+          "signals",
+          {
+            "dataTerminalReady": true
+          }
+        ],
+        [
+          "signals",
+          {
+            "requestToSend": false
+          }
+        ],
+        [
+          "signals",
+          {
+            "dataTerminalReady": true
+          }
+        ],
+        [
+          "close"
+        ],
+        [
+          "open",
+          {
+            "baudRate": 460800,
+            "dataBits": 8,
+            "stopBits": 1,
+            "bufferSize": 4096,
+            "parity": "none",
+            "flowControl": "none"
+          }
+        ],
+        [
+          "signals",
+          {
+            "requestToSend": false
+          }
+        ],
+        [
+          "signals",
+          {
+            "dataTerminalReady": true
+          }
+        ],
+        [
+          "close"
+        ]
+      ]
+    },
+    {
+      "name": "reopen-no-restore",
+      "inPlace": false,
+      "restore": false,
+      "flow": "none",
+      "explicitRts": true,
+      "reopened": true,
+      "events": [
+        [
+          "open",
+          {
+            "baudRate": 115200,
+            "dataBits": 8,
+            "stopBits": 1,
+            "bufferSize": 4096,
+            "parity": "none",
+            "flowControl": "none"
+          }
+        ],
+        [
+          "signals",
+          {
+            "dataTerminalReady": true
+          }
+        ],
+        [
+          "signals",
+          {
+            "requestToSend": false
+          }
+        ],
+        [
+          "signals",
+          {
+            "dataTerminalReady": true
+          }
+        ],
+        [
+          "close"
+        ],
+        [
+          "open",
+          {
+            "baudRate": 460800,
+            "dataBits": 8,
+            "stopBits": 1,
+            "bufferSize": 4096,
+            "parity": "none",
+            "flowControl": "none"
+          }
+        ],
+        [
+          "close"
+        ]
+      ]
+    },
+    {
+      "name": "reopen-hardware-flow",
+      "inPlace": false,
+      "restore": true,
+      "flow": "hardware",
+      "explicitRts": true,
+      "reopened": true,
+      "events": [
+        [
+          "open",
+          {
+            "baudRate": 115200,
+            "dataBits": 8,
+            "stopBits": 1,
+            "bufferSize": 4096,
+            "parity": "none",
+            "flowControl": "hardware"
+          }
+        ],
+        [
+          "signals",
+          {
+            "dataTerminalReady": true
+          }
+        ],
+        [
+          "signals",
+          {
+            "requestToSend": false
+          }
+        ],
+        [
+          "signals",
+          {
+            "dataTerminalReady": true
+          }
+        ],
+        [
+          "close"
+        ],
+        [
+          "open",
+          {
+            "baudRate": 460800,
+            "dataBits": 8,
+            "stopBits": 1,
+            "bufferSize": 4096,
+            "parity": "none",
+            "flowControl": "hardware"
+          }
+        ],
+        [
+          "close"
+        ]
+      ]
+    },
+    {
+      "name": "reopen-rts-unknown",
+      "inPlace": false,
+      "restore": true,
+      "flow": "none",
+      "explicitRts": false,
+      "reopened": true,
+      "events": [
+        [
+          "open",
+          {
+            "baudRate": 115200,
+            "dataBits": 8,
+            "stopBits": 1,
+            "bufferSize": 4096,
+            "parity": "none",
+            "flowControl": "none"
+          }
+        ],
+        [
+          "signals",
+          {
+            "dataTerminalReady": true
+          }
+        ],
+        [
+          "close"
+        ],
+        [
+          "open",
+          {
+            "baudRate": 460800,
+            "dataBits": 8,
+            "stopBits": 1,
+            "bufferSize": 4096,
+            "parity": "none",
+            "flowControl": "none"
+          }
+        ],
+        [
+          "close"
+        ]
+      ]
+    },
+    {
+      "name": "in-place",
+      "inPlace": true,
+      "restore": true,
+      "flow": "none",
+      "explicitRts": true,
+      "reopened": false,
+      "events": [
+        [
+          "open",
+          {
+            "baudRate": 115200,
+            "dataBits": 8,
+            "stopBits": 1,
+            "bufferSize": 4096,
+            "parity": "none",
+            "flowControl": "none"
+          }
+        ],
+        [
+          "signals",
+          {
+            "dataTerminalReady": true
+          }
+        ],
+        [
+          "signals",
+          {
+            "requestToSend": false
+          }
+        ],
+        [
+          "signals",
+          {
+            "dataTerminalReady": true
+          }
+        ],
+        [
+          "baud",
+          460800
+        ],
+        [
+          "close"
+        ]
+      ]
+    },
+    {
+      "name": "signals",
+      "events": [
+        [
+          "open",
+          {
+            "baudRate": 115200,
+            "bufferSize": 65536
+          }
+        ],
+        [
+          "signals",
+          {
+            "dataTerminalReady": true,
+            "requestToSend": false,
+            "break": true
+          }
+        ],
+        [
+          "signals",
+          {
+            "requestToSend": true
+          }
+        ],
+        [
+          "signals",
+          {
+            "requestToSend": false
+          }
+        ],
+        [
+          "signals",
+          {
+            "dataTerminalReady": true
+          }
+        ],
+        [
+          "close"
+        ]
+      ]
+    },
+    {
+      "name": "raw",
+      "received": [
+        [
+          1,
+          192,
+          219,
+          2
+        ]
+      ],
+      "events": [
+        [
+          "open",
+          {
+            "baudRate": 115200,
+            "bufferSize": 65536
+          }
+        ],
+        [
+          "close"
+        ]
+      ]
+    }
+  ],
+  "resets": [
+    {
+      "name": "classic",
+      "events": [
+        [
+          "both",
+          false,
+          true
+        ],
+        [
+          "wait",
+          100
+        ],
+        [
+          "both",
+          true,
+          false
+        ],
+        [
+          "wait",
+          50
+        ],
+        [
+          "both",
+          false,
+          false
+        ]
+      ]
+    },
+    {
+      "name": "usb-jtag",
+      "events": [
+        [
+          "rts",
+          false
+        ],
+        [
+          "dtr",
+          false
+        ],
+        [
+          "wait",
+          100
+        ],
+        [
+          "dtr",
+          true
+        ],
+        [
+          "rts",
+          false
+        ],
+        [
+          "wait",
+          100
+        ],
+        [
+          "rts",
+          true
+        ],
+        [
+          "dtr",
+          false
+        ],
+        [
+          "rts",
+          true
+        ],
+        [
+          "wait",
+          100
+        ],
+        [
+          "rts",
+          false
+        ],
+        [
+          "dtr",
+          false
+        ]
+      ]
+    },
+    {
+      "name": "hard",
+      "events": [
+        [
+          "dtr",
+          false
+        ],
+        [
+          "rts",
+          true
+        ],
+        [
+          "wait",
+          100
+        ],
+        [
+          "rts",
+          false
+        ]
+      ]
+    },
+    {
+      "name": "hard-otg",
+      "events": [
+        [
+          "dtr",
+          false
+        ],
+        [
+          "rts",
+          true
+        ],
+        [
+          "wait",
+          200
+        ],
+        [
+          "rts",
+          false
+        ],
+        [
+          "wait",
+          200
+        ]
+      ]
+    },
+    {
+      "name": "custom",
+      "events": [
+        [
+          "dtr",
+          true
+        ],
+        [
+          "rts",
+          false
+        ],
+        [
+          "wait",
+          123
+        ],
+        [
+          "dtr",
+          false
+        ]
+      ]
+    }
+  ]
+}

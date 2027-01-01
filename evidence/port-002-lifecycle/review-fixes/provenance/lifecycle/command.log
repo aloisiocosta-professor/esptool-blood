@@ -1,0 +1,4 @@
+PASS: sparse reset preflight
+PASS: disconnect during baud restore
+PASS: disconnect during RTS workaround
+PASS: 20 lifecycle and reset checks; fake port, Blood WASM, no hardware
