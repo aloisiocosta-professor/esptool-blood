@@ -39,6 +39,8 @@ jobs:
           bash tools/evidence-run.sh lifecycle-baseline bash -c 'set -o pipefail; node tools/serial-lifecycle-baseline.mjs "$1" | diff -u evidence/port-002-lifecycle/baseline.json -' bash "$RUNNER_TEMP/upstream"
       - name: Verify retained lifecycle candidate evidence
         run: python3 tools/verify-lifecycle-provenance.py
+      - name: Verify retained lifecycle review corrections
+        run: python3 tools/verify-lifecycle-review-provenance.py
       - name: Pure Blood unit tests and compile
         run: |
           blood check
