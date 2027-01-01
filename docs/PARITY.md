@@ -22,10 +22,14 @@ Normative baseline: `espressif/esptool-js@a7d2f6ff48eafa1a51b13986d9ea4a975e5659
 | P06 flashing | P03–P05 | #4 | ROM/stub flows, offsets, checksums, progress/retries, write/readback/erase/reset, compressed/uncompressed and unsupported commands; validate against fake device; explicit physical approval separately |
 | P07 distribution | P02–P06 | #5 | runtime exports and typed API audited, native/WASM build artifacts, browser/device matrix, reproducible release; CI+review+owner approval for merge/publish |
 
-`port-coverage.json` is a machine-readable **initial inventory** of tracked source/test files, 22 runtime exports and 15 chip families (the file does not claim all method-level behaviors are counted). Generated from Git blobs and upstream imports: `node tools/coverage-inventory.mjs ../upstream docs/port-coverage.json`. Method-level contracts must be added per issue. Never infer complete parity from percentages of source files or line count. No release until the gates required for that release scope pass.
+`port-coverage.json` is a machine-readable **baseline inventory with slice-level progress** of tracked source/test files, 22 runtime exports and 15 chip families (the file does not claim all method-level behaviors are counted). Generated from Git blobs and upstream imports: `node tools/coverage-inventory.mjs ../upstream docs/port-coverage.json`. Method-level contracts must be added per issue. Never infer complete parity from percentages of source files or line count. No release until the gates required for that release scope pass.
 
 ## PORT-002 incremental candidate
 
 Decoder state 0 expects END, 1 collects bytes, 2 expects escaped value. Native typed `SlipError` covers invalid state/head/escape or insufficient output; the WASM boundary reports status and 9-byte metadata (state, consumed and written). Upstream emits an empty packet for consecutive END bytes; a complete packet consumes only its prefix. Split escape is resumed using the returned state. Output is discarded on any error. Tests compare 8 recorded original cases (including partial/silent end-of-stream), 1,024 deterministic random frames at varied fragmentation and exact error categories, not full upstream exception messages. Existing checksum/encode regression tests remain mandatory.
 
 `web/serial.mjs` is an **experimental host adapter**, not a drop-in `Transport` class. It requests explicit permission, opens the port, pumps chunks, calls Blood for framing, exposes single pending read, timeout/abort and disconnect; no real device used in tests. Explicit 65,535-byte frame and 262,144-byte queue limits, no auto-recovery of stream, panic detector, raw read, drain, baud change, signals, clipboard, or WebUSB yet. Browser test injects fake `SerialPort`. The actual user gesture and USB device remain unvalidated. Timeouts/abort discard any partially assembled frame. Full lifecycle parity and the policy/services in Blood remain open under #2.
+
+## PORT-004 MD5 slice
+
+MD5 is implemented in Blood and tested for compatibility (not authentication). See [MD5 evidence](MD5.md). Flash readback integration and incremental digest remain pending.

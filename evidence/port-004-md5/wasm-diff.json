@@ -1,0 +1,8 @@
+{
+  "recordedCases": 19,
+  "randomCases": 256,
+  "maxRecordedBytes": 16777216,
+  "seed": 6502,
+  "divergences": 0,
+  "scope": "MD5 compatibility only, no authentication/flash"
+}

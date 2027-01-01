@@ -55,7 +55,7 @@
       "path": "src/md5.ts",
       "sha256": "c2c17eef5a6c5d6ace6c99b727551e9b7d612eb33e8e7dccd45f3b66e40b9dc1",
       "issue": 4,
-      "status": "pending"
+      "status": "partial"
     },
     {
       "path": "src/reset.ts",

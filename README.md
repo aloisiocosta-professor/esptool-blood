@@ -15,6 +15,9 @@ Port experimental, público e independente do [esptool-js](https://github.com/es
 - Web Serial experimental em `web/serial.mjs`, com porta falsa em testes; 9 testes de integração Node. Não fornece API completa `Transport`, WebUSB, sessão ROM ou flashing. Teste de navegador/CI deve confirmar o SHA da proposta.
 - [Especificação de paridade integral](docs/PARITY.md) e [inventário de cobertura](docs/port-coverage.json); nenhuma alegação de portagem completa, operação física ou paridade integral.
 
+## Candidato PORT-004
+- MD5 em Blood, com erro tipado e ponte WASM; [evidência e limitações](docs/MD5.md). Não implementa verificação de flash nem garante autenticidade.
+
 ## Arquitetura pretendida
 ```mermaid
 flowchart LR

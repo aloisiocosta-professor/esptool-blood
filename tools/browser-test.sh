@@ -15,7 +15,21 @@ with open(sys.argv[2],'w') as f: f.write(str(server.server_port))
 server.serve_forever()
 PY
 server=$!
-trap 'kill "$server" 2>/dev/null || true; rm -rf -- "$work"' EXIT
+cleanup() {
+  local rc=$? attempt
+  trap - EXIT
+  kill "$server" 2>/dev/null || true
+  wait "$server" 2>/dev/null || true
+  # Chrome helper processes may still finish writing after the driver exits.
+  for attempt in {1..10}; do
+    if rm -rf -- "$work"; then exit "$rc"; fi
+    sleep .2
+  done
+  echo "Browser profile cleanup failed after 10 attempts; workspace preserved: $work" >&2
+  [[ "$rc" != 0 ]] || rc=74
+  exit "$rc"
+}
+trap cleanup EXIT
 for _ in {1..50}; do [[ -s "$portfile" ]] && break; sleep .1; done
 [[ -s "$portfile" ]]
 timeout 60s node "$root/tools/browser-drive.mjs" "$chrome" "$work/chrome" "http://127.0.0.1:$(cat "$portfile")/tests/serial-browser.html"

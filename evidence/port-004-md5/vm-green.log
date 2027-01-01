@@ -1,0 +1,2 @@
+blood: ignoring cache directory "<home>/.cache" (parent directory is not writable); using "/tmp/blood-cache-1000"
+ok listed=0 picked=5 executed=5 passed=5 failed=0 skipped=0 refused=0
