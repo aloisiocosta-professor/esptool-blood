@@ -12,3 +12,5 @@ Historical prototype correction: after first implementation check/lint passed bu
 
 ## Exact committed candidate rerun
 Fresh clone 681a74b40a57327448c1b1bb85f6a5a302ca480b, tree f79cb3761c2af59e983a210b66b14b4d5d75d810; dependent on PR #34 head 7ef83cfa5d10d6787b750c4a917973ec8a0a31d0. Six per-command manifests with clean before/after, original source SHA, tool versions, log digests and native/WASM binary digests. Full native 142/142, UBSan 142/142, pure VM 89/89, including six new observation tests. Native and WASM both 1776 cases and 1708 short-output checks. Local ASan not run; existing protocol CI is mandatory. Verify with python3 tools/verify-chip-observation-provenance.py.
+
+Additional observation families C2/C6/H2/H21/H4 extend the same ABI in a subsequent slice (see ../port-004-chip-observation-extra/README.md). The historical candidate counts above remain exact. Current prior-family replay retains all 1,746 actual source-method outcomes and 1,708 short-output checks; 5 previous unsupported-family assertions replaced by actual new-family replay, so prior corpus now has 1,771 total cases.

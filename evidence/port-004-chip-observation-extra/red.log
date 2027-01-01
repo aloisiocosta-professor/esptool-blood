@@ -1,0 +1,19 @@
+query-v2 test scope=reaching
+esp_proto.tests.chip_observation_extra_test.C2 inherited major and minor use distinct word offsets from package (depth 0, Direct) native
+  fail cases=1: blood failure: test esp_proto.tests.chip_observation_extra_test.C2 inherited major and minor use distinct word offsets from package returned error esp_proto.chip_observation.ObservationError (tag 1), propagated by '?' or 'fail'
+
+  rerun: blood test 'esp_proto.tests.chip_observation_extra_test.C2 inherited major and minor use distinct word offsets from package' --engine native
+esp_proto.tests.chip_observation_extra_test.C6 and H2 fixed feature methods do not invent required eFuse reads (depth 0, Direct) native
+  fail cases=1: blood failure: test esp_proto.tests.chip_observation_extra_test.C6 and H2 fixed feature methods do not invent required eFuse reads returned error esp_proto.chip_observation.ObservationError (tag 1), propagated by '?' or 'fail'
+
+  rerun: blood test 'esp_proto.tests.chip_observation_extra_test.C6 and H2 fixed feature methods do not invent required eFuse reads' --engine native
+esp_proto.tests.chip_observation_extra_test.H21 and H4 crystal fixed at 32 without snapshot (depth 0, Direct) native
+  fail cases=1: blood failure: test esp_proto.tests.chip_observation_extra_test.H21 and H4 crystal fixed at 32 without snapshot returned error esp_proto.chip_observation.ObservationError (tag 1), propagated by '?' or 'fail'
+
+  rerun: blood test 'esp_proto.tests.chip_observation_extra_test.H21 and H4 crystal fixed at 32 without snapshot' --engine native
+esp_proto.tests.chip_observation_extra_test.H4 observation reports actual combined revision not legacy low bits (depth 0, Direct) native
+  fail cases=1: blood failure: test esp_proto.tests.chip_observation_extra_test.H4 observation reports actual combined revision not legacy low bits returned error esp_proto.chip_observation.ObservationError (tag 1), propagated by '?' or 'fail'
+
+  rerun: blood test 'esp_proto.tests.chip_observation_extra_test.H4 observation reports actual combined revision not legacy low bits' --engine native
+listed=0 picked=4 executed=4 passed=0 failed=4 skipped=0 refused=0
+exit=1

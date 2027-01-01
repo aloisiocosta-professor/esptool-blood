@@ -36,23 +36,40 @@ priv fn base(chip: esp_proto.security.Chip) -> u32 fails { ObservationError } {
         .Esp32 => 0x3ff5a000u32,
         .Esp32S3 => 0x60007044u32,
         .Esp32C3 => 0x60008844u32,
+        .Esp32C2 => 0x60008840u32,
+        .Esp32C6 | .Esp32H2 => 0x600b0844u32,
+        .Esp32H21 => 0x600b4044u32,
+        .Esp32H4 => 0x600b1844u32,
         _ => fail .UnsupportedChip,
     }
 }
 pub fn package_version(chip: esp_proto.security.Chip,words: [u8]) -> u32 fails { ObservationError } {
     validate(words)?
     let b=base(chip)?
+    // C2 uses word1 relative to its 0x40 MAC base. H2/H21/H4
+    // override different package bitfields in their actual runtime methods.
+    if chip is .Esp32C2 { return (word(words,b+4u32)? >> 22u32)&7u32 }
+    if chip is .Esp32H2 { return word(words,b+16u32)?&7u32 }
+    if chip is .Esp32H21 { return (word(words,b+20u32)? >> 11u32)&7u32 }
+    if chip is .Esp32H4 { return (word(words,b+16u32)? >> 12u32)&7u32 }
     let w=word(words,b+12u32)?
     if chip is .Esp32 { ((w>>9u32)&7u32) + (((w>>2u32)&1u32)<<3u32) }
     else { (w>>21u32)&7u32 }
 }
-/// Original getChipRevision for ESP32 and ESP32-C3, not S3's separate major/minor.
+/// Original getChipRevision for supported families except S3; H21/H4 combine their own major and minor.
 pub fn chip_revision(chip: esp_proto.security.Chip,words: [u8]) -> u32 fails { ObservationError } {
     validate(words)?
     let b=base(chip)?
     if chip is .Esp32S3 { fail .UnsupportedMethod }
+    if chip is .Esp32C2 { return (word(words,b+4u32)? >> 20u32)&3u32 }
+    if chip is .Esp32H21 || chip is .Esp32H4 {
+        let major=major_version(chip,words)?
+        let minor=minor_version(chip,words)?
+        return major*100u32+minor
+    }
     let w3=word(words,b+12u32)?
-    if chip is .Esp32C3 { return (w3>>18u32)&7u32 }
+    // H2 inherits the C6 legacy low-three-bit revision getter.
+    if chip is .Esp32C3 || chip is .Esp32C6 || chip is .Esp32H2 { return (w3>>18u32)&7u32 }
     let w5=word(words,b+20u32)?
     let sys=word(words,0x3ff6607cu32)?
     if ((w3>>15u32)&1u32)==0u32 { return 0u32 }
@@ -68,7 +85,13 @@ pub fn major_version(chip: esp_proto.security.Chip,words: [u8]) -> u32 fails { O
     validate(words)?
     let b=base(chip)?
     if chip is .Esp32 { fail .UnsupportedMethod }
-    let w5=word(words,b+20u32)?
+    if chip is .Esp32H2 { return (word(words,b+12u32)? >> 21u32)&3u32 }
+    if chip is .Esp32H21 { return (word(words,b+20u32)? >> 8u32)&3u32 }
+    if chip is .Esp32H4 { return (word(words,b+12u32)? >> 22u32)&3u32 }
+    // C2 overrides MAC base to EFUSE_BASE+0x40, but inherits C3
+    // major/minor methods at EFUSE_BASE+0x44.
+    let rev_base=if chip is .Esp32C2 {b+4u32}else{b}
+    let w5=word(words,rev_base+20u32)?
     if chip is .Esp32S3 {
         let w3=word(words,b+12u32)?
         let minor=(((w5>>23u32)&1u32)<<3u32)+((w3>>18u32)&7u32)
@@ -80,8 +103,12 @@ pub fn minor_version(chip: esp_proto.security.Chip,words: [u8]) -> u32 fails { O
     validate(words)?
     let b=base(chip)?
     if chip is .Esp32 { fail .UnsupportedMethod }
-    let w5=word(words,b+20u32)?
-    let w3=word(words,b+12u32)?
+    if chip is .Esp32H2 { return (word(words,b+12u32)? >> 18u32)&7u32 }
+    if chip is .Esp32H21 { return (word(words,b+20u32)? >> 4u32)&15u32 }
+    if chip is .Esp32H4 { return (word(words,b+12u32)? >> 18u32)&15u32 }
+    let rev_base=if chip is .Esp32C2 {b+4u32}else{b}
+    let w5=word(words,rev_base+20u32)?
+    let w3=word(words,rev_base+12u32)?
     let minor=(((w5>>23u32)&1u32)<<3u32)+((w3>>18u32)&7u32)
     if chip is .Esp32S3 && ecology0(words,w3,minor)? { return 0u32 }
     minor
@@ -107,13 +134,27 @@ pub fn description(chip: esp_proto.security.Chip,words: [u8]) -> str fails { Obs
         if rev==3u32 && (pkg==0u32 || pkg==1u32) { return "${name}-V3 (revision ${rev})" }
         return "${name} (revision ${rev})"
     }
-    // C3 reads package first; S3 reads major/minor first.
-    let first_pkg=if chip is .Esp32C3 {package_version(chip,words)?} else {0u32}
+    if chip is .Esp32C2 || chip is .Esp32C6 {
+        let pkg=package_version(chip,words)?
+        let rev=chip_revision(chip,words)?
+        let name=if chip is .Esp32C2 {
+            if pkg==0u32 || pkg==1u32 {"ESP32-C2"}else{"unknown ESP32-C2"}
+        } else {if pkg==0u32 {"ESP32-C6"}else{"unknown ESP32-C6"}}
+        return "${name} (revision ${rev})"
+    }
+    // C3 and H-series read package first; S3 reads major/minor first.
+    let first_pkg=if chip is .Esp32S3 {0u32}else{package_version(chip,words)?}
     let major=major_version(chip,words)?
     let minor=minor_version(chip,words)?
     let pkg=if chip is .Esp32S3 {package_version(chip,words)?} else {first_pkg}
     let name=if chip is .Esp32S3 {
         match pkg {0u32 => "ESP32-S3 (QFN56)",1u32 => "ESP32-S3-PICO-1 (LGA56)",_ => "unknown ESP32-S3",}
+    } else if chip is .Esp32H2 {
+        if pkg==0u32 {"ESP32-H2"}else{"unknown ESP32-H2"}
+    } else if chip is .Esp32H21 {
+        if pkg==0u32 {"ESP32-H21"}else{"Unknown ESP32-H21"}
+    } else if chip is .Esp32H4 {
+        if pkg==0u32 {"ESP32-H4 (QFN40)"}else{"Unknown ESP32-H4"}
     } else {
         match pkg {0u32 => "ESP32-C3 (QFN32)",1u32 => "ESP8685 (QFN28)",2u32 => "ESP32-C3 AZ (QFN32)",3u32 => "ESP8686 (QFN24)",_ => "Unknown ESP32-C3",}
     }
@@ -123,6 +164,26 @@ pub fn features(chip: esp_proto.security.Chip,words: [u8]) -> Vec<str> fails { O
     validate(words)?
     let b=base(chip)?
     let features=std.Vec.new<str>()
+    // These five upstream methods return constant feature lists and perform
+    // no reads. Preserve that distinction even for an empty valid snapshot.
+    if chip is .Esp32C2 {
+        features.push(move "Wi-Fi")
+        features.push(move "BLE")
+        return move features
+    }
+    if chip is .Esp32C6 {
+        features.push(move "Wi-Fi 6")
+        features.push(move "BT 5")
+        features.push(move "IEEE802.15.4")
+        return move features
+    }
+    if chip is .Esp32H2 || chip is .Esp32H21 || chip is .Esp32H4 {
+        features.push(move "BT 5 (LE)")
+        features.push(move "IEEE802.15.4")
+        if chip is .Esp32H4 { features.push(move "Dual Core") } else { features.push(move "Single Core") }
+        features.push(move "96MHz")
+        return move features
+    }
     features.push(move "Wi-Fi")
     let w3=word(words,b+12u32)?
     let w4=word(words,b+16u32)?
@@ -182,8 +243,12 @@ pub fn read_mac(chip: esp_proto.security.Chip,words: [u8]) -> str fails { Observ
 pub fn crystal(chip: esp_proto.security.Chip,baud:u32,words:[u8]) -> Crystal fails { ObservationError } {
     validate(words)?
     let _=base(chip)?
-    if !(chip is .Esp32) { return Crystal { mhz: 40u32, warning: false } }
-    let div=word(words,0x3ff40014u32)? & 0xfffffu32
+    if chip is .Esp32H2 || chip is .Esp32H21 || chip is .Esp32H4 {
+        return Crystal { mhz: 32u32, warning: false }
+    }
+    if !(chip is .Esp32 || chip is .Esp32C2) { return Crystal { mhz: 40u32, warning: false } }
+    let uart=if chip is .Esp32C2 {0x60000014u32}else{0x3ff40014u32}
+    let div=word(words,uart)? & 0xfffffu32
     // U32 baud * U20 divisor fits under 2^52; exact comparison to MHz thresholds.
     let scale=baud.to_u64()*div.to_u64()
     let mhz=if scale>33000000u64 {40u32} else {26u32}

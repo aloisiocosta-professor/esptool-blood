@@ -30,5 +30,6 @@ for(const chip of [2,4,6]){
  cases.push([chip,-1,115200,'',-1,'unknown-method']);
 }
 cases.push([2,6,115200,'',-1,'esp32-no-major'],[2,7,115200,'',-1,'esp32-no-minor'],[4,5,115200,'',-1,'s3-no-legacy-revision']);
-for(const chip of [0,1,3,5,7,8,9,10,11,12,13,14,15,16,-1])cases.push([chip,0,115200,'',-1,'unsupported-family']);
+// Profiles 7,8,12,13,15 are now covered by the extra-family oracle.
+for(const chip of [0,1,3,5,9,10,11,14,16,-1])cases.push([chip,0,115200,'',-1,'unsupported-family']);
 console.log(JSON.stringify(cases));
