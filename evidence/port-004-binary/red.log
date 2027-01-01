@@ -1,0 +1,16 @@
+query-v2 test scope=workspace
+refused request: [load] rejected unbound_name: esp_proto.binary_image.parse_image (tests/binary_image_test.blood) at tests/binary_image_test.blood:13:16
+  --> tests/binary_image_test.blood:13:16
+   |
+13 |     let info = esp_proto.binary_image.parse_image(bytes,0u8)?
+[load] rejected unbound_name: esp_proto.binary_image.parse_image (tests/binary_image_test.blood) at tests/binary_image_test.blood:20:19
+  --> tests/binary_image_test.blood:20:19
+   |
+20 |     let bad = try esp_proto.binary_image.parse_image(bytes,1u8)
+[load] rejected unbound_name: esp_proto.base64.decode is not bound; did you mean std.json.decode or std.json.Cursor.decode or std.json.Doc.decode? (tests/binary_image_test.blood) at tests/binary_image_test.blood:29:15
+  --> tests/binary_image_test.blood:29:15
+   |
+29 |     let out = esp_proto.base64.decode(b" YWJjZA\n")?
+
+listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1
+exit=2

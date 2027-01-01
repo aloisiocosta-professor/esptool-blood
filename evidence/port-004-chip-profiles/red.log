@@ -1,0 +1,24 @@
+query-v2 test scope=workspace
+refused request: [load] rejected unbound_name: esp_proto.chip_profile.field is not bound; did you mean cli.Spec.field or std.json.Cursor.field or std.json.Writer.field? (tests/chip_profile_test.blood) at tests/chip_profile_test.blood:4:15
+ --> tests/chip_profile_test.blood:4:15
+  |
+4 |     let old = esp_proto.chip_profile.field(.Esp8266,0u32)
+[load] rejected unbound_name: esp_proto.chip_profile.field is not bound; did you mean cli.Spec.field or std.json.Cursor.field or std.json.Writer.field? (tests/chip_profile_test.blood) at tests/chip_profile_test.blood:9:18
+ --> tests/chip_profile_test.blood:9:18
+  |
+9 |     let offset = esp_proto.chip_profile.field(.Esp32S3,1u32)
+[load] rejected unbound_name: esp_proto.chip_profile.flash_size_code (tests/chip_profile_test.blood) at tests/chip_profile_test.blood:17:19
+  --> tests/chip_profile_test.blood:17:19
+   |
+17 |     let esp8266 = esp_proto.chip_profile.flash_size_code(.Esp8266,"2MB-c1")
+[load] rejected unbound_name: esp_proto.chip_profile.erase_size (tests/chip_profile_test.blood) at tests/chip_profile_test.blood:26:14
+  --> tests/chip_profile_test.blood:26:14
+   |
+26 |     let sz = esp_proto.chip_profile.erase_size(.Esp32S3,0xffffffffu32,0xffffffffu32)
+[load] rejected unbound_name: esp_proto.chip_profile.query_abi (tests/chip_profile_test.blood) at tests/chip_profile_test.blood:34:12
+  --> tests/chip_profile_test.blood:34:12
+   |
+34 |     assert esp_proto.chip_profile.query_abi(0,0,0u32,0u32,mut bytes) == -1
+
+listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1
+exit=2

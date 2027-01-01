@@ -1,0 +1,46 @@
+namespace esp_proto.tests.rom_async_machine_test
+
+test "sync issues one command and seven matched reads" {
+    let m = [0u8;21]
+    let empty = [0u8;1]
+    let out = [0u8;96]
+    m[0]=1u8
+    assert esp_proto.rom_async.step_abi(m,empty[..0],empty[..0],mut out)==1
+    assert out[0]==1u8 && out[3]==8u8 && out[5]==100u8 && out[53]==36u8
+    assert out[54]==7u8 && out[55]==7u8 && out[56]==18u8 && out[57]==32u8 && out[89]==85u8
+    m[1]=1u8
+    assert esp_proto.rom_async.step_abi(m,empty[..0],empty[..0],mut out)==2
+    assert out[0]==2u8 && out[1]==1u8 && out[2]==1u8
+    m[1]=2u8; m[2]=7u8; m[3]=1u8
+    assert esp_proto.rom_async.step_abi(m,empty[..0],empty[..0],mut out)==4
+    assert out[2]==1u8
+}
+test "security rejects unsupported without retry and retries short status" {
+    let m = [0u8;21]
+    let empty=[0u8;1]
+    let out=[0u8;96]
+    m[0]=3u8; m[1]=4u8; m[5]=253u8; m[6]=255u8; m[7]=255u8; m[8]=255u8
+    assert esp_proto.rom_async.step_abi(m,empty[..0],empty[..0],mut out)==-3
+    m[5]=250u8
+    assert esp_proto.rom_async.step_abi(m,empty[..0],empty[..0],mut out)==3
+    assert out[0]==5u8 && out[4]==12u8
+}
+test "invalid state rejected before action" {
+    let m=[0u8;21]
+    let empty=[0u8;1]
+    let out=[0u8;96]
+    m[0]=1u8; m[1]=7u8
+    assert esp_proto.rom_async.step_abi(m,empty[..0],empty[..0],mut out)==-7
+}
+test "read-only session ABI begins same matcher and rejects terminal action" {
+    let b=[0u8;1]
+    let out=[0u8;11]
+    assert esp_proto.session.step_abi(6,8,1,0,b[..0],mut out)==3
+    assert esp_proto.session.step_abi(6,8,0,0,b[..0],mut out)==-7
+    assert esp_proto.session.step_abi(6,8,1,1,b[..0],mut out)==-7
+    assert esp_proto.session.step_abi(5,8,1,0,b[..0],mut out)==-7
+    let wrong=[1u8,9u8,0u8,0u8,0u8,0u8,0u8,0u8]
+    assert esp_proto.session.step_abi(3,8,1,0,wrong,mut out)==3 && out[0]==1u8
+    let right=[1u8,8u8,0u8,0u8,0u8,0u8,0u8,0u8]
+    assert esp_proto.session.step_abi(3,8,1,1,right,mut out)==5 && out[0]==2u8
+}

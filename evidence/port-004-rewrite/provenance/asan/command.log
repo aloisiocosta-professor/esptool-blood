@@ -1,0 +1,98 @@
+query-v2 test scope=reaching sanitizer=asan
+esp_proto.tests.image_rewrite_replay_cases.rewrite alignment0 (depth 0, Direct) native
+  fail cases=1: ==649==LeakSanitizer has encountered a fatal error.
+==649==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==649==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.image_rewrite_replay_cases.rewrite alignment0' --engine native --asan
+esp_proto.tests.image_rewrite_replay_cases.rewrite alignment15 (depth 0, Direct) native
+  fail cases=1: ==653==LeakSanitizer has encountered a fatal error.
+==653==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==653==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.image_rewrite_replay_cases.rewrite alignment15' --engine native --asan
+esp_proto.tests.image_rewrite_replay_cases.rewrite alignment4 (depth 0, Direct) native
+  fail cases=1: ==650==LeakSanitizer has encountered a fatal error.
+==650==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==650==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.image_rewrite_replay_cases.rewrite alignment4' --engine native --asan
+esp_proto.tests.image_rewrite_replay_cases.rewrite all-keep (depth 0, Direct) native
+  fail cases=1: ==654==LeakSanitizer has encountered a fatal error.
+==654==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==654==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.image_rewrite_replay_cases.rewrite all-keep' --engine native --asan
+esp_proto.tests.image_rewrite_replay_cases.rewrite bad-magic (depth 0, Direct) native
+  fail cases=1: ==657==LeakSanitizer has encountered a fatal error.
+==657==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==657==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.image_rewrite_replay_cases.rewrite bad-magic' --engine native --asan
+esp_proto.tests.image_rewrite_replay_cases.rewrite digest (depth 0, Direct) native
+  fail cases=1: ==658==LeakSanitizer has encountered a fatal error.
+==658==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==658==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.image_rewrite_replay_cases.rewrite digest' --engine native --asan
+esp_proto.tests.image_rewrite_replay_cases.rewrite digest-mismatch (depth 0, Direct) native
+  fail cases=1: ==662==LeakSanitizer has encountered a fatal error.
+==662==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==662==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.image_rewrite_replay_cases.rewrite digest-mismatch' --engine native --asan
+esp_proto.tests.image_rewrite_replay_cases.rewrite invalid-truncated-digest (depth 0, Direct) native
+  fail cases=1: ==661==LeakSanitizer has encountered a fatal error.
+==661==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==661==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.image_rewrite_replay_cases.rewrite invalid-truncated-digest' --engine native --asan
+esp_proto.tests.image_rewrite_replay_cases.rewrite legacy (depth 0, Direct) native
+  fail cases=1: ==665==LeakSanitizer has encountered a fatal error.
+==665==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==665==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.image_rewrite_replay_cases.rewrite legacy' --engine native --asan
+esp_proto.tests.image_rewrite_replay_cases.rewrite legacy-v2-skip (depth 0, Direct) native
+  fail cases=1: ==666==LeakSanitizer has encountered a fatal error.
+==666==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==666==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.image_rewrite_replay_cases.rewrite legacy-v2-skip' --engine native --asan
+esp_proto.tests.image_rewrite_replay_cases.rewrite unchanged (depth 0, Direct) native
+  fail cases=1: ==669==LeakSanitizer has encountered a fatal error.
+==669==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==669==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.image_rewrite_replay_cases.rewrite unchanged' --engine native --asan
+esp_proto.tests.image_rewrite_replay_cases.rewrite unsupported-frequency (depth 0, Direct) native
+  fail cases=1: ==670==LeakSanitizer has encountered a fatal error.
+==670==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==670==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.image_rewrite_replay_cases.rewrite unsupported-frequency' --engine native --asan
+esp_proto.tests.image_rewrite_replay_cases.rewrite without-digest (depth 0, Direct) native
+  fail cases=1: ==674==LeakSanitizer has encountered a fatal error.
+==674==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==674==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.image_rewrite_replay_cases.rewrite without-digest' --engine native --asan
+esp_proto.tests.image_rewrite_test.header rewrite copies payload and changes only two mode bytes for legacy image (depth 0, Direct) native
+  fail cases=1: ==677==LeakSanitizer has encountered a fatal error.
+==677==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==677==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.image_rewrite_test.header rewrite copies payload and changes only two mode bytes for legacy image' --engine native --asan
+esp_proto.tests.image_rewrite_test.header rewrite invalid checksum never modifies output (depth 0, Direct) native
+  fail cases=1: ==678==LeakSanitizer has encountered a fatal error.
+==678==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==678==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.image_rewrite_test.header rewrite invalid checksum never modifies output' --engine native --asan
+esp_proto.tests.image_rewrite_test.header rewrite leaves output untouched for nonbootloader and short output (depth 0, Direct) native
+  fail cases=1: ==673==LeakSanitizer has encountered a fatal error.
+==673==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==673==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.image_rewrite_test.header rewrite leaves output untouched for nonbootloader and short output' --engine native --asan
+listed=0 picked=16 executed=16 passed=0 failed=16 skipped=0 refused=0

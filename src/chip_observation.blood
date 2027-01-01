@@ -1,0 +1,308 @@
+namespace esp_proto.chip_observation
+
+/// A snapshot contains bounded 8-byte LE records (u32 register address, u32 value).
+/// This is a pure decoder for stable synthetic or externally observed register
+/// values, not a hardware reader. No missing word is assumed to be zero.
+@derive(Copy)
+pub enum ObservationError {
+    UnsupportedChip, UnsupportedMethod, MalformedSnapshot,
+    DuplicateRegister(u32), MissingRegister(u32),
+}
+@derive(Copy)
+pub struct Crystal { pub mhz: u32, pub warning: bool }
+priv fn le(words: [u8], i: u64) -> u32 {
+    words[i].to_u32() | (words[i+1u64].to_u32()<<8u32) |
+    (words[i+2u64].to_u32()<<16u32) | (words[i+3u64].to_u32()<<24u32)
+}
+priv fn validate(words: [u8]) -> () fails { ObservationError } {
+    if words.len() > 512u64 || words.len()%8u64 != 0u64 { fail .MalformedSnapshot }
+    let n=words.len()/8u64
+    for a in 0u64..n {
+        let address=le(words,a*8u64)
+        for b in 0u64..a {
+            if le(words,b*8u64)==address { fail .DuplicateRegister(address) }
+        }
+    }
+}
+priv fn word(words: [u8], address: u32) -> u32 fails { ObservationError } {
+    for i in 0u64..words.len()/8u64 {
+        let pos=i*8u64
+        if le(words,pos)==address { return le(words,pos+4u64) }
+    }
+    fail .MissingRegister(address)
+}
+priv fn base(chip: esp_proto.security.Chip) -> u32 fails { ObservationError } {
+    match chip {
+        .Esp32 => 0x3ff5a000u32,
+        .Esp32S3 => 0x60007044u32,
+        .Esp32C3 => 0x60008844u32,
+        .Esp32C2 => 0x60008840u32,
+        .Esp32C6 | .Esp32H2 => 0x600b0844u32,
+        .Esp32H21 => 0x600b4044u32,
+        .Esp32H4 => 0x600b1844u32,
+        _ => fail .UnsupportedChip,
+    }
+}
+pub fn package_version(chip: esp_proto.security.Chip,words: [u8]) -> u32 fails { ObservationError } {
+    validate(words)?
+    let b=base(chip)?
+    // C2 uses word1 relative to its 0x40 MAC base. H2/H21/H4
+    // override different package bitfields in their actual runtime methods.
+    if chip is .Esp32C2 { return (word(words,b+4u32)? >> 22u32)&7u32 }
+    if chip is .Esp32H2 { return word(words,b+16u32)?&7u32 }
+    if chip is .Esp32H21 { return (word(words,b+20u32)? >> 11u32)&7u32 }
+    if chip is .Esp32H4 { return (word(words,b+16u32)? >> 12u32)&7u32 }
+    let w=word(words,b+12u32)?
+    if chip is .Esp32 { ((w>>9u32)&7u32) + (((w>>2u32)&1u32)<<3u32) }
+    else { (w>>21u32)&7u32 }
+}
+/// Original getChipRevision for supported families except S3; H21/H4 combine their own major and minor.
+pub fn chip_revision(chip: esp_proto.security.Chip,words: [u8]) -> u32 fails { ObservationError } {
+    validate(words)?
+    let b=base(chip)?
+    if chip is .Esp32S3 { fail .UnsupportedMethod }
+    if chip is .Esp32C2 { return (word(words,b+4u32)? >> 20u32)&3u32 }
+    if chip is .Esp32H21 || chip is .Esp32H4 {
+        let major=major_version(chip,words)?
+        let minor=minor_version(chip,words)?
+        return major*100u32+minor
+    }
+    let w3=word(words,b+12u32)?
+    // H2 inherits the C6 legacy low-three-bit revision getter.
+    if chip is .Esp32C3 || chip is .Esp32C6 || chip is .Esp32H2 { return (w3>>18u32)&7u32 }
+    let w5=word(words,b+20u32)?
+    let sys=word(words,0x3ff6607cu32)?
+    if ((w3>>15u32)&1u32)==0u32 { return 0u32 }
+    if ((w5>>20u32)&1u32)==0u32 { return 1u32 }
+    if ((sys>>31u32)&1u32)==0u32 { 2u32 } else { 3u32 }
+}
+priv fn ecology0(words: [u8],w3:u32,minor:u32) -> bool fails { ObservationError } {
+    if (minor&7u32)!=0u32 { return false }
+    let block2=word(words,0x6000706cu32)?
+    (block2&3u32)==1u32 && ((w3>>24u32)&7u32)==1u32
+}
+pub fn major_version(chip: esp_proto.security.Chip,words: [u8]) -> u32 fails { ObservationError } {
+    validate(words)?
+    let b=base(chip)?
+    if chip is .Esp32 { fail .UnsupportedMethod }
+    if chip is .Esp32H2 { return (word(words,b+12u32)? >> 21u32)&3u32 }
+    if chip is .Esp32H21 { return (word(words,b+20u32)? >> 8u32)&3u32 }
+    if chip is .Esp32H4 { return (word(words,b+12u32)? >> 22u32)&3u32 }
+    // C2 overrides MAC base to EFUSE_BASE+0x40, but inherits C3
+    // major/minor methods at EFUSE_BASE+0x44.
+    let rev_base=if chip is .Esp32C2 {b+4u32}else{b}
+    let w5=word(words,rev_base+20u32)?
+    if chip is .Esp32S3 {
+        let w3=word(words,b+12u32)?
+        let minor=(((w5>>23u32)&1u32)<<3u32)+((w3>>18u32)&7u32)
+        if ecology0(words,w3,minor)? { return 0u32 }
+    }
+    (w5>>24u32)&3u32
+}
+pub fn minor_version(chip: esp_proto.security.Chip,words: [u8]) -> u32 fails { ObservationError } {
+    validate(words)?
+    let b=base(chip)?
+    if chip is .Esp32 { fail .UnsupportedMethod }
+    if chip is .Esp32H2 { return (word(words,b+12u32)? >> 18u32)&7u32 }
+    if chip is .Esp32H21 { return (word(words,b+20u32)? >> 4u32)&15u32 }
+    if chip is .Esp32H4 { return (word(words,b+12u32)? >> 18u32)&15u32 }
+    let rev_base=if chip is .Esp32C2 {b+4u32}else{b}
+    let w5=word(words,rev_base+20u32)?
+    let w3=word(words,rev_base+12u32)?
+    let minor=(((w5>>23u32)&1u32)<<3u32)+((w3>>18u32)&7u32)
+    if chip is .Esp32S3 && ecology0(words,w3,minor)? { return 0u32 }
+    minor
+}
+pub fn description(chip: esp_proto.security.Chip,words: [u8]) -> str fails { ObservationError } {
+    validate(words)?
+    let b=base(chip)?
+    if chip is .Esp32 {
+        let pkg=package_version(chip,words)?
+        let rev=chip_revision(chip,words)?
+        let w3=word(words,b+12u32)?
+        let single=(w3&1u32)!=0u32
+        let name=match pkg {
+            0u32 => if single {"ESP32-S0WDQ6"} else {"ESP32-D0WDQ6"},
+            1u32 => if single {"ESP32-S0WD"} else {"ESP32-D0WD"},
+            2u32 => "ESP32-D2WD",
+            3u32 => "",
+            4u32 => "ESP32-U4WDH",
+            5u32 => if rev==3u32 {"ESP32-PICO-V3"} else {"ESP32-PICO-D4"},
+            6u32 => "ESP32-PICO-V3-02",
+            _ => "Unknown ESP32",
+        }
+        if rev==3u32 && (pkg==0u32 || pkg==1u32) { return "${name}-V3 (revision ${rev})" }
+        return "${name} (revision ${rev})"
+    }
+    if chip is .Esp32C2 || chip is .Esp32C6 {
+        let pkg=package_version(chip,words)?
+        let rev=chip_revision(chip,words)?
+        let name=if chip is .Esp32C2 {
+            if pkg==0u32 || pkg==1u32 {"ESP32-C2"}else{"unknown ESP32-C2"}
+        } else {if pkg==0u32 {"ESP32-C6"}else{"unknown ESP32-C6"}}
+        return "${name} (revision ${rev})"
+    }
+    // C3 and H-series read package first; S3 reads major/minor first.
+    let first_pkg=if chip is .Esp32S3 {0u32}else{package_version(chip,words)?}
+    let major=major_version(chip,words)?
+    let minor=minor_version(chip,words)?
+    let pkg=if chip is .Esp32S3 {package_version(chip,words)?} else {first_pkg}
+    let name=if chip is .Esp32S3 {
+        match pkg {0u32 => "ESP32-S3 (QFN56)",1u32 => "ESP32-S3-PICO-1 (LGA56)",_ => "unknown ESP32-S3",}
+    } else if chip is .Esp32H2 {
+        if pkg==0u32 {"ESP32-H2"}else{"unknown ESP32-H2"}
+    } else if chip is .Esp32H21 {
+        if pkg==0u32 {"ESP32-H21"}else{"Unknown ESP32-H21"}
+    } else if chip is .Esp32H4 {
+        if pkg==0u32 {"ESP32-H4 (QFN40)"}else{"Unknown ESP32-H4"}
+    } else {
+        match pkg {0u32 => "ESP32-C3 (QFN32)",1u32 => "ESP8685 (QFN28)",2u32 => "ESP32-C3 AZ (QFN32)",3u32 => "ESP8686 (QFN24)",_ => "Unknown ESP32-C3",}
+    }
+    "${name} (revision v${major}.${minor})"
+}
+pub fn features(chip: esp_proto.security.Chip,words: [u8]) -> Vec<str> fails { ObservationError } {
+    validate(words)?
+    let b=base(chip)?
+    let features=std.Vec.new<str>()
+    // These five upstream methods return constant feature lists and perform
+    // no reads. Preserve that distinction even for an empty valid snapshot.
+    if chip is .Esp32C2 {
+        features.push(move "Wi-Fi")
+        features.push(move "BLE")
+        return move features
+    }
+    if chip is .Esp32C6 {
+        features.push(move "Wi-Fi 6")
+        features.push(move "BT 5")
+        features.push(move "IEEE802.15.4")
+        return move features
+    }
+    if chip is .Esp32H2 || chip is .Esp32H21 || chip is .Esp32H4 {
+        features.push(move "BT 5 (LE)")
+        features.push(move "IEEE802.15.4")
+        if chip is .Esp32H4 { features.push(move "Dual Core") } else { features.push(move "Single Core") }
+        features.push(move "96MHz")
+        return move features
+    }
+    features.push(move "Wi-Fi")
+    let w3=word(words,b+12u32)?
+    let w4=word(words,b+16u32)?
+    if chip is .Esp32 {
+        if (w3&2u32)==0u32 { features.push(move " BT") }
+        if (w3&1u32)!=0u32 { features.push(move " Single Core") } else { features.push(move " Dual Core") }
+        if (w3&(1u32<<13u32))!=0u32 {
+            if (w3&(1u32<<12u32))!=0u32 { features.push(move " 160MHz") } else { features.push(move " 240MHz") }
+        }
+        let pkg=package_version(chip,words)?
+        if pkg==2u32 || pkg==4u32 || pkg==5u32 || pkg==6u32 { features.push(move " Embedded Flash") }
+        if pkg==6u32 { features.push(move " Embedded PSRAM") }
+        if ((w4>>8u32)&31u32)!=0u32 { features.push(move " VRef calibration in efuse") }
+        if ((w3>>14u32)&1u32)!=0u32 { features.push(move " BLK3 partially reserved") }
+        let w6=word(words,b+24u32)?
+        let scheme=match w6&3u32 {0u32=>"None",1u32=>"3/4",2u32=>"Repeat (UNSUPPORTED)",_=>"Invalid",}
+        features.push(move " Coding Scheme ${scheme}")
+        return move features
+    }
+    features.push(move "BLE")
+    let cap=(w3>>27u32)&7u32
+    let vendor=match w4&7u32 {
+        1u32=>"XMC",2u32=>"GD",3u32=>"FM",4u32=>"TT",5u32=>if chip is .Esp32S3 {"BY"}else{"ZBIT"},_=>"",
+    }
+    if cap!=0u32 {
+        let flash=if chip is .Esp32S3 {
+            match cap {1u32=>"Embedded Flash 8MB",2u32=>"Embedded Flash 4MB",_=>"Unknown Embedded Flash",}
+        } else {
+            match cap {1u32=>"Embedded Flash 4MB",2u32=>"Embedded Flash 2MB",3u32=>"Embedded Flash 1MB",4u32=>"Embedded Flash 8MB",_=>"Unknown Embedded Flash",}
+        }
+        features.push(move "${flash} (${vendor})")
+    }
+    if chip is .Esp32S3 {
+        let psram=(w4>>3u32)&3u32
+        if psram!=0u32 {
+            let label=match psram {1u32=>"Embedded PSRAM 8MB",2u32=>"Embedded PSRAM 2MB",_=>"Unknown Embedded PSRAM",}
+            let vendor=match (w4>>7u32)&3u32 {1u32=>"AP_3v3",2u32=>"AP_1v8",_=>"",}
+            features.push(move "${label} (${vendor})")
+        }
+    }
+    move features
+}
+pub fn read_mac(chip: esp_proto.security.Chip,words: [u8]) -> str fails { ObservationError } {
+    validate(words)?
+    let b=base(chip)?
+    let start=if chip is .Esp32 {b+4u32} else {b}
+    let lo=word(words,start)?
+    let hi=word(words,start+4u32)?
+    let a=std.text.fmt_hex_u64(((hi>>8u32)&255u32).to_u64(),2u64)
+    let b2=std.text.fmt_hex_u64((hi&255u32).to_u64(),2u64)
+    let c=std.text.fmt_hex_u64(((lo>>24u32)&255u32).to_u64(),2u64)
+    let d=std.text.fmt_hex_u64(((lo>>16u32)&255u32).to_u64(),2u64)
+    let e=std.text.fmt_hex_u64(((lo>>8u32)&255u32).to_u64(),2u64)
+    let f=std.text.fmt_hex_u64((lo&255u32).to_u64(),2u64)
+    "${a}:${b2}:${c}:${d}:${e}:${f}"
+}
+pub fn crystal(chip: esp_proto.security.Chip,baud:u32,words:[u8]) -> Crystal fails { ObservationError } {
+    validate(words)?
+    let _=base(chip)?
+    if chip is .Esp32H2 || chip is .Esp32H21 || chip is .Esp32H4 {
+        return Crystal { mhz: 32u32, warning: false }
+    }
+    if !(chip is .Esp32 || chip is .Esp32C2) { return Crystal { mhz: 40u32, warning: false } }
+    let uart=if chip is .Esp32C2 {0x60000014u32}else{0x3ff40014u32}
+    let div=word(words,uart)? & 0xfffffu32
+    // U32 baud * U20 divisor fits under 2^52; exact comparison to MHz thresholds.
+    let scale=baud.to_u64()*div.to_u64()
+    let mhz=if scale>33000000u64 {40u32} else {26u32}
+    let expected=mhz.to_u64()*1000000u64
+    let delta=if scale>=expected {scale-expected}else{expected-scale}
+    Crystal {mhz:mhz,warning:delta>1000000u64}
+}
+priv fn text_abi(move s: str,mut out:[u8]) -> i32 {
+    let bytes=std.text.into_bytes(move s)
+    let view=bytes.view_of()
+    if out.len()<view.len() { return -2 }
+    for i in 0u64..view.len() { out[i]=view[i] }
+    view.len().to_i32()
+}
+priv fn number_abi(n:u32,mut out:[u8]) -> i32 {
+    if out.len()<4u64 { return -2 }
+    for i in 0u64..4u64 { out[i]=((n>>(i.to_u32()*8u32))&255u32).to_u8() }
+    4
+}
+priv fn render(chip:esp_proto.security.Chip,kind:i32,baud:u32,words:[u8],mut out:[u8]) -> i32 fails { ObservationError } {
+    let _=base(chip)?
+    validate(words)?
+    match kind {
+        0=>text_abi(move description(chip,words)?,mut out),
+        1=>{
+            let f=features(chip,words)?
+            text_abi(move std.text.join(f,"\n"),mut out)
+        },
+        2=>text_abi(move read_mac(chip,words)?,mut out),
+        3=>{
+            let report=crystal(chip,baud,words)?
+            if out.len()<5u64 { return -2 }
+            let _=number_abi(report.mhz,mut out)
+            out[4]=if report.warning {1u8}else{0u8}
+            5
+        },
+        4=>number_abi(package_version(chip,words)?,mut out),
+        5=>number_abi(chip_revision(chip,words)?,mut out),
+        6=>number_abi(major_version(chip,words)?,mut out),
+        7=>number_abi(minor_version(chip,words)?,mut out),
+        _=>fail .UnsupportedMethod,
+    }
+}
+/// Profile indices use chip_profile.chip_at, not ROM IDs. Text output raw ASCII;
+/// feature lines separated by LF, no terminal LF. Numeric output little endian;
+/// crystal has additional warning byte. Typed Blood errors are collapsed for FFI.
+/// -1 unsupported, -2 short output, -3 malformed, -4 duplicate, -5 missing.
+/// All error paths preserve output.
+@export("esp_chip_observation_query")
+pub fn query_abi(chip_index:i32,kind:i32,baud:u32,words:[u8],mut out:[u8]) -> i32 {
+    render(esp_proto.chip_profile.chip_at(chip_index),kind,baud,words,mut out) catch {
+        ObservationError.UnsupportedChip | ObservationError.UnsupportedMethod => return -1,
+        ObservationError.MalformedSnapshot => return -3,
+        ObservationError.DuplicateRegister(_) => return -4,
+        ObservationError.MissingRegister(_) => return -5,
+    }
+}
