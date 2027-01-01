@@ -43,7 +43,7 @@ jobs:
           git -C "$RUNNER_TEMP/bloodport-source" apply "$GITHUB_WORKSPACE/patches/bloodport-v0.1.4-separate-sanitizers.patch"
           (cd "$RUNNER_TEMP/bloodport-source" && blood check && blood test && blood build -o "$RUNNER_TEMP/bloodport-bin")
       - name: Typecheck, lint and unit tests
-        run: blood check && blood lint && blood test --engine vm && blood test
+        run: blood check && blood lint && blood test --engine vm esp_proto.tests.protocol_test esp_proto.tests.slip_decode_test esp_proto.tests.digest_test esp_proto.tests.packet_test && blood test
       - name: Build native and WASM
         run: blood build --emit cdylib -o libprotocol.so && blood build --target wasm32-unknown-unknown --emit cdylib -o protocol.wasm && sha256sum libprotocol.so protocol.wasm
       - name: Differential tests against actual upstream
@@ -61,6 +61,8 @@ jobs:
         run: bash tools/evidence-run.sh md5 bash tools/md5-ci.sh "$RUNNER_TEMP/upstream"
       - name: Packet codec native and WASM compatibility
         run: bash tools/evidence-run.sh packet bash tools/packet-ci.sh "$RUNNER_TEMP/upstream"
+      - name: Native ROM session dependency and baseline replay
+        run: bash tools/evidence-run.sh session bash tools/session-ci.sh "$RUNNER_TEMP/upstream"
       - name: Replay evidence retention regression tests
         run: bash tests/replay_evidence.test.sh
       - name: BloodPort record, replay, fuzz, strict gate

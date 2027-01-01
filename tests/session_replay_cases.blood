@@ -1,0 +1,145 @@
+// generated from pinned original packet baseline; regenerate using tools/session-replay-gen.mjs
+namespace esp_proto.tests.session_replay
+
+test "actual readPacket baseline: negative-value" {
+    let wire: Vec<u8> = [1u8, 8u8, 2u8, 0u8, 255u8, 255u8, 255u8, 255u8, 1u8, 2u8]
+    let lengths: Vec<u64> = [10u64]
+    let rx = [0u8; 64]
+    provide { Recorded(move wire, move lengths) } {
+        let r = esp_proto.session.read_packet(8, 123u64, mut rx)?
+        assert r.value == -1 && r.payload_length == 2u64 && r.reads == 1u64
+        assert rx[8] == 1u8
+        assert rx[9] == 2u8
+        let stats = esp_proto.session.Transport.read(124u64, mut rx)?
+        assert stats == 2u64 && rx[0] == 1u8 && rx[1] == 0u8
+    }
+}
+
+test "actual readPacket baseline: minimum-signed" {
+    let wire: Vec<u8> = [1u8, 8u8, 0u8, 0u8, 0u8, 0u8, 0u8, 128u8]
+    let lengths: Vec<u64> = [8u64]
+    let rx = [0u8; 64]
+    provide { Recorded(move wire, move lengths) } {
+        let r = esp_proto.session.read_packet(8, 123u64, mut rx)?
+        assert r.value == -2147483648 && r.payload_length == 0u64 && r.reads == 1u64
+        let stats = esp_proto.session.Transport.read(124u64, mut rx)?
+        assert stats == 2u64 && rx[0] == 1u8 && rx[1] == 0u8
+    }
+}
+
+test "actual readPacket baseline: null-op" {
+    let wire: Vec<u8> = [1u8, 9u8, 1u8, 0u8, 0u8, 0u8, 0u8, 0u8, 7u8]
+    let lengths: Vec<u64> = [9u64]
+    let rx = [0u8; 64]
+    provide { Recorded(move wire, move lengths) } {
+        let r = esp_proto.session.read_packet(-1, 123u64, mut rx)?
+        assert r.value == 0 && r.payload_length == 1u64 && r.reads == 1u64
+        assert rx[8] == 7u8
+        let stats = esp_proto.session.Transport.read(124u64, mut rx)?
+        assert stats == 2u64 && rx[0] == 1u8 && rx[1] == 0u8
+    }
+}
+
+test "actual readPacket baseline: skip-short-dir-op" {
+    let wire: Vec<u8> = [1u8, 8u8, 0u8, 8u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 1u8, 9u8, 1u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 1u8, 8u8, 1u8, 0u8, 0u8, 0u8, 0u8, 0u8, 9u8]
+    let lengths: Vec<u64> = [2u64, 8u64, 9u64, 9u64]
+    let rx = [0u8; 64]
+    provide { Recorded(move wire, move lengths) } {
+        let r = esp_proto.session.read_packet(8, 123u64, mut rx)?
+        assert r.value == 0 && r.payload_length == 1u64 && r.reads == 4u64
+        assert rx[8] == 9u8
+        let stats = esp_proto.session.Transport.read(124u64, mut rx)?
+        assert stats == 2u64 && rx[0] == 4u8 && rx[1] == 0u8
+    }
+}
+
+test "actual readPacket baseline: mismatch-unsupported" {
+    let wire: Vec<u8> = [1u8, 9u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 1u8, 5u8]
+    let lengths: Vec<u64> = [10u64]
+    let rx = [0u8; 64]
+    provide { Recorded(move wire, move lengths) } {
+        let r = try esp_proto.session.read_packet(8, 123u64, mut rx)
+        assert r is .Err(e) && e is .Unsupported
+        let stats = esp_proto.session.Transport.read(124u64, mut rx)?
+        assert stats == 2u64 && rx[0] == 1u8 && rx[1] == 1u8
+    }
+}
+
+test "actual readPacket baseline: same-op-unsupported" {
+    let wire: Vec<u8> = [1u8, 8u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 1u8, 5u8]
+    let lengths: Vec<u64> = [10u64]
+    let rx = [0u8; 64]
+    provide { Recorded(move wire, move lengths) } {
+        let r = esp_proto.session.read_packet(8, 123u64, mut rx)?
+        assert r.value == 0 && r.payload_length == 2u64 && r.reads == 1u64
+        assert rx[8] == 1u8
+        assert rx[9] == 5u8
+        let stats = esp_proto.session.Transport.read(124u64, mut rx)?
+        assert stats == 2u64 && rx[0] == 1u8 && rx[1] == 0u8
+    }
+}
+
+test "actual readPacket baseline: declared-length-small" {
+    let wire: Vec<u8> = [1u8, 8u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 1u8, 2u8, 3u8]
+    let lengths: Vec<u64> = [11u64]
+    let rx = [0u8; 64]
+    provide { Recorded(move wire, move lengths) } {
+        let r = esp_proto.session.read_packet(8, 123u64, mut rx)?
+        assert r.value == 0 && r.payload_length == 3u64 && r.reads == 1u64
+        assert rx[8] == 1u8
+        assert rx[9] == 2u8
+        assert rx[10] == 3u8
+        let stats = esp_proto.session.Transport.read(124u64, mut rx)?
+        assert stats == 2u64 && rx[0] == 1u8 && rx[1] == 0u8
+    }
+}
+
+test "actual readPacket baseline: declared-length-large" {
+    let wire: Vec<u8> = [1u8, 8u8, 255u8, 255u8, 0u8, 0u8, 0u8, 0u8, 1u8]
+    let lengths: Vec<u64> = [9u64]
+    let rx = [0u8; 64]
+    provide { Recorded(move wire, move lengths) } {
+        let r = esp_proto.session.read_packet(8, 123u64, mut rx)?
+        assert r.value == 0 && r.payload_length == 1u64 && r.reads == 1u64
+        assert rx[8] == 1u8
+        let stats = esp_proto.session.Transport.read(124u64, mut rx)?
+        assert stats == 2u64 && rx[0] == 1u8 && rx[1] == 0u8
+    }
+}
+
+test "actual readPacket baseline: no-response" {
+    let wire: Vec<u8> = [0u8]
+    let lengths: Vec<u64> = [0u64]
+    let rx = [0u8; 64]
+    provide { Recorded(move wire, move lengths) } {
+        let r = try esp_proto.session.read_packet(8, 123u64, mut rx)
+        assert r is .Err(e) && e is .InvalidResponse
+        let stats = esp_proto.session.Transport.read(124u64, mut rx)?
+        assert stats == 2u64 && rx[0] == 100u8 && rx[1] == 0u8
+    }
+}
+
+test "actual readPacket baseline: hundredth-accepted" {
+    let wire: Vec<u8> = [1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 8u8, 1u8, 0u8, 0u8, 0u8, 0u8, 0u8, 42u8]
+    let lengths: Vec<u64> = [1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 9u64]
+    let rx = [0u8; 64]
+    provide { Recorded(move wire, move lengths) } {
+        let r = esp_proto.session.read_packet(8, 123u64, mut rx)?
+        assert r.value == 0 && r.payload_length == 1u64 && r.reads == 100u64
+        assert rx[8] == 42u8
+        let stats = esp_proto.session.Transport.read(124u64, mut rx)?
+        assert stats == 2u64 && rx[0] == 100u8 && rx[1] == 0u8
+    }
+}
+
+test "actual readPacket baseline: 101st-not-read" {
+    let wire: Vec<u8> = [1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 8u8, 1u8, 0u8, 0u8, 0u8, 0u8, 0u8, 42u8]
+    let lengths: Vec<u64> = [1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 1u64, 9u64]
+    let rx = [0u8; 64]
+    provide { Recorded(move wire, move lengths) } {
+        let r = try esp_proto.session.read_packet(8, 123u64, mut rx)
+        assert r is .Err(e) && e is .InvalidResponse
+        let stats = esp_proto.session.Transport.read(124u64, mut rx)?
+        assert stats == 2u64 && rx[0] == 100u8 && rx[1] == 0u8
+    }
+}

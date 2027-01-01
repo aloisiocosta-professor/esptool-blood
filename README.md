@@ -21,6 +21,9 @@ Port experimental, público e independente do [esptool-js](https://github.com/es
 ## Candidato PORT-003
 - Codec puro de pacotes e status em Blood, com erros tipados. [Baseline e limites](evidence/port-003-packets/README.md): duas divergências de segurança explícitas, sessão ROM ainda pendente.
 
+## Sessão ROM nativa experimental
+- Serviço Blood Transport explícito com needs/fails, sem provedor físico padrão. [Testes e limites](evidence/port-003-session/README.md); ponte assíncrona do navegador e identificação real do chip pendentes.
+
 ## Arquitetura pretendida
 ```mermaid
 flowchart LR

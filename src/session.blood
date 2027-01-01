@@ -1,0 +1,99 @@
+namespace esp_proto.session
+
+@derive(Copy)
+pub enum TransportError { Disconnected, Timeout, Io }
+@derive(Copy)
+pub enum SessionError {
+    InvalidOp, Oversize, ShortOutput, Unsupported, InvalidResponse, InvalidLength,
+    Disconnected, Timeout, Io, StatusFailed, ShortStatus
+}
+
+/// No default provider: a caller must explicitly supply a transport.
+/// read returns number of bytes written, zero when no packet is available.
+pub service Transport {
+    fn flush() -> () fails { TransportError }
+    fn write(data: [u8]) -> () fails { TransportError }
+    fn read(timeout: u64, mut output: [u8]) -> u64 fails { TransportError }
+    fn drain() -> () fails { TransportError }
+}
+
+@derive(Copy)
+pub struct Reply {
+    pub value: i32,
+    pub payload_length: u64,
+    pub declared_length: u64,
+    pub reads: u64,
+}
+
+/// Packet data remains in caller-owned rx buffer. Read budget is 100 per command,
+/// not a global wall-clock bound; each provider honors the passed timeout.
+pub fn read_packet(op: i32, timeout: u64, mut rx: [u8]) -> Reply needs { Transport } fails { SessionError } {
+    if op < -1 || op > 255 { fail .InvalidOp }
+    for count in 0u64..100u64 {
+        let length = Transport.read(timeout, mut rx) catch {
+            TransportError.Disconnected => fail .Disconnected,
+            TransportError.Timeout => fail .Timeout,
+            TransportError.Io => fail .Io,
+        }
+        if length > rx.len() { fail .InvalidLength }
+        let response = esp_proto.packet.inspect_response(rx[..length], op) catch {
+            esp_proto.packet.PacketError.UnsupportedCommand => {
+                Transport.drain() catch {
+                    TransportError.Disconnected => fail .Disconnected,
+                    TransportError.Timeout => fail .Timeout,
+                    TransportError.Io => fail .Io,
+                }
+                fail .Unsupported
+            },
+            esp_proto.packet.PacketError.InvalidOp => fail .InvalidOp,
+            esp_proto.packet.PacketError.Oversize => fail .Oversize,
+            esp_proto.packet.PacketError.ShortOutput => fail .ShortOutput,
+            esp_proto.packet.PacketError.StatusFailed => fail .StatusFailed,
+            esp_proto.packet.PacketError.ShortStatus => fail .ShortStatus,
+        }
+        if response.accepted {
+            return Reply { value: response.value, payload_length: length-8u64, declared_length: response.declared_length, reads: count+1u64 }
+        }
+    }
+    fail .InvalidResponse
+}
+
+/// -1 means null op: skip flush and write, optionally receive response.
+/// Preflight request before performing transport side effects.
+pub fn command(op: i32, data: [u8], checksum: i32, wait_response: bool, timeout: u64, mut tx: [u8], mut rx: [u8]) -> Reply needs { Transport } fails { SessionError } {
+    if op != -1 {
+        let length = esp_proto.packet.encode_request(op, data, checksum, mut tx) catch {
+            esp_proto.packet.PacketError.InvalidOp => fail .InvalidOp,
+            esp_proto.packet.PacketError.Oversize => fail .Oversize,
+            esp_proto.packet.PacketError.ShortOutput => fail .ShortOutput,
+            esp_proto.packet.PacketError.UnsupportedCommand => fail .Unsupported,
+            esp_proto.packet.PacketError.StatusFailed => fail .StatusFailed,
+            esp_proto.packet.PacketError.ShortStatus => fail .ShortStatus,
+        }
+        Transport.flush() catch {
+            TransportError.Disconnected => fail .Disconnected,
+            TransportError.Timeout => fail .Timeout,
+            TransportError.Io => fail .Io,
+        }
+        Transport.write(tx[..length]) catch {
+            TransportError.Disconnected => fail .Disconnected,
+            TransportError.Timeout => fail .Timeout,
+            TransportError.Io => fail .Io,
+        }
+    }
+    if !wait_response { return Reply { value: 0, payload_length: 0u64, declared_length: 0u64, reads: 0u64 } }
+    read_packet(op, timeout, mut rx)?
+}
+
+pub fn check_command(op: i32, data: [u8], checksum: i32, response_length: u64, timeout: u64, mut tx: [u8], mut rx: [u8]) -> Reply needs { Transport } fails { SessionError } {
+    let r = command(op, data, checksum, true, timeout, mut tx, mut rx)?
+    esp_proto.packet.check_status(rx[8u64..8u64+r.payload_length], response_length) catch {
+        esp_proto.packet.PacketError.InvalidOp => fail .InvalidOp,
+        esp_proto.packet.PacketError.Oversize => fail .Oversize,
+        esp_proto.packet.PacketError.ShortOutput => fail .ShortOutput,
+        esp_proto.packet.PacketError.UnsupportedCommand => fail .Unsupported,
+        esp_proto.packet.PacketError.StatusFailed => fail .StatusFailed,
+        esp_proto.packet.PacketError.ShortStatus => fail .ShortStatus,
+    }
+    r
+}

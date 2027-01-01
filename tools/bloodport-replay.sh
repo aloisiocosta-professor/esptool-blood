@@ -47,7 +47,11 @@ cp "$root/src/digest.blood" blood/esp_proto/src/digest.blood
 cp "$root/src/packet.blood" blood/esp_proto/src/packet.blood
 cp "$root/tools/bloodport-stdio.blood.in" blood/esp_proto/src/port.blood
 mkdir -p blood/esp_proto/tests
-cp "$root/tests/"*.blood blood/esp_proto/tests/
+# Preserve the checksum executable harness scope from PORT-003 codec.
+# Native effectful session replay and full-package lint/sanitizers run separately in CI.
+for test in protocol_test slip_decode_test digest_test packet_test; do
+  cp "$root/tests/$test.blood" blood/esp_proto/tests/
+done
 sed -i '/entry:/a\    ffi: Ffi { symbols: ["esp_checksum", "esp_slip_encode", "esp_slip_decode_chunk", "esp_md5", "esp_packet_encode", "esp_packet_response", "esp_packet_status"] }' blood/esp_proto/package.blood
 printf -v oracle 'node %q %q' "$root/tools/checksum-oracle.mjs" "$upstream"
 run_step record "$bp" record esp_proto --cmd "$oracle"
