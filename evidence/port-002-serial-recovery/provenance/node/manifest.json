@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "candidate_commit": "043d5ec93439002a44b04376db3856d0b1dbcb3d",
+  "candidate_tree": "68c0824aee8389bc29d23c94204b380e06d9bd73",
+  "baseline_commit": "a7d2f6ff48eafa1a51b13986d9ea4a975e565912",
+  "runner_sha256": "5dcc8b514a10ca2eb34f28938e577ad64792e003545c20f6960e331ea906a9e6",
+  "command_argv": [
+    "node",
+    "--test",
+    "tests/serial-recovery.test.mjs"
+  ],
+  "cwd": "candidate checkout",
+  "started_utc": "2027-01-01T18:52:19.764784+00:00",
+  "system": "Linux",
+  "architecture": "x86_64",
+  "kernel": "6.18.64",
+  "tools": {
+    "blood": {
+      "available": false
+    },
+    "node": {
+      "version": "v24.24.0",
+      "sha256": "564f3d4289b0ce68b048c6ec3555e7b37154ff4419409c7f1319ab211609d9cd"
+    },
+    "python3": {
+      "version": "Python 3.12.16",
+      "sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796"
+    },
+    "clang": {
+      "available": false
+    },
+    "wasm_ld": {
+      "available": false
+    }
+  },
+  "verdict_cache_disabled": false,
+  "redactions": [
+    "candidate checkout",
+    "workspace parent",
+    "home",
+    "fallback cache"
+  ],
+  "clean_before": true,
+  "finished_utc": "2027-01-01T18:52:20.225422+00:00",
+  "duration_seconds": 0.375569,
+  "child_exit_status": 0,
+  "exit_status": 0,
+  "clean_after": true,
+  "log_sha256": "58038b225a4c6c67cbd607efc0141b6817854933d4aef60f7ca9ff8b5da6d87c"
+}
