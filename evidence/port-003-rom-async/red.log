@@ -1,0 +1,16 @@
+query-v2 test scope=workspace
+refused request: [load] rejected unbound_name: esp_proto.rom_async.step_abi is not bound; did you mean esp_proto.session.step_abi? (tests/rom_async_machine_test.blood) at tests/rom_async_machine_test.blood:8:12
+ --> tests/rom_async_machine_test.blood:8:12
+  |
+8 |     assert esp_proto.rom_async.step_abi(m,empty[..0],empty[..0],mut out)==1
+[load] rejected unbound_name: esp_proto.rom_async.step_abi is not bound; did you mean esp_proto.session.step_abi? (tests/rom_async_machine_test.blood) at tests/rom_async_machine_test.blood:23:12
+  --> tests/rom_async_machine_test.blood:23:12
+   |
+23 |     assert esp_proto.rom_async.step_abi(m,empty[..0],empty[..0],mut out)==-3
+[load] rejected unbound_name: esp_proto.rom_async.step_abi is not bound; did you mean esp_proto.session.step_abi? (tests/rom_async_machine_test.blood) at tests/rom_async_machine_test.blood:33:12
+  --> tests/rom_async_machine_test.blood:33:12
+   |
+33 |     assert esp_proto.rom_async.step_abi(m,empty[..0],empty[..0],mut out)==-7
+
+listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1
+exit=2

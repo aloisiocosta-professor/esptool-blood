@@ -1,0 +1,15 @@
+RED: queued DTR no queued DTR dispatch after disconnect: [["signals",{"dataTerminalReady":true}],["close"]] != [["close"]]
+RED: queued RTS no queued RTS dispatch after disconnect: [["signals",{"requestToSend":true}],["close"]] != [["close"]]
+RED: queued combined no queued combined dispatch after disconnect: [["signals",{"dataTerminalReady":true,"requestToSend":false,"break":true}],["close"]] != [["close"]]
+RED: queued baud capability no queued baud capability dispatch after disconnect: [["baud",230400],["close"]] != [["close"]]
+PASS: queued reset
+file://<checkout>/tests/serial-lifecycle-cases.mjs:142
+  if(failures.length)throw Error(failures.join('; '));
+                           ^
+
+Error: DTR: no queued DTR dispatch after disconnect: [["signals",{"dataTerminalReady":true}],["close"]] != [["close"]]; RTS: no queued RTS dispatch after disconnect: [["signals",{"requestToSend":true}],["close"]] != [["close"]]; combined: no queued combined dispatch after disconnect: [["signals",{"dataTerminalReady":true,"requestToSend":false,"break":true}],["close"]] != [["close"]]; baud capability: no queued baud capability dispatch after disconnect: [["baud",230400],["close"]] != [["close"]]
+    at runDispatchCases (file://<checkout>/tests/serial-lifecycle-cases.mjs:142:28)
+    at async file://<checkout>/[eval1]:1:123
+
+Node.js v24.24.0
+exit=1
