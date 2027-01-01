@@ -1,0 +1,1195 @@
+{
+  "upstream": "a7d2f6ff48eafa1a51b13986d9ea4a975e565912",
+  "scope": "actual ESPLoader getSecurityInfo/romFromChipId/chipFromMagicValue and parseSecurityFlags; synthetic transport, no hardware",
+  "security": [
+    {
+      "id": "zero",
+      "packets": [
+        [
+          1,
+          20,
+          22,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          37,
+          0,
+          1,
+          2,
+          7,
+          15,
+          31,
+          255,
+          9,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "failAt": -1,
+      "result": {
+        "info": {
+          "flags": 0,
+          "flashCryptCnt": 37,
+          "keyPurposes": [
+            0,
+            1,
+            2,
+            7,
+            15,
+            31,
+            255
+          ],
+          "chipId": 9,
+          "apiVersion": 1,
+          "parsedFlags": {
+            "SECURE_BOOT_EN": false,
+            "SECURE_BOOT_AGGRESSIVE_REVOKE": false,
+            "SECURE_DOWNLOAD_ENABLE": false,
+            "SECURE_BOOT_KEY_REVOKE0": false,
+            "SECURE_BOOT_KEY_REVOKE1": false,
+            "SECURE_BOOT_KEY_REVOKE2": false,
+            "SOFT_DIS_JTAG": false,
+            "HARD_DIS_JTAG": false,
+            "DIS_USB": false,
+            "DIS_DOWNLOAD_DCACHE": false,
+            "DIS_DOWNLOAD_ICACHE": false
+          }
+        }
+      },
+      "events": [
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000
+        }
+      ]
+    },
+    {
+      "id": "all-flags",
+      "packets": [
+        [
+          1,
+          20,
+          22,
+          0,
+          0,
+          0,
+          0,
+          0,
+          255,
+          7,
+          0,
+          0,
+          37,
+          0,
+          1,
+          2,
+          7,
+          15,
+          31,
+          255,
+          9,
+          0,
+          0,
+          0,
+          255,
+          255,
+          255,
+          255,
+          0,
+          0
+        ]
+      ],
+      "failAt": -1,
+      "result": {
+        "info": {
+          "flags": 2047,
+          "flashCryptCnt": 37,
+          "keyPurposes": [
+            0,
+            1,
+            2,
+            7,
+            15,
+            31,
+            255
+          ],
+          "chipId": 9,
+          "apiVersion": 4294967295,
+          "parsedFlags": {
+            "SECURE_BOOT_EN": true,
+            "SECURE_BOOT_AGGRESSIVE_REVOKE": true,
+            "SECURE_DOWNLOAD_ENABLE": true,
+            "SECURE_BOOT_KEY_REVOKE0": true,
+            "SECURE_BOOT_KEY_REVOKE1": true,
+            "SECURE_BOOT_KEY_REVOKE2": true,
+            "SOFT_DIS_JTAG": true,
+            "HARD_DIS_JTAG": true,
+            "DIS_USB": true,
+            "DIS_DOWNLOAD_DCACHE": true,
+            "DIS_DOWNLOAD_ICACHE": true
+          }
+        }
+      },
+      "events": [
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000
+        }
+      ]
+    },
+    {
+      "id": "high-unsigned",
+      "packets": [
+        [
+          1,
+          20,
+          22,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          4,
+          0,
+          128,
+          37,
+          0,
+          1,
+          2,
+          7,
+          15,
+          31,
+          255,
+          255,
+          255,
+          255,
+          255,
+          0,
+          0,
+          0,
+          128,
+          0,
+          0
+        ]
+      ],
+      "failAt": -1,
+      "result": {
+        "info": {
+          "flags": 2147484676,
+          "flashCryptCnt": 37,
+          "keyPurposes": [
+            0,
+            1,
+            2,
+            7,
+            15,
+            31,
+            255
+          ],
+          "chipId": 4294967295,
+          "apiVersion": 2147483648,
+          "parsedFlags": {
+            "SECURE_BOOT_EN": false,
+            "SECURE_BOOT_AGGRESSIVE_REVOKE": false,
+            "SECURE_DOWNLOAD_ENABLE": true,
+            "SECURE_BOOT_KEY_REVOKE0": false,
+            "SECURE_BOOT_KEY_REVOKE1": false,
+            "SECURE_BOOT_KEY_REVOKE2": false,
+            "SOFT_DIS_JTAG": false,
+            "HARD_DIS_JTAG": false,
+            "DIS_USB": false,
+            "DIS_DOWNLOAD_DCACHE": false,
+            "DIS_DOWNLOAD_ICACHE": true
+          }
+        }
+      },
+      "events": [
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000
+        }
+      ]
+    },
+    {
+      "id": "s2-layout",
+      "packets": [
+        [
+          1,
+          20,
+          14,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          37,
+          0,
+          1,
+          2,
+          7,
+          15,
+          31,
+          255,
+          0,
+          0
+        ],
+        [
+          1,
+          20,
+          14,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          37,
+          0,
+          1,
+          2,
+          7,
+          15,
+          31,
+          255,
+          0,
+          0
+        ]
+      ],
+      "failAt": -1,
+      "result": {
+        "info": {
+          "flags": 4,
+          "flashCryptCnt": 37,
+          "keyPurposes": [
+            0,
+            1,
+            2,
+            7,
+            15,
+            31,
+            255
+          ],
+          "chipId": null,
+          "apiVersion": null,
+          "parsedFlags": {
+            "SECURE_BOOT_EN": false,
+            "SECURE_BOOT_AGGRESSIVE_REVOKE": false,
+            "SECURE_DOWNLOAD_ENABLE": true,
+            "SECURE_BOOT_KEY_REVOKE0": false,
+            "SECURE_BOOT_KEY_REVOKE1": false,
+            "SECURE_BOOT_KEY_REVOKE2": false,
+            "SOFT_DIS_JTAG": false,
+            "HARD_DIS_JTAG": false,
+            "DIS_USB": false,
+            "DIS_DOWNLOAD_DCACHE": false,
+            "DIS_DOWNLOAD_ICACHE": false
+          }
+        }
+      },
+      "events": [
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000
+        },
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000
+        }
+      ]
+    },
+    {
+      "id": "unsupported",
+      "packets": [
+        [
+          1,
+          21,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          5
+        ]
+      ],
+      "failAt": -1,
+      "result": {
+        "error": "UnsupportedCommandError",
+        "message": "unsupported command error"
+      },
+      "events": [
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000
+        },
+        {
+          "op": "drain"
+        }
+      ]
+    },
+    {
+      "id": "short-twice",
+      "packets": [
+        [
+          1,
+          20,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          20,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "failAt": -1,
+      "result": {
+        "error": "ESPError",
+        "message": "Failed to get security info.\n Only got 1 bytes of data."
+      },
+      "events": [
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000
+        },
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000
+        }
+      ]
+    },
+    {
+      "id": "timeout-fallback",
+      "packets": [
+        [],
+        [
+          1,
+          20,
+          14,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          37,
+          0,
+          1,
+          2,
+          7,
+          15,
+          31,
+          255,
+          0,
+          0
+        ]
+      ],
+      "failAt": 0,
+      "result": {
+        "info": {
+          "flags": 0,
+          "flashCryptCnt": 37,
+          "keyPurposes": [
+            0,
+            1,
+            2,
+            7,
+            15,
+            31,
+            255
+          ],
+          "chipId": null,
+          "apiVersion": null,
+          "parsedFlags": {
+            "SECURE_BOOT_EN": false,
+            "SECURE_BOOT_AGGRESSIVE_REVOKE": false,
+            "SECURE_DOWNLOAD_ENABLE": false,
+            "SECURE_BOOT_KEY_REVOKE0": false,
+            "SECURE_BOOT_KEY_REVOKE1": false,
+            "SECURE_BOOT_KEY_REVOKE2": false,
+            "SOFT_DIS_JTAG": false,
+            "HARD_DIS_JTAG": false,
+            "DIS_USB": false,
+            "DIS_DOWNLOAD_DCACHE": false,
+            "DIS_DOWNLOAD_ICACHE": false
+          }
+        }
+      },
+      "events": [
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000
+        },
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000
+        }
+      ]
+    },
+    {
+      "id": "timeout-last",
+      "packets": [
+        [
+          1,
+          20,
+          14,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          37,
+          0,
+          1,
+          2,
+          7,
+          15,
+          31,
+          255,
+          0,
+          0
+        ],
+        []
+      ],
+      "failAt": 1,
+      "result": {
+        "error": "Error",
+        "message": "synthetic timeout"
+      },
+      "events": [
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000
+        },
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000
+        }
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "key": "esp8266",
+      "name": "ESP8266",
+      "imageId": null,
+      "usesMagic": true
+    },
+    {
+      "key": "esp32",
+      "name": "ESP32",
+      "imageId": 0,
+      "usesMagic": true
+    },
+    {
+      "key": "esp32s2",
+      "name": "ESP32-S2",
+      "imageId": 2,
+      "usesMagic": true
+    },
+    {
+      "key": "esp32s3",
+      "name": "ESP32-S3",
+      "imageId": 9,
+      "usesMagic": false
+    },
+    {
+      "key": "esp32s31",
+      "name": "ESP32-S31",
+      "imageId": 32,
+      "usesMagic": false
+    },
+    {
+      "key": "esp32c3",
+      "name": "ESP32-C3",
+      "imageId": 5,
+      "usesMagic": false
+    },
+    {
+      "key": "esp32c2",
+      "name": "ESP32-C2",
+      "imageId": 12,
+      "usesMagic": false
+    },
+    {
+      "key": "esp32c6",
+      "name": "ESP32-C6",
+      "imageId": 13,
+      "usesMagic": false
+    },
+    {
+      "key": "esp32c61",
+      "name": "ESP32-C61",
+      "imageId": 20,
+      "usesMagic": false
+    },
+    {
+      "key": "esp32c5",
+      "name": "ESP32-C5",
+      "imageId": 23,
+      "usesMagic": false
+    },
+    {
+      "key": "esp32e22",
+      "name": "ESP32-E22",
+      "imageId": 31,
+      "usesMagic": false
+    },
+    {
+      "key": "esp32h2",
+      "name": "ESP32-H2",
+      "imageId": 16,
+      "usesMagic": false
+    },
+    {
+      "key": "esp32h21",
+      "name": "ESP32-H21",
+      "imageId": 25,
+      "usesMagic": false
+    },
+    {
+      "key": "esp32p4",
+      "name": "ESP32-P4",
+      "imageId": 18,
+      "usesMagic": false
+    },
+    {
+      "key": "esp32h4",
+      "name": "ESP32-H4",
+      "imageId": 28,
+      "usesMagic": false
+    }
+  ],
+  "byId": [
+    {
+      "id": 0,
+      "name": null
+    },
+    {
+      "id": 2,
+      "name": null
+    },
+    {
+      "id": 9,
+      "name": "ESP32-S3"
+    },
+    {
+      "id": 32,
+      "name": "ESP32-S31"
+    },
+    {
+      "id": 5,
+      "name": "ESP32-C3"
+    },
+    {
+      "id": 12,
+      "name": "ESP32-C2"
+    },
+    {
+      "id": 13,
+      "name": "ESP32-C6"
+    },
+    {
+      "id": 20,
+      "name": "ESP32-C61"
+    },
+    {
+      "id": 23,
+      "name": "ESP32-C5"
+    },
+    {
+      "id": 31,
+      "name": "ESP32-E22"
+    },
+    {
+      "id": 16,
+      "name": "ESP32-H2"
+    },
+    {
+      "id": 25,
+      "name": "ESP32-H21"
+    },
+    {
+      "id": 18,
+      "name": "ESP32-P4"
+    },
+    {
+      "id": 28,
+      "name": "ESP32-H4"
+    },
+    {
+      "id": 4294967295,
+      "name": null
+    },
+    {
+      "id": 1,
+      "name": null
+    }
+  ],
+  "byMagic": [
+    {
+      "magic": 15736195,
+      "name": "ESP32"
+    },
+    {
+      "magic": 203546735,
+      "name": "ESP32-C2"
+    },
+    {
+      "magic": 1867591791,
+      "name": "ESP32-C2"
+    },
+    {
+      "magic": 2084675695,
+      "name": "ESP32-C2"
+    },
+    {
+      "magic": 1763790959,
+      "name": "ESP32-C3"
+    },
+    {
+      "magic": 456216687,
+      "name": "ESP32-C3"
+    },
+    {
+      "magic": 1216438383,
+      "name": "ESP32-C3"
+    },
+    {
+      "magic": 1130455151,
+      "name": "ESP32-C3"
+    },
+    {
+      "magic": 752910447,
+      "name": "ESP32-C6"
+    },
+    {
+      "magic": 606167151,
+      "name": "ESP32-C61"
+    },
+    {
+      "magic": 871374959,
+      "name": "ESP32-C61"
+    },
+    {
+      "magic": 1333878895,
+      "name": "ESP32-C61"
+    },
+    {
+      "magic": 285294703,
+      "name": "ESP32-C5"
+    },
+    {
+      "magic": 1675706479,
+      "name": "ESP32-C5"
+    },
+    {
+      "magic": 1607549039,
+      "name": "ESP32-C5"
+    },
+    {
+      "magic": 820080751,
+      "name": "ESP32-C5"
+    },
+    {
+      "magic": 3619110528,
+      "name": "ESP32-H2"
+    },
+    {
+      "magic": 2548236392,
+      "name": "ESP32-H2"
+    },
+    {
+      "magic": 9,
+      "name": "ESP32-S3"
+    },
+    {
+      "magic": 1990,
+      "name": "ESP32-S2"
+    },
+    {
+      "magic": 4293968129,
+      "name": "ESP8266"
+    },
+    {
+      "magic": 0,
+      "name": "ESP32-P4"
+    },
+    {
+      "magic": 182303440,
+      "name": "ESP32-P4"
+    },
+    {
+      "magic": 117676761,
+      "name": "ESP32-P4"
+    },
+    {
+      "magic": 4294967295,
+      "name": null,
+      "error": "UnexpectedChipMagicError"
+    },
+    {
+      "magic": 305419896,
+      "name": null,
+      "error": "UnexpectedChipMagicError"
+    }
+  ],
+  "flags": [
+    {
+      "value": 0,
+      "parsed": {
+        "SECURE_BOOT_EN": false,
+        "SECURE_BOOT_AGGRESSIVE_REVOKE": false,
+        "SECURE_DOWNLOAD_ENABLE": false,
+        "SECURE_BOOT_KEY_REVOKE0": false,
+        "SECURE_BOOT_KEY_REVOKE1": false,
+        "SECURE_BOOT_KEY_REVOKE2": false,
+        "SOFT_DIS_JTAG": false,
+        "HARD_DIS_JTAG": false,
+        "DIS_USB": false,
+        "DIS_DOWNLOAD_DCACHE": false,
+        "DIS_DOWNLOAD_ICACHE": false
+      }
+    },
+    {
+      "value": 4294967295,
+      "parsed": {
+        "SECURE_BOOT_EN": true,
+        "SECURE_BOOT_AGGRESSIVE_REVOKE": true,
+        "SECURE_DOWNLOAD_ENABLE": true,
+        "SECURE_BOOT_KEY_REVOKE0": true,
+        "SECURE_BOOT_KEY_REVOKE1": true,
+        "SECURE_BOOT_KEY_REVOKE2": true,
+        "SOFT_DIS_JTAG": true,
+        "HARD_DIS_JTAG": true,
+        "DIS_USB": true,
+        "DIS_DOWNLOAD_DCACHE": true,
+        "DIS_DOWNLOAD_ICACHE": true
+      }
+    },
+    {
+      "value": 2147483648,
+      "parsed": {
+        "SECURE_BOOT_EN": false,
+        "SECURE_BOOT_AGGRESSIVE_REVOKE": false,
+        "SECURE_DOWNLOAD_ENABLE": false,
+        "SECURE_BOOT_KEY_REVOKE0": false,
+        "SECURE_BOOT_KEY_REVOKE1": false,
+        "SECURE_BOOT_KEY_REVOKE2": false,
+        "SOFT_DIS_JTAG": false,
+        "HARD_DIS_JTAG": false,
+        "DIS_USB": false,
+        "DIS_DOWNLOAD_DCACHE": false,
+        "DIS_DOWNLOAD_ICACHE": false
+      }
+    },
+    {
+      "value": 1,
+      "parsed": {
+        "SECURE_BOOT_EN": true,
+        "SECURE_BOOT_AGGRESSIVE_REVOKE": false,
+        "SECURE_DOWNLOAD_ENABLE": false,
+        "SECURE_BOOT_KEY_REVOKE0": false,
+        "SECURE_BOOT_KEY_REVOKE1": false,
+        "SECURE_BOOT_KEY_REVOKE2": false,
+        "SOFT_DIS_JTAG": false,
+        "HARD_DIS_JTAG": false,
+        "DIS_USB": false,
+        "DIS_DOWNLOAD_DCACHE": false,
+        "DIS_DOWNLOAD_ICACHE": false
+      }
+    },
+    {
+      "value": 2,
+      "parsed": {
+        "SECURE_BOOT_EN": false,
+        "SECURE_BOOT_AGGRESSIVE_REVOKE": true,
+        "SECURE_DOWNLOAD_ENABLE": false,
+        "SECURE_BOOT_KEY_REVOKE0": false,
+        "SECURE_BOOT_KEY_REVOKE1": false,
+        "SECURE_BOOT_KEY_REVOKE2": false,
+        "SOFT_DIS_JTAG": false,
+        "HARD_DIS_JTAG": false,
+        "DIS_USB": false,
+        "DIS_DOWNLOAD_DCACHE": false,
+        "DIS_DOWNLOAD_ICACHE": false
+      }
+    },
+    {
+      "value": 4,
+      "parsed": {
+        "SECURE_BOOT_EN": false,
+        "SECURE_BOOT_AGGRESSIVE_REVOKE": false,
+        "SECURE_DOWNLOAD_ENABLE": true,
+        "SECURE_BOOT_KEY_REVOKE0": false,
+        "SECURE_BOOT_KEY_REVOKE1": false,
+        "SECURE_BOOT_KEY_REVOKE2": false,
+        "SOFT_DIS_JTAG": false,
+        "HARD_DIS_JTAG": false,
+        "DIS_USB": false,
+        "DIS_DOWNLOAD_DCACHE": false,
+        "DIS_DOWNLOAD_ICACHE": false
+      }
+    },
+    {
+      "value": 8,
+      "parsed": {
+        "SECURE_BOOT_EN": false,
+        "SECURE_BOOT_AGGRESSIVE_REVOKE": false,
+        "SECURE_DOWNLOAD_ENABLE": false,
+        "SECURE_BOOT_KEY_REVOKE0": true,
+        "SECURE_BOOT_KEY_REVOKE1": false,
+        "SECURE_BOOT_KEY_REVOKE2": false,
+        "SOFT_DIS_JTAG": false,
+        "HARD_DIS_JTAG": false,
+        "DIS_USB": false,
+        "DIS_DOWNLOAD_DCACHE": false,
+        "DIS_DOWNLOAD_ICACHE": false
+      }
+    },
+    {
+      "value": 16,
+      "parsed": {
+        "SECURE_BOOT_EN": false,
+        "SECURE_BOOT_AGGRESSIVE_REVOKE": false,
+        "SECURE_DOWNLOAD_ENABLE": false,
+        "SECURE_BOOT_KEY_REVOKE0": false,
+        "SECURE_BOOT_KEY_REVOKE1": true,
+        "SECURE_BOOT_KEY_REVOKE2": false,
+        "SOFT_DIS_JTAG": false,
+        "HARD_DIS_JTAG": false,
+        "DIS_USB": false,
+        "DIS_DOWNLOAD_DCACHE": false,
+        "DIS_DOWNLOAD_ICACHE": false
+      }
+    },
+    {
+      "value": 32,
+      "parsed": {
+        "SECURE_BOOT_EN": false,
+        "SECURE_BOOT_AGGRESSIVE_REVOKE": false,
+        "SECURE_DOWNLOAD_ENABLE": false,
+        "SECURE_BOOT_KEY_REVOKE0": false,
+        "SECURE_BOOT_KEY_REVOKE1": false,
+        "SECURE_BOOT_KEY_REVOKE2": true,
+        "SOFT_DIS_JTAG": false,
+        "HARD_DIS_JTAG": false,
+        "DIS_USB": false,
+        "DIS_DOWNLOAD_DCACHE": false,
+        "DIS_DOWNLOAD_ICACHE": false
+      }
+    },
+    {
+      "value": 64,
+      "parsed": {
+        "SECURE_BOOT_EN": false,
+        "SECURE_BOOT_AGGRESSIVE_REVOKE": false,
+        "SECURE_DOWNLOAD_ENABLE": false,
+        "SECURE_BOOT_KEY_REVOKE0": false,
+        "SECURE_BOOT_KEY_REVOKE1": false,
+        "SECURE_BOOT_KEY_REVOKE2": false,
+        "SOFT_DIS_JTAG": true,
+        "HARD_DIS_JTAG": false,
+        "DIS_USB": false,
+        "DIS_DOWNLOAD_DCACHE": false,
+        "DIS_DOWNLOAD_ICACHE": false
+      }
+    },
+    {
+      "value": 128,
+      "parsed": {
+        "SECURE_BOOT_EN": false,
+        "SECURE_BOOT_AGGRESSIVE_REVOKE": false,
+        "SECURE_DOWNLOAD_ENABLE": false,
+        "SECURE_BOOT_KEY_REVOKE0": false,
+        "SECURE_BOOT_KEY_REVOKE1": false,
+        "SECURE_BOOT_KEY_REVOKE2": false,
+        "SOFT_DIS_JTAG": false,
+        "HARD_DIS_JTAG": true,
+        "DIS_USB": false,
+        "DIS_DOWNLOAD_DCACHE": false,
+        "DIS_DOWNLOAD_ICACHE": false
+      }
+    },
+    {
+      "value": 256,
+      "parsed": {
+        "SECURE_BOOT_EN": false,
+        "SECURE_BOOT_AGGRESSIVE_REVOKE": false,
+        "SECURE_DOWNLOAD_ENABLE": false,
+        "SECURE_BOOT_KEY_REVOKE0": false,
+        "SECURE_BOOT_KEY_REVOKE1": false,
+        "SECURE_BOOT_KEY_REVOKE2": false,
+        "SOFT_DIS_JTAG": false,
+        "HARD_DIS_JTAG": false,
+        "DIS_USB": true,
+        "DIS_DOWNLOAD_DCACHE": false,
+        "DIS_DOWNLOAD_ICACHE": false
+      }
+    },
+    {
+      "value": 512,
+      "parsed": {
+        "SECURE_BOOT_EN": false,
+        "SECURE_BOOT_AGGRESSIVE_REVOKE": false,
+        "SECURE_DOWNLOAD_ENABLE": false,
+        "SECURE_BOOT_KEY_REVOKE0": false,
+        "SECURE_BOOT_KEY_REVOKE1": false,
+        "SECURE_BOOT_KEY_REVOKE2": false,
+        "SOFT_DIS_JTAG": false,
+        "HARD_DIS_JTAG": false,
+        "DIS_USB": false,
+        "DIS_DOWNLOAD_DCACHE": true,
+        "DIS_DOWNLOAD_ICACHE": false
+      }
+    },
+    {
+      "value": 1024,
+      "parsed": {
+        "SECURE_BOOT_EN": false,
+        "SECURE_BOOT_AGGRESSIVE_REVOKE": false,
+        "SECURE_DOWNLOAD_ENABLE": false,
+        "SECURE_BOOT_KEY_REVOKE0": false,
+        "SECURE_BOOT_KEY_REVOKE1": false,
+        "SECURE_BOOT_KEY_REVOKE2": false,
+        "SOFT_DIS_JTAG": false,
+        "HARD_DIS_JTAG": false,
+        "DIS_USB": false,
+        "DIS_DOWNLOAD_DCACHE": false,
+        "DIS_DOWNLOAD_ICACHE": true
+      }
+    }
+  ]
+}

@@ -45,3 +45,7 @@ The synchronous Blood session declares needs { Transport } and fails { SessionEr
 ## PORT-003 ROM commands slice
 
 Native effectful SYNC and read-register operations use the same Transport service. Twelve actual original method traces drive generated production-path replay tests. The incomplete SYNC error never returns a stub flag; original may retain intermediate true internally, documented intentional behavior difference. Real chip detection, security information, reset, browser async transport and hardware remain open. Full native/sanitizer lane covers 45 tests, VM pure lane remains 15.
+
+## PORT-003 security/lookup slice
+
+GET_SECURITY_INFO 20/12-byte fallback via native Transport, pure parse/flags/name lookup with native/WASM ABI. Recorded 15 registered families, 16 IDs including unknown/legacy and 26 magic cases including unknown; 14 flag words and 8 command traces. Mapping data is not complete chip support. Cache and orchestrated identify/connect fallback, async bridge, chip-specific methods and physical validation pending. Full native and sanitizer suites run all 111 tests, VM lane 73 pure tests. Checksum BloodPort executable remains scoped to previous 15 pure tests; full package CI independently gates all newly added code.

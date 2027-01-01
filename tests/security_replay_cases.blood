@@ -1,0 +1,201 @@
+// generated from pinned actual upstream getSecurityInfo traces
+namespace esp_proto.tests.security_replay
+
+test "original security info: zero" {
+    let wire: Vec<u8> = [1u8, 20u8, 22u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 37u8, 0u8, 1u8, 2u8, 7u8, 15u8, 31u8, 255u8, 9u8, 0u8, 0u8, 0u8, 1u8, 0u8, 0u8, 0u8, 0u8, 0u8]
+    let lengths: Vec<u64> = [30u64]
+    let tx = [0u8; 64]
+    let rx = [0u8; 64]
+    provide { Recorded(move wire, move lengths, -1) } {
+        let r = esp_proto.security.get_security_info(mut tx, mut rx)?
+        assert r.flags == 0u32 && r.flash_crypt_count == 37u8
+        assert r.key_purposes[0] == 0u8
+        assert r.key_purposes[1] == 1u8
+        assert r.key_purposes[2] == 2u8
+        assert r.key_purposes[3] == 7u8
+        assert r.key_purposes[4] == 15u8
+        assert r.key_purposes[5] == 31u8
+        assert r.key_purposes[6] == 255u8
+        assert (r.chip_id is .Some(v) && v == 9u32) && (r.api_version is .Some(a) && a == 1u32)
+        assert esp_proto.security.flag_set(r.flags, 0u8) == false
+        assert esp_proto.security.flag_set(r.flags, 1u8) == false
+        assert esp_proto.security.flag_set(r.flags, 2u8) == false
+        assert esp_proto.security.flag_set(r.flags, 3u8) == false
+        assert esp_proto.security.flag_set(r.flags, 4u8) == false
+        assert esp_proto.security.flag_set(r.flags, 5u8) == false
+        assert esp_proto.security.flag_set(r.flags, 6u8) == false
+        assert esp_proto.security.flag_set(r.flags, 7u8) == false
+        assert esp_proto.security.flag_set(r.flags, 8u8) == false
+        assert esp_proto.security.flag_set(r.flags, 9u8) == false
+        assert esp_proto.security.flag_set(r.flags, 10u8) == false
+        let stats = esp_proto.session.Transport.read(18446744073709551615u64, mut rx)?
+        assert stats == 4u64 && rx[0] == 1u8 && rx[1] == 1u8 && rx[2] == 1u8 && rx[3] == 0u8
+    }
+}
+
+test "original security info: all-flags" {
+    let wire: Vec<u8> = [1u8, 20u8, 22u8, 0u8, 0u8, 0u8, 0u8, 0u8, 255u8, 7u8, 0u8, 0u8, 37u8, 0u8, 1u8, 2u8, 7u8, 15u8, 31u8, 255u8, 9u8, 0u8, 0u8, 0u8, 255u8, 255u8, 255u8, 255u8, 0u8, 0u8]
+    let lengths: Vec<u64> = [30u64]
+    let tx = [0u8; 64]
+    let rx = [0u8; 64]
+    provide { Recorded(move wire, move lengths, -1) } {
+        let r = esp_proto.security.get_security_info(mut tx, mut rx)?
+        assert r.flags == 2047u32 && r.flash_crypt_count == 37u8
+        assert r.key_purposes[0] == 0u8
+        assert r.key_purposes[1] == 1u8
+        assert r.key_purposes[2] == 2u8
+        assert r.key_purposes[3] == 7u8
+        assert r.key_purposes[4] == 15u8
+        assert r.key_purposes[5] == 31u8
+        assert r.key_purposes[6] == 255u8
+        assert (r.chip_id is .Some(v) && v == 9u32) && (r.api_version is .Some(a) && a == 4294967295u32)
+        assert esp_proto.security.flag_set(r.flags, 0u8) == true
+        assert esp_proto.security.flag_set(r.flags, 1u8) == true
+        assert esp_proto.security.flag_set(r.flags, 2u8) == true
+        assert esp_proto.security.flag_set(r.flags, 3u8) == true
+        assert esp_proto.security.flag_set(r.flags, 4u8) == true
+        assert esp_proto.security.flag_set(r.flags, 5u8) == true
+        assert esp_proto.security.flag_set(r.flags, 6u8) == true
+        assert esp_proto.security.flag_set(r.flags, 7u8) == true
+        assert esp_proto.security.flag_set(r.flags, 8u8) == true
+        assert esp_proto.security.flag_set(r.flags, 9u8) == true
+        assert esp_proto.security.flag_set(r.flags, 10u8) == true
+        let stats = esp_proto.session.Transport.read(18446744073709551615u64, mut rx)?
+        assert stats == 4u64 && rx[0] == 1u8 && rx[1] == 1u8 && rx[2] == 1u8 && rx[3] == 0u8
+    }
+}
+
+test "original security info: high-unsigned" {
+    let wire: Vec<u8> = [1u8, 20u8, 22u8, 0u8, 0u8, 0u8, 0u8, 0u8, 4u8, 4u8, 0u8, 128u8, 37u8, 0u8, 1u8, 2u8, 7u8, 15u8, 31u8, 255u8, 255u8, 255u8, 255u8, 255u8, 0u8, 0u8, 0u8, 128u8, 0u8, 0u8]
+    let lengths: Vec<u64> = [30u64]
+    let tx = [0u8; 64]
+    let rx = [0u8; 64]
+    provide { Recorded(move wire, move lengths, -1) } {
+        let r = esp_proto.security.get_security_info(mut tx, mut rx)?
+        assert r.flags == 2147484676u32 && r.flash_crypt_count == 37u8
+        assert r.key_purposes[0] == 0u8
+        assert r.key_purposes[1] == 1u8
+        assert r.key_purposes[2] == 2u8
+        assert r.key_purposes[3] == 7u8
+        assert r.key_purposes[4] == 15u8
+        assert r.key_purposes[5] == 31u8
+        assert r.key_purposes[6] == 255u8
+        assert (r.chip_id is .Some(v) && v == 4294967295u32) && (r.api_version is .Some(a) && a == 2147483648u32)
+        assert esp_proto.security.flag_set(r.flags, 0u8) == false
+        assert esp_proto.security.flag_set(r.flags, 1u8) == false
+        assert esp_proto.security.flag_set(r.flags, 2u8) == true
+        assert esp_proto.security.flag_set(r.flags, 3u8) == false
+        assert esp_proto.security.flag_set(r.flags, 4u8) == false
+        assert esp_proto.security.flag_set(r.flags, 5u8) == false
+        assert esp_proto.security.flag_set(r.flags, 6u8) == false
+        assert esp_proto.security.flag_set(r.flags, 7u8) == false
+        assert esp_proto.security.flag_set(r.flags, 8u8) == false
+        assert esp_proto.security.flag_set(r.flags, 9u8) == false
+        assert esp_proto.security.flag_set(r.flags, 10u8) == true
+        let stats = esp_proto.session.Transport.read(18446744073709551615u64, mut rx)?
+        assert stats == 4u64 && rx[0] == 1u8 && rx[1] == 1u8 && rx[2] == 1u8 && rx[3] == 0u8
+    }
+}
+
+test "original security info: s2-layout" {
+    let wire: Vec<u8> = [1u8, 20u8, 14u8, 0u8, 0u8, 0u8, 0u8, 0u8, 4u8, 0u8, 0u8, 0u8, 37u8, 0u8, 1u8, 2u8, 7u8, 15u8, 31u8, 255u8, 0u8, 0u8, 1u8, 20u8, 14u8, 0u8, 0u8, 0u8, 0u8, 0u8, 4u8, 0u8, 0u8, 0u8, 37u8, 0u8, 1u8, 2u8, 7u8, 15u8, 31u8, 255u8, 0u8, 0u8]
+    let lengths: Vec<u64> = [22u64, 22u64]
+    let tx = [0u8; 64]
+    let rx = [0u8; 64]
+    provide { Recorded(move wire, move lengths, -1) } {
+        let r = esp_proto.security.get_security_info(mut tx, mut rx)?
+        assert r.flags == 4u32 && r.flash_crypt_count == 37u8
+        assert r.key_purposes[0] == 0u8
+        assert r.key_purposes[1] == 1u8
+        assert r.key_purposes[2] == 2u8
+        assert r.key_purposes[3] == 7u8
+        assert r.key_purposes[4] == 15u8
+        assert r.key_purposes[5] == 31u8
+        assert r.key_purposes[6] == 255u8
+        assert r.chip_id is .None && r.api_version is .None
+        assert esp_proto.security.flag_set(r.flags, 0u8) == false
+        assert esp_proto.security.flag_set(r.flags, 1u8) == false
+        assert esp_proto.security.flag_set(r.flags, 2u8) == true
+        assert esp_proto.security.flag_set(r.flags, 3u8) == false
+        assert esp_proto.security.flag_set(r.flags, 4u8) == false
+        assert esp_proto.security.flag_set(r.flags, 5u8) == false
+        assert esp_proto.security.flag_set(r.flags, 6u8) == false
+        assert esp_proto.security.flag_set(r.flags, 7u8) == false
+        assert esp_proto.security.flag_set(r.flags, 8u8) == false
+        assert esp_proto.security.flag_set(r.flags, 9u8) == false
+        assert esp_proto.security.flag_set(r.flags, 10u8) == false
+        let stats = esp_proto.session.Transport.read(18446744073709551615u64, mut rx)?
+        assert stats == 4u64 && rx[0] == 2u8 && rx[1] == 2u8 && rx[2] == 2u8 && rx[3] == 0u8
+    }
+}
+
+test "original security info: unsupported" {
+    let wire: Vec<u8> = [1u8, 21u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 1u8, 5u8]
+    let lengths: Vec<u64> = [10u64]
+    let tx = [0u8; 64]
+    let rx = [0u8; 64]
+    provide { Recorded(move wire, move lengths, -1) } {
+        let r = try esp_proto.security.get_security_info(mut tx, mut rx)
+        assert r is .Err(e) && e is .Unsupported
+        let stats = esp_proto.session.Transport.read(18446744073709551615u64, mut rx)?
+        assert stats == 4u64 && rx[0] == 1u8 && rx[1] == 1u8 && rx[2] == 1u8 && rx[3] == 1u8
+    }
+}
+
+test "original security info: short-twice" {
+    let wire: Vec<u8> = [1u8, 20u8, 1u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 1u8, 20u8, 1u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8]
+    let lengths: Vec<u64> = [9u64, 9u64]
+    let tx = [0u8; 64]
+    let rx = [0u8; 64]
+    provide { Recorded(move wire, move lengths, -1) } {
+        let r = try esp_proto.security.get_security_info(mut tx, mut rx)
+        assert r is .Err(e) && e is .ShortStatus
+        let stats = esp_proto.session.Transport.read(18446744073709551615u64, mut rx)?
+        assert stats == 4u64 && rx[0] == 2u8 && rx[1] == 2u8 && rx[2] == 2u8 && rx[3] == 0u8
+    }
+}
+
+test "original security info: timeout-fallback" {
+    let wire: Vec<u8> = [1u8, 20u8, 14u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 37u8, 0u8, 1u8, 2u8, 7u8, 15u8, 31u8, 255u8, 0u8, 0u8]
+    let lengths: Vec<u64> = [0u64, 22u64]
+    let tx = [0u8; 64]
+    let rx = [0u8; 64]
+    provide { Recorded(move wire, move lengths, 0) } {
+        let r = esp_proto.security.get_security_info(mut tx, mut rx)?
+        assert r.flags == 0u32 && r.flash_crypt_count == 37u8
+        assert r.key_purposes[0] == 0u8
+        assert r.key_purposes[1] == 1u8
+        assert r.key_purposes[2] == 2u8
+        assert r.key_purposes[3] == 7u8
+        assert r.key_purposes[4] == 15u8
+        assert r.key_purposes[5] == 31u8
+        assert r.key_purposes[6] == 255u8
+        assert r.chip_id is .None && r.api_version is .None
+        assert esp_proto.security.flag_set(r.flags, 0u8) == false
+        assert esp_proto.security.flag_set(r.flags, 1u8) == false
+        assert esp_proto.security.flag_set(r.flags, 2u8) == false
+        assert esp_proto.security.flag_set(r.flags, 3u8) == false
+        assert esp_proto.security.flag_set(r.flags, 4u8) == false
+        assert esp_proto.security.flag_set(r.flags, 5u8) == false
+        assert esp_proto.security.flag_set(r.flags, 6u8) == false
+        assert esp_proto.security.flag_set(r.flags, 7u8) == false
+        assert esp_proto.security.flag_set(r.flags, 8u8) == false
+        assert esp_proto.security.flag_set(r.flags, 9u8) == false
+        assert esp_proto.security.flag_set(r.flags, 10u8) == false
+        let stats = esp_proto.session.Transport.read(18446744073709551615u64, mut rx)?
+        assert stats == 4u64 && rx[0] == 2u8 && rx[1] == 2u8 && rx[2] == 2u8 && rx[3] == 0u8
+    }
+}
+
+test "original security info: timeout-last" {
+    let wire: Vec<u8> = [1u8, 20u8, 14u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 37u8, 0u8, 1u8, 2u8, 7u8, 15u8, 31u8, 255u8, 0u8, 0u8]
+    let lengths: Vec<u64> = [22u64, 0u64]
+    let tx = [0u8; 64]
+    let rx = [0u8; 64]
+    provide { Recorded(move wire, move lengths, 1) } {
+        let r = try esp_proto.security.get_security_info(mut tx, mut rx)
+        assert r is .Err(e) && e is .Timeout
+        let stats = esp_proto.session.Transport.read(18446744073709551615u64, mut rx)?
+        assert stats == 4u64 && rx[0] == 2u8 && rx[1] == 2u8 && rx[2] == 2u8 && rx[3] == 0u8
+    }
+}

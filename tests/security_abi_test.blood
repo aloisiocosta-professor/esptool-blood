@@ -1,0 +1,19 @@
+namespace esp_proto.tests.security_abi_test
+
+test "security layout rejects invalid length and short output before write" {
+    let short = [0u8; 11]
+    let output = [42u8; 21]
+    let data = [0u8; 12]
+    assert esp_proto.security.parse_abi(short, mut output) == -1
+    assert esp_proto.security.parse_abi(data, mut output[..20]) == -2
+    assert output[0] == 42u8 && output[20] == 42u8
+    assert esp_proto.security.parse_abi(data, mut output) == 21
+    assert output[12] == 0u8 && output[20] == 0u8
+}
+test "lookup name writes no bytes on unknown and rejects short buffer" {
+    let output = [42u8; 2]
+    assert esp_proto.security.id_abi(0xffffffffu32, mut output) == 0
+    assert esp_proto.security.magic_abi(9u32, mut output) == -2
+    assert output[0] == 42u8 && output[1] == 42u8
+    assert esp_proto.security.flag_abi(0xffffffffu32, 11u8) == 0
+}
