@@ -1,0 +1,14 @@
+baseline record verified
+check record verified
+lint record verified
+native record verified
+vm record verified
+ubsan record verified
+wasm-build record verified
+lifecycle record verified
+serial record verified
+session record verified
+workflow record verified
+artifact-hash record verified
+chrome record verified
+PASS: 13 lifecycle candidate manifests verified

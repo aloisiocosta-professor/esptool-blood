@@ -1,0 +1,53 @@
+namespace esp_proto.tests.binary_image_test
+
+test "ESP8266 V1 one aligned segment header and checksum" {
+    let bytes = [0u8; 32]
+    bytes[0] = 0xe9u8
+    bytes[1] = 1u8
+    bytes[2] = 2u8
+    bytes[4] = 4u8
+    bytes[8] = 0x10u8
+    bytes[12] = 4u8
+    bytes[16] = 1u8
+    bytes[31] = 0xeeu8
+    let info = esp_proto.binary_image.parse_image(bytes,0u8)?
+    assert info.version == 1u8 && info.entrypoint == 4u32
+    assert info.segments.len() == 1u64 && info.segments[0].address == 16u32
+    assert info.checksum == 0xeeu8 && info.checksum_end == 32u64
+}
+test "binary image rejects truncated and bad checksum" {
+    let bytes = [0u8;16]
+    let bad = try esp_proto.binary_image.parse_image(bytes,1u8)
+    assert bad is .Err(e) && e is .BadMagic
+    bytes[0]=0xe9u8
+    let truncated = try esp_proto.binary_image.parse_image(bytes,1u8)
+    assert truncated is .Err(e) && e is .TruncatedExtendedHeader
+    let invalid = try esp_proto.binary_image.parse_image(bytes,0u8)
+    assert invalid is .Err(e) && e is .Checksum
+}
+test "base64 follows upstream forgiving ASCII decoder including unpadded endings" {
+    let out = esp_proto.base64.decode(b" YWJjZA\n")?
+    assert out.len() == 4u64 && out[0] == 97u8 && out[3] == 100u8
+    let bad = try esp_proto.base64.decode(b"A===")
+    assert bad is .Err(e) && e is .InvalidBase64
+}
+
+test "image ABI emits descriptors and leaves output intact on shortage" {
+    let bytes=[0u8;16]
+    bytes[0]=0xe9u8
+    bytes[15]=0xefu8
+    let out=[0xabu8;27]
+    assert esp_proto.binary_image.parse_abi(bytes,0u8,mut out[..25]) == -15
+    assert out[0]==0xabu8 && out[24]==0xabu8
+    assert esp_proto.binary_image.parse_abi(bytes,0u8,mut out)==26
+    assert out[0]==0u8 && out[1]==1u8 && out[19]==0xefu8 && out[20]==16u8 && out[24]==0u8
+    assert out[26]==0xabu8
+}
+test "base64 ABI rejects invalid/short without output mutation" {
+    let out=[0xabu8;4]
+    assert esp_proto.base64.decode_abi(b"hi!",mut out)==-2
+    assert esp_proto.base64.decode_abi(b"YWJj",mut out[..2])==-3
+    assert out[0]==0xabu8 && out[3]==0xabu8
+    assert esp_proto.base64.decode_abi(b"YWJj",mut out)==3
+    assert out[0]==97u8 && out[2]==99u8 && out[3]==0xabu8
+}

@@ -1,0 +1,12 @@
+check record verified
+lint record verified
+native record verified
+ubsan record verified
+wasm-build record verified
+lifecycle record verified
+serial record verified
+session record verified
+workflow record verified
+retained record verified
+flash-provenance record verified
+PASS: 11 corrected lifecycle integration manifests verified
