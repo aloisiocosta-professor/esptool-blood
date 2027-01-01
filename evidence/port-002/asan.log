@@ -1,0 +1,47 @@
+blood: ignoring cache directory "<home>/.cache" (parent directory is not writable); using "/tmp/blood-cache-1000"
+blood: warning: shared object cache lease unavailable for <home>/.cache/blood/objs; using local store
+query-v2 test scope=workspace sanitizer=asan
+esp_proto.tests.protocol_test.SLIP frame escapes reserved bytes (depth 0, Direct) native
+  fail cases=1: ==58==LeakSanitizer has encountered a fatal error.
+==58==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==58==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.protocol_test.SLIP frame escapes reserved bytes' --engine native --asan
+esp_proto.tests.protocol_test.SLIP short output does not mutate (depth 0, Direct) native
+  fail cases=1: ==65==LeakSanitizer has encountered a fatal error.
+==65==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==65==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.protocol_test.SLIP short output does not mutate' --engine native --asan
+esp_proto.tests.protocol_test.checksum default and continuation (depth 0, Direct) native
+  fail cases=1: ==60==LeakSanitizer has encountered a fatal error.
+==60==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==60==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.protocol_test.checksum default and continuation' --engine native --asan
+esp_proto.tests.slip_decode_test.decoder declares invalid head and escape errors (depth 0, Direct) native
+  fail cases=1: ==59==LeakSanitizer has encountered a fatal error.
+==59==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==59==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.slip_decode_test.decoder declares invalid head and escape errors' --engine native --asan
+esp_proto.tests.slip_decode_test.decoder fails on insufficient output without out of bounds access (depth 0, Direct) native
+  fail cases=1: ==68==LeakSanitizer has encountered a fatal error.
+==68==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==68==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.slip_decode_test.decoder fails on insufficient output without out of bounds access' --engine native --asan
+esp_proto.tests.slip_decode_test.decoder preserves empty packet and incomplete header (depth 0, Direct) native
+  fail cases=1: ==67==LeakSanitizer has encountered a fatal error.
+==67==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==67==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.slip_decode_test.decoder preserves empty packet and incomplete header' --engine native --asan
+esp_proto.tests.slip_decode_test.decoder resumes split escape and stops at next frame (depth 0, Direct) native
+  fail cases=1: ==61==LeakSanitizer has encountered a fatal error.
+==61==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==61==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.slip_decode_test.decoder resumes split escape and stops at next frame' --engine native --asan
+listed=0 picked=7 executed=7 passed=0 failed=7 skipped=0 refused=0
+exit=1

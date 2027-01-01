@@ -1,0 +1,10 @@
+file://<workspace>/tools/decode-differential.mjs:25
+      const decoded=core.slipDecodeChunk(data.subarray(offset),state);
+                         ^
+
+TypeError: core.slipDecodeChunk is not a function
+    at candidate (file://<workspace>/tools/decode-differential.mjs:25:26)
+    at file://<workspace>/tools/decode-differential.mjs:36:20
+
+Node.js v24.24.0
+exit=1

@@ -1,0 +1,21 @@
+blood: ignoring cache directory "<home>/.cache" (parent directory is not writable); using "/tmp/blood-cache-1000"
+query-v2 test scope=workspace
+refused request: [load] rejected unbound_name: esp_proto.protocol.slip_decode_chunk (tests/slip_decode_test.blood) at tests/slip_decode_test.blood:6:14
+ --> tests/slip_decode_test.blood:6:14
+  |
+6 |     let p1 = esp_proto.protocol.slip_decode_chunk(first, 0u8, mut out1)?
+[load] rejected unbound_name: esp_proto.protocol.slip_decode_chunk (tests/slip_decode_test.blood) at tests/slip_decode_test.blood:21:13
+  --> tests/slip_decode_test.blood:21:13
+   |
+21 |     let p = esp_proto.protocol.slip_decode_chunk(data, 0u8, mut output)?
+[load] rejected unbound_name: esp_proto.protocol.slip_decode_chunk (tests/slip_decode_test.blood) at tests/slip_decode_test.blood:30:20
+  --> tests/slip_decode_test.blood:30:20
+   |
+30 |     let head = try esp_proto.protocol.slip_decode_chunk(invalid, 0u8, mut output)
+[load] rejected unbound_name: esp_proto.protocol.slip_decode_chunk (tests/slip_decode_test.blood) at tests/slip_decode_test.blood:39:22
+  --> tests/slip_decode_test.blood:39:22
+   |
+39 |     let result = try esp_proto.protocol.slip_decode_chunk(data, 0u8, mut output)
+
+listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1
+exit=2

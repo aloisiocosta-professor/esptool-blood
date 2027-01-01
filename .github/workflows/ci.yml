@@ -48,6 +48,19 @@ jobs:
         run: blood build --emit cdylib -o libprotocol.so && blood build --target wasm32-unknown-unknown --emit cdylib -o protocol.wasm && sha256sum libprotocol.so protocol.wasm
       - name: Differential tests against actual upstream
         run: node tools/differential.mjs "$RUNNER_TEMP/upstream"
+      - name: Record and verify SLIP decoder baseline
+        run: |
+          mkdir -p evidence/replay-current
+          node tools/decode-baseline.mjs "$RUNNER_TEMP/upstream" evidence/replay-current/slip-baseline.json
+          diff -u evidence/port-002/decode-baseline.json evidence/replay-current/slip-baseline.json
+          node tools/coverage-inventory.mjs "$RUNNER_TEMP/upstream" evidence/replay-current/port-coverage.json
+          diff -u docs/port-coverage.json evidence/replay-current/port-coverage.json
+          node tools/decode-differential.mjs "$RUNNER_TEMP/upstream"
+          python3 tools/native-decode.py
+      - name: Fake Web Serial transport tests
+        run: node --test tests/serial-host.test.mjs
+      - name: Browser smoke test (fake port only)
+        run: bash tools/browser-test.sh
       - name: Replay evidence retention regression tests
         run: bash tests/replay_evidence.test.sh
       - name: BloodPort record, replay, fuzz, strict gate

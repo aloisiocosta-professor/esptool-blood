@@ -1,0 +1,41 @@
+namespace esp_proto.tests.slip_decode_test
+
+test "decoder resumes split escape and stops at next frame" {
+    let first = [0xc0u8, 0x01u8, 0xdbu8]
+    let out1 = [0u8; 3]
+    let p1 = esp_proto.protocol.slip_decode_chunk(first, 0u8, mut out1)?
+    assert p1.state == 2u8 && p1.consumed == 3u64 && p1.written == 1u64 && !p1.complete
+    assert out1[0] == 1u8
+    let second = [0xdcu8, 2u8, 0xc0u8, 0xc0u8, 3u8, 0xc0u8]
+    let out2 = [0u8; 6]
+    let p2 = esp_proto.protocol.slip_decode_chunk(second, p1.state, mut out2)?
+    assert p2.complete && p2.state == 0u8 && p2.consumed == 3u64 && p2.written == 2u64
+    assert out2[0] == 0xc0u8 && out2[1] == 2u8
+    let p3 = esp_proto.protocol.slip_decode_chunk(second[3..], 0u8, mut out2)?
+    assert p3.complete && p3.written == 1u64 && out2[0] == 3u8
+}
+
+test "decoder preserves empty packet and incomplete header" {
+    let data = [0xc0u8, 0xc0u8]
+    let output = [0u8; 2]
+    let p = esp_proto.protocol.slip_decode_chunk(data, 0u8, mut output)?
+    assert p.complete && p.written == 0u64 && p.consumed == 2u64
+    let partial = esp_proto.protocol.slip_decode_chunk(data[..1], 0u8, mut output)?
+    assert !partial.complete && partial.state == 1u8 && partial.written == 0u64
+}
+
+test "decoder declares invalid head and escape errors" {
+    let output = [0u8; 3]
+    let invalid = [0x42u8]
+    let head = try esp_proto.protocol.slip_decode_chunk(invalid, 0u8, mut output)
+    assert head is .Err(e) && e is .InvalidHead
+    let escape = try esp_proto.protocol.slip_decode_chunk(invalid, 2u8, mut output)
+    assert escape is .Err(e) && e is .InvalidEscape
+}
+
+test "decoder fails on insufficient output without out of bounds access" {
+    let output = [0u8; 1]
+    let data = [0xc0u8, 1u8, 2u8, 0xc0u8]
+    let result = try esp_proto.protocol.slip_decode_chunk(data, 0u8, mut output)
+    assert result is .Err(e) && e is .ShortOutput
+}

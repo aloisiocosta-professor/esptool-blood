@@ -1,0 +1,135 @@
+{
+  "upstream": "a7d2f6ff48eafa1a51b13986d9ea4a975e565912",
+  "cases": [
+    {
+      "id": "empty",
+      "chunks": [
+        [
+          192,
+          192
+        ]
+      ],
+      "result": {
+        "packets": [
+          []
+        ]
+      }
+    },
+    {
+      "id": "split-escape",
+      "chunks": [
+        [
+          192,
+          1,
+          219
+        ],
+        [
+          220,
+          2,
+          192,
+          192,
+          3,
+          192
+        ]
+      ],
+      "packets": 2,
+      "result": {
+        "packets": [
+          [
+            1,
+            192,
+            2
+          ],
+          [
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "id": "split-db",
+      "chunks": [
+        [
+          192,
+          219
+        ],
+        [
+          221,
+          192
+        ]
+      ],
+      "result": {
+        "packets": [
+          [
+            219
+          ]
+        ]
+      }
+    },
+    {
+      "id": "bad-head",
+      "chunks": [
+        [
+          66,
+          192
+        ]
+      ],
+      "result": {
+        "packets": [],
+        "error": "Invalid head of packet (0x42): Possible serial noise or corruption."
+      }
+    },
+    {
+      "id": "bad-escape",
+      "chunks": [
+        [
+          192,
+          219
+        ],
+        [
+          66,
+          192
+        ]
+      ],
+      "result": {
+        "packets": [],
+        "error": "Invalid SLIP escape (0xdb, 0x42)"
+      }
+    },
+    {
+      "id": "escape-end",
+      "chunks": [
+        [
+          192,
+          219,
+          192
+        ]
+      ],
+      "result": {
+        "packets": [],
+        "error": "Invalid SLIP escape (0xdb, 0xc0)"
+      }
+    },
+    {
+      "id": "partial",
+      "chunks": [
+        [
+          192,
+          1
+        ]
+      ],
+      "result": {
+        "packets": [],
+        "error": "No serial data received."
+      }
+    },
+    {
+      "id": "silent",
+      "chunks": [],
+      "result": {
+        "packets": [],
+        "error": "Serial data stream stopped: Possible serial noise or corruption."
+      }
+    }
+  ]
+}

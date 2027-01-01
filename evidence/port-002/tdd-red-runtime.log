@@ -1,0 +1,10 @@
+blood: ignoring cache directory "<home>/.cache" (parent directory is not writable); using "/tmp/blood-cache-1000"
+query-v2 test scope=workspace
+esp_proto.tests.slip_decode_test.decoder preserves empty packet and incomplete header (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.slip_decode_test.decoder preserves empty packet and incomplete header returned error esp_proto.protocol.SlipError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.slip_decode_test.decoder preserves empty packet and incomplete header' --engine vm
+esp_proto.tests.slip_decode_test.decoder resumes split escape and stops at next frame (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.slip_decode_test.decoder resumes split escape and stops at next frame returned error esp_proto.protocol.SlipError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.slip_decode_test.decoder resumes split escape and stops at next frame' --engine vm
+listed=0 picked=7 executed=7 passed=5 failed=2 skipped=0 refused=0
+exit=1
