@@ -59,5 +59,18 @@ export async function runImageCases(wasm, fixtures) {
  await fault(mem=>({esp_image_parse(_i,_n,_f,o){new Uint8Array(mem.buffer)[o+24]=17;return 26;}}),h=>h.parseImage(new Uint8Array(64),1),'InvalidABI');checks++;
  const large=host.decodeBase64('YWFh'.repeat(262144));assert(large.length===786432&&large.every(x=>x===97),'memory growth and copy');checks++;
  if(typeof SharedArrayBuffer!=='undefined'){expectedError(()=>host.decodeBase64(new Uint8Array(new SharedArrayBuffer(4))),'InputType','shared input rejection');}else{expectedError(()=>host.decodeBase64(new Uint16Array(4)),'InputType','wrong input array');}checks++;
+ // TypedArray subclass properties must not be trusted as actual buffers/lengths.
+ class SpoofLength extends Uint8Array {get byteLength(){return 0;}}
+ const largeSpoof=new SpoofLength(16777217),tooLarge=result(()=>host.decodeBase64(largeSpoof));
+ eq(tooLarge.error,'InputLimit','intrinsic input limit');eq(tooLarge.abiCode,null,'must reject before entering core');checks++;
+ class SpoofBuffer extends Uint8Array {get buffer(){return new ArrayBuffer(4);}}
+ if(typeof SharedArrayBuffer!=='undefined'){
+  const shared=new SpoofBuffer(new SharedArrayBuffer(4));shared.set([90,103,61,61]);
+  expectedError(()=>host.decodeBase64(shared),'InputType','shared hidden by overridden getter');
+ }else{expectedError(()=>host.decodeBase64({[Symbol.toStringTag]:'Uint8Array',buffer:new ArrayBuffer(4),byteLength:4}),'InputType','non-typed-array spoof');}checks++;
+ const detached=new Uint8Array([90,103,61,61]);structuredClone(detached.buffer,{transfer:[detached.buffer]});
+ expectedError(()=>host.decodeBase64(detached),'InputType','detached buffer typed rejection');checks++;
+ class ThrowingGetters extends Uint8Array {get buffer(){throw Error('public buffer getter');}get byteLength(){throw Error('public length getter');}get length(){throw Error('public element length getter');}}
+ eq([...host.decodeBase64(new ThrowingGetters([90,103,61,61]))],[102],'intrinsic metadata only');checks++;
  return checks;
 }

@@ -9,6 +9,14 @@ const IMAGE_ERRORS=['','InputLimit','UnknownFamily','BadMagic','TruncatedHeader'
 const BASE64_ERRORS=['','InputLimit','InvalidBase64','ShortOutput'];
 const REWRITE_ERRORS=['','InputLimit','UnknownFamily','InvalidImage','DigestMismatch','InvalidParameters','ShortOutput'];
 const OUTCOMES=['Unchanged','Changed','TooShort','NonBootloader','Keep','BadMagic'];
+// Intrinsic brand checks avoid user-overridden TypedArray subclass accessors and
+// reject SharedArrayBuffer even across realms. Never consult input.buffer,
+// input.byteLength, input.length or Symbol.toStringTag on the public object.
+const typedArrayProto=Object.getPrototypeOf(Uint8Array.prototype);
+const typedTag=Object.getOwnPropertyDescriptor(typedArrayProto,Symbol.toStringTag).get;
+const typedBuffer=Object.getOwnPropertyDescriptor(typedArrayProto,'buffer').get;
+const typedByteLength=Object.getOwnPropertyDescriptor(typedArrayProto,'byteLength').get;
+const arrayBufferByteLength=Object.getOwnPropertyDescriptor(ArrayBuffer.prototype,'byteLength').get;
 export class ImageHostError extends Error {
  constructor(operation,code,abiCode=null,cause=undefined){
   super(operation+': '+code,{cause});this.name='ImageHostError';this.operation=operation;this.code=code;this.abiCode=abiCode;
@@ -32,10 +40,18 @@ function inputBytes(op,input,limit,allowText=false){
   if(read!==input.length)fail(op,'InputLimit');
   return buf.subarray(0,written);
  }
- if(!(input instanceof Uint8Array)||(typeof SharedArrayBuffer!=='undefined'&&input.buffer instanceof SharedArrayBuffer))fail(op,'InputType');
- if(input.byteLength>limit)fail(op,'InputLimit');
- // Snapshot caller bytes; do not touch caller memory after calling WASM.
- return new Uint8Array(input);
+ let actualLength;
+ try{
+  if(typedTag.call(input)!=='Uint8Array')fail(op,'InputType');
+  // Throws on SharedArrayBuffer (including hidden/foreign-realm buffers).
+  arrayBufferByteLength.call(typedBuffer.call(input));
+  actualLength=typedByteLength.call(input);
+ }catch{fail(op,'InputType');}
+ if(actualLength>limit)fail(op,'InputLimit');
+ // The TypedArray constructor reads its source's internal slots, not public
+ // getters/iterator. A detached source may have length zero yet cannot copy.
+ try{return new Uint8Array(input);}
+ catch{fail(op,'InputType');}
 }
 /** Instantiate a separate WASM image runtime. Input must be trusted compiled Blood module bytes. */
 export async function loadImageHost(bytes){

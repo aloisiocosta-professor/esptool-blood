@@ -19,3 +19,5 @@ const regions = host.parseIntelHex(':021000001122BB\n:00000001FF\n');
 // host.rewriteImage(validBytes, {chip:'ESP32-S3', address:0, mode:'dio', frequency:'40m', size:'4MB'})
 // returns a copied result, with explicit outcome. This does not authorize flashing.
 ```
+
+Independent review correction (current source): adversarial Uint8Array subclasses could override byteLength/buffer getters, allowing allocation beyond the host cap or hidden SharedArrayBuffer; detached input could leak raw TypeError. RED reproduced the oversized subclass reaching Blood (abiCode -1 instead of host InputLimit). Correction uses intrinsic TypedArray tag/byteLength/buffer and ArrayBuffer brand checks, catches detached snapshot failure as ImageHostError InputType. Four added tests include spoofed byteLength, hidden shared buffer (Node; browser fallback verifies fake tag when SharedArrayBuffer is not exposed), detached input and throwing public getters. Pre-commit Node 583+30 and real Chromium 583 passed. Historical 579-case candidate manifests are preserved, not asserted as current code evidence.
