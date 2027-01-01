@@ -35,6 +35,8 @@ jobs:
           git -C "$RUNNER_TEMP/upstream" checkout --detach FETCH_HEAD
           test "$(git -C "$RUNNER_TEMP/upstream" rev-parse HEAD)" = a7d2f6ff48eafa1a51b13986d9ea4a975e565912
           (cd "$RUNNER_TEMP/upstream" && npm ci --ignore-scripts && npm run build && npm test)
+      - name: Verify retained binary image candidate provenance
+        run: python3 tools/verify-binary-image-provenance.py
       - name: Binary image and Base64 native and WASM differential replay
         run: bash tools/evidence-run.sh binary-image bash tools/binary-image-ci.sh "$RUNNER_TEMP/upstream"
       - name: Binary image AddressSanitizer
