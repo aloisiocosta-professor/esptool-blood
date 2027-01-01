@@ -1,5 +1,7 @@
 namespace esp_proto.webusb_policy
 
+/// Pure finite policy from esptool-js src/webusb.ts (Apache-2.0) with
+/// explicit input/transfer bounds. No USB handle or browser capability here.
 @derive(Copy)
 pub enum PolicyError { UnsupportedVendor, Ch343, InvalidDeviceId, MalformedDescriptor, DescriptorLimit, NoInterface, InvalidState, RetryLimit, TransferStatus, TransferSize }
 
@@ -8,13 +10,103 @@ pub struct Target { pub interface_number:u8, pub alternate:u8, pub current_alter
 @derive(Copy)
 pub struct ReadStep { pub action:u8, pub count:u32 }
 
-// TDD scaffold: declarations intentionally reject every request (RED).
+/// WebUSB prompts still require a caller-authorized browser permission.
+pub fn request_vendor() -> u32 { 0x1a86u32 }
 pub fn admit_device(vendor:u32, product:u32) -> bool fails {PolicyError} {
-    fail .InvalidDeviceId
+    if vendor>65535u32 || product>65535u32 { fail .InvalidDeviceId }
+    if vendor!=request_vendor() { fail .UnsupportedVendor }
+    if product==0x55d3u32 { fail .Ch343 }
+    true
 }
+
+/// Normalized ordered descriptor rows:
+/// interface number, alternate setting, current setting, interface class,
+/// endpoint count (all u8), then count triples (type: 0 bulk/1 other;
+/// direction: 0 IN/1 OUT; endpoint number: 1..15). A JS boundary must
+/// validate descriptor number/types before normalization (no lossy casts).
+/// Empty table has no target. Cap: 256 alternates, 30 endpoints each
+/// (24320 bytes). Reject truncation, duplicate endpoint/alternate, and
+/// contradictory current alternate before exposing any selection.
+/// Among well-formed rows choose original first vendor alt with both
+/// directions, last *distinct* bulk endpoint in each direction.
+/// Return explicit alternate/current so host can select setting if needed.
 pub fn select_interface(descriptors:[u8]) -> Target fails {PolicyError} {
-    fail .NoInterface
+    if descriptors.len()>24320u64 { fail .DescriptorLimit }
+    let seen_alt=[0u32;2048]
+    let seen_iface=[0u8;256]
+    let current_settings=[0u8;256]
+    let cursor=0u64
+    let rows=0u32
+    let found=false
+    let chosen=Target{interface_number:0u8,alternate:0u8,current_alternate:0u8,input:0u8,output:0u8}
+    while cursor<descriptors.len() {
+        if rows==256u32 { fail .DescriptorLimit }
+        if descriptors.len()-cursor<5u64 { fail .MalformedDescriptor }
+        let iface=descriptors[cursor]
+        let alternate=descriptors[cursor+1u64]
+        let current=descriptors[cursor+2u64]
+        let class=descriptors[cursor+3u64]
+        let count=descriptors[cursor+4u64].to_u64()
+        cursor=cursor+5u64
+        rows=rows+1u32
+        if count>30u64 { fail .DescriptorLimit }
+        if descriptors.len()-cursor<count*3u64 { fail .MalformedDescriptor }
+        let iface_index=iface.to_u64()
+        if seen_iface[iface_index]!=0u8 {
+            if current_settings[iface_index]!=current { fail .MalformedDescriptor }
+        } else {
+            seen_iface[iface_index]=1u8
+            current_settings[iface_index]=current
+        }
+        let key=iface.to_u32()*256u32+alternate.to_u32()
+        let word=(key/32u32).to_u64()
+        let bit=1u32 << (key%32u32)
+        if (seen_alt[word]&bit)!=0u32 { fail .MalformedDescriptor }
+        seen_alt[word]=seen_alt[word]|bit
+        let seen=0u32
+        let input=0u8
+        let output=0u8
+        for i in 0u64..count {
+            let pos=cursor+i*3u64
+            let kind=descriptors[pos]
+            let direction=descriptors[pos+1u64]
+            let number=descriptors[pos+2u64]
+            if kind>1u8 || direction>1u8 || number==0u8 || number>15u8 { fail .MalformedDescriptor }
+            let mask=1u32 << (direction.to_u32()*16u32+number.to_u32())
+            if (seen&mask)!=0u32 { fail .MalformedDescriptor }
+            seen=seen|mask
+            if kind==0u8 {
+                if direction==0u8 { input=number } else { output=number }
+            }
+        }
+        if !found && class==255u8 && input!=0u8 && output!=0u8 {
+            chosen=Target{interface_number:iface,alternate:alternate,current_alternate:current,input:input,output:output}
+            found=true
+        }
+        cursor=cursor+count*3u64
+    }
+    if !found { fail .NoInterface }
+    chosen
 }
+
+/// Transfer request length and consecutive unsuccessful-read decision.
+/// Status normalization is host-only: 0=ok, 1=stall, other=invalid.
+/// Actions: 0 deliver/reset counter, 1 retry empty, 2 clear IN halt then retry.
+/// 100 empty/stall outcomes total are allowed before terminal failure.
+/// Caller still owns actual clearHalt/transferIn, cancellation, exception
+/// classification and epoch checks; no retry/replay after discontinuity.
+pub fn read_limit() -> u32 { 64u32 }
 pub fn read_step(count:u32, status:u8, length:u32) -> ReadStep fails {PolicyError} {
-    fail .InvalidState
+    if count>100u32 { fail .InvalidState }
+    if status==1u8 {
+        if count==100u32 { fail .RetryLimit }
+        return ReadStep{action:2u8,count:count+1u32}
+    }
+    if status!=0u8 { fail .TransferStatus }
+    if length>read_limit() { fail .TransferSize }
+    if length==0u32 {
+        if count==100u32 { fail .RetryLimit }
+        return ReadStep{action:1u8,count:count+1u32}
+    }
+    ReadStep{action:0u8,count:0u32}
 }

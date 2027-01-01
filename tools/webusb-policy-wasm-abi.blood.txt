@@ -1,0 +1,34 @@
+namespace wp_harness.abi
+
+// Isolated test-only ABI. Not part of esp_proto package exports.
+fn code(error:esp_proto.webusb_policy.PolicyError)->i32 {
+    match error {
+        .UnsupportedVendor=>-1, .Ch343=>-2, .InvalidDeviceId=>-3,
+        .MalformedDescriptor=>-4, .DescriptorLimit=>-5, .NoInterface=>-6,
+        .InvalidState=>-7, .RetryLimit=>-8, .TransferStatus=>-9, .TransferSize=>-10,
+    }
+}
+@export("wp_vendor")
+pub fn vendor()->u32 { esp_proto.webusb_policy.request_vendor() }
+@export("wp_read_limit")
+pub fn read_limit()->u32 { esp_proto.webusb_policy.read_limit() }
+@export("wp_admit")
+pub fn admit(vendor:u32, product:u32)->i32 {
+    let ok=esp_proto.webusb_policy.admit_device(vendor,product) catch { e=>return code(e) }
+    if ok {1} else {0}
+}
+@export("wp_select")
+pub fn select(input:[u8],mut out:[u8])->i32 {
+    if out.len()<5u64 {return -11}
+    let t=esp_proto.webusb_policy.select_interface(input) catch { e=>return code(e) }
+    out[0]=t.interface_number;out[1]=t.alternate;out[2]=t.current_alternate;out[3]=t.input;out[4]=t.output
+    5
+}
+@export("wp_read")
+pub fn read(count:u32,status:i32,length:u32,mut out:[u8])->i32 {
+    if out.len()<1u64 {return -11}
+    if status<0 || status>255 {return -9}
+    let step=esp_proto.webusb_policy.read_step(count,status.to_u8(),length) catch { e=>return code(e) }
+    out[0]=step.count.to_u8()
+    step.action.to_i32()
+}

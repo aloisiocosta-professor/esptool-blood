@@ -16,7 +16,7 @@ for(const c of fixture.descriptorCases){
 }
 for(const d of fixture.devices){
   const rule=d.vendorId!==0x1a86?"UnsupportedVendor":d.productId===0x55d3?"Ch343":null;
-  if(rule===null!==d.accepted&&d.vendorId===0x1a86)throw Error("unexpected upstream admission");
+  if((rule===null)!==d.accepted&&d.vendorId===0x1a86)throw Error("unexpected upstream admission");
   lines.push('test "WUSB policy device '+d.vendorId.toString(16)+"-"+d.productId.toString(16)+'" {',
     "    let result=try esp_proto.webusb_policy.admit_device("+d.vendorId+"u32,"+d.productId+"u32)",
     rule?"    assert result is .Err(e) && e is ."+rule:"    assert result is .Ok(v) && v",
