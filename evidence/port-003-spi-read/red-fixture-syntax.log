@@ -1,0 +1,7 @@
+query-v2 test scope=workspace
+refused request: [load] rejected syntax_error: nesting exceeds maximum resolve depth (tests/spi_read_cases.blood) at tests/spi_read_cases.blood:1437:12
+    --> tests/spi_read_cases.blood:1437:12
+     |
+1437 |     assert r254 is .None
+
+listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1

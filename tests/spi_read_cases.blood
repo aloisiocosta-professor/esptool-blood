@@ -1,0 +1,1485 @@
+// Generated from actual pinned upstream, plus explicit zero-address correction.
+namespace esp_proto.tests.spi_read_replay
+
+test "SPI original jedec-esp8266" {
+    let kinds:Vec<u8> = [1u8, 1u8, 2u8, 2u8, 2u8, 2u8, 2u8, 1u8, 1u8, 1u8, 1u8, 2u8, 2u8]
+    let addresses:Vec<u32> = [1610613276u32, 1610613284u32, 1610613280u32, 1610613276u32, 1610613284u32, 1610613312u32, 1610613248u32, 1610613248u32, 1610613248u32, 1610613248u32, 1610613312u32, 1610613276u32, 1610613284u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32, 5888u32, 2415919104u32, 1879048351u32, 0u32, 262144u32, 262144u32, 262144u32, 0u32, 1458415u32, 2779096485u32, 305419896u32]
+    provide { Records(move kinds,move addresses,move values,13u64,-1), FakeRegisters } {
+        let outcome=esp_proto.spi_read.execute(1,159u32,0u64,24u32,.None,0u32,0u32)?
+        assert outcome==1458415u32
+        Trace.done()
+    }
+}
+
+test "SPI original jedec-esp32" {
+    let kinds:Vec<u8> = [1u8, 1u8, 2u8, 2u8, 2u8, 2u8, 2u8, 1u8, 1u8, 1u8, 1u8, 2u8, 2u8]
+    let addresses:Vec<u32> = [1072963612u32, 1072963620u32, 1072963628u32, 1072963612u32, 1072963620u32, 1072963712u32, 1072963584u32, 1072963584u32, 1072963584u32, 1072963584u32, 1072963712u32, 1072963612u32, 1072963620u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32, 23u32, 2415919104u32, 1879048351u32, 0u32, 262144u32, 262144u32, 262144u32, 0u32, 1458415u32, 2779096485u32, 305419896u32]
+    provide { Records(move kinds,move addresses,move values,13u64,-1), FakeRegisters } {
+        let outcome=esp_proto.spi_read.execute(2,159u32,0u64,24u32,.None,0u32,0u32)?
+        assert outcome==1458415u32
+        Trace.done()
+    }
+}
+
+test "SPI original jedec-esp32s2" {
+    let kinds:Vec<u8> = [1u8, 1u8, 2u8, 2u8, 2u8, 2u8, 2u8, 1u8, 1u8, 1u8, 1u8, 2u8, 2u8]
+    let addresses:Vec<u32> = [1061167128u32, 1061167136u32, 1061167144u32, 1061167128u32, 1061167136u32, 1061167192u32, 1061167104u32, 1061167104u32, 1061167104u32, 1061167104u32, 1061167192u32, 1061167128u32, 1061167136u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32, 23u32, 2415919104u32, 1879048351u32, 0u32, 262144u32, 262144u32, 262144u32, 0u32, 1458415u32, 2779096485u32, 305419896u32]
+    provide { Records(move kinds,move addresses,move values,13u64,-1), FakeRegisters } {
+        let outcome=esp_proto.spi_read.execute(3,159u32,0u64,24u32,.None,0u32,0u32)?
+        assert outcome==1458415u32
+        Trace.done()
+    }
+}
+
+test "SPI original jedec-esp32s3" {
+    let kinds:Vec<u8> = [1u8, 1u8, 2u8, 2u8, 2u8, 2u8, 2u8, 1u8, 1u8, 1u8, 1u8, 2u8, 2u8]
+    let addresses:Vec<u32> = [1610620952u32, 1610620960u32, 1610620968u32, 1610620952u32, 1610620960u32, 1610621016u32, 1610620928u32, 1610620928u32, 1610620928u32, 1610620928u32, 1610621016u32, 1610620952u32, 1610620960u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32, 23u32, 2415919104u32, 1879048351u32, 0u32, 262144u32, 262144u32, 262144u32, 0u32, 1458415u32, 2779096485u32, 305419896u32]
+    provide { Records(move kinds,move addresses,move values,13u64,-1), FakeRegisters } {
+        let outcome=esp_proto.spi_read.execute(4,159u32,0u64,24u32,.None,0u32,0u32)?
+        assert outcome==1458415u32
+        Trace.done()
+    }
+}
+
+test "SPI original jedec-esp32s31" {
+    let kinds:Vec<u8> = [1u8, 1u8, 2u8, 2u8, 2u8, 2u8, 2u8, 1u8, 1u8, 1u8, 1u8, 2u8, 2u8]
+    let addresses:Vec<u32> = [542117912u32, 542117920u32, 542117928u32, 542117912u32, 542117920u32, 542117976u32, 542117888u32, 542117888u32, 542117888u32, 542117888u32, 542117976u32, 542117912u32, 542117920u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32, 23u32, 2415919104u32, 1879048351u32, 0u32, 262144u32, 262144u32, 262144u32, 0u32, 1458415u32, 2779096485u32, 305419896u32]
+    provide { Records(move kinds,move addresses,move values,13u64,-1), FakeRegisters } {
+        let outcome=esp_proto.spi_read.execute(5,159u32,0u64,24u32,.None,0u32,0u32)?
+        assert outcome==1458415u32
+        Trace.done()
+    }
+}
+
+test "SPI original jedec-esp32c3" {
+    let kinds:Vec<u8> = [1u8, 1u8, 2u8, 2u8, 2u8, 2u8, 2u8, 1u8, 1u8, 1u8, 1u8, 2u8, 2u8]
+    let addresses:Vec<u32> = [1610620952u32, 1610620960u32, 1610620968u32, 1610620952u32, 1610620960u32, 1610621016u32, 1610620928u32, 1610620928u32, 1610620928u32, 1610620928u32, 1610621016u32, 1610620952u32, 1610620960u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32, 23u32, 2415919104u32, 1879048351u32, 0u32, 262144u32, 262144u32, 262144u32, 0u32, 1458415u32, 2779096485u32, 305419896u32]
+    provide { Records(move kinds,move addresses,move values,13u64,-1), FakeRegisters } {
+        let outcome=esp_proto.spi_read.execute(6,159u32,0u64,24u32,.None,0u32,0u32)?
+        assert outcome==1458415u32
+        Trace.done()
+    }
+}
+
+test "SPI original jedec-esp32c2" {
+    let kinds:Vec<u8> = [1u8, 1u8, 2u8, 2u8, 2u8, 2u8, 2u8, 1u8, 1u8, 1u8, 1u8, 2u8, 2u8]
+    let addresses:Vec<u32> = [1610620952u32, 1610620960u32, 1610620968u32, 1610620952u32, 1610620960u32, 1610621016u32, 1610620928u32, 1610620928u32, 1610620928u32, 1610620928u32, 1610621016u32, 1610620952u32, 1610620960u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32, 23u32, 2415919104u32, 1879048351u32, 0u32, 262144u32, 262144u32, 262144u32, 0u32, 1458415u32, 2779096485u32, 305419896u32]
+    provide { Records(move kinds,move addresses,move values,13u64,-1), FakeRegisters } {
+        let outcome=esp_proto.spi_read.execute(7,159u32,0u64,24u32,.None,0u32,0u32)?
+        assert outcome==1458415u32
+        Trace.done()
+    }
+}
+
+test "SPI original jedec-esp32c6" {
+    let kinds:Vec<u8> = [1u8, 1u8, 2u8, 2u8, 2u8, 2u8, 2u8, 1u8, 1u8, 1u8, 1u8, 2u8, 2u8]
+    let addresses:Vec<u32> = [1610625048u32, 1610625056u32, 1610625064u32, 1610625048u32, 1610625056u32, 1610625112u32, 1610625024u32, 1610625024u32, 1610625024u32, 1610625024u32, 1610625112u32, 1610625048u32, 1610625056u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32, 23u32, 2415919104u32, 1879048351u32, 0u32, 262144u32, 262144u32, 262144u32, 0u32, 1458415u32, 2779096485u32, 305419896u32]
+    provide { Records(move kinds,move addresses,move values,13u64,-1), FakeRegisters } {
+        let outcome=esp_proto.spi_read.execute(8,159u32,0u64,24u32,.None,0u32,0u32)?
+        assert outcome==1458415u32
+        Trace.done()
+    }
+}
+
+test "SPI original jedec-esp32c61" {
+    let kinds:Vec<u8> = [1u8, 1u8, 2u8, 2u8, 2u8, 2u8, 2u8, 1u8, 1u8, 1u8, 1u8, 2u8, 2u8]
+    let addresses:Vec<u32> = [1610625048u32, 1610625056u32, 1610625064u32, 1610625048u32, 1610625056u32, 1610625112u32, 1610625024u32, 1610625024u32, 1610625024u32, 1610625024u32, 1610625112u32, 1610625048u32, 1610625056u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32, 23u32, 2415919104u32, 1879048351u32, 0u32, 262144u32, 262144u32, 262144u32, 0u32, 1458415u32, 2779096485u32, 305419896u32]
+    provide { Records(move kinds,move addresses,move values,13u64,-1), FakeRegisters } {
+        let outcome=esp_proto.spi_read.execute(9,159u32,0u64,24u32,.None,0u32,0u32)?
+        assert outcome==1458415u32
+        Trace.done()
+    }
+}
+
+test "SPI original jedec-esp32c5" {
+    let kinds:Vec<u8> = [1u8, 1u8, 2u8, 2u8, 2u8, 2u8, 2u8, 1u8, 1u8, 1u8, 1u8, 2u8, 2u8]
+    let addresses:Vec<u32> = [1610625048u32, 1610625056u32, 1610625064u32, 1610625048u32, 1610625056u32, 1610625112u32, 1610625024u32, 1610625024u32, 1610625024u32, 1610625024u32, 1610625112u32, 1610625048u32, 1610625056u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32, 23u32, 2415919104u32, 1879048351u32, 0u32, 262144u32, 262144u32, 262144u32, 0u32, 1458415u32, 2779096485u32, 305419896u32]
+    provide { Records(move kinds,move addresses,move values,13u64,-1), FakeRegisters } {
+        let outcome=esp_proto.spi_read.execute(10,159u32,0u64,24u32,.None,0u32,0u32)?
+        assert outcome==1458415u32
+        Trace.done()
+    }
+}
+
+test "SPI original jedec-esp32e22" {
+    let kinds:Vec<u8> = [1u8, 1u8, 2u8, 2u8, 2u8, 2u8, 2u8, 1u8, 1u8, 1u8, 1u8, 2u8, 2u8]
+    let addresses:Vec<u32> = [3271569432u32, 3271569440u32, 3271569448u32, 3271569432u32, 3271569440u32, 3271569496u32, 3271569408u32, 3271569408u32, 3271569408u32, 3271569408u32, 3271569496u32, 3271569432u32, 3271569440u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32, 23u32, 2415919104u32, 1879048351u32, 0u32, 262144u32, 262144u32, 262144u32, 0u32, 1458415u32, 2779096485u32, 305419896u32]
+    provide { Records(move kinds,move addresses,move values,13u64,-1), FakeRegisters } {
+        let outcome=esp_proto.spi_read.execute(11,159u32,0u64,24u32,.None,0u32,0u32)?
+        assert outcome==1458415u32
+        Trace.done()
+    }
+}
+
+test "SPI original jedec-esp32h2" {
+    let kinds:Vec<u8> = [1u8, 1u8, 2u8, 2u8, 2u8, 2u8, 2u8, 1u8, 1u8, 1u8, 1u8, 2u8, 2u8]
+    let addresses:Vec<u32> = [1610625048u32, 1610625056u32, 1610625064u32, 1610625048u32, 1610625056u32, 1610625112u32, 1610625024u32, 1610625024u32, 1610625024u32, 1610625024u32, 1610625112u32, 1610625048u32, 1610625056u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32, 23u32, 2415919104u32, 1879048351u32, 0u32, 262144u32, 262144u32, 262144u32, 0u32, 1458415u32, 2779096485u32, 305419896u32]
+    provide { Records(move kinds,move addresses,move values,13u64,-1), FakeRegisters } {
+        let outcome=esp_proto.spi_read.execute(12,159u32,0u64,24u32,.None,0u32,0u32)?
+        assert outcome==1458415u32
+        Trace.done()
+    }
+}
+
+test "SPI original jedec-esp32h21" {
+    let kinds:Vec<u8> = [1u8, 1u8, 2u8, 2u8, 2u8, 2u8, 2u8, 1u8, 1u8, 1u8, 1u8, 2u8, 2u8]
+    let addresses:Vec<u32> = [1610625048u32, 1610625056u32, 1610625064u32, 1610625048u32, 1610625056u32, 1610625112u32, 1610625024u32, 1610625024u32, 1610625024u32, 1610625024u32, 1610625112u32, 1610625048u32, 1610625056u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32, 23u32, 2415919104u32, 1879048351u32, 0u32, 262144u32, 262144u32, 262144u32, 0u32, 1458415u32, 2779096485u32, 305419896u32]
+    provide { Records(move kinds,move addresses,move values,13u64,-1), FakeRegisters } {
+        let outcome=esp_proto.spi_read.execute(13,159u32,0u64,24u32,.None,0u32,0u32)?
+        assert outcome==1458415u32
+        Trace.done()
+    }
+}
+
+test "SPI original jedec-esp32p4" {
+    let kinds:Vec<u8> = [1u8, 1u8, 2u8, 2u8, 2u8, 2u8, 2u8, 1u8, 1u8, 1u8, 1u8, 2u8, 2u8]
+    let addresses:Vec<u32> = [1342754840u32, 1342754848u32, 1342754856u32, 1342754840u32, 1342754848u32, 1342754904u32, 1342754816u32, 1342754816u32, 1342754816u32, 1342754816u32, 1342754904u32, 1342754840u32, 1342754848u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32, 23u32, 2415919104u32, 1879048351u32, 0u32, 262144u32, 262144u32, 262144u32, 0u32, 1458415u32, 2779096485u32, 305419896u32]
+    provide { Records(move kinds,move addresses,move values,13u64,-1), FakeRegisters } {
+        let outcome=esp_proto.spi_read.execute(14,159u32,0u64,24u32,.None,0u32,0u32)?
+        assert outcome==1458415u32
+        Trace.done()
+    }
+}
+
+test "SPI original jedec-esp32h4" {
+    let kinds:Vec<u8> = [1u8, 1u8, 2u8, 2u8, 2u8, 2u8, 2u8, 1u8, 1u8, 1u8, 1u8, 2u8, 2u8]
+    let addresses:Vec<u32> = [1611239448u32, 1611239456u32, 1611239464u32, 1611239448u32, 1611239456u32, 1611239512u32, 1611239424u32, 1611239424u32, 1611239424u32, 1611239424u32, 1611239512u32, 1611239448u32, 1611239456u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32, 23u32, 2415919104u32, 1879048351u32, 0u32, 262144u32, 262144u32, 262144u32, 0u32, 1458415u32, 2779096485u32, 305419896u32]
+    provide { Records(move kinds,move addresses,move values,13u64,-1), FakeRegisters } {
+        let outcome=esp_proto.spi_read.execute(15,159u32,0u64,24u32,.None,0u32,0u32)?
+        assert outcome==1458415u32
+        Trace.done()
+    }
+}
+
+test "SPI original size-known" {
+    let kinds:Vec<u8> = [1u8, 1u8, 2u8, 2u8, 2u8, 2u8, 2u8, 1u8, 1u8, 2u8, 2u8]
+    let addresses:Vec<u32> = [1610620952u32, 1610620960u32, 1610620968u32, 1610620952u32, 1610620960u32, 1610621016u32, 1610620928u32, 1610620928u32, 1610621016u32, 1610620952u32, 1610620960u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32, 23u32, 2415919104u32, 1879048351u32, 0u32, 262144u32, 0u32, 1589487u32, 2779096485u32, 305419896u32]
+    provide { Records(move kinds,move addresses,move values,11u64,-1), FakeRegisters } {
+        let outcome=esp_proto.spi_read.execute(4,159u32,0u64,24u32,.None,0u32,0u32)?
+        assert outcome==1589487u32
+        let size=esp_proto.spi_read.size_name(outcome)
+        assert size is .Some(name) && name=="16MB"
+        Trace.done()
+    }
+}
+
+test "SPI original size-alias" {
+    let kinds:Vec<u8> = [1u8, 1u8, 2u8, 2u8, 2u8, 2u8, 2u8, 1u8, 1u8, 2u8, 2u8]
+    let addresses:Vec<u32> = [1072963612u32, 1072963620u32, 1072963628u32, 1072963612u32, 1072963620u32, 1072963712u32, 1072963584u32, 1072963584u32, 1072963712u32, 1072963612u32, 1072963620u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32, 23u32, 2415919104u32, 1879048351u32, 0u32, 262144u32, 0u32, 3555567u32, 2779096485u32, 305419896u32]
+    provide { Records(move kinds,move addresses,move values,11u64,-1), FakeRegisters } {
+        let outcome=esp_proto.spi_read.execute(2,159u32,0u64,24u32,.None,0u32,0u32)?
+        assert outcome==3555567u32
+        let size=esp_proto.spi_read.size_name(outcome)
+        assert size is .Some(name) && name=="4MB"
+        Trace.done()
+    }
+}
+
+test "SPI original size-unknown" {
+    let kinds:Vec<u8> = [1u8, 1u8, 2u8, 2u8, 2u8, 2u8, 2u8, 1u8, 1u8, 2u8, 2u8]
+    let addresses:Vec<u32> = [1610620952u32, 1610620960u32, 1610620968u32, 1610620952u32, 1610620960u32, 1610621016u32, 1610620928u32, 1610620928u32, 1610621016u32, 1610620952u32, 1610620960u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32, 23u32, 2415919104u32, 1879048351u32, 0u32, 262144u32, 0u32, 10043631u32, 2779096485u32, 305419896u32]
+    provide { Records(move kinds,move addresses,move values,11u64,-1), FakeRegisters } {
+        let outcome=esp_proto.spi_read.execute(4,159u32,0u64,24u32,.None,0u32,0u32)?
+        assert outcome==10043631u32
+        let size=esp_proto.spi_read.size_name(outcome)
+        assert size is .None
+        Trace.done()
+    }
+}
+
+test "SPI original all-ones" {
+    let kinds:Vec<u8> = [1u8, 1u8, 2u8, 2u8, 2u8, 2u8, 2u8, 1u8, 1u8, 2u8, 2u8]
+    let addresses:Vec<u32> = [1610620952u32, 1610620960u32, 1610620968u32, 1610620952u32, 1610620960u32, 1610621016u32, 1610620928u32, 1610620928u32, 1610621016u32, 1610620952u32, 1610620960u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32, 23u32, 2415919104u32, 1879048351u32, 0u32, 262144u32, 0u32, 16777215u32, 2779096485u32, 305419896u32]
+    provide { Records(move kinds,move addresses,move values,11u64,-1), FakeRegisters } {
+        let outcome=esp_proto.spi_read.execute(4,159u32,0u64,24u32,.None,0u32,0u32)?
+        assert outcome==16777215u32
+        let size=esp_proto.spi_read.size_name(outcome)
+        assert size is .None
+        Trace.done()
+    }
+}
+
+test "SPI original all-zero" {
+    let kinds:Vec<u8> = [1u8, 1u8, 2u8, 2u8, 2u8, 2u8, 2u8, 1u8, 1u8, 2u8, 2u8]
+    let addresses:Vec<u32> = [1610620952u32, 1610620960u32, 1610620968u32, 1610620952u32, 1610620960u32, 1610621016u32, 1610620928u32, 1610620928u32, 1610621016u32, 1610620952u32, 1610620960u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32, 23u32, 2415919104u32, 1879048351u32, 0u32, 262144u32, 0u32, 0u32, 2779096485u32, 305419896u32]
+    provide { Records(move kinds,move addresses,move values,11u64,-1), FakeRegisters } {
+        let outcome=esp_proto.spi_read.execute(4,159u32,0u64,24u32,.None,0u32,0u32)?
+        assert outcome==0u32
+        let size=esp_proto.spi_read.size_name(outcome)
+        assert size is .None
+        Trace.done()
+    }
+}
+
+test "SPI original sfdp" {
+    let kinds:Vec<u8> = [1u8, 1u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 1u8, 1u8, 2u8, 2u8]
+    let addresses:Vec<u32> = [1610620952u32, 1610620960u32, 1610620968u32, 1610620956u32, 1610620952u32, 1610620960u32, 1610620932u32, 1610621016u32, 1610620928u32, 1610620928u32, 1610621016u32, 1610620952u32, 1610620960u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32, 31u32, 1543503879u32, 4026531840u32, 1879048282u32, 305419776u32, 0u32, 262144u32, 0u32, 1346651731u32, 2779096485u32, 305419896u32]
+    provide { Records(move kinds,move addresses,move values,13u64,-1), FakeRegisters } {
+        let outcome=esp_proto.spi_read.execute(4,90u32,0u64,32u32,.Some(1193046u32),24u32,8u32)?
+        assert outcome==1346651731u32
+        Trace.done()
+    }
+}
+
+test "SPI original sfdp-zero-address" {
+    let kinds:Vec<u8> = [1u8, 1u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 1u8, 1u8, 2u8, 2u8]
+    let addresses:Vec<u32> = [1610620952u32, 1610620960u32, 1610620968u32, 1610620956u32, 1610620952u32, 1610620960u32, 1610620932u32, 1610621016u32, 1610620928u32, 1610620928u32, 1610621016u32, 1610620952u32, 1610620960u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32, 31u32, 1543503879u32, 4026531840u32, 1879048282u32, 0u32, 0u32, 262144u32, 0u32, 1346651731u32, 2779096485u32, 305419896u32]
+    provide { Records(move kinds,move addresses,move values,13u64,-1), FakeRegisters } {
+        let outcome=esp_proto.spi_read.execute(4,90u32,0u64,32u32,.Some(0u32),24u32,8u32)?
+        assert outcome==1346651731u32
+        Trace.done()
+    }
+}
+
+test "SPI original read-too-many-bits" {
+    let kinds:Vec<u8> = []
+    let addresses:Vec<u32> = []
+    let values:Vec<u32> = []
+    provide { Records(move kinds,move addresses,move values,0u64,-1), FakeRegisters } {
+        let outcome=try esp_proto.spi_read.execute(4,159u32,0u64,33u32,.None,0u32,0u32)
+        assert outcome is .Err(e) && e is .ReadBits
+        Trace.done()
+    }
+}
+
+test "SPI original write-length-preflight" {
+    let kinds:Vec<u8> = []
+    let addresses:Vec<u32> = []
+    let values:Vec<u32> = []
+    provide { Records(move kinds,move addresses,move values,0u64,-1), FakeRegisters } {
+        let outcome=try esp_proto.spi_read.execute(4,159u32,65u64,24u32,.None,0u32,0u32)
+        assert outcome is .Err(e) && e is .WriteLength
+        Trace.done()
+    }
+}
+
+test "SPI original busy-timeout" {
+    let kinds:Vec<u8> = [1u8, 1u8, 2u8, 2u8, 2u8, 2u8, 2u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8]
+    let addresses:Vec<u32> = [1610620952u32, 1610620960u32, 1610620968u32, 1610620952u32, 1610620960u32, 1610621016u32, 1610620928u32, 1610620928u32, 1610620928u32, 1610620928u32, 1610620928u32, 1610620928u32, 1610620928u32, 1610620928u32, 1610620928u32, 1610620928u32, 1610620928u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32, 23u32, 2415919104u32, 1879048351u32, 0u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32]
+    provide { Records(move kinds,move addresses,move values,17u64,-1), FakeRegisters } {
+        let outcome=try esp_proto.spi_read.execute(4,159u32,0u64,24u32,.None,0u32,0u32)
+        assert outcome is .Err(e) && e is .BusyTimeout
+        Trace.done()
+    }
+}
+
+test "SPI original extra-sfdp-esp8266-0" {
+    let kinds:Vec<u8> = [1u8, 1u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 1u8, 1u8, 2u8, 2u8]
+    let addresses:Vec<u32> = [1610613276u32, 1610613284u32, 1610613280u32, 1610613276u32, 1610613284u32, 1610613252u32, 1610613312u32, 1610613248u32, 1610613248u32, 1610613312u32, 1610613276u32, 1610613284u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32, 1543511815u32, 4026531840u32, 1879048282u32, 0u32, 0u32, 262144u32, 0u32, 1346651731u32, 2779096485u32, 305419896u32]
+    provide { Records(move kinds,move addresses,move values,12u64,-1), FakeRegisters } {
+        let outcome=esp_proto.spi_read.execute(1,90u32,0u64,32u32,.Some(0u32),24u32,8u32)?
+        assert outcome==1346651731u32
+        Trace.done()
+    }
+}
+
+test "SPI original extra-sfdp-esp8266-16777215" {
+    let kinds:Vec<u8> = [1u8, 1u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 2u8, 2u8]
+    let addresses:Vec<u32> = [1610613276u32, 1610613284u32, 1610613280u32, 1610613276u32, 1610613284u32, 1610613252u32, 1610613312u32, 1610613248u32, 1610613248u32, 1610613248u32, 1610613248u32, 1610613248u32, 1610613248u32, 1610613248u32, 1610613248u32, 1610613248u32, 1610613248u32, 1610613248u32, 1610613312u32, 1610613276u32, 1610613284u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32, 1543511815u32, 4026531840u32, 1879048282u32, 4294967040u32, 0u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 0u32, 4294967295u32, 2779096485u32, 305419896u32]
+    provide { Records(move kinds,move addresses,move values,21u64,-1), FakeRegisters } {
+        let outcome=esp_proto.spi_read.execute(1,90u32,0u64,32u32,.Some(16777215u32),24u32,8u32)?
+        assert outcome==4294967295u32
+        Trace.done()
+    }
+}
+
+test "SPI original extra-sfdp-esp8266-1193046" {
+    let kinds:Vec<u8> = [1u8, 1u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 1u8, 1u8, 1u8, 1u8, 2u8, 2u8]
+    let addresses:Vec<u32> = [1610613276u32, 1610613284u32, 1610613280u32, 1610613276u32, 1610613284u32, 1610613252u32, 1610613312u32, 1610613248u32, 1610613248u32, 1610613248u32, 1610613248u32, 1610613312u32, 1610613276u32, 1610613284u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32, 1543511815u32, 4026531840u32, 1879048282u32, 305419776u32, 0u32, 262144u32, 262144u32, 262144u32, 0u32, 3036331145u32, 2779096485u32, 305419896u32]
+    provide { Records(move kinds,move addresses,move values,14u64,-1), FakeRegisters } {
+        let outcome=esp_proto.spi_read.execute(1,90u32,0u64,32u32,.Some(1193046u32),24u32,8u32)?
+        assert outcome==3036331145u32
+        Trace.done()
+    }
+}
+
+test "SPI original extra-sfdp-esp32-0" {
+    let kinds:Vec<u8> = [1u8, 1u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 1u8, 1u8, 2u8, 2u8]
+    let addresses:Vec<u32> = [1072963612u32, 1072963620u32, 1072963628u32, 1072963616u32, 1072963612u32, 1072963620u32, 1072963588u32, 1072963712u32, 1072963584u32, 1072963584u32, 1072963712u32, 1072963612u32, 1072963620u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32, 31u32, 1543503879u32, 4026531840u32, 1879048282u32, 0u32, 0u32, 262144u32, 0u32, 1346651731u32, 2779096485u32, 305419896u32]
+    provide { Records(move kinds,move addresses,move values,13u64,-1), FakeRegisters } {
+        let outcome=esp_proto.spi_read.execute(2,90u32,0u64,32u32,.Some(0u32),24u32,8u32)?
+        assert outcome==1346651731u32
+        Trace.done()
+    }
+}
+
+test "SPI original extra-sfdp-esp32-16777215" {
+    let kinds:Vec<u8> = [1u8, 1u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 2u8, 2u8]
+    let addresses:Vec<u32> = [1072963612u32, 1072963620u32, 1072963628u32, 1072963616u32, 1072963612u32, 1072963620u32, 1072963588u32, 1072963712u32, 1072963584u32, 1072963584u32, 1072963584u32, 1072963584u32, 1072963584u32, 1072963584u32, 1072963584u32, 1072963584u32, 1072963584u32, 1072963584u32, 1072963584u32, 1072963712u32, 1072963612u32, 1072963620u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32, 31u32, 1543503879u32, 4026531840u32, 1879048282u32, 4294967040u32, 0u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 0u32, 4294967295u32, 2779096485u32, 305419896u32]
+    provide { Records(move kinds,move addresses,move values,22u64,-1), FakeRegisters } {
+        let outcome=esp_proto.spi_read.execute(2,90u32,0u64,32u32,.Some(16777215u32),24u32,8u32)?
+        assert outcome==4294967295u32
+        Trace.done()
+    }
+}
+
+test "SPI original extra-sfdp-esp32-1193046" {
+    let kinds:Vec<u8> = [1u8, 1u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 1u8, 1u8, 1u8, 1u8, 2u8, 2u8]
+    let addresses:Vec<u32> = [1072963612u32, 1072963620u32, 1072963628u32, 1072963616u32, 1072963612u32, 1072963620u32, 1072963588u32, 1072963712u32, 1072963584u32, 1072963584u32, 1072963584u32, 1072963584u32, 1072963712u32, 1072963612u32, 1072963620u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32, 31u32, 1543503879u32, 4026531840u32, 1879048282u32, 305419776u32, 0u32, 262144u32, 262144u32, 262144u32, 0u32, 3036331145u32, 2779096485u32, 305419896u32]
+    provide { Records(move kinds,move addresses,move values,15u64,-1), FakeRegisters } {
+        let outcome=esp_proto.spi_read.execute(2,90u32,0u64,32u32,.Some(1193046u32),24u32,8u32)?
+        assert outcome==3036331145u32
+        Trace.done()
+    }
+}
+
+test "SPI original extra-sfdp-esp32s2-0" {
+    let kinds:Vec<u8> = [1u8, 1u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 1u8, 1u8, 2u8, 2u8]
+    let addresses:Vec<u32> = [1061167128u32, 1061167136u32, 1061167144u32, 1061167132u32, 1061167128u32, 1061167136u32, 1061167108u32, 1061167192u32, 1061167104u32, 1061167104u32, 1061167192u32, 1061167128u32, 1061167136u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32, 31u32, 1543503879u32, 4026531840u32, 1879048282u32, 0u32, 0u32, 262144u32, 0u32, 1346651731u32, 2779096485u32, 305419896u32]
+    provide { Records(move kinds,move addresses,move values,13u64,-1), FakeRegisters } {
+        let outcome=esp_proto.spi_read.execute(3,90u32,0u64,32u32,.Some(0u32),24u32,8u32)?
+        assert outcome==1346651731u32
+        Trace.done()
+    }
+}
+
+test "SPI original extra-sfdp-esp32s2-16777215" {
+    let kinds:Vec<u8> = [1u8, 1u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 2u8, 2u8]
+    let addresses:Vec<u32> = [1061167128u32, 1061167136u32, 1061167144u32, 1061167132u32, 1061167128u32, 1061167136u32, 1061167108u32, 1061167192u32, 1061167104u32, 1061167104u32, 1061167104u32, 1061167104u32, 1061167104u32, 1061167104u32, 1061167104u32, 1061167104u32, 1061167104u32, 1061167104u32, 1061167104u32, 1061167192u32, 1061167128u32, 1061167136u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32, 31u32, 1543503879u32, 4026531840u32, 1879048282u32, 16777215u32, 0u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 0u32, 4294967295u32, 2779096485u32, 305419896u32]
+    provide { Records(move kinds,move addresses,move values,22u64,-1), FakeRegisters } {
+        let outcome=esp_proto.spi_read.execute(3,90u32,0u64,32u32,.Some(16777215u32),24u32,8u32)?
+        assert outcome==4294967295u32
+        Trace.done()
+    }
+}
+
+test "SPI original extra-sfdp-esp32s2-1193046" {
+    let kinds:Vec<u8> = [1u8, 1u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 1u8, 1u8, 1u8, 1u8, 2u8, 2u8]
+    let addresses:Vec<u32> = [1061167128u32, 1061167136u32, 1061167144u32, 1061167132u32, 1061167128u32, 1061167136u32, 1061167108u32, 1061167192u32, 1061167104u32, 1061167104u32, 1061167104u32, 1061167104u32, 1061167192u32, 1061167128u32, 1061167136u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32, 31u32, 1543503879u32, 4026531840u32, 1879048282u32, 1193046u32, 0u32, 262144u32, 262144u32, 262144u32, 0u32, 3036331145u32, 2779096485u32, 305419896u32]
+    provide { Records(move kinds,move addresses,move values,15u64,-1), FakeRegisters } {
+        let outcome=esp_proto.spi_read.execute(3,90u32,0u64,32u32,.Some(1193046u32),24u32,8u32)?
+        assert outcome==3036331145u32
+        Trace.done()
+    }
+}
+
+test "SPI original extra-sfdp-esp32s3-0" {
+    let kinds:Vec<u8> = [1u8, 1u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 1u8, 1u8, 2u8, 2u8]
+    let addresses:Vec<u32> = [1610620952u32, 1610620960u32, 1610620968u32, 1610620956u32, 1610620952u32, 1610620960u32, 1610620932u32, 1610621016u32, 1610620928u32, 1610620928u32, 1610621016u32, 1610620952u32, 1610620960u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32, 31u32, 1543503879u32, 4026531840u32, 1879048282u32, 0u32, 0u32, 262144u32, 0u32, 1346651731u32, 2779096485u32, 305419896u32]
+    provide { Records(move kinds,move addresses,move values,13u64,-1), FakeRegisters } {
+        let outcome=esp_proto.spi_read.execute(4,90u32,0u64,32u32,.Some(0u32),24u32,8u32)?
+        assert outcome==1346651731u32
+        Trace.done()
+    }
+}
+
+test "SPI original extra-sfdp-esp32s3-16777215" {
+    let kinds:Vec<u8> = [1u8, 1u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 2u8, 2u8]
+    let addresses:Vec<u32> = [1610620952u32, 1610620960u32, 1610620968u32, 1610620956u32, 1610620952u32, 1610620960u32, 1610620932u32, 1610621016u32, 1610620928u32, 1610620928u32, 1610620928u32, 1610620928u32, 1610620928u32, 1610620928u32, 1610620928u32, 1610620928u32, 1610620928u32, 1610620928u32, 1610620928u32, 1610621016u32, 1610620952u32, 1610620960u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32, 31u32, 1543503879u32, 4026531840u32, 1879048282u32, 4294967040u32, 0u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 0u32, 4294967295u32, 2779096485u32, 305419896u32]
+    provide { Records(move kinds,move addresses,move values,22u64,-1), FakeRegisters } {
+        let outcome=esp_proto.spi_read.execute(4,90u32,0u64,32u32,.Some(16777215u32),24u32,8u32)?
+        assert outcome==4294967295u32
+        Trace.done()
+    }
+}
+
+test "SPI original extra-sfdp-esp32s3-1193046" {
+    let kinds:Vec<u8> = [1u8, 1u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 1u8, 1u8, 1u8, 1u8, 2u8, 2u8]
+    let addresses:Vec<u32> = [1610620952u32, 1610620960u32, 1610620968u32, 1610620956u32, 1610620952u32, 1610620960u32, 1610620932u32, 1610621016u32, 1610620928u32, 1610620928u32, 1610620928u32, 1610620928u32, 1610621016u32, 1610620952u32, 1610620960u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32, 31u32, 1543503879u32, 4026531840u32, 1879048282u32, 305419776u32, 0u32, 262144u32, 262144u32, 262144u32, 0u32, 3036331145u32, 2779096485u32, 305419896u32]
+    provide { Records(move kinds,move addresses,move values,15u64,-1), FakeRegisters } {
+        let outcome=esp_proto.spi_read.execute(4,90u32,0u64,32u32,.Some(1193046u32),24u32,8u32)?
+        assert outcome==3036331145u32
+        Trace.done()
+    }
+}
+
+test "SPI original extra-sfdp-esp32s31-0" {
+    let kinds:Vec<u8> = [1u8, 1u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 1u8, 1u8, 2u8, 2u8]
+    let addresses:Vec<u32> = [542117912u32, 542117920u32, 542117928u32, 542117916u32, 542117912u32, 542117920u32, 542117892u32, 542117976u32, 542117888u32, 542117888u32, 542117976u32, 542117912u32, 542117920u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32, 31u32, 1543503879u32, 4026531840u32, 1879048282u32, 0u32, 0u32, 262144u32, 0u32, 1346651731u32, 2779096485u32, 305419896u32]
+    provide { Records(move kinds,move addresses,move values,13u64,-1), FakeRegisters } {
+        let outcome=esp_proto.spi_read.execute(5,90u32,0u64,32u32,.Some(0u32),24u32,8u32)?
+        assert outcome==1346651731u32
+        Trace.done()
+    }
+}
+
+test "SPI original extra-sfdp-esp32s31-16777215" {
+    let kinds:Vec<u8> = [1u8, 1u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 2u8, 2u8]
+    let addresses:Vec<u32> = [542117912u32, 542117920u32, 542117928u32, 542117916u32, 542117912u32, 542117920u32, 542117892u32, 542117976u32, 542117888u32, 542117888u32, 542117888u32, 542117888u32, 542117888u32, 542117888u32, 542117888u32, 542117888u32, 542117888u32, 542117888u32, 542117888u32, 542117976u32, 542117912u32, 542117920u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32, 31u32, 1543503879u32, 4026531840u32, 1879048282u32, 16777215u32, 0u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 0u32, 4294967295u32, 2779096485u32, 305419896u32]
+    provide { Records(move kinds,move addresses,move values,22u64,-1), FakeRegisters } {
+        let outcome=esp_proto.spi_read.execute(5,90u32,0u64,32u32,.Some(16777215u32),24u32,8u32)?
+        assert outcome==4294967295u32
+        Trace.done()
+    }
+}
+
+test "SPI original extra-sfdp-esp32s31-1193046" {
+    let kinds:Vec<u8> = [1u8, 1u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 1u8, 1u8, 1u8, 1u8, 2u8, 2u8]
+    let addresses:Vec<u32> = [542117912u32, 542117920u32, 542117928u32, 542117916u32, 542117912u32, 542117920u32, 542117892u32, 542117976u32, 542117888u32, 542117888u32, 542117888u32, 542117888u32, 542117976u32, 542117912u32, 542117920u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32, 31u32, 1543503879u32, 4026531840u32, 1879048282u32, 1193046u32, 0u32, 262144u32, 262144u32, 262144u32, 0u32, 3036331145u32, 2779096485u32, 305419896u32]
+    provide { Records(move kinds,move addresses,move values,15u64,-1), FakeRegisters } {
+        let outcome=esp_proto.spi_read.execute(5,90u32,0u64,32u32,.Some(1193046u32),24u32,8u32)?
+        assert outcome==3036331145u32
+        Trace.done()
+    }
+}
+
+test "SPI original extra-sfdp-esp32c3-0" {
+    let kinds:Vec<u8> = [1u8, 1u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 1u8, 1u8, 2u8, 2u8]
+    let addresses:Vec<u32> = [1610620952u32, 1610620960u32, 1610620968u32, 1610620956u32, 1610620952u32, 1610620960u32, 1610620932u32, 1610621016u32, 1610620928u32, 1610620928u32, 1610621016u32, 1610620952u32, 1610620960u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32, 31u32, 1543503879u32, 4026531840u32, 1879048282u32, 0u32, 0u32, 262144u32, 0u32, 1346651731u32, 2779096485u32, 305419896u32]
+    provide { Records(move kinds,move addresses,move values,13u64,-1), FakeRegisters } {
+        let outcome=esp_proto.spi_read.execute(6,90u32,0u64,32u32,.Some(0u32),24u32,8u32)?
+        assert outcome==1346651731u32
+        Trace.done()
+    }
+}
+
+test "SPI original extra-sfdp-esp32c3-16777215" {
+    let kinds:Vec<u8> = [1u8, 1u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 2u8, 2u8]
+    let addresses:Vec<u32> = [1610620952u32, 1610620960u32, 1610620968u32, 1610620956u32, 1610620952u32, 1610620960u32, 1610620932u32, 1610621016u32, 1610620928u32, 1610620928u32, 1610620928u32, 1610620928u32, 1610620928u32, 1610620928u32, 1610620928u32, 1610620928u32, 1610620928u32, 1610620928u32, 1610620928u32, 1610621016u32, 1610620952u32, 1610620960u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32, 31u32, 1543503879u32, 4026531840u32, 1879048282u32, 4294967040u32, 0u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 0u32, 4294967295u32, 2779096485u32, 305419896u32]
+    provide { Records(move kinds,move addresses,move values,22u64,-1), FakeRegisters } {
+        let outcome=esp_proto.spi_read.execute(6,90u32,0u64,32u32,.Some(16777215u32),24u32,8u32)?
+        assert outcome==4294967295u32
+        Trace.done()
+    }
+}
+
+test "SPI original extra-sfdp-esp32c3-1193046" {
+    let kinds:Vec<u8> = [1u8, 1u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 1u8, 1u8, 1u8, 1u8, 2u8, 2u8]
+    let addresses:Vec<u32> = [1610620952u32, 1610620960u32, 1610620968u32, 1610620956u32, 1610620952u32, 1610620960u32, 1610620932u32, 1610621016u32, 1610620928u32, 1610620928u32, 1610620928u32, 1610620928u32, 1610621016u32, 1610620952u32, 1610620960u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32, 31u32, 1543503879u32, 4026531840u32, 1879048282u32, 305419776u32, 0u32, 262144u32, 262144u32, 262144u32, 0u32, 3036331145u32, 2779096485u32, 305419896u32]
+    provide { Records(move kinds,move addresses,move values,15u64,-1), FakeRegisters } {
+        let outcome=esp_proto.spi_read.execute(6,90u32,0u64,32u32,.Some(1193046u32),24u32,8u32)?
+        assert outcome==3036331145u32
+        Trace.done()
+    }
+}
+
+test "SPI original extra-sfdp-esp32c2-0" {
+    let kinds:Vec<u8> = [1u8, 1u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 1u8, 1u8, 2u8, 2u8]
+    let addresses:Vec<u32> = [1610620952u32, 1610620960u32, 1610620968u32, 1610620956u32, 1610620952u32, 1610620960u32, 1610620932u32, 1610621016u32, 1610620928u32, 1610620928u32, 1610621016u32, 1610620952u32, 1610620960u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32, 31u32, 1543503879u32, 4026531840u32, 1879048282u32, 0u32, 0u32, 262144u32, 0u32, 1346651731u32, 2779096485u32, 305419896u32]
+    provide { Records(move kinds,move addresses,move values,13u64,-1), FakeRegisters } {
+        let outcome=esp_proto.spi_read.execute(7,90u32,0u64,32u32,.Some(0u32),24u32,8u32)?
+        assert outcome==1346651731u32
+        Trace.done()
+    }
+}
+
+test "SPI original extra-sfdp-esp32c2-16777215" {
+    let kinds:Vec<u8> = [1u8, 1u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 2u8, 2u8]
+    let addresses:Vec<u32> = [1610620952u32, 1610620960u32, 1610620968u32, 1610620956u32, 1610620952u32, 1610620960u32, 1610620932u32, 1610621016u32, 1610620928u32, 1610620928u32, 1610620928u32, 1610620928u32, 1610620928u32, 1610620928u32, 1610620928u32, 1610620928u32, 1610620928u32, 1610620928u32, 1610620928u32, 1610621016u32, 1610620952u32, 1610620960u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32, 31u32, 1543503879u32, 4026531840u32, 1879048282u32, 4294967040u32, 0u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 0u32, 4294967295u32, 2779096485u32, 305419896u32]
+    provide { Records(move kinds,move addresses,move values,22u64,-1), FakeRegisters } {
+        let outcome=esp_proto.spi_read.execute(7,90u32,0u64,32u32,.Some(16777215u32),24u32,8u32)?
+        assert outcome==4294967295u32
+        Trace.done()
+    }
+}
+
+test "SPI original extra-sfdp-esp32c2-1193046" {
+    let kinds:Vec<u8> = [1u8, 1u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 1u8, 1u8, 1u8, 1u8, 2u8, 2u8]
+    let addresses:Vec<u32> = [1610620952u32, 1610620960u32, 1610620968u32, 1610620956u32, 1610620952u32, 1610620960u32, 1610620932u32, 1610621016u32, 1610620928u32, 1610620928u32, 1610620928u32, 1610620928u32, 1610621016u32, 1610620952u32, 1610620960u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32, 31u32, 1543503879u32, 4026531840u32, 1879048282u32, 305419776u32, 0u32, 262144u32, 262144u32, 262144u32, 0u32, 3036331145u32, 2779096485u32, 305419896u32]
+    provide { Records(move kinds,move addresses,move values,15u64,-1), FakeRegisters } {
+        let outcome=esp_proto.spi_read.execute(7,90u32,0u64,32u32,.Some(1193046u32),24u32,8u32)?
+        assert outcome==3036331145u32
+        Trace.done()
+    }
+}
+
+test "SPI original extra-sfdp-esp32c6-0" {
+    let kinds:Vec<u8> = [1u8, 1u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 1u8, 1u8, 2u8, 2u8]
+    let addresses:Vec<u32> = [1610625048u32, 1610625056u32, 1610625064u32, 1610625052u32, 1610625048u32, 1610625056u32, 1610625028u32, 1610625112u32, 1610625024u32, 1610625024u32, 1610625112u32, 1610625048u32, 1610625056u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32, 31u32, 1543503879u32, 4026531840u32, 1879048282u32, 0u32, 0u32, 262144u32, 0u32, 1346651731u32, 2779096485u32, 305419896u32]
+    provide { Records(move kinds,move addresses,move values,13u64,-1), FakeRegisters } {
+        let outcome=esp_proto.spi_read.execute(8,90u32,0u64,32u32,.Some(0u32),24u32,8u32)?
+        assert outcome==1346651731u32
+        Trace.done()
+    }
+}
+
+test "SPI original extra-sfdp-esp32c6-16777215" {
+    let kinds:Vec<u8> = [1u8, 1u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 2u8, 2u8]
+    let addresses:Vec<u32> = [1610625048u32, 1610625056u32, 1610625064u32, 1610625052u32, 1610625048u32, 1610625056u32, 1610625028u32, 1610625112u32, 1610625024u32, 1610625024u32, 1610625024u32, 1610625024u32, 1610625024u32, 1610625024u32, 1610625024u32, 1610625024u32, 1610625024u32, 1610625024u32, 1610625024u32, 1610625112u32, 1610625048u32, 1610625056u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32, 31u32, 1543503879u32, 4026531840u32, 1879048282u32, 4294967040u32, 0u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 0u32, 4294967295u32, 2779096485u32, 305419896u32]
+    provide { Records(move kinds,move addresses,move values,22u64,-1), FakeRegisters } {
+        let outcome=esp_proto.spi_read.execute(8,90u32,0u64,32u32,.Some(16777215u32),24u32,8u32)?
+        assert outcome==4294967295u32
+        Trace.done()
+    }
+}
+
+test "SPI original extra-sfdp-esp32c6-1193046" {
+    let kinds:Vec<u8> = [1u8, 1u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 1u8, 1u8, 1u8, 1u8, 2u8, 2u8]
+    let addresses:Vec<u32> = [1610625048u32, 1610625056u32, 1610625064u32, 1610625052u32, 1610625048u32, 1610625056u32, 1610625028u32, 1610625112u32, 1610625024u32, 1610625024u32, 1610625024u32, 1610625024u32, 1610625112u32, 1610625048u32, 1610625056u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32, 31u32, 1543503879u32, 4026531840u32, 1879048282u32, 305419776u32, 0u32, 262144u32, 262144u32, 262144u32, 0u32, 3036331145u32, 2779096485u32, 305419896u32]
+    provide { Records(move kinds,move addresses,move values,15u64,-1), FakeRegisters } {
+        let outcome=esp_proto.spi_read.execute(8,90u32,0u64,32u32,.Some(1193046u32),24u32,8u32)?
+        assert outcome==3036331145u32
+        Trace.done()
+    }
+}
+
+test "SPI original extra-sfdp-esp32c61-0" {
+    let kinds:Vec<u8> = [1u8, 1u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 1u8, 1u8, 2u8, 2u8]
+    let addresses:Vec<u32> = [1610625048u32, 1610625056u32, 1610625064u32, 1610625052u32, 1610625048u32, 1610625056u32, 1610625028u32, 1610625112u32, 1610625024u32, 1610625024u32, 1610625112u32, 1610625048u32, 1610625056u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32, 31u32, 1543503879u32, 4026531840u32, 1879048282u32, 0u32, 0u32, 262144u32, 0u32, 1346651731u32, 2779096485u32, 305419896u32]
+    provide { Records(move kinds,move addresses,move values,13u64,-1), FakeRegisters } {
+        let outcome=esp_proto.spi_read.execute(9,90u32,0u64,32u32,.Some(0u32),24u32,8u32)?
+        assert outcome==1346651731u32
+        Trace.done()
+    }
+}
+
+test "SPI original extra-sfdp-esp32c61-16777215" {
+    let kinds:Vec<u8> = [1u8, 1u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 2u8, 2u8]
+    let addresses:Vec<u32> = [1610625048u32, 1610625056u32, 1610625064u32, 1610625052u32, 1610625048u32, 1610625056u32, 1610625028u32, 1610625112u32, 1610625024u32, 1610625024u32, 1610625024u32, 1610625024u32, 1610625024u32, 1610625024u32, 1610625024u32, 1610625024u32, 1610625024u32, 1610625024u32, 1610625024u32, 1610625112u32, 1610625048u32, 1610625056u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32, 31u32, 1543503879u32, 4026531840u32, 1879048282u32, 4294967040u32, 0u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 0u32, 4294967295u32, 2779096485u32, 305419896u32]
+    provide { Records(move kinds,move addresses,move values,22u64,-1), FakeRegisters } {
+        let outcome=esp_proto.spi_read.execute(9,90u32,0u64,32u32,.Some(16777215u32),24u32,8u32)?
+        assert outcome==4294967295u32
+        Trace.done()
+    }
+}
+
+test "SPI original extra-sfdp-esp32c61-1193046" {
+    let kinds:Vec<u8> = [1u8, 1u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 1u8, 1u8, 1u8, 1u8, 2u8, 2u8]
+    let addresses:Vec<u32> = [1610625048u32, 1610625056u32, 1610625064u32, 1610625052u32, 1610625048u32, 1610625056u32, 1610625028u32, 1610625112u32, 1610625024u32, 1610625024u32, 1610625024u32, 1610625024u32, 1610625112u32, 1610625048u32, 1610625056u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32, 31u32, 1543503879u32, 4026531840u32, 1879048282u32, 305419776u32, 0u32, 262144u32, 262144u32, 262144u32, 0u32, 3036331145u32, 2779096485u32, 305419896u32]
+    provide { Records(move kinds,move addresses,move values,15u64,-1), FakeRegisters } {
+        let outcome=esp_proto.spi_read.execute(9,90u32,0u64,32u32,.Some(1193046u32),24u32,8u32)?
+        assert outcome==3036331145u32
+        Trace.done()
+    }
+}
+
+test "SPI original extra-sfdp-esp32c5-0" {
+    let kinds:Vec<u8> = [1u8, 1u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 1u8, 1u8, 2u8, 2u8]
+    let addresses:Vec<u32> = [1610625048u32, 1610625056u32, 1610625064u32, 1610625052u32, 1610625048u32, 1610625056u32, 1610625028u32, 1610625112u32, 1610625024u32, 1610625024u32, 1610625112u32, 1610625048u32, 1610625056u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32, 31u32, 1543503879u32, 4026531840u32, 1879048282u32, 0u32, 0u32, 262144u32, 0u32, 1346651731u32, 2779096485u32, 305419896u32]
+    provide { Records(move kinds,move addresses,move values,13u64,-1), FakeRegisters } {
+        let outcome=esp_proto.spi_read.execute(10,90u32,0u64,32u32,.Some(0u32),24u32,8u32)?
+        assert outcome==1346651731u32
+        Trace.done()
+    }
+}
+
+test "SPI original extra-sfdp-esp32c5-16777215" {
+    let kinds:Vec<u8> = [1u8, 1u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 2u8, 2u8]
+    let addresses:Vec<u32> = [1610625048u32, 1610625056u32, 1610625064u32, 1610625052u32, 1610625048u32, 1610625056u32, 1610625028u32, 1610625112u32, 1610625024u32, 1610625024u32, 1610625024u32, 1610625024u32, 1610625024u32, 1610625024u32, 1610625024u32, 1610625024u32, 1610625024u32, 1610625024u32, 1610625024u32, 1610625112u32, 1610625048u32, 1610625056u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32, 31u32, 1543503879u32, 4026531840u32, 1879048282u32, 4294967040u32, 0u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 0u32, 4294967295u32, 2779096485u32, 305419896u32]
+    provide { Records(move kinds,move addresses,move values,22u64,-1), FakeRegisters } {
+        let outcome=esp_proto.spi_read.execute(10,90u32,0u64,32u32,.Some(16777215u32),24u32,8u32)?
+        assert outcome==4294967295u32
+        Trace.done()
+    }
+}
+
+test "SPI original extra-sfdp-esp32c5-1193046" {
+    let kinds:Vec<u8> = [1u8, 1u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 1u8, 1u8, 1u8, 1u8, 2u8, 2u8]
+    let addresses:Vec<u32> = [1610625048u32, 1610625056u32, 1610625064u32, 1610625052u32, 1610625048u32, 1610625056u32, 1610625028u32, 1610625112u32, 1610625024u32, 1610625024u32, 1610625024u32, 1610625024u32, 1610625112u32, 1610625048u32, 1610625056u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32, 31u32, 1543503879u32, 4026531840u32, 1879048282u32, 305419776u32, 0u32, 262144u32, 262144u32, 262144u32, 0u32, 3036331145u32, 2779096485u32, 305419896u32]
+    provide { Records(move kinds,move addresses,move values,15u64,-1), FakeRegisters } {
+        let outcome=esp_proto.spi_read.execute(10,90u32,0u64,32u32,.Some(1193046u32),24u32,8u32)?
+        assert outcome==3036331145u32
+        Trace.done()
+    }
+}
+
+test "SPI original extra-sfdp-esp32e22-0" {
+    let kinds:Vec<u8> = [1u8, 1u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 1u8, 1u8, 2u8, 2u8]
+    let addresses:Vec<u32> = [3271569432u32, 3271569440u32, 3271569448u32, 3271569436u32, 3271569432u32, 3271569440u32, 3271569412u32, 3271569496u32, 3271569408u32, 3271569408u32, 3271569496u32, 3271569432u32, 3271569440u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32, 31u32, 1543503879u32, 4026531840u32, 1879048282u32, 0u32, 0u32, 262144u32, 0u32, 1346651731u32, 2779096485u32, 305419896u32]
+    provide { Records(move kinds,move addresses,move values,13u64,-1), FakeRegisters } {
+        let outcome=esp_proto.spi_read.execute(11,90u32,0u64,32u32,.Some(0u32),24u32,8u32)?
+        assert outcome==1346651731u32
+        Trace.done()
+    }
+}
+
+test "SPI original extra-sfdp-esp32e22-16777215" {
+    let kinds:Vec<u8> = [1u8, 1u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 2u8, 2u8]
+    let addresses:Vec<u32> = [3271569432u32, 3271569440u32, 3271569448u32, 3271569436u32, 3271569432u32, 3271569440u32, 3271569412u32, 3271569496u32, 3271569408u32, 3271569408u32, 3271569408u32, 3271569408u32, 3271569408u32, 3271569408u32, 3271569408u32, 3271569408u32, 3271569408u32, 3271569408u32, 3271569408u32, 3271569496u32, 3271569432u32, 3271569440u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32, 31u32, 1543503879u32, 4026531840u32, 1879048282u32, 16777215u32, 0u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 0u32, 4294967295u32, 2779096485u32, 305419896u32]
+    provide { Records(move kinds,move addresses,move values,22u64,-1), FakeRegisters } {
+        let outcome=esp_proto.spi_read.execute(11,90u32,0u64,32u32,.Some(16777215u32),24u32,8u32)?
+        assert outcome==4294967295u32
+        Trace.done()
+    }
+}
+
+test "SPI original extra-sfdp-esp32e22-1193046" {
+    let kinds:Vec<u8> = [1u8, 1u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 1u8, 1u8, 1u8, 1u8, 2u8, 2u8]
+    let addresses:Vec<u32> = [3271569432u32, 3271569440u32, 3271569448u32, 3271569436u32, 3271569432u32, 3271569440u32, 3271569412u32, 3271569496u32, 3271569408u32, 3271569408u32, 3271569408u32, 3271569408u32, 3271569496u32, 3271569432u32, 3271569440u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32, 31u32, 1543503879u32, 4026531840u32, 1879048282u32, 1193046u32, 0u32, 262144u32, 262144u32, 262144u32, 0u32, 3036331145u32, 2779096485u32, 305419896u32]
+    provide { Records(move kinds,move addresses,move values,15u64,-1), FakeRegisters } {
+        let outcome=esp_proto.spi_read.execute(11,90u32,0u64,32u32,.Some(1193046u32),24u32,8u32)?
+        assert outcome==3036331145u32
+        Trace.done()
+    }
+}
+
+test "SPI original extra-sfdp-esp32h2-0" {
+    let kinds:Vec<u8> = [1u8, 1u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 1u8, 1u8, 2u8, 2u8]
+    let addresses:Vec<u32> = [1610625048u32, 1610625056u32, 1610625064u32, 1610625052u32, 1610625048u32, 1610625056u32, 1610625028u32, 1610625112u32, 1610625024u32, 1610625024u32, 1610625112u32, 1610625048u32, 1610625056u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32, 31u32, 1543503879u32, 4026531840u32, 1879048282u32, 0u32, 0u32, 262144u32, 0u32, 1346651731u32, 2779096485u32, 305419896u32]
+    provide { Records(move kinds,move addresses,move values,13u64,-1), FakeRegisters } {
+        let outcome=esp_proto.spi_read.execute(12,90u32,0u64,32u32,.Some(0u32),24u32,8u32)?
+        assert outcome==1346651731u32
+        Trace.done()
+    }
+}
+
+test "SPI original extra-sfdp-esp32h2-16777215" {
+    let kinds:Vec<u8> = [1u8, 1u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 2u8, 2u8]
+    let addresses:Vec<u32> = [1610625048u32, 1610625056u32, 1610625064u32, 1610625052u32, 1610625048u32, 1610625056u32, 1610625028u32, 1610625112u32, 1610625024u32, 1610625024u32, 1610625024u32, 1610625024u32, 1610625024u32, 1610625024u32, 1610625024u32, 1610625024u32, 1610625024u32, 1610625024u32, 1610625024u32, 1610625112u32, 1610625048u32, 1610625056u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32, 31u32, 1543503879u32, 4026531840u32, 1879048282u32, 4294967040u32, 0u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 0u32, 4294967295u32, 2779096485u32, 305419896u32]
+    provide { Records(move kinds,move addresses,move values,22u64,-1), FakeRegisters } {
+        let outcome=esp_proto.spi_read.execute(12,90u32,0u64,32u32,.Some(16777215u32),24u32,8u32)?
+        assert outcome==4294967295u32
+        Trace.done()
+    }
+}
+
+test "SPI original extra-sfdp-esp32h2-1193046" {
+    let kinds:Vec<u8> = [1u8, 1u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 1u8, 1u8, 1u8, 1u8, 2u8, 2u8]
+    let addresses:Vec<u32> = [1610625048u32, 1610625056u32, 1610625064u32, 1610625052u32, 1610625048u32, 1610625056u32, 1610625028u32, 1610625112u32, 1610625024u32, 1610625024u32, 1610625024u32, 1610625024u32, 1610625112u32, 1610625048u32, 1610625056u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32, 31u32, 1543503879u32, 4026531840u32, 1879048282u32, 305419776u32, 0u32, 262144u32, 262144u32, 262144u32, 0u32, 3036331145u32, 2779096485u32, 305419896u32]
+    provide { Records(move kinds,move addresses,move values,15u64,-1), FakeRegisters } {
+        let outcome=esp_proto.spi_read.execute(12,90u32,0u64,32u32,.Some(1193046u32),24u32,8u32)?
+        assert outcome==3036331145u32
+        Trace.done()
+    }
+}
+
+test "SPI original extra-sfdp-esp32h21-0" {
+    let kinds:Vec<u8> = [1u8, 1u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 1u8, 1u8, 2u8, 2u8]
+    let addresses:Vec<u32> = [1610625048u32, 1610625056u32, 1610625064u32, 1610625052u32, 1610625048u32, 1610625056u32, 1610625028u32, 1610625112u32, 1610625024u32, 1610625024u32, 1610625112u32, 1610625048u32, 1610625056u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32, 31u32, 1543503879u32, 4026531840u32, 1879048282u32, 0u32, 0u32, 262144u32, 0u32, 1346651731u32, 2779096485u32, 305419896u32]
+    provide { Records(move kinds,move addresses,move values,13u64,-1), FakeRegisters } {
+        let outcome=esp_proto.spi_read.execute(13,90u32,0u64,32u32,.Some(0u32),24u32,8u32)?
+        assert outcome==1346651731u32
+        Trace.done()
+    }
+}
+
+test "SPI original extra-sfdp-esp32h21-16777215" {
+    let kinds:Vec<u8> = [1u8, 1u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 2u8, 2u8]
+    let addresses:Vec<u32> = [1610625048u32, 1610625056u32, 1610625064u32, 1610625052u32, 1610625048u32, 1610625056u32, 1610625028u32, 1610625112u32, 1610625024u32, 1610625024u32, 1610625024u32, 1610625024u32, 1610625024u32, 1610625024u32, 1610625024u32, 1610625024u32, 1610625024u32, 1610625024u32, 1610625024u32, 1610625112u32, 1610625048u32, 1610625056u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32, 31u32, 1543503879u32, 4026531840u32, 1879048282u32, 4294967040u32, 0u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 0u32, 4294967295u32, 2779096485u32, 305419896u32]
+    provide { Records(move kinds,move addresses,move values,22u64,-1), FakeRegisters } {
+        let outcome=esp_proto.spi_read.execute(13,90u32,0u64,32u32,.Some(16777215u32),24u32,8u32)?
+        assert outcome==4294967295u32
+        Trace.done()
+    }
+}
+
+test "SPI original extra-sfdp-esp32h21-1193046" {
+    let kinds:Vec<u8> = [1u8, 1u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 1u8, 1u8, 1u8, 1u8, 2u8, 2u8]
+    let addresses:Vec<u32> = [1610625048u32, 1610625056u32, 1610625064u32, 1610625052u32, 1610625048u32, 1610625056u32, 1610625028u32, 1610625112u32, 1610625024u32, 1610625024u32, 1610625024u32, 1610625024u32, 1610625112u32, 1610625048u32, 1610625056u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32, 31u32, 1543503879u32, 4026531840u32, 1879048282u32, 305419776u32, 0u32, 262144u32, 262144u32, 262144u32, 0u32, 3036331145u32, 2779096485u32, 305419896u32]
+    provide { Records(move kinds,move addresses,move values,15u64,-1), FakeRegisters } {
+        let outcome=esp_proto.spi_read.execute(13,90u32,0u64,32u32,.Some(1193046u32),24u32,8u32)?
+        assert outcome==3036331145u32
+        Trace.done()
+    }
+}
+
+test "SPI original extra-sfdp-esp32p4-0" {
+    let kinds:Vec<u8> = [1u8, 1u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 1u8, 1u8, 2u8, 2u8]
+    let addresses:Vec<u32> = [1342754840u32, 1342754848u32, 1342754856u32, 1342754844u32, 1342754840u32, 1342754848u32, 1342754820u32, 1342754904u32, 1342754816u32, 1342754816u32, 1342754904u32, 1342754840u32, 1342754848u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32, 31u32, 1543503879u32, 4026531840u32, 1879048282u32, 0u32, 0u32, 262144u32, 0u32, 1346651731u32, 2779096485u32, 305419896u32]
+    provide { Records(move kinds,move addresses,move values,13u64,-1), FakeRegisters } {
+        let outcome=esp_proto.spi_read.execute(14,90u32,0u64,32u32,.Some(0u32),24u32,8u32)?
+        assert outcome==1346651731u32
+        Trace.done()
+    }
+}
+
+test "SPI original extra-sfdp-esp32p4-16777215" {
+    let kinds:Vec<u8> = [1u8, 1u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 2u8, 2u8]
+    let addresses:Vec<u32> = [1342754840u32, 1342754848u32, 1342754856u32, 1342754844u32, 1342754840u32, 1342754848u32, 1342754820u32, 1342754904u32, 1342754816u32, 1342754816u32, 1342754816u32, 1342754816u32, 1342754816u32, 1342754816u32, 1342754816u32, 1342754816u32, 1342754816u32, 1342754816u32, 1342754816u32, 1342754904u32, 1342754840u32, 1342754848u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32, 31u32, 1543503879u32, 4026531840u32, 1879048282u32, 16777215u32, 0u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 0u32, 4294967295u32, 2779096485u32, 305419896u32]
+    provide { Records(move kinds,move addresses,move values,22u64,-1), FakeRegisters } {
+        let outcome=esp_proto.spi_read.execute(14,90u32,0u64,32u32,.Some(16777215u32),24u32,8u32)?
+        assert outcome==4294967295u32
+        Trace.done()
+    }
+}
+
+test "SPI original extra-sfdp-esp32p4-1193046" {
+    let kinds:Vec<u8> = [1u8, 1u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 1u8, 1u8, 1u8, 1u8, 2u8, 2u8]
+    let addresses:Vec<u32> = [1342754840u32, 1342754848u32, 1342754856u32, 1342754844u32, 1342754840u32, 1342754848u32, 1342754820u32, 1342754904u32, 1342754816u32, 1342754816u32, 1342754816u32, 1342754816u32, 1342754904u32, 1342754840u32, 1342754848u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32, 31u32, 1543503879u32, 4026531840u32, 1879048282u32, 1193046u32, 0u32, 262144u32, 262144u32, 262144u32, 0u32, 3036331145u32, 2779096485u32, 305419896u32]
+    provide { Records(move kinds,move addresses,move values,15u64,-1), FakeRegisters } {
+        let outcome=esp_proto.spi_read.execute(14,90u32,0u64,32u32,.Some(1193046u32),24u32,8u32)?
+        assert outcome==3036331145u32
+        Trace.done()
+    }
+}
+
+test "SPI original extra-sfdp-esp32h4-0" {
+    let kinds:Vec<u8> = [1u8, 1u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 1u8, 1u8, 2u8, 2u8]
+    let addresses:Vec<u32> = [1611239448u32, 1611239456u32, 1611239464u32, 1611239452u32, 1611239448u32, 1611239456u32, 1611239428u32, 1611239512u32, 1611239424u32, 1611239424u32, 1611239512u32, 1611239448u32, 1611239456u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32, 31u32, 1543503879u32, 4026531840u32, 1879048282u32, 0u32, 0u32, 262144u32, 0u32, 1346651731u32, 2779096485u32, 305419896u32]
+    provide { Records(move kinds,move addresses,move values,13u64,-1), FakeRegisters } {
+        let outcome=esp_proto.spi_read.execute(15,90u32,0u64,32u32,.Some(0u32),24u32,8u32)?
+        assert outcome==1346651731u32
+        Trace.done()
+    }
+}
+
+test "SPI original extra-sfdp-esp32h4-16777215" {
+    let kinds:Vec<u8> = [1u8, 1u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 1u8, 2u8, 2u8]
+    let addresses:Vec<u32> = [1611239448u32, 1611239456u32, 1611239464u32, 1611239452u32, 1611239448u32, 1611239456u32, 1611239428u32, 1611239512u32, 1611239424u32, 1611239424u32, 1611239424u32, 1611239424u32, 1611239424u32, 1611239424u32, 1611239424u32, 1611239424u32, 1611239424u32, 1611239424u32, 1611239424u32, 1611239512u32, 1611239448u32, 1611239456u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32, 31u32, 1543503879u32, 4026531840u32, 1879048282u32, 4294967040u32, 0u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 262144u32, 0u32, 4294967295u32, 2779096485u32, 305419896u32]
+    provide { Records(move kinds,move addresses,move values,22u64,-1), FakeRegisters } {
+        let outcome=esp_proto.spi_read.execute(15,90u32,0u64,32u32,.Some(16777215u32),24u32,8u32)?
+        assert outcome==4294967295u32
+        Trace.done()
+    }
+}
+
+test "SPI original extra-sfdp-esp32h4-1193046" {
+    let kinds:Vec<u8> = [1u8, 1u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 2u8, 1u8, 1u8, 1u8, 1u8, 2u8, 2u8]
+    let addresses:Vec<u32> = [1611239448u32, 1611239456u32, 1611239464u32, 1611239452u32, 1611239448u32, 1611239456u32, 1611239428u32, 1611239512u32, 1611239424u32, 1611239424u32, 1611239424u32, 1611239424u32, 1611239512u32, 1611239448u32, 1611239456u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32, 31u32, 1543503879u32, 4026531840u32, 1879048282u32, 305419776u32, 0u32, 262144u32, 262144u32, 262144u32, 0u32, 3036331145u32, 2779096485u32, 305419896u32]
+    provide { Records(move kinds,move addresses,move values,15u64,-1), FakeRegisters } {
+        let outcome=esp_proto.spi_read.execute(15,90u32,0u64,32u32,.Some(1193046u32),24u32,8u32)?
+        assert outcome==3036331145u32
+        Trace.done()
+    }
+}
+
+test "SPI mock fault event 0" {
+    let kinds:Vec<u8> = [1u8]
+    let addresses:Vec<u32> = [1610620952u32]
+    let values:Vec<u32> = [2779096485u32]
+    provide { Records(move kinds,move addresses,move values,1u64,0), FakeRegisters } {
+        let outcome=try esp_proto.spi_read.read_flash_id(4)
+        assert outcome is .Err(e) && e is .PreRead(reason) && reason is .Io
+        Trace.done()
+    }
+}
+
+test "SPI mock fault event 1" {
+    let kinds:Vec<u8> = [1u8, 1u8]
+    let addresses:Vec<u32> = [1610620952u32, 1610620960u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32]
+    provide { Records(move kinds,move addresses,move values,2u64,1), FakeRegisters } {
+        let outcome=try esp_proto.spi_read.read_flash_id(4)
+        assert outcome is .Err(e) && e is .PreRead(reason) && reason is .Io
+        Trace.done()
+    }
+}
+
+test "SPI mock fault event 2" {
+    let kinds:Vec<u8> = [1u8, 1u8, 2u8]
+    let addresses:Vec<u32> = [1610620952u32, 1610620960u32, 1610620968u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32, 23u32]
+    provide { Records(move kinds,move addresses,move values,3u64,2), FakeRegisters } {
+        let outcome=try esp_proto.spi_read.read_flash_id(4)
+        assert outcome is .Err(e) && e is .RecoveryRequired(reason) && reason is .Io
+        Trace.done()
+    }
+}
+
+test "SPI mock fault event 3" {
+    let kinds:Vec<u8> = [1u8, 1u8, 2u8, 2u8]
+    let addresses:Vec<u32> = [1610620952u32, 1610620960u32, 1610620968u32, 1610620952u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32, 23u32, 2415919104u32]
+    provide { Records(move kinds,move addresses,move values,4u64,3), FakeRegisters } {
+        let outcome=try esp_proto.spi_read.read_flash_id(4)
+        assert outcome is .Err(e) && e is .RecoveryRequired(reason) && reason is .Io
+        Trace.done()
+    }
+}
+
+test "SPI mock fault event 4" {
+    let kinds:Vec<u8> = [1u8, 1u8, 2u8, 2u8, 2u8]
+    let addresses:Vec<u32> = [1610620952u32, 1610620960u32, 1610620968u32, 1610620952u32, 1610620960u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32, 23u32, 2415919104u32, 1879048351u32]
+    provide { Records(move kinds,move addresses,move values,5u64,4), FakeRegisters } {
+        let outcome=try esp_proto.spi_read.read_flash_id(4)
+        assert outcome is .Err(e) && e is .RecoveryRequired(reason) && reason is .Io
+        Trace.done()
+    }
+}
+
+test "SPI mock fault event 5" {
+    let kinds:Vec<u8> = [1u8, 1u8, 2u8, 2u8, 2u8, 2u8]
+    let addresses:Vec<u32> = [1610620952u32, 1610620960u32, 1610620968u32, 1610620952u32, 1610620960u32, 1610621016u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32, 23u32, 2415919104u32, 1879048351u32, 0u32]
+    provide { Records(move kinds,move addresses,move values,6u64,5), FakeRegisters } {
+        let outcome=try esp_proto.spi_read.read_flash_id(4)
+        assert outcome is .Err(e) && e is .RecoveryRequired(reason) && reason is .Io
+        Trace.done()
+    }
+}
+
+test "SPI mock fault event 6" {
+    let kinds:Vec<u8> = [1u8, 1u8, 2u8, 2u8, 2u8, 2u8, 2u8]
+    let addresses:Vec<u32> = [1610620952u32, 1610620960u32, 1610620968u32, 1610620952u32, 1610620960u32, 1610621016u32, 1610620928u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32, 23u32, 2415919104u32, 1879048351u32, 0u32, 262144u32]
+    provide { Records(move kinds,move addresses,move values,7u64,6), FakeRegisters } {
+        let outcome=try esp_proto.spi_read.read_flash_id(4)
+        assert outcome is .Err(e) && e is .RecoveryRequired(reason) && reason is .Io
+        Trace.done()
+    }
+}
+
+test "SPI mock fault event 7" {
+    let kinds:Vec<u8> = [1u8, 1u8, 2u8, 2u8, 2u8, 2u8, 2u8, 1u8]
+    let addresses:Vec<u32> = [1610620952u32, 1610620960u32, 1610620968u32, 1610620952u32, 1610620960u32, 1610621016u32, 1610620928u32, 1610620928u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32, 23u32, 2415919104u32, 1879048351u32, 0u32, 262144u32, 262144u32]
+    provide { Records(move kinds,move addresses,move values,8u64,7), FakeRegisters } {
+        let outcome=try esp_proto.spi_read.read_flash_id(4)
+        assert outcome is .Err(e) && e is .RecoveryRequired(reason) && reason is .Io
+        Trace.done()
+    }
+}
+
+test "SPI mock fault event 8" {
+    let kinds:Vec<u8> = [1u8, 1u8, 2u8, 2u8, 2u8, 2u8, 2u8, 1u8, 1u8]
+    let addresses:Vec<u32> = [1610620952u32, 1610620960u32, 1610620968u32, 1610620952u32, 1610620960u32, 1610621016u32, 1610620928u32, 1610620928u32, 1610620928u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32, 23u32, 2415919104u32, 1879048351u32, 0u32, 262144u32, 262144u32, 262144u32]
+    provide { Records(move kinds,move addresses,move values,9u64,8), FakeRegisters } {
+        let outcome=try esp_proto.spi_read.read_flash_id(4)
+        assert outcome is .Err(e) && e is .RecoveryRequired(reason) && reason is .Io
+        Trace.done()
+    }
+}
+
+test "SPI mock fault event 9" {
+    let kinds:Vec<u8> = [1u8, 1u8, 2u8, 2u8, 2u8, 2u8, 2u8, 1u8, 1u8, 1u8]
+    let addresses:Vec<u32> = [1610620952u32, 1610620960u32, 1610620968u32, 1610620952u32, 1610620960u32, 1610621016u32, 1610620928u32, 1610620928u32, 1610620928u32, 1610620928u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32, 23u32, 2415919104u32, 1879048351u32, 0u32, 262144u32, 262144u32, 262144u32, 0u32]
+    provide { Records(move kinds,move addresses,move values,10u64,9), FakeRegisters } {
+        let outcome=try esp_proto.spi_read.read_flash_id(4)
+        assert outcome is .Err(e) && e is .RecoveryRequired(reason) && reason is .Io
+        Trace.done()
+    }
+}
+
+test "SPI mock fault event 10" {
+    let kinds:Vec<u8> = [1u8, 1u8, 2u8, 2u8, 2u8, 2u8, 2u8, 1u8, 1u8, 1u8, 1u8]
+    let addresses:Vec<u32> = [1610620952u32, 1610620960u32, 1610620968u32, 1610620952u32, 1610620960u32, 1610621016u32, 1610620928u32, 1610620928u32, 1610620928u32, 1610620928u32, 1610621016u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32, 23u32, 2415919104u32, 1879048351u32, 0u32, 262144u32, 262144u32, 262144u32, 0u32, 1458415u32]
+    provide { Records(move kinds,move addresses,move values,11u64,10), FakeRegisters } {
+        let outcome=try esp_proto.spi_read.read_flash_id(4)
+        assert outcome is .Err(e) && e is .RecoveryRequired(reason) && reason is .Io
+        Trace.done()
+    }
+}
+
+test "SPI mock fault event 11" {
+    let kinds:Vec<u8> = [1u8, 1u8, 2u8, 2u8, 2u8, 2u8, 2u8, 1u8, 1u8, 1u8, 1u8, 2u8]
+    let addresses:Vec<u32> = [1610620952u32, 1610620960u32, 1610620968u32, 1610620952u32, 1610620960u32, 1610621016u32, 1610620928u32, 1610620928u32, 1610620928u32, 1610620928u32, 1610621016u32, 1610620952u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32, 23u32, 2415919104u32, 1879048351u32, 0u32, 262144u32, 262144u32, 262144u32, 0u32, 1458415u32, 2779096485u32]
+    provide { Records(move kinds,move addresses,move values,12u64,11), FakeRegisters } {
+        let outcome=try esp_proto.spi_read.read_flash_id(4)
+        assert outcome is .Err(e) && e is .RecoveryRequired(reason) && reason is .Io
+        Trace.done()
+    }
+}
+
+test "SPI mock fault event 12" {
+    let kinds:Vec<u8> = [1u8, 1u8, 2u8, 2u8, 2u8, 2u8, 2u8, 1u8, 1u8, 1u8, 1u8, 2u8, 2u8]
+    let addresses:Vec<u32> = [1610620952u32, 1610620960u32, 1610620968u32, 1610620952u32, 1610620960u32, 1610621016u32, 1610620928u32, 1610620928u32, 1610620928u32, 1610620928u32, 1610621016u32, 1610620952u32, 1610620960u32]
+    let values:Vec<u32> = [2779096485u32, 305419896u32, 23u32, 2415919104u32, 1879048351u32, 0u32, 262144u32, 262144u32, 262144u32, 0u32, 1458415u32, 2779096485u32, 305419896u32]
+    provide { Records(move kinds,move addresses,move values,13u64,12), FakeRegisters } {
+        let outcome=try esp_proto.spi_read.read_flash_id(4)
+        assert outcome is .Err(e) && e is .RecoveryRequired(reason) && reason is .Io
+        Trace.done()
+    }
+}
+
+test "SPI pure original size code group 0" {
+    let r0=esp_proto.spi_read.size_name(2868920559u32)
+    assert r0 is .None
+    let r1=esp_proto.spi_read.size_name(2868986095u32)
+    assert r1 is .None
+    let r2=esp_proto.spi_read.size_name(2869051631u32)
+    assert r2 is .None
+    let r3=esp_proto.spi_read.size_name(2869117167u32)
+    assert r3 is .None
+    let r4=esp_proto.spi_read.size_name(2869182703u32)
+    assert r4 is .None
+    let r5=esp_proto.spi_read.size_name(2869248239u32)
+    assert r5 is .None
+    let r6=esp_proto.spi_read.size_name(2869313775u32)
+    assert r6 is .None
+    let r7=esp_proto.spi_read.size_name(2869379311u32)
+    assert r7 is .None
+    let r8=esp_proto.spi_read.size_name(2869444847u32)
+    assert r8 is .None
+    let r9=esp_proto.spi_read.size_name(2869510383u32)
+    assert r9 is .None
+    let r10=esp_proto.spi_read.size_name(2869575919u32)
+    assert r10 is .None
+    let r11=esp_proto.spi_read.size_name(2869641455u32)
+    assert r11 is .None
+    let r12=esp_proto.spi_read.size_name(2869706991u32)
+    assert r12 is .None
+    let r13=esp_proto.spi_read.size_name(2869772527u32)
+    assert r13 is .None
+    let r14=esp_proto.spi_read.size_name(2869838063u32)
+    assert r14 is .None
+    let r15=esp_proto.spi_read.size_name(2869903599u32)
+    assert r15 is .None
+}
+
+test "SPI pure original size code group 1" {
+    let r16=esp_proto.spi_read.size_name(2869969135u32)
+    assert r16 is .None
+    let r17=esp_proto.spi_read.size_name(2870034671u32)
+    assert r17 is .None
+    let r18=esp_proto.spi_read.size_name(2870100207u32)
+    assert r18 is .Some(n18) && n18=="256KB"
+    let r19=esp_proto.spi_read.size_name(2870165743u32)
+    assert r19 is .Some(n19) && n19=="512KB"
+    let r20=esp_proto.spi_read.size_name(2870231279u32)
+    assert r20 is .Some(n20) && n20=="1MB"
+    let r21=esp_proto.spi_read.size_name(2870296815u32)
+    assert r21 is .Some(n21) && n21=="2MB"
+    let r22=esp_proto.spi_read.size_name(2870362351u32)
+    assert r22 is .Some(n22) && n22=="4MB"
+    let r23=esp_proto.spi_read.size_name(2870427887u32)
+    assert r23 is .Some(n23) && n23=="8MB"
+    let r24=esp_proto.spi_read.size_name(2870493423u32)
+    assert r24 is .Some(n24) && n24=="16MB"
+    let r25=esp_proto.spi_read.size_name(2870558959u32)
+    assert r25 is .Some(n25) && n25=="32MB"
+    let r26=esp_proto.spi_read.size_name(2870624495u32)
+    assert r26 is .Some(n26) && n26=="64MB"
+    let r27=esp_proto.spi_read.size_name(2870690031u32)
+    assert r27 is .Some(n27) && n27=="128MB"
+    let r28=esp_proto.spi_read.size_name(2870755567u32)
+    assert r28 is .Some(n28) && n28=="256MB"
+    let r29=esp_proto.spi_read.size_name(2870821103u32)
+    assert r29 is .None
+    let r30=esp_proto.spi_read.size_name(2870886639u32)
+    assert r30 is .None
+    let r31=esp_proto.spi_read.size_name(2870952175u32)
+    assert r31 is .None
+}
+
+test "SPI pure original size code group 2" {
+    let r32=esp_proto.spi_read.size_name(2871017711u32)
+    assert r32 is .Some(n32) && n32=="64MB"
+    let r33=esp_proto.spi_read.size_name(2871083247u32)
+    assert r33 is .Some(n33) && n33=="128MB"
+    let r34=esp_proto.spi_read.size_name(2871148783u32)
+    assert r34 is .Some(n34) && n34=="256MB"
+    let r35=esp_proto.spi_read.size_name(2871214319u32)
+    assert r35 is .None
+    let r36=esp_proto.spi_read.size_name(2871279855u32)
+    assert r36 is .None
+    let r37=esp_proto.spi_read.size_name(2871345391u32)
+    assert r37 is .None
+    let r38=esp_proto.spi_read.size_name(2871410927u32)
+    assert r38 is .None
+    let r39=esp_proto.spi_read.size_name(2871476463u32)
+    assert r39 is .None
+    let r40=esp_proto.spi_read.size_name(2871541999u32)
+    assert r40 is .None
+    let r41=esp_proto.spi_read.size_name(2871607535u32)
+    assert r41 is .None
+    let r42=esp_proto.spi_read.size_name(2871673071u32)
+    assert r42 is .None
+    let r43=esp_proto.spi_read.size_name(2871738607u32)
+    assert r43 is .None
+    let r44=esp_proto.spi_read.size_name(2871804143u32)
+    assert r44 is .None
+    let r45=esp_proto.spi_read.size_name(2871869679u32)
+    assert r45 is .None
+    let r46=esp_proto.spi_read.size_name(2871935215u32)
+    assert r46 is .None
+    let r47=esp_proto.spi_read.size_name(2872000751u32)
+    assert r47 is .None
+}
+
+test "SPI pure original size code group 3" {
+    let r48=esp_proto.spi_read.size_name(2872066287u32)
+    assert r48 is .None
+    let r49=esp_proto.spi_read.size_name(2872131823u32)
+    assert r49 is .None
+    let r50=esp_proto.spi_read.size_name(2872197359u32)
+    assert r50 is .Some(n50) && n50=="256KB"
+    let r51=esp_proto.spi_read.size_name(2872262895u32)
+    assert r51 is .Some(n51) && n51=="512KB"
+    let r52=esp_proto.spi_read.size_name(2872328431u32)
+    assert r52 is .Some(n52) && n52=="1MB"
+    let r53=esp_proto.spi_read.size_name(2872393967u32)
+    assert r53 is .Some(n53) && n53=="2MB"
+    let r54=esp_proto.spi_read.size_name(2872459503u32)
+    assert r54 is .Some(n54) && n54=="4MB"
+    let r55=esp_proto.spi_read.size_name(2872525039u32)
+    assert r55 is .Some(n55) && n55=="8MB"
+    let r56=esp_proto.spi_read.size_name(2872590575u32)
+    assert r56 is .Some(n56) && n56=="16MB"
+    let r57=esp_proto.spi_read.size_name(2872656111u32)
+    assert r57 is .Some(n57) && n57=="32MB"
+    let r58=esp_proto.spi_read.size_name(2872721647u32)
+    assert r58 is .Some(n58) && n58=="64MB"
+    let r59=esp_proto.spi_read.size_name(2872787183u32)
+    assert r59 is .None
+    let r60=esp_proto.spi_read.size_name(2872852719u32)
+    assert r60 is .None
+    let r61=esp_proto.spi_read.size_name(2872918255u32)
+    assert r61 is .None
+    let r62=esp_proto.spi_read.size_name(2872983791u32)
+    assert r62 is .None
+    let r63=esp_proto.spi_read.size_name(2873049327u32)
+    assert r63 is .None
+}
+
+test "SPI pure original size code group 4" {
+    let r64=esp_proto.spi_read.size_name(2873114863u32)
+    assert r64 is .None
+    let r65=esp_proto.spi_read.size_name(2873180399u32)
+    assert r65 is .None
+    let r66=esp_proto.spi_read.size_name(2873245935u32)
+    assert r66 is .None
+    let r67=esp_proto.spi_read.size_name(2873311471u32)
+    assert r67 is .None
+    let r68=esp_proto.spi_read.size_name(2873377007u32)
+    assert r68 is .None
+    let r69=esp_proto.spi_read.size_name(2873442543u32)
+    assert r69 is .None
+    let r70=esp_proto.spi_read.size_name(2873508079u32)
+    assert r70 is .None
+    let r71=esp_proto.spi_read.size_name(2873573615u32)
+    assert r71 is .None
+    let r72=esp_proto.spi_read.size_name(2873639151u32)
+    assert r72 is .None
+    let r73=esp_proto.spi_read.size_name(2873704687u32)
+    assert r73 is .None
+    let r74=esp_proto.spi_read.size_name(2873770223u32)
+    assert r74 is .None
+    let r75=esp_proto.spi_read.size_name(2873835759u32)
+    assert r75 is .None
+    let r76=esp_proto.spi_read.size_name(2873901295u32)
+    assert r76 is .None
+    let r77=esp_proto.spi_read.size_name(2873966831u32)
+    assert r77 is .None
+    let r78=esp_proto.spi_read.size_name(2874032367u32)
+    assert r78 is .None
+    let r79=esp_proto.spi_read.size_name(2874097903u32)
+    assert r79 is .None
+}
+
+test "SPI pure original size code group 5" {
+    let r80=esp_proto.spi_read.size_name(2874163439u32)
+    assert r80 is .None
+    let r81=esp_proto.spi_read.size_name(2874228975u32)
+    assert r81 is .None
+    let r82=esp_proto.spi_read.size_name(2874294511u32)
+    assert r82 is .None
+    let r83=esp_proto.spi_read.size_name(2874360047u32)
+    assert r83 is .None
+    let r84=esp_proto.spi_read.size_name(2874425583u32)
+    assert r84 is .None
+    let r85=esp_proto.spi_read.size_name(2874491119u32)
+    assert r85 is .None
+    let r86=esp_proto.spi_read.size_name(2874556655u32)
+    assert r86 is .None
+    let r87=esp_proto.spi_read.size_name(2874622191u32)
+    assert r87 is .None
+    let r88=esp_proto.spi_read.size_name(2874687727u32)
+    assert r88 is .None
+    let r89=esp_proto.spi_read.size_name(2874753263u32)
+    assert r89 is .None
+    let r90=esp_proto.spi_read.size_name(2874818799u32)
+    assert r90 is .None
+    let r91=esp_proto.spi_read.size_name(2874884335u32)
+    assert r91 is .None
+    let r92=esp_proto.spi_read.size_name(2874949871u32)
+    assert r92 is .None
+    let r93=esp_proto.spi_read.size_name(2875015407u32)
+    assert r93 is .None
+    let r94=esp_proto.spi_read.size_name(2875080943u32)
+    assert r94 is .None
+    let r95=esp_proto.spi_read.size_name(2875146479u32)
+    assert r95 is .None
+}
+
+test "SPI pure original size code group 6" {
+    let r96=esp_proto.spi_read.size_name(2875212015u32)
+    assert r96 is .None
+    let r97=esp_proto.spi_read.size_name(2875277551u32)
+    assert r97 is .None
+    let r98=esp_proto.spi_read.size_name(2875343087u32)
+    assert r98 is .None
+    let r99=esp_proto.spi_read.size_name(2875408623u32)
+    assert r99 is .None
+    let r100=esp_proto.spi_read.size_name(2875474159u32)
+    assert r100 is .None
+    let r101=esp_proto.spi_read.size_name(2875539695u32)
+    assert r101 is .None
+    let r102=esp_proto.spi_read.size_name(2875605231u32)
+    assert r102 is .None
+    let r103=esp_proto.spi_read.size_name(2875670767u32)
+    assert r103 is .None
+    let r104=esp_proto.spi_read.size_name(2875736303u32)
+    assert r104 is .None
+    let r105=esp_proto.spi_read.size_name(2875801839u32)
+    assert r105 is .None
+    let r106=esp_proto.spi_read.size_name(2875867375u32)
+    assert r106 is .None
+    let r107=esp_proto.spi_read.size_name(2875932911u32)
+    assert r107 is .None
+    let r108=esp_proto.spi_read.size_name(2875998447u32)
+    assert r108 is .None
+    let r109=esp_proto.spi_read.size_name(2876063983u32)
+    assert r109 is .None
+    let r110=esp_proto.spi_read.size_name(2876129519u32)
+    assert r110 is .None
+    let r111=esp_proto.spi_read.size_name(2876195055u32)
+    assert r111 is .None
+}
+
+test "SPI pure original size code group 7" {
+    let r112=esp_proto.spi_read.size_name(2876260591u32)
+    assert r112 is .None
+    let r113=esp_proto.spi_read.size_name(2876326127u32)
+    assert r113 is .None
+    let r114=esp_proto.spi_read.size_name(2876391663u32)
+    assert r114 is .None
+    let r115=esp_proto.spi_read.size_name(2876457199u32)
+    assert r115 is .None
+    let r116=esp_proto.spi_read.size_name(2876522735u32)
+    assert r116 is .None
+    let r117=esp_proto.spi_read.size_name(2876588271u32)
+    assert r117 is .None
+    let r118=esp_proto.spi_read.size_name(2876653807u32)
+    assert r118 is .None
+    let r119=esp_proto.spi_read.size_name(2876719343u32)
+    assert r119 is .None
+    let r120=esp_proto.spi_read.size_name(2876784879u32)
+    assert r120 is .None
+    let r121=esp_proto.spi_read.size_name(2876850415u32)
+    assert r121 is .None
+    let r122=esp_proto.spi_read.size_name(2876915951u32)
+    assert r122 is .None
+    let r123=esp_proto.spi_read.size_name(2876981487u32)
+    assert r123 is .None
+    let r124=esp_proto.spi_read.size_name(2877047023u32)
+    assert r124 is .None
+    let r125=esp_proto.spi_read.size_name(2877112559u32)
+    assert r125 is .None
+    let r126=esp_proto.spi_read.size_name(2877178095u32)
+    assert r126 is .None
+    let r127=esp_proto.spi_read.size_name(2877243631u32)
+    assert r127 is .None
+}
+
+test "SPI pure original size code group 8" {
+    let r128=esp_proto.spi_read.size_name(2877309167u32)
+    assert r128 is .None
+    let r129=esp_proto.spi_read.size_name(2877374703u32)
+    assert r129 is .None
+    let r130=esp_proto.spi_read.size_name(2877440239u32)
+    assert r130 is .None
+    let r131=esp_proto.spi_read.size_name(2877505775u32)
+    assert r131 is .None
+    let r132=esp_proto.spi_read.size_name(2877571311u32)
+    assert r132 is .None
+    let r133=esp_proto.spi_read.size_name(2877636847u32)
+    assert r133 is .None
+    let r134=esp_proto.spi_read.size_name(2877702383u32)
+    assert r134 is .None
+    let r135=esp_proto.spi_read.size_name(2877767919u32)
+    assert r135 is .None
+    let r136=esp_proto.spi_read.size_name(2877833455u32)
+    assert r136 is .None
+    let r137=esp_proto.spi_read.size_name(2877898991u32)
+    assert r137 is .None
+    let r138=esp_proto.spi_read.size_name(2877964527u32)
+    assert r138 is .None
+    let r139=esp_proto.spi_read.size_name(2878030063u32)
+    assert r139 is .None
+    let r140=esp_proto.spi_read.size_name(2878095599u32)
+    assert r140 is .None
+    let r141=esp_proto.spi_read.size_name(2878161135u32)
+    assert r141 is .None
+    let r142=esp_proto.spi_read.size_name(2878226671u32)
+    assert r142 is .None
+    let r143=esp_proto.spi_read.size_name(2878292207u32)
+    assert r143 is .None
+}
+
+test "SPI pure original size code group 9" {
+    let r144=esp_proto.spi_read.size_name(2878357743u32)
+    assert r144 is .None
+    let r145=esp_proto.spi_read.size_name(2878423279u32)
+    assert r145 is .None
+    let r146=esp_proto.spi_read.size_name(2878488815u32)
+    assert r146 is .None
+    let r147=esp_proto.spi_read.size_name(2878554351u32)
+    assert r147 is .None
+    let r148=esp_proto.spi_read.size_name(2878619887u32)
+    assert r148 is .None
+    let r149=esp_proto.spi_read.size_name(2878685423u32)
+    assert r149 is .None
+    let r150=esp_proto.spi_read.size_name(2878750959u32)
+    assert r150 is .None
+    let r151=esp_proto.spi_read.size_name(2878816495u32)
+    assert r151 is .None
+    let r152=esp_proto.spi_read.size_name(2878882031u32)
+    assert r152 is .None
+    let r153=esp_proto.spi_read.size_name(2878947567u32)
+    assert r153 is .None
+    let r154=esp_proto.spi_read.size_name(2879013103u32)
+    assert r154 is .None
+    let r155=esp_proto.spi_read.size_name(2879078639u32)
+    assert r155 is .None
+    let r156=esp_proto.spi_read.size_name(2879144175u32)
+    assert r156 is .None
+    let r157=esp_proto.spi_read.size_name(2879209711u32)
+    assert r157 is .None
+    let r158=esp_proto.spi_read.size_name(2879275247u32)
+    assert r158 is .None
+    let r159=esp_proto.spi_read.size_name(2879340783u32)
+    assert r159 is .None
+}
+
+test "SPI pure original size code group 10" {
+    let r160=esp_proto.spi_read.size_name(2879406319u32)
+    assert r160 is .None
+    let r161=esp_proto.spi_read.size_name(2879471855u32)
+    assert r161 is .None
+    let r162=esp_proto.spi_read.size_name(2879537391u32)
+    assert r162 is .None
+    let r163=esp_proto.spi_read.size_name(2879602927u32)
+    assert r163 is .None
+    let r164=esp_proto.spi_read.size_name(2879668463u32)
+    assert r164 is .None
+    let r165=esp_proto.spi_read.size_name(2879733999u32)
+    assert r165 is .None
+    let r166=esp_proto.spi_read.size_name(2879799535u32)
+    assert r166 is .None
+    let r167=esp_proto.spi_read.size_name(2879865071u32)
+    assert r167 is .None
+    let r168=esp_proto.spi_read.size_name(2879930607u32)
+    assert r168 is .None
+    let r169=esp_proto.spi_read.size_name(2879996143u32)
+    assert r169 is .None
+    let r170=esp_proto.spi_read.size_name(2880061679u32)
+    assert r170 is .None
+    let r171=esp_proto.spi_read.size_name(2880127215u32)
+    assert r171 is .None
+    let r172=esp_proto.spi_read.size_name(2880192751u32)
+    assert r172 is .None
+    let r173=esp_proto.spi_read.size_name(2880258287u32)
+    assert r173 is .None
+    let r174=esp_proto.spi_read.size_name(2880323823u32)
+    assert r174 is .None
+    let r175=esp_proto.spi_read.size_name(2880389359u32)
+    assert r175 is .None
+}
+
+test "SPI pure original size code group 11" {
+    let r176=esp_proto.spi_read.size_name(2880454895u32)
+    assert r176 is .None
+    let r177=esp_proto.spi_read.size_name(2880520431u32)
+    assert r177 is .None
+    let r178=esp_proto.spi_read.size_name(2880585967u32)
+    assert r178 is .None
+    let r179=esp_proto.spi_read.size_name(2880651503u32)
+    assert r179 is .None
+    let r180=esp_proto.spi_read.size_name(2880717039u32)
+    assert r180 is .None
+    let r181=esp_proto.spi_read.size_name(2880782575u32)
+    assert r181 is .None
+    let r182=esp_proto.spi_read.size_name(2880848111u32)
+    assert r182 is .None
+    let r183=esp_proto.spi_read.size_name(2880913647u32)
+    assert r183 is .None
+    let r184=esp_proto.spi_read.size_name(2880979183u32)
+    assert r184 is .None
+    let r185=esp_proto.spi_read.size_name(2881044719u32)
+    assert r185 is .None
+    let r186=esp_proto.spi_read.size_name(2881110255u32)
+    assert r186 is .None
+    let r187=esp_proto.spi_read.size_name(2881175791u32)
+    assert r187 is .None
+    let r188=esp_proto.spi_read.size_name(2881241327u32)
+    assert r188 is .None
+    let r189=esp_proto.spi_read.size_name(2881306863u32)
+    assert r189 is .None
+    let r190=esp_proto.spi_read.size_name(2881372399u32)
+    assert r190 is .None
+    let r191=esp_proto.spi_read.size_name(2881437935u32)
+    assert r191 is .None
+}
+
+test "SPI pure original size code group 12" {
+    let r192=esp_proto.spi_read.size_name(2881503471u32)
+    assert r192 is .None
+    let r193=esp_proto.spi_read.size_name(2881569007u32)
+    assert r193 is .None
+    let r194=esp_proto.spi_read.size_name(2881634543u32)
+    assert r194 is .None
+    let r195=esp_proto.spi_read.size_name(2881700079u32)
+    assert r195 is .None
+    let r196=esp_proto.spi_read.size_name(2881765615u32)
+    assert r196 is .None
+    let r197=esp_proto.spi_read.size_name(2881831151u32)
+    assert r197 is .None
+    let r198=esp_proto.spi_read.size_name(2881896687u32)
+    assert r198 is .None
+    let r199=esp_proto.spi_read.size_name(2881962223u32)
+    assert r199 is .None
+    let r200=esp_proto.spi_read.size_name(2882027759u32)
+    assert r200 is .None
+    let r201=esp_proto.spi_read.size_name(2882093295u32)
+    assert r201 is .None
+    let r202=esp_proto.spi_read.size_name(2882158831u32)
+    assert r202 is .None
+    let r203=esp_proto.spi_read.size_name(2882224367u32)
+    assert r203 is .None
+    let r204=esp_proto.spi_read.size_name(2882289903u32)
+    assert r204 is .None
+    let r205=esp_proto.spi_read.size_name(2882355439u32)
+    assert r205 is .None
+    let r206=esp_proto.spi_read.size_name(2882420975u32)
+    assert r206 is .None
+    let r207=esp_proto.spi_read.size_name(2882486511u32)
+    assert r207 is .None
+}
+
+test "SPI pure original size code group 13" {
+    let r208=esp_proto.spi_read.size_name(2882552047u32)
+    assert r208 is .None
+    let r209=esp_proto.spi_read.size_name(2882617583u32)
+    assert r209 is .None
+    let r210=esp_proto.spi_read.size_name(2882683119u32)
+    assert r210 is .None
+    let r211=esp_proto.spi_read.size_name(2882748655u32)
+    assert r211 is .None
+    let r212=esp_proto.spi_read.size_name(2882814191u32)
+    assert r212 is .None
+    let r213=esp_proto.spi_read.size_name(2882879727u32)
+    assert r213 is .None
+    let r214=esp_proto.spi_read.size_name(2882945263u32)
+    assert r214 is .None
+    let r215=esp_proto.spi_read.size_name(2883010799u32)
+    assert r215 is .None
+    let r216=esp_proto.spi_read.size_name(2883076335u32)
+    assert r216 is .None
+    let r217=esp_proto.spi_read.size_name(2883141871u32)
+    assert r217 is .None
+    let r218=esp_proto.spi_read.size_name(2883207407u32)
+    assert r218 is .None
+    let r219=esp_proto.spi_read.size_name(2883272943u32)
+    assert r219 is .None
+    let r220=esp_proto.spi_read.size_name(2883338479u32)
+    assert r220 is .None
+    let r221=esp_proto.spi_read.size_name(2883404015u32)
+    assert r221 is .None
+    let r222=esp_proto.spi_read.size_name(2883469551u32)
+    assert r222 is .None
+    let r223=esp_proto.spi_read.size_name(2883535087u32)
+    assert r223 is .None
+}
+
+test "SPI pure original size code group 14" {
+    let r224=esp_proto.spi_read.size_name(2883600623u32)
+    assert r224 is .None
+    let r225=esp_proto.spi_read.size_name(2883666159u32)
+    assert r225 is .None
+    let r226=esp_proto.spi_read.size_name(2883731695u32)
+    assert r226 is .None
+    let r227=esp_proto.spi_read.size_name(2883797231u32)
+    assert r227 is .None
+    let r228=esp_proto.spi_read.size_name(2883862767u32)
+    assert r228 is .None
+    let r229=esp_proto.spi_read.size_name(2883928303u32)
+    assert r229 is .None
+    let r230=esp_proto.spi_read.size_name(2883993839u32)
+    assert r230 is .None
+    let r231=esp_proto.spi_read.size_name(2884059375u32)
+    assert r231 is .None
+    let r232=esp_proto.spi_read.size_name(2884124911u32)
+    assert r232 is .None
+    let r233=esp_proto.spi_read.size_name(2884190447u32)
+    assert r233 is .None
+    let r234=esp_proto.spi_read.size_name(2884255983u32)
+    assert r234 is .None
+    let r235=esp_proto.spi_read.size_name(2884321519u32)
+    assert r235 is .None
+    let r236=esp_proto.spi_read.size_name(2884387055u32)
+    assert r236 is .None
+    let r237=esp_proto.spi_read.size_name(2884452591u32)
+    assert r237 is .None
+    let r238=esp_proto.spi_read.size_name(2884518127u32)
+    assert r238 is .None
+    let r239=esp_proto.spi_read.size_name(2884583663u32)
+    assert r239 is .None
+}
+
+test "SPI pure original size code group 15" {
+    let r240=esp_proto.spi_read.size_name(2884649199u32)
+    assert r240 is .None
+    let r241=esp_proto.spi_read.size_name(2884714735u32)
+    assert r241 is .None
+    let r242=esp_proto.spi_read.size_name(2884780271u32)
+    assert r242 is .None
+    let r243=esp_proto.spi_read.size_name(2884845807u32)
+    assert r243 is .None
+    let r244=esp_proto.spi_read.size_name(2884911343u32)
+    assert r244 is .None
+    let r245=esp_proto.spi_read.size_name(2884976879u32)
+    assert r245 is .None
+    let r246=esp_proto.spi_read.size_name(2885042415u32)
+    assert r246 is .None
+    let r247=esp_proto.spi_read.size_name(2885107951u32)
+    assert r247 is .None
+    let r248=esp_proto.spi_read.size_name(2885173487u32)
+    assert r248 is .None
+    let r249=esp_proto.spi_read.size_name(2885239023u32)
+    assert r249 is .None
+    let r250=esp_proto.spi_read.size_name(2885304559u32)
+    assert r250 is .None
+    let r251=esp_proto.spi_read.size_name(2885370095u32)
+    assert r251 is .None
+    let r252=esp_proto.spi_read.size_name(2885435631u32)
+    assert r252 is .None
+    let r253=esp_proto.spi_read.size_name(2885501167u32)
+    assert r253 is .None
+    let r254=esp_proto.spi_read.size_name(2885566703u32)
+    assert r254 is .None
+    let r255=esp_proto.spi_read.size_name(2885632239u32)
+    assert r255 is .None
+}

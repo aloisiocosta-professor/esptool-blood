@@ -1,0 +1,14 @@
+query-v2 test scope=workspace
+esp_proto.tests.spi_read_replay.SPI original jedec-esp32s3 (depth 0, Direct) native
+  fail cases=1: blood failure: test esp_proto.tests.spi_read_replay.SPI original jedec-esp32s3 returned error esp_proto.spi_read.SpiError (tag 1), propagated by '?' or 'fail'
+
+blood failure: test esp_proto.tests.spi_read_replay.SPI original jedec-esp32s3 returned error esp_proto.spi_read.SpiError (tag 1), propagated by '?' or 'fail'
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI original jedec-esp32s3' --engine native
+esp_proto.tests.spi_read_replay.SPI original jedec-esp32s31 (depth 0, Direct) native
+  fail cases=1: blood failure: test esp_proto.tests.spi_read_replay.SPI original jedec-esp32s31 returned error esp_proto.spi_read.SpiError (tag 1), propagated by '?' or 'fail'
+
+blood failure: test esp_proto.tests.spi_read_replay.SPI original jedec-esp32s31 returned error esp_proto.spi_read.SpiError (tag 1), propagated by '?' or 'fail'
+
+  rerun: blood test 'esp_proto.tests.spi_read_replay.SPI original jedec-esp32s31' --engine native
+listed=0 picked=2 executed=2 passed=0 failed=2 skipped=0 refused=0

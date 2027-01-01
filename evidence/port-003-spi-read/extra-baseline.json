@@ -1,0 +1,5952 @@
+{
+  "upstream": "a7d2f6ff48eafa1a51b13986d9ea4a975e565912",
+  "scope": "actual original SPI SFDP over fake register calls (three addresses per family) and detectFlashSize over mock ID",
+  "spi": [
+    {
+      "id": "extra-sfdp-esp8266-0",
+      "chip": "esp8266",
+      "method": "runSpiflashCommand",
+      "command": 90,
+      "input": [],
+      "readBits": 32,
+      "address": 0,
+      "addressLen": 24,
+      "dummyLen": 8,
+      "status": 1346651731,
+      "busyReads": 0,
+      "profile": {
+        "base": 1610613248,
+        "usr": 28,
+        "usr1": 32,
+        "usr2": 36,
+        "w0": 64,
+        "mosi": null,
+        "miso": null,
+        "addrMsb": true
+      },
+      "result": {
+        "value": 1346651731
+      },
+      "events": [
+        {
+          "op": "readReg",
+          "address": 1610613276,
+          "value": -1515870811
+        },
+        {
+          "op": "readReg",
+          "address": 1610613284,
+          "value": 305419896
+        },
+        {
+          "op": "writeReg",
+          "address": 1610613280,
+          "value": 1543511815
+        },
+        {
+          "op": "writeReg",
+          "address": 1610613276,
+          "value": -268435456
+        },
+        {
+          "op": "writeReg",
+          "address": 1610613284,
+          "value": 1879048282
+        },
+        {
+          "op": "writeReg",
+          "address": 1610613312,
+          "value": 0
+        },
+        {
+          "op": "writeReg",
+          "address": 1610613248,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610613248,
+          "value": 0
+        },
+        {
+          "op": "readReg",
+          "address": 1610613312,
+          "value": 1346651731
+        },
+        {
+          "op": "writeReg",
+          "address": 1610613276,
+          "value": -1515870811
+        },
+        {
+          "op": "writeReg",
+          "address": 1610613284,
+          "value": 305419896
+        }
+      ]
+    },
+    {
+      "id": "extra-sfdp-esp8266-16777215",
+      "chip": "esp8266",
+      "method": "runSpiflashCommand",
+      "command": 90,
+      "input": [],
+      "readBits": 32,
+      "address": 16777215,
+      "addressLen": 24,
+      "dummyLen": 8,
+      "status": 4294967295,
+      "busyReads": 9,
+      "profile": {
+        "base": 1610613248,
+        "usr": 28,
+        "usr1": 32,
+        "usr2": 36,
+        "w0": 64,
+        "mosi": null,
+        "miso": null,
+        "addrMsb": true
+      },
+      "result": {
+        "value": -1
+      },
+      "events": [
+        {
+          "op": "readReg",
+          "address": 1610613276,
+          "value": -1515870811
+        },
+        {
+          "op": "readReg",
+          "address": 1610613284,
+          "value": 305419896
+        },
+        {
+          "op": "writeReg",
+          "address": 1610613280,
+          "value": 1543511815
+        },
+        {
+          "op": "writeReg",
+          "address": 1610613276,
+          "value": -268435456
+        },
+        {
+          "op": "writeReg",
+          "address": 1610613284,
+          "value": 1879048282
+        },
+        {
+          "op": "writeReg",
+          "address": 1610613252,
+          "value": -256
+        },
+        {
+          "op": "writeReg",
+          "address": 1610613312,
+          "value": 0
+        },
+        {
+          "op": "writeReg",
+          "address": 1610613248,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610613248,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610613248,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610613248,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610613248,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610613248,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610613248,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610613248,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610613248,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610613248,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610613248,
+          "value": 0
+        },
+        {
+          "op": "readReg",
+          "address": 1610613312,
+          "value": -1
+        },
+        {
+          "op": "writeReg",
+          "address": 1610613276,
+          "value": -1515870811
+        },
+        {
+          "op": "writeReg",
+          "address": 1610613284,
+          "value": 305419896
+        }
+      ]
+    },
+    {
+      "id": "extra-sfdp-esp8266-1193046",
+      "chip": "esp8266",
+      "method": "runSpiflashCommand",
+      "command": 90,
+      "input": [],
+      "readBits": 32,
+      "address": 1193046,
+      "addressLen": 24,
+      "dummyLen": 8,
+      "status": 3036331145,
+      "busyReads": 2,
+      "profile": {
+        "base": 1610613248,
+        "usr": 28,
+        "usr1": 32,
+        "usr2": 36,
+        "w0": 64,
+        "mosi": null,
+        "miso": null,
+        "addrMsb": true
+      },
+      "result": {
+        "value": -1258636151
+      },
+      "events": [
+        {
+          "op": "readReg",
+          "address": 1610613276,
+          "value": -1515870811
+        },
+        {
+          "op": "readReg",
+          "address": 1610613284,
+          "value": 305419896
+        },
+        {
+          "op": "writeReg",
+          "address": 1610613280,
+          "value": 1543511815
+        },
+        {
+          "op": "writeReg",
+          "address": 1610613276,
+          "value": -268435456
+        },
+        {
+          "op": "writeReg",
+          "address": 1610613284,
+          "value": 1879048282
+        },
+        {
+          "op": "writeReg",
+          "address": 1610613252,
+          "value": 305419776
+        },
+        {
+          "op": "writeReg",
+          "address": 1610613312,
+          "value": 0
+        },
+        {
+          "op": "writeReg",
+          "address": 1610613248,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610613248,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610613248,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610613248,
+          "value": 0
+        },
+        {
+          "op": "readReg",
+          "address": 1610613312,
+          "value": -1258636151
+        },
+        {
+          "op": "writeReg",
+          "address": 1610613276,
+          "value": -1515870811
+        },
+        {
+          "op": "writeReg",
+          "address": 1610613284,
+          "value": 305419896
+        }
+      ]
+    },
+    {
+      "id": "extra-sfdp-esp32-0",
+      "chip": "esp32",
+      "method": "runSpiflashCommand",
+      "command": 90,
+      "input": [],
+      "readBits": 32,
+      "address": 0,
+      "addressLen": 24,
+      "dummyLen": 8,
+      "status": 1346651731,
+      "busyReads": 0,
+      "profile": {
+        "base": 1072963584,
+        "usr": 28,
+        "usr1": 32,
+        "usr2": 36,
+        "w0": 128,
+        "mosi": 40,
+        "miso": 44,
+        "addrMsb": true
+      },
+      "result": {
+        "value": 1346651731
+      },
+      "events": [
+        {
+          "op": "readReg",
+          "address": 1072963612,
+          "value": -1515870811
+        },
+        {
+          "op": "readReg",
+          "address": 1072963620,
+          "value": 305419896
+        },
+        {
+          "op": "writeReg",
+          "address": 1072963628,
+          "value": 31
+        },
+        {
+          "op": "writeReg",
+          "address": 1072963616,
+          "value": 1543503879
+        },
+        {
+          "op": "writeReg",
+          "address": 1072963612,
+          "value": -268435456
+        },
+        {
+          "op": "writeReg",
+          "address": 1072963620,
+          "value": 1879048282
+        },
+        {
+          "op": "writeReg",
+          "address": 1072963712,
+          "value": 0
+        },
+        {
+          "op": "writeReg",
+          "address": 1072963584,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1072963584,
+          "value": 0
+        },
+        {
+          "op": "readReg",
+          "address": 1072963712,
+          "value": 1346651731
+        },
+        {
+          "op": "writeReg",
+          "address": 1072963612,
+          "value": -1515870811
+        },
+        {
+          "op": "writeReg",
+          "address": 1072963620,
+          "value": 305419896
+        }
+      ]
+    },
+    {
+      "id": "extra-sfdp-esp32-16777215",
+      "chip": "esp32",
+      "method": "runSpiflashCommand",
+      "command": 90,
+      "input": [],
+      "readBits": 32,
+      "address": 16777215,
+      "addressLen": 24,
+      "dummyLen": 8,
+      "status": 4294967295,
+      "busyReads": 9,
+      "profile": {
+        "base": 1072963584,
+        "usr": 28,
+        "usr1": 32,
+        "usr2": 36,
+        "w0": 128,
+        "mosi": 40,
+        "miso": 44,
+        "addrMsb": true
+      },
+      "result": {
+        "value": -1
+      },
+      "events": [
+        {
+          "op": "readReg",
+          "address": 1072963612,
+          "value": -1515870811
+        },
+        {
+          "op": "readReg",
+          "address": 1072963620,
+          "value": 305419896
+        },
+        {
+          "op": "writeReg",
+          "address": 1072963628,
+          "value": 31
+        },
+        {
+          "op": "writeReg",
+          "address": 1072963616,
+          "value": 1543503879
+        },
+        {
+          "op": "writeReg",
+          "address": 1072963612,
+          "value": -268435456
+        },
+        {
+          "op": "writeReg",
+          "address": 1072963620,
+          "value": 1879048282
+        },
+        {
+          "op": "writeReg",
+          "address": 1072963588,
+          "value": -256
+        },
+        {
+          "op": "writeReg",
+          "address": 1072963712,
+          "value": 0
+        },
+        {
+          "op": "writeReg",
+          "address": 1072963584,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1072963584,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1072963584,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1072963584,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1072963584,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1072963584,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1072963584,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1072963584,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1072963584,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1072963584,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1072963584,
+          "value": 0
+        },
+        {
+          "op": "readReg",
+          "address": 1072963712,
+          "value": -1
+        },
+        {
+          "op": "writeReg",
+          "address": 1072963612,
+          "value": -1515870811
+        },
+        {
+          "op": "writeReg",
+          "address": 1072963620,
+          "value": 305419896
+        }
+      ]
+    },
+    {
+      "id": "extra-sfdp-esp32-1193046",
+      "chip": "esp32",
+      "method": "runSpiflashCommand",
+      "command": 90,
+      "input": [],
+      "readBits": 32,
+      "address": 1193046,
+      "addressLen": 24,
+      "dummyLen": 8,
+      "status": 3036331145,
+      "busyReads": 2,
+      "profile": {
+        "base": 1072963584,
+        "usr": 28,
+        "usr1": 32,
+        "usr2": 36,
+        "w0": 128,
+        "mosi": 40,
+        "miso": 44,
+        "addrMsb": true
+      },
+      "result": {
+        "value": -1258636151
+      },
+      "events": [
+        {
+          "op": "readReg",
+          "address": 1072963612,
+          "value": -1515870811
+        },
+        {
+          "op": "readReg",
+          "address": 1072963620,
+          "value": 305419896
+        },
+        {
+          "op": "writeReg",
+          "address": 1072963628,
+          "value": 31
+        },
+        {
+          "op": "writeReg",
+          "address": 1072963616,
+          "value": 1543503879
+        },
+        {
+          "op": "writeReg",
+          "address": 1072963612,
+          "value": -268435456
+        },
+        {
+          "op": "writeReg",
+          "address": 1072963620,
+          "value": 1879048282
+        },
+        {
+          "op": "writeReg",
+          "address": 1072963588,
+          "value": 305419776
+        },
+        {
+          "op": "writeReg",
+          "address": 1072963712,
+          "value": 0
+        },
+        {
+          "op": "writeReg",
+          "address": 1072963584,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1072963584,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1072963584,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1072963584,
+          "value": 0
+        },
+        {
+          "op": "readReg",
+          "address": 1072963712,
+          "value": -1258636151
+        },
+        {
+          "op": "writeReg",
+          "address": 1072963612,
+          "value": -1515870811
+        },
+        {
+          "op": "writeReg",
+          "address": 1072963620,
+          "value": 305419896
+        }
+      ]
+    },
+    {
+      "id": "extra-sfdp-esp32s2-0",
+      "chip": "esp32s2",
+      "method": "runSpiflashCommand",
+      "command": 90,
+      "input": [],
+      "readBits": 32,
+      "address": 0,
+      "addressLen": 24,
+      "dummyLen": 8,
+      "status": 1346651731,
+      "busyReads": 0,
+      "profile": {
+        "base": 1061167104,
+        "usr": 24,
+        "usr1": 28,
+        "usr2": 32,
+        "w0": 88,
+        "mosi": 36,
+        "miso": 40,
+        "addrMsb": false
+      },
+      "result": {
+        "value": 1346651731
+      },
+      "events": [
+        {
+          "op": "readReg",
+          "address": 1061167128,
+          "value": -1515870811
+        },
+        {
+          "op": "readReg",
+          "address": 1061167136,
+          "value": 305419896
+        },
+        {
+          "op": "writeReg",
+          "address": 1061167144,
+          "value": 31
+        },
+        {
+          "op": "writeReg",
+          "address": 1061167132,
+          "value": 1543503879
+        },
+        {
+          "op": "writeReg",
+          "address": 1061167128,
+          "value": -268435456
+        },
+        {
+          "op": "writeReg",
+          "address": 1061167136,
+          "value": 1879048282
+        },
+        {
+          "op": "writeReg",
+          "address": 1061167192,
+          "value": 0
+        },
+        {
+          "op": "writeReg",
+          "address": 1061167104,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1061167104,
+          "value": 0
+        },
+        {
+          "op": "readReg",
+          "address": 1061167192,
+          "value": 1346651731
+        },
+        {
+          "op": "writeReg",
+          "address": 1061167128,
+          "value": -1515870811
+        },
+        {
+          "op": "writeReg",
+          "address": 1061167136,
+          "value": 305419896
+        }
+      ]
+    },
+    {
+      "id": "extra-sfdp-esp32s2-16777215",
+      "chip": "esp32s2",
+      "method": "runSpiflashCommand",
+      "command": 90,
+      "input": [],
+      "readBits": 32,
+      "address": 16777215,
+      "addressLen": 24,
+      "dummyLen": 8,
+      "status": 4294967295,
+      "busyReads": 9,
+      "profile": {
+        "base": 1061167104,
+        "usr": 24,
+        "usr1": 28,
+        "usr2": 32,
+        "w0": 88,
+        "mosi": 36,
+        "miso": 40,
+        "addrMsb": false
+      },
+      "result": {
+        "value": -1
+      },
+      "events": [
+        {
+          "op": "readReg",
+          "address": 1061167128,
+          "value": -1515870811
+        },
+        {
+          "op": "readReg",
+          "address": 1061167136,
+          "value": 305419896
+        },
+        {
+          "op": "writeReg",
+          "address": 1061167144,
+          "value": 31
+        },
+        {
+          "op": "writeReg",
+          "address": 1061167132,
+          "value": 1543503879
+        },
+        {
+          "op": "writeReg",
+          "address": 1061167128,
+          "value": -268435456
+        },
+        {
+          "op": "writeReg",
+          "address": 1061167136,
+          "value": 1879048282
+        },
+        {
+          "op": "writeReg",
+          "address": 1061167108,
+          "value": 16777215
+        },
+        {
+          "op": "writeReg",
+          "address": 1061167192,
+          "value": 0
+        },
+        {
+          "op": "writeReg",
+          "address": 1061167104,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1061167104,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1061167104,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1061167104,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1061167104,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1061167104,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1061167104,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1061167104,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1061167104,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1061167104,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1061167104,
+          "value": 0
+        },
+        {
+          "op": "readReg",
+          "address": 1061167192,
+          "value": -1
+        },
+        {
+          "op": "writeReg",
+          "address": 1061167128,
+          "value": -1515870811
+        },
+        {
+          "op": "writeReg",
+          "address": 1061167136,
+          "value": 305419896
+        }
+      ]
+    },
+    {
+      "id": "extra-sfdp-esp32s2-1193046",
+      "chip": "esp32s2",
+      "method": "runSpiflashCommand",
+      "command": 90,
+      "input": [],
+      "readBits": 32,
+      "address": 1193046,
+      "addressLen": 24,
+      "dummyLen": 8,
+      "status": 3036331145,
+      "busyReads": 2,
+      "profile": {
+        "base": 1061167104,
+        "usr": 24,
+        "usr1": 28,
+        "usr2": 32,
+        "w0": 88,
+        "mosi": 36,
+        "miso": 40,
+        "addrMsb": false
+      },
+      "result": {
+        "value": -1258636151
+      },
+      "events": [
+        {
+          "op": "readReg",
+          "address": 1061167128,
+          "value": -1515870811
+        },
+        {
+          "op": "readReg",
+          "address": 1061167136,
+          "value": 305419896
+        },
+        {
+          "op": "writeReg",
+          "address": 1061167144,
+          "value": 31
+        },
+        {
+          "op": "writeReg",
+          "address": 1061167132,
+          "value": 1543503879
+        },
+        {
+          "op": "writeReg",
+          "address": 1061167128,
+          "value": -268435456
+        },
+        {
+          "op": "writeReg",
+          "address": 1061167136,
+          "value": 1879048282
+        },
+        {
+          "op": "writeReg",
+          "address": 1061167108,
+          "value": 1193046
+        },
+        {
+          "op": "writeReg",
+          "address": 1061167192,
+          "value": 0
+        },
+        {
+          "op": "writeReg",
+          "address": 1061167104,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1061167104,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1061167104,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1061167104,
+          "value": 0
+        },
+        {
+          "op": "readReg",
+          "address": 1061167192,
+          "value": -1258636151
+        },
+        {
+          "op": "writeReg",
+          "address": 1061167128,
+          "value": -1515870811
+        },
+        {
+          "op": "writeReg",
+          "address": 1061167136,
+          "value": 305419896
+        }
+      ]
+    },
+    {
+      "id": "extra-sfdp-esp32s3-0",
+      "chip": "esp32s3",
+      "method": "runSpiflashCommand",
+      "command": 90,
+      "input": [],
+      "readBits": 32,
+      "address": 0,
+      "addressLen": 24,
+      "dummyLen": 8,
+      "status": 1346651731,
+      "busyReads": 0,
+      "profile": {
+        "base": 1610620928,
+        "usr": 24,
+        "usr1": 28,
+        "usr2": 32,
+        "w0": 88,
+        "mosi": 36,
+        "miso": 40,
+        "addrMsb": true
+      },
+      "result": {
+        "value": 1346651731
+      },
+      "events": [
+        {
+          "op": "readReg",
+          "address": 1610620952,
+          "value": -1515870811
+        },
+        {
+          "op": "readReg",
+          "address": 1610620960,
+          "value": 305419896
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620968,
+          "value": 31
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620956,
+          "value": 1543503879
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620952,
+          "value": -268435456
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620960,
+          "value": 1879048282
+        },
+        {
+          "op": "writeReg",
+          "address": 1610621016,
+          "value": 0
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620928,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610620928,
+          "value": 0
+        },
+        {
+          "op": "readReg",
+          "address": 1610621016,
+          "value": 1346651731
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620952,
+          "value": -1515870811
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620960,
+          "value": 305419896
+        }
+      ]
+    },
+    {
+      "id": "extra-sfdp-esp32s3-16777215",
+      "chip": "esp32s3",
+      "method": "runSpiflashCommand",
+      "command": 90,
+      "input": [],
+      "readBits": 32,
+      "address": 16777215,
+      "addressLen": 24,
+      "dummyLen": 8,
+      "status": 4294967295,
+      "busyReads": 9,
+      "profile": {
+        "base": 1610620928,
+        "usr": 24,
+        "usr1": 28,
+        "usr2": 32,
+        "w0": 88,
+        "mosi": 36,
+        "miso": 40,
+        "addrMsb": true
+      },
+      "result": {
+        "value": -1
+      },
+      "events": [
+        {
+          "op": "readReg",
+          "address": 1610620952,
+          "value": -1515870811
+        },
+        {
+          "op": "readReg",
+          "address": 1610620960,
+          "value": 305419896
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620968,
+          "value": 31
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620956,
+          "value": 1543503879
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620952,
+          "value": -268435456
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620960,
+          "value": 1879048282
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620932,
+          "value": -256
+        },
+        {
+          "op": "writeReg",
+          "address": 1610621016,
+          "value": 0
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620928,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610620928,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610620928,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610620928,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610620928,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610620928,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610620928,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610620928,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610620928,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610620928,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610620928,
+          "value": 0
+        },
+        {
+          "op": "readReg",
+          "address": 1610621016,
+          "value": -1
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620952,
+          "value": -1515870811
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620960,
+          "value": 305419896
+        }
+      ]
+    },
+    {
+      "id": "extra-sfdp-esp32s3-1193046",
+      "chip": "esp32s3",
+      "method": "runSpiflashCommand",
+      "command": 90,
+      "input": [],
+      "readBits": 32,
+      "address": 1193046,
+      "addressLen": 24,
+      "dummyLen": 8,
+      "status": 3036331145,
+      "busyReads": 2,
+      "profile": {
+        "base": 1610620928,
+        "usr": 24,
+        "usr1": 28,
+        "usr2": 32,
+        "w0": 88,
+        "mosi": 36,
+        "miso": 40,
+        "addrMsb": true
+      },
+      "result": {
+        "value": -1258636151
+      },
+      "events": [
+        {
+          "op": "readReg",
+          "address": 1610620952,
+          "value": -1515870811
+        },
+        {
+          "op": "readReg",
+          "address": 1610620960,
+          "value": 305419896
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620968,
+          "value": 31
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620956,
+          "value": 1543503879
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620952,
+          "value": -268435456
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620960,
+          "value": 1879048282
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620932,
+          "value": 305419776
+        },
+        {
+          "op": "writeReg",
+          "address": 1610621016,
+          "value": 0
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620928,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610620928,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610620928,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610620928,
+          "value": 0
+        },
+        {
+          "op": "readReg",
+          "address": 1610621016,
+          "value": -1258636151
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620952,
+          "value": -1515870811
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620960,
+          "value": 305419896
+        }
+      ]
+    },
+    {
+      "id": "extra-sfdp-esp32s31-0",
+      "chip": "esp32s31",
+      "method": "runSpiflashCommand",
+      "command": 90,
+      "input": [],
+      "readBits": 32,
+      "address": 0,
+      "addressLen": 24,
+      "dummyLen": 8,
+      "status": 1346651731,
+      "busyReads": 0,
+      "profile": {
+        "base": 542117888,
+        "usr": 24,
+        "usr1": 28,
+        "usr2": 32,
+        "w0": 88,
+        "mosi": 36,
+        "miso": 40,
+        "addrMsb": false
+      },
+      "result": {
+        "value": 1346651731
+      },
+      "events": [
+        {
+          "op": "readReg",
+          "address": 542117912,
+          "value": -1515870811
+        },
+        {
+          "op": "readReg",
+          "address": 542117920,
+          "value": 305419896
+        },
+        {
+          "op": "writeReg",
+          "address": 542117928,
+          "value": 31
+        },
+        {
+          "op": "writeReg",
+          "address": 542117916,
+          "value": 1543503879
+        },
+        {
+          "op": "writeReg",
+          "address": 542117912,
+          "value": -268435456
+        },
+        {
+          "op": "writeReg",
+          "address": 542117920,
+          "value": 1879048282
+        },
+        {
+          "op": "writeReg",
+          "address": 542117976,
+          "value": 0
+        },
+        {
+          "op": "writeReg",
+          "address": 542117888,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 542117888,
+          "value": 0
+        },
+        {
+          "op": "readReg",
+          "address": 542117976,
+          "value": 1346651731
+        },
+        {
+          "op": "writeReg",
+          "address": 542117912,
+          "value": -1515870811
+        },
+        {
+          "op": "writeReg",
+          "address": 542117920,
+          "value": 305419896
+        }
+      ]
+    },
+    {
+      "id": "extra-sfdp-esp32s31-16777215",
+      "chip": "esp32s31",
+      "method": "runSpiflashCommand",
+      "command": 90,
+      "input": [],
+      "readBits": 32,
+      "address": 16777215,
+      "addressLen": 24,
+      "dummyLen": 8,
+      "status": 4294967295,
+      "busyReads": 9,
+      "profile": {
+        "base": 542117888,
+        "usr": 24,
+        "usr1": 28,
+        "usr2": 32,
+        "w0": 88,
+        "mosi": 36,
+        "miso": 40,
+        "addrMsb": false
+      },
+      "result": {
+        "value": -1
+      },
+      "events": [
+        {
+          "op": "readReg",
+          "address": 542117912,
+          "value": -1515870811
+        },
+        {
+          "op": "readReg",
+          "address": 542117920,
+          "value": 305419896
+        },
+        {
+          "op": "writeReg",
+          "address": 542117928,
+          "value": 31
+        },
+        {
+          "op": "writeReg",
+          "address": 542117916,
+          "value": 1543503879
+        },
+        {
+          "op": "writeReg",
+          "address": 542117912,
+          "value": -268435456
+        },
+        {
+          "op": "writeReg",
+          "address": 542117920,
+          "value": 1879048282
+        },
+        {
+          "op": "writeReg",
+          "address": 542117892,
+          "value": 16777215
+        },
+        {
+          "op": "writeReg",
+          "address": 542117976,
+          "value": 0
+        },
+        {
+          "op": "writeReg",
+          "address": 542117888,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 542117888,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 542117888,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 542117888,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 542117888,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 542117888,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 542117888,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 542117888,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 542117888,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 542117888,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 542117888,
+          "value": 0
+        },
+        {
+          "op": "readReg",
+          "address": 542117976,
+          "value": -1
+        },
+        {
+          "op": "writeReg",
+          "address": 542117912,
+          "value": -1515870811
+        },
+        {
+          "op": "writeReg",
+          "address": 542117920,
+          "value": 305419896
+        }
+      ]
+    },
+    {
+      "id": "extra-sfdp-esp32s31-1193046",
+      "chip": "esp32s31",
+      "method": "runSpiflashCommand",
+      "command": 90,
+      "input": [],
+      "readBits": 32,
+      "address": 1193046,
+      "addressLen": 24,
+      "dummyLen": 8,
+      "status": 3036331145,
+      "busyReads": 2,
+      "profile": {
+        "base": 542117888,
+        "usr": 24,
+        "usr1": 28,
+        "usr2": 32,
+        "w0": 88,
+        "mosi": 36,
+        "miso": 40,
+        "addrMsb": false
+      },
+      "result": {
+        "value": -1258636151
+      },
+      "events": [
+        {
+          "op": "readReg",
+          "address": 542117912,
+          "value": -1515870811
+        },
+        {
+          "op": "readReg",
+          "address": 542117920,
+          "value": 305419896
+        },
+        {
+          "op": "writeReg",
+          "address": 542117928,
+          "value": 31
+        },
+        {
+          "op": "writeReg",
+          "address": 542117916,
+          "value": 1543503879
+        },
+        {
+          "op": "writeReg",
+          "address": 542117912,
+          "value": -268435456
+        },
+        {
+          "op": "writeReg",
+          "address": 542117920,
+          "value": 1879048282
+        },
+        {
+          "op": "writeReg",
+          "address": 542117892,
+          "value": 1193046
+        },
+        {
+          "op": "writeReg",
+          "address": 542117976,
+          "value": 0
+        },
+        {
+          "op": "writeReg",
+          "address": 542117888,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 542117888,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 542117888,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 542117888,
+          "value": 0
+        },
+        {
+          "op": "readReg",
+          "address": 542117976,
+          "value": -1258636151
+        },
+        {
+          "op": "writeReg",
+          "address": 542117912,
+          "value": -1515870811
+        },
+        {
+          "op": "writeReg",
+          "address": 542117920,
+          "value": 305419896
+        }
+      ]
+    },
+    {
+      "id": "extra-sfdp-esp32c3-0",
+      "chip": "esp32c3",
+      "method": "runSpiflashCommand",
+      "command": 90,
+      "input": [],
+      "readBits": 32,
+      "address": 0,
+      "addressLen": 24,
+      "dummyLen": 8,
+      "status": 1346651731,
+      "busyReads": 0,
+      "profile": {
+        "base": 1610620928,
+        "usr": 24,
+        "usr1": 28,
+        "usr2": 32,
+        "w0": 88,
+        "mosi": 36,
+        "miso": 40,
+        "addrMsb": true
+      },
+      "result": {
+        "value": 1346651731
+      },
+      "events": [
+        {
+          "op": "readReg",
+          "address": 1610620952,
+          "value": -1515870811
+        },
+        {
+          "op": "readReg",
+          "address": 1610620960,
+          "value": 305419896
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620968,
+          "value": 31
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620956,
+          "value": 1543503879
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620952,
+          "value": -268435456
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620960,
+          "value": 1879048282
+        },
+        {
+          "op": "writeReg",
+          "address": 1610621016,
+          "value": 0
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620928,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610620928,
+          "value": 0
+        },
+        {
+          "op": "readReg",
+          "address": 1610621016,
+          "value": 1346651731
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620952,
+          "value": -1515870811
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620960,
+          "value": 305419896
+        }
+      ]
+    },
+    {
+      "id": "extra-sfdp-esp32c3-16777215",
+      "chip": "esp32c3",
+      "method": "runSpiflashCommand",
+      "command": 90,
+      "input": [],
+      "readBits": 32,
+      "address": 16777215,
+      "addressLen": 24,
+      "dummyLen": 8,
+      "status": 4294967295,
+      "busyReads": 9,
+      "profile": {
+        "base": 1610620928,
+        "usr": 24,
+        "usr1": 28,
+        "usr2": 32,
+        "w0": 88,
+        "mosi": 36,
+        "miso": 40,
+        "addrMsb": true
+      },
+      "result": {
+        "value": -1
+      },
+      "events": [
+        {
+          "op": "readReg",
+          "address": 1610620952,
+          "value": -1515870811
+        },
+        {
+          "op": "readReg",
+          "address": 1610620960,
+          "value": 305419896
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620968,
+          "value": 31
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620956,
+          "value": 1543503879
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620952,
+          "value": -268435456
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620960,
+          "value": 1879048282
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620932,
+          "value": -256
+        },
+        {
+          "op": "writeReg",
+          "address": 1610621016,
+          "value": 0
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620928,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610620928,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610620928,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610620928,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610620928,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610620928,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610620928,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610620928,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610620928,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610620928,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610620928,
+          "value": 0
+        },
+        {
+          "op": "readReg",
+          "address": 1610621016,
+          "value": -1
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620952,
+          "value": -1515870811
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620960,
+          "value": 305419896
+        }
+      ]
+    },
+    {
+      "id": "extra-sfdp-esp32c3-1193046",
+      "chip": "esp32c3",
+      "method": "runSpiflashCommand",
+      "command": 90,
+      "input": [],
+      "readBits": 32,
+      "address": 1193046,
+      "addressLen": 24,
+      "dummyLen": 8,
+      "status": 3036331145,
+      "busyReads": 2,
+      "profile": {
+        "base": 1610620928,
+        "usr": 24,
+        "usr1": 28,
+        "usr2": 32,
+        "w0": 88,
+        "mosi": 36,
+        "miso": 40,
+        "addrMsb": true
+      },
+      "result": {
+        "value": -1258636151
+      },
+      "events": [
+        {
+          "op": "readReg",
+          "address": 1610620952,
+          "value": -1515870811
+        },
+        {
+          "op": "readReg",
+          "address": 1610620960,
+          "value": 305419896
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620968,
+          "value": 31
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620956,
+          "value": 1543503879
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620952,
+          "value": -268435456
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620960,
+          "value": 1879048282
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620932,
+          "value": 305419776
+        },
+        {
+          "op": "writeReg",
+          "address": 1610621016,
+          "value": 0
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620928,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610620928,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610620928,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610620928,
+          "value": 0
+        },
+        {
+          "op": "readReg",
+          "address": 1610621016,
+          "value": -1258636151
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620952,
+          "value": -1515870811
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620960,
+          "value": 305419896
+        }
+      ]
+    },
+    {
+      "id": "extra-sfdp-esp32c2-0",
+      "chip": "esp32c2",
+      "method": "runSpiflashCommand",
+      "command": 90,
+      "input": [],
+      "readBits": 32,
+      "address": 0,
+      "addressLen": 24,
+      "dummyLen": 8,
+      "status": 1346651731,
+      "busyReads": 0,
+      "profile": {
+        "base": 1610620928,
+        "usr": 24,
+        "usr1": 28,
+        "usr2": 32,
+        "w0": 88,
+        "mosi": 36,
+        "miso": 40,
+        "addrMsb": true
+      },
+      "result": {
+        "value": 1346651731
+      },
+      "events": [
+        {
+          "op": "readReg",
+          "address": 1610620952,
+          "value": -1515870811
+        },
+        {
+          "op": "readReg",
+          "address": 1610620960,
+          "value": 305419896
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620968,
+          "value": 31
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620956,
+          "value": 1543503879
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620952,
+          "value": -268435456
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620960,
+          "value": 1879048282
+        },
+        {
+          "op": "writeReg",
+          "address": 1610621016,
+          "value": 0
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620928,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610620928,
+          "value": 0
+        },
+        {
+          "op": "readReg",
+          "address": 1610621016,
+          "value": 1346651731
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620952,
+          "value": -1515870811
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620960,
+          "value": 305419896
+        }
+      ]
+    },
+    {
+      "id": "extra-sfdp-esp32c2-16777215",
+      "chip": "esp32c2",
+      "method": "runSpiflashCommand",
+      "command": 90,
+      "input": [],
+      "readBits": 32,
+      "address": 16777215,
+      "addressLen": 24,
+      "dummyLen": 8,
+      "status": 4294967295,
+      "busyReads": 9,
+      "profile": {
+        "base": 1610620928,
+        "usr": 24,
+        "usr1": 28,
+        "usr2": 32,
+        "w0": 88,
+        "mosi": 36,
+        "miso": 40,
+        "addrMsb": true
+      },
+      "result": {
+        "value": -1
+      },
+      "events": [
+        {
+          "op": "readReg",
+          "address": 1610620952,
+          "value": -1515870811
+        },
+        {
+          "op": "readReg",
+          "address": 1610620960,
+          "value": 305419896
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620968,
+          "value": 31
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620956,
+          "value": 1543503879
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620952,
+          "value": -268435456
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620960,
+          "value": 1879048282
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620932,
+          "value": -256
+        },
+        {
+          "op": "writeReg",
+          "address": 1610621016,
+          "value": 0
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620928,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610620928,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610620928,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610620928,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610620928,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610620928,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610620928,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610620928,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610620928,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610620928,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610620928,
+          "value": 0
+        },
+        {
+          "op": "readReg",
+          "address": 1610621016,
+          "value": -1
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620952,
+          "value": -1515870811
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620960,
+          "value": 305419896
+        }
+      ]
+    },
+    {
+      "id": "extra-sfdp-esp32c2-1193046",
+      "chip": "esp32c2",
+      "method": "runSpiflashCommand",
+      "command": 90,
+      "input": [],
+      "readBits": 32,
+      "address": 1193046,
+      "addressLen": 24,
+      "dummyLen": 8,
+      "status": 3036331145,
+      "busyReads": 2,
+      "profile": {
+        "base": 1610620928,
+        "usr": 24,
+        "usr1": 28,
+        "usr2": 32,
+        "w0": 88,
+        "mosi": 36,
+        "miso": 40,
+        "addrMsb": true
+      },
+      "result": {
+        "value": -1258636151
+      },
+      "events": [
+        {
+          "op": "readReg",
+          "address": 1610620952,
+          "value": -1515870811
+        },
+        {
+          "op": "readReg",
+          "address": 1610620960,
+          "value": 305419896
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620968,
+          "value": 31
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620956,
+          "value": 1543503879
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620952,
+          "value": -268435456
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620960,
+          "value": 1879048282
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620932,
+          "value": 305419776
+        },
+        {
+          "op": "writeReg",
+          "address": 1610621016,
+          "value": 0
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620928,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610620928,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610620928,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610620928,
+          "value": 0
+        },
+        {
+          "op": "readReg",
+          "address": 1610621016,
+          "value": -1258636151
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620952,
+          "value": -1515870811
+        },
+        {
+          "op": "writeReg",
+          "address": 1610620960,
+          "value": 305419896
+        }
+      ]
+    },
+    {
+      "id": "extra-sfdp-esp32c6-0",
+      "chip": "esp32c6",
+      "method": "runSpiflashCommand",
+      "command": 90,
+      "input": [],
+      "readBits": 32,
+      "address": 0,
+      "addressLen": 24,
+      "dummyLen": 8,
+      "status": 1346651731,
+      "busyReads": 0,
+      "profile": {
+        "base": 1610625024,
+        "usr": 24,
+        "usr1": 28,
+        "usr2": 32,
+        "w0": 88,
+        "mosi": 36,
+        "miso": 40,
+        "addrMsb": true
+      },
+      "result": {
+        "value": 1346651731
+      },
+      "events": [
+        {
+          "op": "readReg",
+          "address": 1610625048,
+          "value": -1515870811
+        },
+        {
+          "op": "readReg",
+          "address": 1610625056,
+          "value": 305419896
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625064,
+          "value": 31
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625052,
+          "value": 1543503879
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625048,
+          "value": -268435456
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625056,
+          "value": 1879048282
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625112,
+          "value": 0
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 0
+        },
+        {
+          "op": "readReg",
+          "address": 1610625112,
+          "value": 1346651731
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625048,
+          "value": -1515870811
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625056,
+          "value": 305419896
+        }
+      ]
+    },
+    {
+      "id": "extra-sfdp-esp32c6-16777215",
+      "chip": "esp32c6",
+      "method": "runSpiflashCommand",
+      "command": 90,
+      "input": [],
+      "readBits": 32,
+      "address": 16777215,
+      "addressLen": 24,
+      "dummyLen": 8,
+      "status": 4294967295,
+      "busyReads": 9,
+      "profile": {
+        "base": 1610625024,
+        "usr": 24,
+        "usr1": 28,
+        "usr2": 32,
+        "w0": 88,
+        "mosi": 36,
+        "miso": 40,
+        "addrMsb": true
+      },
+      "result": {
+        "value": -1
+      },
+      "events": [
+        {
+          "op": "readReg",
+          "address": 1610625048,
+          "value": -1515870811
+        },
+        {
+          "op": "readReg",
+          "address": 1610625056,
+          "value": 305419896
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625064,
+          "value": 31
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625052,
+          "value": 1543503879
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625048,
+          "value": -268435456
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625056,
+          "value": 1879048282
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625028,
+          "value": -256
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625112,
+          "value": 0
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 0
+        },
+        {
+          "op": "readReg",
+          "address": 1610625112,
+          "value": -1
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625048,
+          "value": -1515870811
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625056,
+          "value": 305419896
+        }
+      ]
+    },
+    {
+      "id": "extra-sfdp-esp32c6-1193046",
+      "chip": "esp32c6",
+      "method": "runSpiflashCommand",
+      "command": 90,
+      "input": [],
+      "readBits": 32,
+      "address": 1193046,
+      "addressLen": 24,
+      "dummyLen": 8,
+      "status": 3036331145,
+      "busyReads": 2,
+      "profile": {
+        "base": 1610625024,
+        "usr": 24,
+        "usr1": 28,
+        "usr2": 32,
+        "w0": 88,
+        "mosi": 36,
+        "miso": 40,
+        "addrMsb": true
+      },
+      "result": {
+        "value": -1258636151
+      },
+      "events": [
+        {
+          "op": "readReg",
+          "address": 1610625048,
+          "value": -1515870811
+        },
+        {
+          "op": "readReg",
+          "address": 1610625056,
+          "value": 305419896
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625064,
+          "value": 31
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625052,
+          "value": 1543503879
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625048,
+          "value": -268435456
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625056,
+          "value": 1879048282
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625028,
+          "value": 305419776
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625112,
+          "value": 0
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 0
+        },
+        {
+          "op": "readReg",
+          "address": 1610625112,
+          "value": -1258636151
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625048,
+          "value": -1515870811
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625056,
+          "value": 305419896
+        }
+      ]
+    },
+    {
+      "id": "extra-sfdp-esp32c61-0",
+      "chip": "esp32c61",
+      "method": "runSpiflashCommand",
+      "command": 90,
+      "input": [],
+      "readBits": 32,
+      "address": 0,
+      "addressLen": 24,
+      "dummyLen": 8,
+      "status": 1346651731,
+      "busyReads": 0,
+      "profile": {
+        "base": 1610625024,
+        "usr": 24,
+        "usr1": 28,
+        "usr2": 32,
+        "w0": 88,
+        "mosi": 36,
+        "miso": 40,
+        "addrMsb": true
+      },
+      "result": {
+        "value": 1346651731
+      },
+      "events": [
+        {
+          "op": "readReg",
+          "address": 1610625048,
+          "value": -1515870811
+        },
+        {
+          "op": "readReg",
+          "address": 1610625056,
+          "value": 305419896
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625064,
+          "value": 31
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625052,
+          "value": 1543503879
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625048,
+          "value": -268435456
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625056,
+          "value": 1879048282
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625112,
+          "value": 0
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 0
+        },
+        {
+          "op": "readReg",
+          "address": 1610625112,
+          "value": 1346651731
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625048,
+          "value": -1515870811
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625056,
+          "value": 305419896
+        }
+      ]
+    },
+    {
+      "id": "extra-sfdp-esp32c61-16777215",
+      "chip": "esp32c61",
+      "method": "runSpiflashCommand",
+      "command": 90,
+      "input": [],
+      "readBits": 32,
+      "address": 16777215,
+      "addressLen": 24,
+      "dummyLen": 8,
+      "status": 4294967295,
+      "busyReads": 9,
+      "profile": {
+        "base": 1610625024,
+        "usr": 24,
+        "usr1": 28,
+        "usr2": 32,
+        "w0": 88,
+        "mosi": 36,
+        "miso": 40,
+        "addrMsb": true
+      },
+      "result": {
+        "value": -1
+      },
+      "events": [
+        {
+          "op": "readReg",
+          "address": 1610625048,
+          "value": -1515870811
+        },
+        {
+          "op": "readReg",
+          "address": 1610625056,
+          "value": 305419896
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625064,
+          "value": 31
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625052,
+          "value": 1543503879
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625048,
+          "value": -268435456
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625056,
+          "value": 1879048282
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625028,
+          "value": -256
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625112,
+          "value": 0
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 0
+        },
+        {
+          "op": "readReg",
+          "address": 1610625112,
+          "value": -1
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625048,
+          "value": -1515870811
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625056,
+          "value": 305419896
+        }
+      ]
+    },
+    {
+      "id": "extra-sfdp-esp32c61-1193046",
+      "chip": "esp32c61",
+      "method": "runSpiflashCommand",
+      "command": 90,
+      "input": [],
+      "readBits": 32,
+      "address": 1193046,
+      "addressLen": 24,
+      "dummyLen": 8,
+      "status": 3036331145,
+      "busyReads": 2,
+      "profile": {
+        "base": 1610625024,
+        "usr": 24,
+        "usr1": 28,
+        "usr2": 32,
+        "w0": 88,
+        "mosi": 36,
+        "miso": 40,
+        "addrMsb": true
+      },
+      "result": {
+        "value": -1258636151
+      },
+      "events": [
+        {
+          "op": "readReg",
+          "address": 1610625048,
+          "value": -1515870811
+        },
+        {
+          "op": "readReg",
+          "address": 1610625056,
+          "value": 305419896
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625064,
+          "value": 31
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625052,
+          "value": 1543503879
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625048,
+          "value": -268435456
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625056,
+          "value": 1879048282
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625028,
+          "value": 305419776
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625112,
+          "value": 0
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 0
+        },
+        {
+          "op": "readReg",
+          "address": 1610625112,
+          "value": -1258636151
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625048,
+          "value": -1515870811
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625056,
+          "value": 305419896
+        }
+      ]
+    },
+    {
+      "id": "extra-sfdp-esp32c5-0",
+      "chip": "esp32c5",
+      "method": "runSpiflashCommand",
+      "command": 90,
+      "input": [],
+      "readBits": 32,
+      "address": 0,
+      "addressLen": 24,
+      "dummyLen": 8,
+      "status": 1346651731,
+      "busyReads": 0,
+      "profile": {
+        "base": 1610625024,
+        "usr": 24,
+        "usr1": 28,
+        "usr2": 32,
+        "w0": 88,
+        "mosi": 36,
+        "miso": 40,
+        "addrMsb": true
+      },
+      "result": {
+        "value": 1346651731
+      },
+      "events": [
+        {
+          "op": "readReg",
+          "address": 1610625048,
+          "value": -1515870811
+        },
+        {
+          "op": "readReg",
+          "address": 1610625056,
+          "value": 305419896
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625064,
+          "value": 31
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625052,
+          "value": 1543503879
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625048,
+          "value": -268435456
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625056,
+          "value": 1879048282
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625112,
+          "value": 0
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 0
+        },
+        {
+          "op": "readReg",
+          "address": 1610625112,
+          "value": 1346651731
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625048,
+          "value": -1515870811
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625056,
+          "value": 305419896
+        }
+      ]
+    },
+    {
+      "id": "extra-sfdp-esp32c5-16777215",
+      "chip": "esp32c5",
+      "method": "runSpiflashCommand",
+      "command": 90,
+      "input": [],
+      "readBits": 32,
+      "address": 16777215,
+      "addressLen": 24,
+      "dummyLen": 8,
+      "status": 4294967295,
+      "busyReads": 9,
+      "profile": {
+        "base": 1610625024,
+        "usr": 24,
+        "usr1": 28,
+        "usr2": 32,
+        "w0": 88,
+        "mosi": 36,
+        "miso": 40,
+        "addrMsb": true
+      },
+      "result": {
+        "value": -1
+      },
+      "events": [
+        {
+          "op": "readReg",
+          "address": 1610625048,
+          "value": -1515870811
+        },
+        {
+          "op": "readReg",
+          "address": 1610625056,
+          "value": 305419896
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625064,
+          "value": 31
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625052,
+          "value": 1543503879
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625048,
+          "value": -268435456
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625056,
+          "value": 1879048282
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625028,
+          "value": -256
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625112,
+          "value": 0
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 0
+        },
+        {
+          "op": "readReg",
+          "address": 1610625112,
+          "value": -1
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625048,
+          "value": -1515870811
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625056,
+          "value": 305419896
+        }
+      ]
+    },
+    {
+      "id": "extra-sfdp-esp32c5-1193046",
+      "chip": "esp32c5",
+      "method": "runSpiflashCommand",
+      "command": 90,
+      "input": [],
+      "readBits": 32,
+      "address": 1193046,
+      "addressLen": 24,
+      "dummyLen": 8,
+      "status": 3036331145,
+      "busyReads": 2,
+      "profile": {
+        "base": 1610625024,
+        "usr": 24,
+        "usr1": 28,
+        "usr2": 32,
+        "w0": 88,
+        "mosi": 36,
+        "miso": 40,
+        "addrMsb": true
+      },
+      "result": {
+        "value": -1258636151
+      },
+      "events": [
+        {
+          "op": "readReg",
+          "address": 1610625048,
+          "value": -1515870811
+        },
+        {
+          "op": "readReg",
+          "address": 1610625056,
+          "value": 305419896
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625064,
+          "value": 31
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625052,
+          "value": 1543503879
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625048,
+          "value": -268435456
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625056,
+          "value": 1879048282
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625028,
+          "value": 305419776
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625112,
+          "value": 0
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 0
+        },
+        {
+          "op": "readReg",
+          "address": 1610625112,
+          "value": -1258636151
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625048,
+          "value": -1515870811
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625056,
+          "value": 305419896
+        }
+      ]
+    },
+    {
+      "id": "extra-sfdp-esp32e22-0",
+      "chip": "esp32e22",
+      "method": "runSpiflashCommand",
+      "command": 90,
+      "input": [],
+      "readBits": 32,
+      "address": 0,
+      "addressLen": 24,
+      "dummyLen": 8,
+      "status": 1346651731,
+      "busyReads": 0,
+      "profile": {
+        "base": 3271569408,
+        "usr": 24,
+        "usr1": 28,
+        "usr2": 32,
+        "w0": 88,
+        "mosi": 36,
+        "miso": 40,
+        "addrMsb": false
+      },
+      "result": {
+        "value": 1346651731
+      },
+      "events": [
+        {
+          "op": "readReg",
+          "address": 3271569432,
+          "value": -1515870811
+        },
+        {
+          "op": "readReg",
+          "address": 3271569440,
+          "value": 305419896
+        },
+        {
+          "op": "writeReg",
+          "address": 3271569448,
+          "value": 31
+        },
+        {
+          "op": "writeReg",
+          "address": 3271569436,
+          "value": 1543503879
+        },
+        {
+          "op": "writeReg",
+          "address": 3271569432,
+          "value": -268435456
+        },
+        {
+          "op": "writeReg",
+          "address": 3271569440,
+          "value": 1879048282
+        },
+        {
+          "op": "writeReg",
+          "address": 3271569496,
+          "value": 0
+        },
+        {
+          "op": "writeReg",
+          "address": 3271569408,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 3271569408,
+          "value": 0
+        },
+        {
+          "op": "readReg",
+          "address": 3271569496,
+          "value": 1346651731
+        },
+        {
+          "op": "writeReg",
+          "address": 3271569432,
+          "value": -1515870811
+        },
+        {
+          "op": "writeReg",
+          "address": 3271569440,
+          "value": 305419896
+        }
+      ]
+    },
+    {
+      "id": "extra-sfdp-esp32e22-16777215",
+      "chip": "esp32e22",
+      "method": "runSpiflashCommand",
+      "command": 90,
+      "input": [],
+      "readBits": 32,
+      "address": 16777215,
+      "addressLen": 24,
+      "dummyLen": 8,
+      "status": 4294967295,
+      "busyReads": 9,
+      "profile": {
+        "base": 3271569408,
+        "usr": 24,
+        "usr1": 28,
+        "usr2": 32,
+        "w0": 88,
+        "mosi": 36,
+        "miso": 40,
+        "addrMsb": false
+      },
+      "result": {
+        "value": -1
+      },
+      "events": [
+        {
+          "op": "readReg",
+          "address": 3271569432,
+          "value": -1515870811
+        },
+        {
+          "op": "readReg",
+          "address": 3271569440,
+          "value": 305419896
+        },
+        {
+          "op": "writeReg",
+          "address": 3271569448,
+          "value": 31
+        },
+        {
+          "op": "writeReg",
+          "address": 3271569436,
+          "value": 1543503879
+        },
+        {
+          "op": "writeReg",
+          "address": 3271569432,
+          "value": -268435456
+        },
+        {
+          "op": "writeReg",
+          "address": 3271569440,
+          "value": 1879048282
+        },
+        {
+          "op": "writeReg",
+          "address": 3271569412,
+          "value": 16777215
+        },
+        {
+          "op": "writeReg",
+          "address": 3271569496,
+          "value": 0
+        },
+        {
+          "op": "writeReg",
+          "address": 3271569408,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 3271569408,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 3271569408,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 3271569408,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 3271569408,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 3271569408,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 3271569408,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 3271569408,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 3271569408,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 3271569408,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 3271569408,
+          "value": 0
+        },
+        {
+          "op": "readReg",
+          "address": 3271569496,
+          "value": -1
+        },
+        {
+          "op": "writeReg",
+          "address": 3271569432,
+          "value": -1515870811
+        },
+        {
+          "op": "writeReg",
+          "address": 3271569440,
+          "value": 305419896
+        }
+      ]
+    },
+    {
+      "id": "extra-sfdp-esp32e22-1193046",
+      "chip": "esp32e22",
+      "method": "runSpiflashCommand",
+      "command": 90,
+      "input": [],
+      "readBits": 32,
+      "address": 1193046,
+      "addressLen": 24,
+      "dummyLen": 8,
+      "status": 3036331145,
+      "busyReads": 2,
+      "profile": {
+        "base": 3271569408,
+        "usr": 24,
+        "usr1": 28,
+        "usr2": 32,
+        "w0": 88,
+        "mosi": 36,
+        "miso": 40,
+        "addrMsb": false
+      },
+      "result": {
+        "value": -1258636151
+      },
+      "events": [
+        {
+          "op": "readReg",
+          "address": 3271569432,
+          "value": -1515870811
+        },
+        {
+          "op": "readReg",
+          "address": 3271569440,
+          "value": 305419896
+        },
+        {
+          "op": "writeReg",
+          "address": 3271569448,
+          "value": 31
+        },
+        {
+          "op": "writeReg",
+          "address": 3271569436,
+          "value": 1543503879
+        },
+        {
+          "op": "writeReg",
+          "address": 3271569432,
+          "value": -268435456
+        },
+        {
+          "op": "writeReg",
+          "address": 3271569440,
+          "value": 1879048282
+        },
+        {
+          "op": "writeReg",
+          "address": 3271569412,
+          "value": 1193046
+        },
+        {
+          "op": "writeReg",
+          "address": 3271569496,
+          "value": 0
+        },
+        {
+          "op": "writeReg",
+          "address": 3271569408,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 3271569408,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 3271569408,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 3271569408,
+          "value": 0
+        },
+        {
+          "op": "readReg",
+          "address": 3271569496,
+          "value": -1258636151
+        },
+        {
+          "op": "writeReg",
+          "address": 3271569432,
+          "value": -1515870811
+        },
+        {
+          "op": "writeReg",
+          "address": 3271569440,
+          "value": 305419896
+        }
+      ]
+    },
+    {
+      "id": "extra-sfdp-esp32h2-0",
+      "chip": "esp32h2",
+      "method": "runSpiflashCommand",
+      "command": 90,
+      "input": [],
+      "readBits": 32,
+      "address": 0,
+      "addressLen": 24,
+      "dummyLen": 8,
+      "status": 1346651731,
+      "busyReads": 0,
+      "profile": {
+        "base": 1610625024,
+        "usr": 24,
+        "usr1": 28,
+        "usr2": 32,
+        "w0": 88,
+        "mosi": 36,
+        "miso": 40,
+        "addrMsb": true
+      },
+      "result": {
+        "value": 1346651731
+      },
+      "events": [
+        {
+          "op": "readReg",
+          "address": 1610625048,
+          "value": -1515870811
+        },
+        {
+          "op": "readReg",
+          "address": 1610625056,
+          "value": 305419896
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625064,
+          "value": 31
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625052,
+          "value": 1543503879
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625048,
+          "value": -268435456
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625056,
+          "value": 1879048282
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625112,
+          "value": 0
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 0
+        },
+        {
+          "op": "readReg",
+          "address": 1610625112,
+          "value": 1346651731
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625048,
+          "value": -1515870811
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625056,
+          "value": 305419896
+        }
+      ]
+    },
+    {
+      "id": "extra-sfdp-esp32h2-16777215",
+      "chip": "esp32h2",
+      "method": "runSpiflashCommand",
+      "command": 90,
+      "input": [],
+      "readBits": 32,
+      "address": 16777215,
+      "addressLen": 24,
+      "dummyLen": 8,
+      "status": 4294967295,
+      "busyReads": 9,
+      "profile": {
+        "base": 1610625024,
+        "usr": 24,
+        "usr1": 28,
+        "usr2": 32,
+        "w0": 88,
+        "mosi": 36,
+        "miso": 40,
+        "addrMsb": true
+      },
+      "result": {
+        "value": -1
+      },
+      "events": [
+        {
+          "op": "readReg",
+          "address": 1610625048,
+          "value": -1515870811
+        },
+        {
+          "op": "readReg",
+          "address": 1610625056,
+          "value": 305419896
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625064,
+          "value": 31
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625052,
+          "value": 1543503879
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625048,
+          "value": -268435456
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625056,
+          "value": 1879048282
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625028,
+          "value": -256
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625112,
+          "value": 0
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 0
+        },
+        {
+          "op": "readReg",
+          "address": 1610625112,
+          "value": -1
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625048,
+          "value": -1515870811
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625056,
+          "value": 305419896
+        }
+      ]
+    },
+    {
+      "id": "extra-sfdp-esp32h2-1193046",
+      "chip": "esp32h2",
+      "method": "runSpiflashCommand",
+      "command": 90,
+      "input": [],
+      "readBits": 32,
+      "address": 1193046,
+      "addressLen": 24,
+      "dummyLen": 8,
+      "status": 3036331145,
+      "busyReads": 2,
+      "profile": {
+        "base": 1610625024,
+        "usr": 24,
+        "usr1": 28,
+        "usr2": 32,
+        "w0": 88,
+        "mosi": 36,
+        "miso": 40,
+        "addrMsb": true
+      },
+      "result": {
+        "value": -1258636151
+      },
+      "events": [
+        {
+          "op": "readReg",
+          "address": 1610625048,
+          "value": -1515870811
+        },
+        {
+          "op": "readReg",
+          "address": 1610625056,
+          "value": 305419896
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625064,
+          "value": 31
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625052,
+          "value": 1543503879
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625048,
+          "value": -268435456
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625056,
+          "value": 1879048282
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625028,
+          "value": 305419776
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625112,
+          "value": 0
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 0
+        },
+        {
+          "op": "readReg",
+          "address": 1610625112,
+          "value": -1258636151
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625048,
+          "value": -1515870811
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625056,
+          "value": 305419896
+        }
+      ]
+    },
+    {
+      "id": "extra-sfdp-esp32h21-0",
+      "chip": "esp32h21",
+      "method": "runSpiflashCommand",
+      "command": 90,
+      "input": [],
+      "readBits": 32,
+      "address": 0,
+      "addressLen": 24,
+      "dummyLen": 8,
+      "status": 1346651731,
+      "busyReads": 0,
+      "profile": {
+        "base": 1610625024,
+        "usr": 24,
+        "usr1": 28,
+        "usr2": 32,
+        "w0": 88,
+        "mosi": 36,
+        "miso": 40,
+        "addrMsb": true
+      },
+      "result": {
+        "value": 1346651731
+      },
+      "events": [
+        {
+          "op": "readReg",
+          "address": 1610625048,
+          "value": -1515870811
+        },
+        {
+          "op": "readReg",
+          "address": 1610625056,
+          "value": 305419896
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625064,
+          "value": 31
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625052,
+          "value": 1543503879
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625048,
+          "value": -268435456
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625056,
+          "value": 1879048282
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625112,
+          "value": 0
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 0
+        },
+        {
+          "op": "readReg",
+          "address": 1610625112,
+          "value": 1346651731
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625048,
+          "value": -1515870811
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625056,
+          "value": 305419896
+        }
+      ]
+    },
+    {
+      "id": "extra-sfdp-esp32h21-16777215",
+      "chip": "esp32h21",
+      "method": "runSpiflashCommand",
+      "command": 90,
+      "input": [],
+      "readBits": 32,
+      "address": 16777215,
+      "addressLen": 24,
+      "dummyLen": 8,
+      "status": 4294967295,
+      "busyReads": 9,
+      "profile": {
+        "base": 1610625024,
+        "usr": 24,
+        "usr1": 28,
+        "usr2": 32,
+        "w0": 88,
+        "mosi": 36,
+        "miso": 40,
+        "addrMsb": true
+      },
+      "result": {
+        "value": -1
+      },
+      "events": [
+        {
+          "op": "readReg",
+          "address": 1610625048,
+          "value": -1515870811
+        },
+        {
+          "op": "readReg",
+          "address": 1610625056,
+          "value": 305419896
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625064,
+          "value": 31
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625052,
+          "value": 1543503879
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625048,
+          "value": -268435456
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625056,
+          "value": 1879048282
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625028,
+          "value": -256
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625112,
+          "value": 0
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 0
+        },
+        {
+          "op": "readReg",
+          "address": 1610625112,
+          "value": -1
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625048,
+          "value": -1515870811
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625056,
+          "value": 305419896
+        }
+      ]
+    },
+    {
+      "id": "extra-sfdp-esp32h21-1193046",
+      "chip": "esp32h21",
+      "method": "runSpiflashCommand",
+      "command": 90,
+      "input": [],
+      "readBits": 32,
+      "address": 1193046,
+      "addressLen": 24,
+      "dummyLen": 8,
+      "status": 3036331145,
+      "busyReads": 2,
+      "profile": {
+        "base": 1610625024,
+        "usr": 24,
+        "usr1": 28,
+        "usr2": 32,
+        "w0": 88,
+        "mosi": 36,
+        "miso": 40,
+        "addrMsb": true
+      },
+      "result": {
+        "value": -1258636151
+      },
+      "events": [
+        {
+          "op": "readReg",
+          "address": 1610625048,
+          "value": -1515870811
+        },
+        {
+          "op": "readReg",
+          "address": 1610625056,
+          "value": 305419896
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625064,
+          "value": 31
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625052,
+          "value": 1543503879
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625048,
+          "value": -268435456
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625056,
+          "value": 1879048282
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625028,
+          "value": 305419776
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625112,
+          "value": 0
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1610625024,
+          "value": 0
+        },
+        {
+          "op": "readReg",
+          "address": 1610625112,
+          "value": -1258636151
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625048,
+          "value": -1515870811
+        },
+        {
+          "op": "writeReg",
+          "address": 1610625056,
+          "value": 305419896
+        }
+      ]
+    },
+    {
+      "id": "extra-sfdp-esp32p4-0",
+      "chip": "esp32p4",
+      "method": "runSpiflashCommand",
+      "command": 90,
+      "input": [],
+      "readBits": 32,
+      "address": 0,
+      "addressLen": 24,
+      "dummyLen": 8,
+      "status": 1346651731,
+      "busyReads": 0,
+      "profile": {
+        "base": 1342754816,
+        "usr": 24,
+        "usr1": 28,
+        "usr2": 32,
+        "w0": 88,
+        "mosi": 36,
+        "miso": 40,
+        "addrMsb": false
+      },
+      "result": {
+        "value": 1346651731
+      },
+      "events": [
+        {
+          "op": "readReg",
+          "address": 1342754840,
+          "value": -1515870811
+        },
+        {
+          "op": "readReg",
+          "address": 1342754848,
+          "value": 305419896
+        },
+        {
+          "op": "writeReg",
+          "address": 1342754856,
+          "value": 31
+        },
+        {
+          "op": "writeReg",
+          "address": 1342754844,
+          "value": 1543503879
+        },
+        {
+          "op": "writeReg",
+          "address": 1342754840,
+          "value": -268435456
+        },
+        {
+          "op": "writeReg",
+          "address": 1342754848,
+          "value": 1879048282
+        },
+        {
+          "op": "writeReg",
+          "address": 1342754904,
+          "value": 0
+        },
+        {
+          "op": "writeReg",
+          "address": 1342754816,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1342754816,
+          "value": 0
+        },
+        {
+          "op": "readReg",
+          "address": 1342754904,
+          "value": 1346651731
+        },
+        {
+          "op": "writeReg",
+          "address": 1342754840,
+          "value": -1515870811
+        },
+        {
+          "op": "writeReg",
+          "address": 1342754848,
+          "value": 305419896
+        }
+      ]
+    },
+    {
+      "id": "extra-sfdp-esp32p4-16777215",
+      "chip": "esp32p4",
+      "method": "runSpiflashCommand",
+      "command": 90,
+      "input": [],
+      "readBits": 32,
+      "address": 16777215,
+      "addressLen": 24,
+      "dummyLen": 8,
+      "status": 4294967295,
+      "busyReads": 9,
+      "profile": {
+        "base": 1342754816,
+        "usr": 24,
+        "usr1": 28,
+        "usr2": 32,
+        "w0": 88,
+        "mosi": 36,
+        "miso": 40,
+        "addrMsb": false
+      },
+      "result": {
+        "value": -1
+      },
+      "events": [
+        {
+          "op": "readReg",
+          "address": 1342754840,
+          "value": -1515870811
+        },
+        {
+          "op": "readReg",
+          "address": 1342754848,
+          "value": 305419896
+        },
+        {
+          "op": "writeReg",
+          "address": 1342754856,
+          "value": 31
+        },
+        {
+          "op": "writeReg",
+          "address": 1342754844,
+          "value": 1543503879
+        },
+        {
+          "op": "writeReg",
+          "address": 1342754840,
+          "value": -268435456
+        },
+        {
+          "op": "writeReg",
+          "address": 1342754848,
+          "value": 1879048282
+        },
+        {
+          "op": "writeReg",
+          "address": 1342754820,
+          "value": 16777215
+        },
+        {
+          "op": "writeReg",
+          "address": 1342754904,
+          "value": 0
+        },
+        {
+          "op": "writeReg",
+          "address": 1342754816,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1342754816,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1342754816,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1342754816,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1342754816,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1342754816,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1342754816,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1342754816,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1342754816,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1342754816,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1342754816,
+          "value": 0
+        },
+        {
+          "op": "readReg",
+          "address": 1342754904,
+          "value": -1
+        },
+        {
+          "op": "writeReg",
+          "address": 1342754840,
+          "value": -1515870811
+        },
+        {
+          "op": "writeReg",
+          "address": 1342754848,
+          "value": 305419896
+        }
+      ]
+    },
+    {
+      "id": "extra-sfdp-esp32p4-1193046",
+      "chip": "esp32p4",
+      "method": "runSpiflashCommand",
+      "command": 90,
+      "input": [],
+      "readBits": 32,
+      "address": 1193046,
+      "addressLen": 24,
+      "dummyLen": 8,
+      "status": 3036331145,
+      "busyReads": 2,
+      "profile": {
+        "base": 1342754816,
+        "usr": 24,
+        "usr1": 28,
+        "usr2": 32,
+        "w0": 88,
+        "mosi": 36,
+        "miso": 40,
+        "addrMsb": false
+      },
+      "result": {
+        "value": -1258636151
+      },
+      "events": [
+        {
+          "op": "readReg",
+          "address": 1342754840,
+          "value": -1515870811
+        },
+        {
+          "op": "readReg",
+          "address": 1342754848,
+          "value": 305419896
+        },
+        {
+          "op": "writeReg",
+          "address": 1342754856,
+          "value": 31
+        },
+        {
+          "op": "writeReg",
+          "address": 1342754844,
+          "value": 1543503879
+        },
+        {
+          "op": "writeReg",
+          "address": 1342754840,
+          "value": -268435456
+        },
+        {
+          "op": "writeReg",
+          "address": 1342754848,
+          "value": 1879048282
+        },
+        {
+          "op": "writeReg",
+          "address": 1342754820,
+          "value": 1193046
+        },
+        {
+          "op": "writeReg",
+          "address": 1342754904,
+          "value": 0
+        },
+        {
+          "op": "writeReg",
+          "address": 1342754816,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1342754816,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1342754816,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1342754816,
+          "value": 0
+        },
+        {
+          "op": "readReg",
+          "address": 1342754904,
+          "value": -1258636151
+        },
+        {
+          "op": "writeReg",
+          "address": 1342754840,
+          "value": -1515870811
+        },
+        {
+          "op": "writeReg",
+          "address": 1342754848,
+          "value": 305419896
+        }
+      ]
+    },
+    {
+      "id": "extra-sfdp-esp32h4-0",
+      "chip": "esp32h4",
+      "method": "runSpiflashCommand",
+      "command": 90,
+      "input": [],
+      "readBits": 32,
+      "address": 0,
+      "addressLen": 24,
+      "dummyLen": 8,
+      "status": 1346651731,
+      "busyReads": 0,
+      "profile": {
+        "base": 1611239424,
+        "usr": 24,
+        "usr1": 28,
+        "usr2": 32,
+        "w0": 88,
+        "mosi": 36,
+        "miso": 40,
+        "addrMsb": true
+      },
+      "result": {
+        "value": 1346651731
+      },
+      "events": [
+        {
+          "op": "readReg",
+          "address": 1611239448,
+          "value": -1515870811
+        },
+        {
+          "op": "readReg",
+          "address": 1611239456,
+          "value": 305419896
+        },
+        {
+          "op": "writeReg",
+          "address": 1611239464,
+          "value": 31
+        },
+        {
+          "op": "writeReg",
+          "address": 1611239452,
+          "value": 1543503879
+        },
+        {
+          "op": "writeReg",
+          "address": 1611239448,
+          "value": -268435456
+        },
+        {
+          "op": "writeReg",
+          "address": 1611239456,
+          "value": 1879048282
+        },
+        {
+          "op": "writeReg",
+          "address": 1611239512,
+          "value": 0
+        },
+        {
+          "op": "writeReg",
+          "address": 1611239424,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1611239424,
+          "value": 0
+        },
+        {
+          "op": "readReg",
+          "address": 1611239512,
+          "value": 1346651731
+        },
+        {
+          "op": "writeReg",
+          "address": 1611239448,
+          "value": -1515870811
+        },
+        {
+          "op": "writeReg",
+          "address": 1611239456,
+          "value": 305419896
+        }
+      ]
+    },
+    {
+      "id": "extra-sfdp-esp32h4-16777215",
+      "chip": "esp32h4",
+      "method": "runSpiflashCommand",
+      "command": 90,
+      "input": [],
+      "readBits": 32,
+      "address": 16777215,
+      "addressLen": 24,
+      "dummyLen": 8,
+      "status": 4294967295,
+      "busyReads": 9,
+      "profile": {
+        "base": 1611239424,
+        "usr": 24,
+        "usr1": 28,
+        "usr2": 32,
+        "w0": 88,
+        "mosi": 36,
+        "miso": 40,
+        "addrMsb": true
+      },
+      "result": {
+        "value": -1
+      },
+      "events": [
+        {
+          "op": "readReg",
+          "address": 1611239448,
+          "value": -1515870811
+        },
+        {
+          "op": "readReg",
+          "address": 1611239456,
+          "value": 305419896
+        },
+        {
+          "op": "writeReg",
+          "address": 1611239464,
+          "value": 31
+        },
+        {
+          "op": "writeReg",
+          "address": 1611239452,
+          "value": 1543503879
+        },
+        {
+          "op": "writeReg",
+          "address": 1611239448,
+          "value": -268435456
+        },
+        {
+          "op": "writeReg",
+          "address": 1611239456,
+          "value": 1879048282
+        },
+        {
+          "op": "writeReg",
+          "address": 1611239428,
+          "value": -256
+        },
+        {
+          "op": "writeReg",
+          "address": 1611239512,
+          "value": 0
+        },
+        {
+          "op": "writeReg",
+          "address": 1611239424,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1611239424,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1611239424,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1611239424,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1611239424,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1611239424,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1611239424,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1611239424,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1611239424,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1611239424,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1611239424,
+          "value": 0
+        },
+        {
+          "op": "readReg",
+          "address": 1611239512,
+          "value": -1
+        },
+        {
+          "op": "writeReg",
+          "address": 1611239448,
+          "value": -1515870811
+        },
+        {
+          "op": "writeReg",
+          "address": 1611239456,
+          "value": 305419896
+        }
+      ]
+    },
+    {
+      "id": "extra-sfdp-esp32h4-1193046",
+      "chip": "esp32h4",
+      "method": "runSpiflashCommand",
+      "command": 90,
+      "input": [],
+      "readBits": 32,
+      "address": 1193046,
+      "addressLen": 24,
+      "dummyLen": 8,
+      "status": 3036331145,
+      "busyReads": 2,
+      "profile": {
+        "base": 1611239424,
+        "usr": 24,
+        "usr1": 28,
+        "usr2": 32,
+        "w0": 88,
+        "mosi": 36,
+        "miso": 40,
+        "addrMsb": true
+      },
+      "result": {
+        "value": -1258636151
+      },
+      "events": [
+        {
+          "op": "readReg",
+          "address": 1611239448,
+          "value": -1515870811
+        },
+        {
+          "op": "readReg",
+          "address": 1611239456,
+          "value": 305419896
+        },
+        {
+          "op": "writeReg",
+          "address": 1611239464,
+          "value": 31
+        },
+        {
+          "op": "writeReg",
+          "address": 1611239452,
+          "value": 1543503879
+        },
+        {
+          "op": "writeReg",
+          "address": 1611239448,
+          "value": -268435456
+        },
+        {
+          "op": "writeReg",
+          "address": 1611239456,
+          "value": 1879048282
+        },
+        {
+          "op": "writeReg",
+          "address": 1611239428,
+          "value": 305419776
+        },
+        {
+          "op": "writeReg",
+          "address": 1611239512,
+          "value": 0
+        },
+        {
+          "op": "writeReg",
+          "address": 1611239424,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1611239424,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1611239424,
+          "value": 262144
+        },
+        {
+          "op": "readReg",
+          "address": 1611239424,
+          "value": 0
+        },
+        {
+          "op": "readReg",
+          "address": 1611239512,
+          "value": -1258636151
+        },
+        {
+          "op": "writeReg",
+          "address": 1611239448,
+          "value": -1515870811
+        },
+        {
+          "op": "writeReg",
+          "address": 1611239456,
+          "value": 305419896
+        }
+      ]
+    }
+  ],
+  "sizes": [
+    {
+      "raw": 2868920559,
+      "value": null
+    },
+    {
+      "raw": 2868986095,
+      "value": null
+    },
+    {
+      "raw": 2869051631,
+      "value": null
+    },
+    {
+      "raw": 2869117167,
+      "value": null
+    },
+    {
+      "raw": 2869182703,
+      "value": null
+    },
+    {
+      "raw": 2869248239,
+      "value": null
+    },
+    {
+      "raw": 2869313775,
+      "value": null
+    },
+    {
+      "raw": 2869379311,
+      "value": null
+    },
+    {
+      "raw": 2869444847,
+      "value": null
+    },
+    {
+      "raw": 2869510383,
+      "value": null
+    },
+    {
+      "raw": 2869575919,
+      "value": null
+    },
+    {
+      "raw": 2869641455,
+      "value": null
+    },
+    {
+      "raw": 2869706991,
+      "value": null
+    },
+    {
+      "raw": 2869772527,
+      "value": null
+    },
+    {
+      "raw": 2869838063,
+      "value": null
+    },
+    {
+      "raw": 2869903599,
+      "value": null
+    },
+    {
+      "raw": 2869969135,
+      "value": null
+    },
+    {
+      "raw": 2870034671,
+      "value": null
+    },
+    {
+      "raw": 2870100207,
+      "value": "256KB"
+    },
+    {
+      "raw": 2870165743,
+      "value": "512KB"
+    },
+    {
+      "raw": 2870231279,
+      "value": "1MB"
+    },
+    {
+      "raw": 2870296815,
+      "value": "2MB"
+    },
+    {
+      "raw": 2870362351,
+      "value": "4MB"
+    },
+    {
+      "raw": 2870427887,
+      "value": "8MB"
+    },
+    {
+      "raw": 2870493423,
+      "value": "16MB"
+    },
+    {
+      "raw": 2870558959,
+      "value": "32MB"
+    },
+    {
+      "raw": 2870624495,
+      "value": "64MB"
+    },
+    {
+      "raw": 2870690031,
+      "value": "128MB"
+    },
+    {
+      "raw": 2870755567,
+      "value": "256MB"
+    },
+    {
+      "raw": 2870821103,
+      "value": null
+    },
+    {
+      "raw": 2870886639,
+      "value": null
+    },
+    {
+      "raw": 2870952175,
+      "value": null
+    },
+    {
+      "raw": 2871017711,
+      "value": "64MB"
+    },
+    {
+      "raw": 2871083247,
+      "value": "128MB"
+    },
+    {
+      "raw": 2871148783,
+      "value": "256MB"
+    },
+    {
+      "raw": 2871214319,
+      "value": null
+    },
+    {
+      "raw": 2871279855,
+      "value": null
+    },
+    {
+      "raw": 2871345391,
+      "value": null
+    },
+    {
+      "raw": 2871410927,
+      "value": null
+    },
+    {
+      "raw": 2871476463,
+      "value": null
+    },
+    {
+      "raw": 2871541999,
+      "value": null
+    },
+    {
+      "raw": 2871607535,
+      "value": null
+    },
+    {
+      "raw": 2871673071,
+      "value": null
+    },
+    {
+      "raw": 2871738607,
+      "value": null
+    },
+    {
+      "raw": 2871804143,
+      "value": null
+    },
+    {
+      "raw": 2871869679,
+      "value": null
+    },
+    {
+      "raw": 2871935215,
+      "value": null
+    },
+    {
+      "raw": 2872000751,
+      "value": null
+    },
+    {
+      "raw": 2872066287,
+      "value": null
+    },
+    {
+      "raw": 2872131823,
+      "value": null
+    },
+    {
+      "raw": 2872197359,
+      "value": "256KB"
+    },
+    {
+      "raw": 2872262895,
+      "value": "512KB"
+    },
+    {
+      "raw": 2872328431,
+      "value": "1MB"
+    },
+    {
+      "raw": 2872393967,
+      "value": "2MB"
+    },
+    {
+      "raw": 2872459503,
+      "value": "4MB"
+    },
+    {
+      "raw": 2872525039,
+      "value": "8MB"
+    },
+    {
+      "raw": 2872590575,
+      "value": "16MB"
+    },
+    {
+      "raw": 2872656111,
+      "value": "32MB"
+    },
+    {
+      "raw": 2872721647,
+      "value": "64MB"
+    },
+    {
+      "raw": 2872787183,
+      "value": null
+    },
+    {
+      "raw": 2872852719,
+      "value": null
+    },
+    {
+      "raw": 2872918255,
+      "value": null
+    },
+    {
+      "raw": 2872983791,
+      "value": null
+    },
+    {
+      "raw": 2873049327,
+      "value": null
+    },
+    {
+      "raw": 2873114863,
+      "value": null
+    },
+    {
+      "raw": 2873180399,
+      "value": null
+    },
+    {
+      "raw": 2873245935,
+      "value": null
+    },
+    {
+      "raw": 2873311471,
+      "value": null
+    },
+    {
+      "raw": 2873377007,
+      "value": null
+    },
+    {
+      "raw": 2873442543,
+      "value": null
+    },
+    {
+      "raw": 2873508079,
+      "value": null
+    },
+    {
+      "raw": 2873573615,
+      "value": null
+    },
+    {
+      "raw": 2873639151,
+      "value": null
+    },
+    {
+      "raw": 2873704687,
+      "value": null
+    },
+    {
+      "raw": 2873770223,
+      "value": null
+    },
+    {
+      "raw": 2873835759,
+      "value": null
+    },
+    {
+      "raw": 2873901295,
+      "value": null
+    },
+    {
+      "raw": 2873966831,
+      "value": null
+    },
+    {
+      "raw": 2874032367,
+      "value": null
+    },
+    {
+      "raw": 2874097903,
+      "value": null
+    },
+    {
+      "raw": 2874163439,
+      "value": null
+    },
+    {
+      "raw": 2874228975,
+      "value": null
+    },
+    {
+      "raw": 2874294511,
+      "value": null
+    },
+    {
+      "raw": 2874360047,
+      "value": null
+    },
+    {
+      "raw": 2874425583,
+      "value": null
+    },
+    {
+      "raw": 2874491119,
+      "value": null
+    },
+    {
+      "raw": 2874556655,
+      "value": null
+    },
+    {
+      "raw": 2874622191,
+      "value": null
+    },
+    {
+      "raw": 2874687727,
+      "value": null
+    },
+    {
+      "raw": 2874753263,
+      "value": null
+    },
+    {
+      "raw": 2874818799,
+      "value": null
+    },
+    {
+      "raw": 2874884335,
+      "value": null
+    },
+    {
+      "raw": 2874949871,
+      "value": null
+    },
+    {
+      "raw": 2875015407,
+      "value": null
+    },
+    {
+      "raw": 2875080943,
+      "value": null
+    },
+    {
+      "raw": 2875146479,
+      "value": null
+    },
+    {
+      "raw": 2875212015,
+      "value": null
+    },
+    {
+      "raw": 2875277551,
+      "value": null
+    },
+    {
+      "raw": 2875343087,
+      "value": null
+    },
+    {
+      "raw": 2875408623,
+      "value": null
+    },
+    {
+      "raw": 2875474159,
+      "value": null
+    },
+    {
+      "raw": 2875539695,
+      "value": null
+    },
+    {
+      "raw": 2875605231,
+      "value": null
+    },
+    {
+      "raw": 2875670767,
+      "value": null
+    },
+    {
+      "raw": 2875736303,
+      "value": null
+    },
+    {
+      "raw": 2875801839,
+      "value": null
+    },
+    {
+      "raw": 2875867375,
+      "value": null
+    },
+    {
+      "raw": 2875932911,
+      "value": null
+    },
+    {
+      "raw": 2875998447,
+      "value": null
+    },
+    {
+      "raw": 2876063983,
+      "value": null
+    },
+    {
+      "raw": 2876129519,
+      "value": null
+    },
+    {
+      "raw": 2876195055,
+      "value": null
+    },
+    {
+      "raw": 2876260591,
+      "value": null
+    },
+    {
+      "raw": 2876326127,
+      "value": null
+    },
+    {
+      "raw": 2876391663,
+      "value": null
+    },
+    {
+      "raw": 2876457199,
+      "value": null
+    },
+    {
+      "raw": 2876522735,
+      "value": null
+    },
+    {
+      "raw": 2876588271,
+      "value": null
+    },
+    {
+      "raw": 2876653807,
+      "value": null
+    },
+    {
+      "raw": 2876719343,
+      "value": null
+    },
+    {
+      "raw": 2876784879,
+      "value": null
+    },
+    {
+      "raw": 2876850415,
+      "value": null
+    },
+    {
+      "raw": 2876915951,
+      "value": null
+    },
+    {
+      "raw": 2876981487,
+      "value": null
+    },
+    {
+      "raw": 2877047023,
+      "value": null
+    },
+    {
+      "raw": 2877112559,
+      "value": null
+    },
+    {
+      "raw": 2877178095,
+      "value": null
+    },
+    {
+      "raw": 2877243631,
+      "value": null
+    },
+    {
+      "raw": 2877309167,
+      "value": null
+    },
+    {
+      "raw": 2877374703,
+      "value": null
+    },
+    {
+      "raw": 2877440239,
+      "value": null
+    },
+    {
+      "raw": 2877505775,
+      "value": null
+    },
+    {
+      "raw": 2877571311,
+      "value": null
+    },
+    {
+      "raw": 2877636847,
+      "value": null
+    },
+    {
+      "raw": 2877702383,
+      "value": null
+    },
+    {
+      "raw": 2877767919,
+      "value": null
+    },
+    {
+      "raw": 2877833455,
+      "value": null
+    },
+    {
+      "raw": 2877898991,
+      "value": null
+    },
+    {
+      "raw": 2877964527,
+      "value": null
+    },
+    {
+      "raw": 2878030063,
+      "value": null
+    },
+    {
+      "raw": 2878095599,
+      "value": null
+    },
+    {
+      "raw": 2878161135,
+      "value": null
+    },
+    {
+      "raw": 2878226671,
+      "value": null
+    },
+    {
+      "raw": 2878292207,
+      "value": null
+    },
+    {
+      "raw": 2878357743,
+      "value": null
+    },
+    {
+      "raw": 2878423279,
+      "value": null
+    },
+    {
+      "raw": 2878488815,
+      "value": null
+    },
+    {
+      "raw": 2878554351,
+      "value": null
+    },
+    {
+      "raw": 2878619887,
+      "value": null
+    },
+    {
+      "raw": 2878685423,
+      "value": null
+    },
+    {
+      "raw": 2878750959,
+      "value": null
+    },
+    {
+      "raw": 2878816495,
+      "value": null
+    },
+    {
+      "raw": 2878882031,
+      "value": null
+    },
+    {
+      "raw": 2878947567,
+      "value": null
+    },
+    {
+      "raw": 2879013103,
+      "value": null
+    },
+    {
+      "raw": 2879078639,
+      "value": null
+    },
+    {
+      "raw": 2879144175,
+      "value": null
+    },
+    {
+      "raw": 2879209711,
+      "value": null
+    },
+    {
+      "raw": 2879275247,
+      "value": null
+    },
+    {
+      "raw": 2879340783,
+      "value": null
+    },
+    {
+      "raw": 2879406319,
+      "value": null
+    },
+    {
+      "raw": 2879471855,
+      "value": null
+    },
+    {
+      "raw": 2879537391,
+      "value": null
+    },
+    {
+      "raw": 2879602927,
+      "value": null
+    },
+    {
+      "raw": 2879668463,
+      "value": null
+    },
+    {
+      "raw": 2879733999,
+      "value": null
+    },
+    {
+      "raw": 2879799535,
+      "value": null
+    },
+    {
+      "raw": 2879865071,
+      "value": null
+    },
+    {
+      "raw": 2879930607,
+      "value": null
+    },
+    {
+      "raw": 2879996143,
+      "value": null
+    },
+    {
+      "raw": 2880061679,
+      "value": null
+    },
+    {
+      "raw": 2880127215,
+      "value": null
+    },
+    {
+      "raw": 2880192751,
+      "value": null
+    },
+    {
+      "raw": 2880258287,
+      "value": null
+    },
+    {
+      "raw": 2880323823,
+      "value": null
+    },
+    {
+      "raw": 2880389359,
+      "value": null
+    },
+    {
+      "raw": 2880454895,
+      "value": null
+    },
+    {
+      "raw": 2880520431,
+      "value": null
+    },
+    {
+      "raw": 2880585967,
+      "value": null
+    },
+    {
+      "raw": 2880651503,
+      "value": null
+    },
+    {
+      "raw": 2880717039,
+      "value": null
+    },
+    {
+      "raw": 2880782575,
+      "value": null
+    },
+    {
+      "raw": 2880848111,
+      "value": null
+    },
+    {
+      "raw": 2880913647,
+      "value": null
+    },
+    {
+      "raw": 2880979183,
+      "value": null
+    },
+    {
+      "raw": 2881044719,
+      "value": null
+    },
+    {
+      "raw": 2881110255,
+      "value": null
+    },
+    {
+      "raw": 2881175791,
+      "value": null
+    },
+    {
+      "raw": 2881241327,
+      "value": null
+    },
+    {
+      "raw": 2881306863,
+      "value": null
+    },
+    {
+      "raw": 2881372399,
+      "value": null
+    },
+    {
+      "raw": 2881437935,
+      "value": null
+    },
+    {
+      "raw": 2881503471,
+      "value": null
+    },
+    {
+      "raw": 2881569007,
+      "value": null
+    },
+    {
+      "raw": 2881634543,
+      "value": null
+    },
+    {
+      "raw": 2881700079,
+      "value": null
+    },
+    {
+      "raw": 2881765615,
+      "value": null
+    },
+    {
+      "raw": 2881831151,
+      "value": null
+    },
+    {
+      "raw": 2881896687,
+      "value": null
+    },
+    {
+      "raw": 2881962223,
+      "value": null
+    },
+    {
+      "raw": 2882027759,
+      "value": null
+    },
+    {
+      "raw": 2882093295,
+      "value": null
+    },
+    {
+      "raw": 2882158831,
+      "value": null
+    },
+    {
+      "raw": 2882224367,
+      "value": null
+    },
+    {
+      "raw": 2882289903,
+      "value": null
+    },
+    {
+      "raw": 2882355439,
+      "value": null
+    },
+    {
+      "raw": 2882420975,
+      "value": null
+    },
+    {
+      "raw": 2882486511,
+      "value": null
+    },
+    {
+      "raw": 2882552047,
+      "value": null
+    },
+    {
+      "raw": 2882617583,
+      "value": null
+    },
+    {
+      "raw": 2882683119,
+      "value": null
+    },
+    {
+      "raw": 2882748655,
+      "value": null
+    },
+    {
+      "raw": 2882814191,
+      "value": null
+    },
+    {
+      "raw": 2882879727,
+      "value": null
+    },
+    {
+      "raw": 2882945263,
+      "value": null
+    },
+    {
+      "raw": 2883010799,
+      "value": null
+    },
+    {
+      "raw": 2883076335,
+      "value": null
+    },
+    {
+      "raw": 2883141871,
+      "value": null
+    },
+    {
+      "raw": 2883207407,
+      "value": null
+    },
+    {
+      "raw": 2883272943,
+      "value": null
+    },
+    {
+      "raw": 2883338479,
+      "value": null
+    },
+    {
+      "raw": 2883404015,
+      "value": null
+    },
+    {
+      "raw": 2883469551,
+      "value": null
+    },
+    {
+      "raw": 2883535087,
+      "value": null
+    },
+    {
+      "raw": 2883600623,
+      "value": null
+    },
+    {
+      "raw": 2883666159,
+      "value": null
+    },
+    {
+      "raw": 2883731695,
+      "value": null
+    },
+    {
+      "raw": 2883797231,
+      "value": null
+    },
+    {
+      "raw": 2883862767,
+      "value": null
+    },
+    {
+      "raw": 2883928303,
+      "value": null
+    },
+    {
+      "raw": 2883993839,
+      "value": null
+    },
+    {
+      "raw": 2884059375,
+      "value": null
+    },
+    {
+      "raw": 2884124911,
+      "value": null
+    },
+    {
+      "raw": 2884190447,
+      "value": null
+    },
+    {
+      "raw": 2884255983,
+      "value": null
+    },
+    {
+      "raw": 2884321519,
+      "value": null
+    },
+    {
+      "raw": 2884387055,
+      "value": null
+    },
+    {
+      "raw": 2884452591,
+      "value": null
+    },
+    {
+      "raw": 2884518127,
+      "value": null
+    },
+    {
+      "raw": 2884583663,
+      "value": null
+    },
+    {
+      "raw": 2884649199,
+      "value": null
+    },
+    {
+      "raw": 2884714735,
+      "value": null
+    },
+    {
+      "raw": 2884780271,
+      "value": null
+    },
+    {
+      "raw": 2884845807,
+      "value": null
+    },
+    {
+      "raw": 2884911343,
+      "value": null
+    },
+    {
+      "raw": 2884976879,
+      "value": null
+    },
+    {
+      "raw": 2885042415,
+      "value": null
+    },
+    {
+      "raw": 2885107951,
+      "value": null
+    },
+    {
+      "raw": 2885173487,
+      "value": null
+    },
+    {
+      "raw": 2885239023,
+      "value": null
+    },
+    {
+      "raw": 2885304559,
+      "value": null
+    },
+    {
+      "raw": 2885370095,
+      "value": null
+    },
+    {
+      "raw": 2885435631,
+      "value": null
+    },
+    {
+      "raw": 2885501167,
+      "value": null
+    },
+    {
+      "raw": 2885566703,
+      "value": null
+    },
+    {
+      "raw": 2885632239,
+      "value": null
+    }
+  ]
+}

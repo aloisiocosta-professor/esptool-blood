@@ -1,0 +1,27 @@
+// RED API scaffold. No executable register behavior yet.
+namespace esp_proto.spi_read
+@derive(Copy)
+pub enum RegisterError { Io, Timeout, Disconnected }
+@derive(Copy)
+pub enum SpiError {
+    ReadBits, WriteLength, UnknownProfile, Unsupported, InvalidRequest, BusyTimeout,
+    PreRead(RegisterError), RecoveryRequired(RegisterError),
+}
+pub service Registers {
+    fn read(address:u32)->u32 fails {RegisterError}
+    fn write(address:u32,value:u32)->() fails {RegisterError}
+}
+pub fn execute(chip:i32,command:u32,input_length:u64,read_bits:u32,address:Option<u32>,address_len:u32,dummy_len:u32)->u32 needs {Registers} fails {SpiError} {
+    let _=chip
+    let _=command
+    let _=input_length
+    let _=read_bits
+    let _=address
+    let _=address_len
+    let _=dummy_len
+    fail .Unsupported
+}
+pub fn read_flash_id(chip:i32)->u32 needs {Registers} fails {SpiError} {
+    execute(chip,0x9fu32,0u64,24u32,.None,0u32,0u32)?
+}
+pub fn size_name(raw:u32)->Option<str> {let _=raw; .None}
