@@ -13,3 +13,6 @@ Refs #18, #4, #3. Scope: all 15 ROM definitions exported by actual pinned esptoo
 
 ## Limits
 All 15 families are represented for this declared subset only. Remaining chip-specific behavior includes readReg-dependent descriptions/revisions/features, MAC/chip crystal derivation, device USB mode detection/watchdog and SPI/flash workflows, stub payload handling, image and secure/download enforcement, physical validation. E22 missing original stub is not a port defect but is explicitly unavailable. No full API or hardware parity, no firmware operation, no changes to security identity lookup.
+
+## Exact committed candidate rerun
+Commit 3d5d93ccf15ff3cb9127027bd2e07232427a6bc9, tree 542966e09f1c27b37a813a26d0666c0d0a9a7e52, fresh clean clone. Six separate invocation manifests; full native and UBSan 136/136, pure VM 83/83 (including seven new unit tests), actual native/WASM replay 7,166 each plus 6,539 short-output assertions each, zero unexpected divergences. Both artifact SHA-256 retained, workflow YAML parsed. Local ASan not run in this slice; prior sessions documented instrumentation/LeakSanitizer limitation, existing full protocol CI requires ASan. Dedicated CI independently reruns original-source replay and existing protocol CI covers all new native tests. Verify: python3 tools/verify-chip-profile-provenance.py.
