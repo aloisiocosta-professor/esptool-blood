@@ -1,0 +1,146 @@
+✖ raw pending read rejects discontinuity, replacement remains usable (7.420206ms)
+✖ idle queue cleared before replacement acquisition (118.74245ms)
+✖ fatal stream end invalidates generation and stale queue (7.282468ms)
+✖ gap during a pending write rejects before driver resolves, lock released only afterwards (303.668658ms)
+✖ gap while draining fails closed rather than silently completing (4.649109ms)
+✖ disconnect while reacquiring cancels replacement and does not add generation (0.998255ms)
+✖ default session generation guard rejects gap between awaited effects (0.704171ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 0
+ℹ fail 7
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 545.170881
+
+✖ failing tests:
+
+test at tests/serial-recovery-host.test.mjs:14:1
+✖ raw pending read rejects discontinuity, replacement remains usable (7.420206ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    Comparison {
+  +   name: 'BreakError'
+  -   name: 'SerialDiscontinuityError'
+    }
+  
+      at async TestContext.<anonymous> (file://<candidate>/tests/serial-recovery-host.test.mjs:18:2)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: BreakError: fake
+        at new DOMException (node:internal/per_context/domexception:76:18)
+        at TestContext.<anonymous> (file://<candidate>/tests/serial-recovery-host.test.mjs:17:47)
+        at async Test.run (node:internal/test_runner/test:1439:7)
+        at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3),
+    expected: { name: 'SerialDiscontinuityError' },
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests/serial-recovery-host.test.mjs:22:1
+✖ idle queue cleared before replacement acquisition (118.74245ms)
+  Error: fixture timeout
+      at until (file://<candidate>/tests/serial-recovery-host.test.mjs:6:86)
+      at async TestContext.<anonymous> (file://<candidate>/tests/serial-recovery-host.test.mjs:25:49)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+
+test at tests/serial-recovery-host.test.mjs:28:1
+✖ fatal stream end invalidates generation and stale queue (7.282468ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file://<candidate>/tests/serial-recovery-host.test.mjs:31:9)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/serial-recovery-host.test.mjs:33:1
+✖ gap during a pending write rejects before driver resolves, lock released only afterwards (303.668658ms)
+  AssertionError [ERR_ASSERTION]: write did not reject on gap
+      at file://<candidate>/tests/serial-recovery-host.test.mjs:39:59
+      at async TestContext.<anonymous> (file://<candidate>/tests/serial-recovery-host.test.mjs:39:4)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'fail',
+    diff: 'simple'
+  }
+
+test at tests/serial-recovery-host.test.mjs:43:1
+✖ gap while draining fails closed rather than silently completing (4.649109ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    Comparison {
+  +   name: 'FramingError'
+  -   name: 'SerialDiscontinuityError'
+    }
+  
+      at async TestContext.<anonymous> (file://<candidate>/tests/serial-recovery-host.test.mjs:45:88)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: FramingError: fake
+        at new DOMException (node:internal/per_context/domexception:76:18)
+        at TestContext.<anonymous> (file://<candidate>/tests/serial-recovery-host.test.mjs:45:47)
+        at async Test.run (node:internal/test_runner/test:1439:7)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7),
+    expected: { name: 'SerialDiscontinuityError' },
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests/serial-recovery-host.test.mjs:47:1
+✖ disconnect while reacquiring cancels replacement and does not add generation (0.998255ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    Comparison {
+  +   name: 'BufferOverrunError'
+  -   name: 'SerialDiscontinuityError'
+    }
+  
+      at async TestContext.<anonymous> (file://<candidate>/tests/serial-recovery-host.test.mjs:50:74)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: BufferOverrunError: fake
+        at new DOMException (node:internal/per_context/domexception:76:18)
+        at TestContext.<anonymous> (file://<candidate>/tests/serial-recovery-host.test.mjs:50:27)
+        at async Test.run (node:internal/test_runner/test:1439:7)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7),
+    expected: { name: 'SerialDiscontinuityError' },
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests/serial-recovery-host.test.mjs:53:1
+✖ default session generation guard rejects gap between awaited effects (0.704171ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection (StaleSessionError).
+      at async TestContext.<anonymous> (file://<candidate>/tests/serial-recovery-host.test.mjs:57:2)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: { name: 'StaleSessionError' },
+    operator: 'rejects',
+    diff: 'simple'
+  }

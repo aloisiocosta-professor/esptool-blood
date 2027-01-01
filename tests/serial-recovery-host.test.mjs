@@ -1,0 +1,59 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {openWebSerial} from '../web/serial.mjs';
+import {createSession} from '../web/session.mjs';
+const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+async function until(fn){for(let i=0;i<100;i++){if(fn())return;await delay(1);}throw Error('fixture timeout');}
+async function fixture(t,writer=()=>{}){
+ let controller;const port={readable:null,writable:new WritableStream({write:writer}),async open(){},async close(){assert.equal(port.readable?.locked??false,false);}};
+ function replace(){const stream=new ReadableStream({start(c){controller=c;}});port.readable=stream;return {stream,controller};}
+ const first=replace(),core={slipEncode:data=>data};
+ const host=await openWebSerial({async requestPort(){return port;}},core,{baudRate:115200});
+ t.after(()=>host.disconnect());return {host,port,first,replace};
+}
+test('raw pending read rejects discontinuity, replacement remains usable',async t=>{
+ const f=await fixture(t),old=f.host.generation;
+ const pending=assert.rejects(f.host.rawRead(1000),{name:'SerialDiscontinuityError'});
+ const n=f.replace();f.first.controller.error(new DOMException('fake','BreakError'));
+ await pending;assert.equal(f.host.generation,old+1);assert.equal(f.first.stream.locked,false);
+ await until(()=>n.stream.locked);n.controller.enqueue(Uint8Array.of(7));
+ assert.deepEqual(await f.host.rawRead(1000),Uint8Array.of(7));
+});
+test('idle queue cleared before replacement acquisition',async t=>{
+ const f=await fixture(t);f.first.controller.enqueue(Uint8Array.of(1,2));
+ await until(async()=>true);await delay(5);assert.deepEqual(await f.host.peek(),Uint8Array.of(1,2));
+ const n=f.replace();f.first.controller.close();await until(()=>n.stream.locked);
+ assert.deepEqual(await f.host.peek(),new Uint8Array());assert.equal(f.host.generation,1);
+});
+test('fatal stream end invalidates generation and stale queue',async t=>{
+ const f=await fixture(t);f.first.controller.enqueue(Uint8Array.of(1));await delay(5);
+ f.first.controller.close();await until(()=>!f.first.stream.locked);
+ assert.equal(f.host.generation,1);await assert.rejects(f.host.peek(),/stream ended/);
+});
+test('gap during a pending write rejects before driver resolves, lock released only afterwards',async t=>{
+ let release,entered;const writing=new Promise(r=>entered=r),gate=new Promise(r=>release=r);
+ const f=await fixture(t,()=>{entered();return gate;});
+ try{
+   const pending=assert.rejects(f.host.write(Uint8Array.of(1)),{name:'SerialDiscontinuityError'});
+   await writing;const n=f.replace();f.first.controller.error(new DOMException('fake','ParityError'));
+   await Promise.race([pending,delay(300).then(()=>assert.fail('write did not reject on gap'))]);
+   assert.equal(f.port.writable.locked,true);await until(()=>n.stream.locked);
+ }finally{release();await until(()=>!f.port.writable.locked);}
+});
+test('gap while draining fails closed rather than silently completing',async t=>{
+ const f=await fixture(t),pending=assert.rejects(f.host.drain(),{name:'SerialDiscontinuityError'});
+ const n=f.replace();f.first.controller.error(new DOMException('fake','FramingError'));await pending;await until(()=>n.stream.locked);
+});
+test('disconnect while reacquiring cancels replacement and does not add generation',async t=>{
+ const f=await fixture(t);const n=f.replace(),pending=f.host.rawRead(1000);
+ const rejected=assert.rejects(pending,{name:'SerialDiscontinuityError'});
+ f.first.controller.error(new DOMException('fake','BufferOverrunError'));await rejected;
+ await f.host.disconnect();assert.equal(f.host.generation,2);assert.equal(n.stream.locked,false);
+});
+test('default session generation guard rejects gap between awaited effects',async()=>{
+ let writes=0,reads=0;
+ const transport={generation:0,async flush(){this.generation++;},async write(){writes++;},async read(){reads++;return new Uint8Array();},async drain(){}};
+ const core={packetEncode:()=>new Uint8Array(),sessionStep:phase=>({action:phase+1,error:0})};
+ await assert.rejects(createSession(core,transport).command(1),{name:'StaleSessionError'});
+ assert.equal(writes,0);assert.equal(reads,0);
+});
