@@ -9,3 +9,7 @@ Pinned esptool-js a7d2f6ff48eafa1a51b13986d9ea4a975e565912 `ESPLoader.writeFlash
 - Test coverage additionally includes late malformed compressed stream, invalid header, short scratch, unresolved capacity/input range before any modeled erase or transport; seeded 64 pure order/padding cases. Existing 1 MiB interpreted progress VM blocker remains outside this native composition; no VM/WebAssembly composition claim.
 
 Exact source candidate `5e3418b7ed8eb3cfffaf990ab8d75d1bfb48be41` tree `09e2d1a1558bf09591755674b50648419fb40be2`: clean independent checkout manifests in `provenance/`, Blood 0.0.30 check, full native 521/521 and UBSan 521/521, dedicated 18/18 native and UBSan, exact original and regenerated diffs, YAML parsed. The candidate fails fast on late errors; already-acknowledged prior files are not rolled back. No transactional guarantee or physical flash compatibility.
+
+## Executable WASM correction after review
+
+The historical native-only scope above is preserved. See [WASM review evidence](wasm-review/README.md) for the subsequent executable test-only Blood/WASM composition gate with the same synthetic effects and 19 replay/guard cases. No production FFI or physical/browser hardware capability is implied.
