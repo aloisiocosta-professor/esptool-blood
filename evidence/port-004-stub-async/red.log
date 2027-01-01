@@ -1,0 +1,12 @@
+[load] rejected unbound_name: esp_proto.stub_runtime.start is not bound; did you mean esp_proto.flash_transfer.start or std.time.Timer.start? (tests/stub_async_test.blood) at tests/stub_async_test.blood:10:17
+  --> tests/stub_async_test.blood:10:17
+   |
+10 |     let machine=esp_proto.stub_runtime.start(req,empty[..0u64],empty[..0u64],0u64)?
+[load] rejected unbound_name: esp_proto.stub_runtime.start is not bound; did you mean esp_proto.flash_transfer.start or std.time.Timer.start? (tests/stub_async_test.blood) at tests/stub_async_test.blood:20:17
+  --> tests/stub_async_test.blood:20:17
+   |
+20 |     let machine=esp_proto.stub_runtime.start(req,empty[..0u64],empty[..0u64],0u64)?
+[load] rejected unbound_name: esp_proto.stub_runtime.start is not bound; did you mean esp_proto.flash_transfer.start or std.time.Timer.start? (tests/stub_async_test.blood) at tests/stub_async_test.blood:30:15
+  --> tests/stub_async_test.blood:30:15
+   |
+30 |     let a=try esp_proto.stub_runtime.start(req,empty[..0u64],empty[..0u64],0u64)

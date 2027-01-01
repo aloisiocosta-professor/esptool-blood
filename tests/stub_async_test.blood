@@ -1,0 +1,35 @@
+namespace esp_proto.tests.stub_async
+
+fn request()->esp_proto.stub_runtime.Request {
+    esp_proto.stub_runtime.Request {chip:.Esp32S3,revision:0u32,security:.Unsecured,port:.Other,verified_identity:true,verified_running_stub:true,epoch:7u64,operation:19u64}
+}
+test "stub async already-running only publishes one Ready without effect" {
+    let req=request()
+    let empty=[0u8;1]
+    let scratch=[0u8;1]
+    let machine=esp_proto.stub_runtime.start(req,empty[..0u64],empty[..0u64],0u64)?
+    let ready=esp_proto.stub_runtime.dispatch(mut machine,true,mut scratch)
+    assert ready is .Ready(v) && v.already_running && v.commands==0u32 && v.epoch==7u64 && v.operation==19u64
+    let later=esp_proto.stub_runtime.dispatch(mut machine,true,mut scratch)
+    assert later is .Terminal
+}
+test "stub async stale before already-running admission cannot publish Ready" {
+    let req=request()
+    let empty=[0u8;1]
+    let scratch=[0u8;1]
+    let machine=esp_proto.stub_runtime.start(req,empty[..0u64],empty[..0u64],0u64)?
+    let before=esp_proto.stub_runtime.dispatch(mut machine,false,mut scratch)
+    assert before is .Rejected(e) && e is .StaleBeforeEffect
+    let later=esp_proto.stub_runtime.dispatch(mut machine,true,mut scratch)
+    assert later is .Terminal
+}
+test "stub async secure wins before already-running and unknown identity" {
+    let req=request()
+    req.security=.Secure
+    let empty=[0u8;1]
+    let a=try esp_proto.stub_runtime.start(req,empty[..0u64],empty[..0u64],0u64)
+    assert a is .Err(e) && e is .Rejected(p) && p is .Secure
+    req.security=.Unknown
+    let b=try esp_proto.stub_runtime.start(req,empty[..0u64],empty[..0u64],0u64)
+    assert b is .Err(e) && e is .Rejected(p) && p is .UnknownSecurity
+}
