@@ -58,6 +58,9 @@ pub fn prepare(files:[File],raw:[u8],streams:[u8],opts:Options,mut prepared:[u8]
         }
         if f.length>1048576u64 {fail .InputLimit}
         let length=(f.length+3u64)/4u64*4u64
+        // All pinned chip getEraseSize methods return the prepared size.
+        // No validated pre-erased policy is implemented: short erase is invalid.
+        if !opts.compressed && f.erase_size<length {fail .Range}
         if !in_range(dest,length,4194304u64) {fail .InputLimit}
         if !in_range(dest,length,prepared.len()) {fail .ShortScratch}
         let rounded=(length+opts.block_size-1u64)/opts.block_size*opts.block_size

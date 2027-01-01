@@ -1,0 +1,9 @@
+query-v2 test scope=workspace
+refused request: [load] rejected unbound_name: len (tests/flash_multi_test.blood) at tests/flash_multi_test.blood:69:94
+  --> tests/flash_multi_test.blood:69:94
+   |
+69 |         let f1=esp_proto.flash_multi.File{start:4u64,length:8u64,address:8192u32,erase_size:(len+3u64)/4u64*4u64,stream_start:12u64,stream_length:16u64}
+  hint: `len(x)` is `x.len()`
+
+listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1
+exit=2
