@@ -54,7 +54,7 @@ jobs:
       - name: Fake Web Serial transport tests
         run: bash tools/evidence-run.sh serial node --test tests/serial-host.test.mjs
       - name: Execution evidence retention regression tests
-        run: bash tests/evidence-run.test.sh && bash tests/browser-evidence.test.sh && bash tests/md5-evidence.test.sh
+        run: bash tests/evidence-run.test.sh && bash tests/browser-evidence.test.sh && bash tests/browser-cleanup.test.sh && bash tests/md5-evidence.test.sh
       - name: Browser smoke test (fake port only)
         run: bash tools/browser-test.sh
       - name: MD5 native and WASM compatibility
