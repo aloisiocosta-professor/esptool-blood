@@ -1,0 +1,29 @@
+blood: ignoring cache directory "<cache>" (parent directory is not writable); using "<fallback-cache>"
+query-v2 test scope=workspace
+refused request: [load] rejected unbound_name: esp_proto.session.Transport (tests/session_test.blood) at tests/session_test.blood:3:32
+ --> tests/session_test.blood:3:32
+  |
+3 | pub layer Fake(move mode: u8): esp_proto.session.Transport {
+[load] rejected unbound_name: esp_proto.session.command is not bound; did you mean std.sys.command? (tests/session_test.blood) at tests/session_test.blood:48:17
+  --> tests/session_test.blood:48:17
+   |
+48 |         let r = esp_proto.session.command(8, data, 0, true, 123u64, mut tx, mut rx)?
+[load] rejected unbound_name: esp_proto.session.command is not bound; did you mean std.sys.command? (tests/session_test.blood) at tests/session_test.blood:57:21
+  --> tests/session_test.blood:57:21
+   |
+57 |         let r = try esp_proto.session.command(8, data, 0, true, 123u64, mut tx, mut rx)
+[load] rejected unbound_name: esp_proto.session.command is not bound; did you mean std.sys.command? (tests/session_test.blood) at tests/session_test.blood:68:17
+  --> tests/session_test.blood:68:17
+   |
+68 |         let r = esp_proto.session.command(-1, data, 0, true, 123u64, mut tx, mut rx)?
+[load] rejected unbound_name: esp_proto.session.command is not bound; did you mean std.sys.command? (tests/session_test.blood) at tests/session_test.blood:78:21
+  --> tests/session_test.blood:78:21
+   |
+78 |         let r = try esp_proto.session.command(8, data, 0, true, 123u64, mut tx, mut rx)
+[load] rejected unbound_name: esp_proto.session.command is not bound; did you mean std.sys.command? (tests/session_test.blood) at tests/session_test.blood:99:17
+  --> tests/session_test.blood:99:17
+   |
+99 |         let r = esp_proto.session.command(8, data, 0, false, 123u64, mut tx, mut rx)?
+
+listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1
+exit=2

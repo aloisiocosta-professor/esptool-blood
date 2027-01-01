@@ -1,0 +1,17 @@
+✔ explicit port selection rejection never opens another port (2.262861ms)
+✔ split escape, queued frames, native Blood encoded output (4.098388ms)
+✔ timeout then new packet (11.116798ms)
+✔ invalid bytes do not retire WASM or consume future chunks (0.629018ms)
+✔ disconnect cancels pending read and releases lock exactly once (0.529018ms)
+✔ closing stream rejects pending read (0.502938ms)
+✔ concurrent read rejected; abort signal affects only that read (0.567195ms)
+✔ queue limit fails closed and releases read lock (0.440324ms)
+✔ frame limit rejects oversized payload even split across chunks (0.775679ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 80.656387

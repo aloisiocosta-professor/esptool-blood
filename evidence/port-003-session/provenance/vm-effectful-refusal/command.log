@@ -1,0 +1,39 @@
+blood: ignoring cache directory "<home>/.cache" (parent directory is not writable); using "<fallback-cache>"
+query-v2 test scope=workspace
+esp_proto.tests.session_replay.actual readPacket baseline: 101st-not-read (depth 0, Direct) unprepared
+esp_proto.tests.session_replay.actual readPacket baseline: declared-length-large (depth 0, Direct) unprepared
+esp_proto.tests.session_replay.actual readPacket baseline: declared-length-small (depth 0, Direct) unprepared
+esp_proto.tests.session_replay.actual readPacket baseline: hundredth-accepted (depth 0, Direct) unprepared
+esp_proto.tests.session_replay.actual readPacket baseline: minimum-signed (depth 0, Direct) unprepared
+esp_proto.tests.session_replay.actual readPacket baseline: mismatch-unsupported (depth 0, Direct) unprepared
+esp_proto.tests.session_replay.actual readPacket baseline: negative-value (depth 0, Direct) unprepared
+esp_proto.tests.session_replay.actual readPacket baseline: no-response (depth 0, Direct) unprepared
+esp_proto.tests.session_replay.actual readPacket baseline: null-op (depth 0, Direct) unprepared
+esp_proto.tests.session_replay.actual readPacket baseline: same-op-unsupported (depth 0, Direct) unprepared
+esp_proto.tests.session_replay.actual readPacket baseline: skip-short-dir-op (depth 0, Direct) unprepared
+esp_proto.tests.session_test.invalid request is rejected before transport side effects (depth 0, Direct) unprepared
+esp_proto.tests.session_test.session caps reads and propagates transport errors (depth 0, Direct) unprepared
+esp_proto.tests.session_test.session check_command uses packet status and preserves payload (depth 0, Direct) unprepared
+esp_proto.tests.session_test.session drains mismatched unsupported response (depth 0, Direct) unprepared
+esp_proto.tests.session_test.session fire and forget has no read (depth 0, Direct) unprepared
+esp_proto.tests.session_test.session flushes writes and accepts hundredth packet (depth 0, Direct) unprepared
+esp_proto.tests.session_test.session null op does not flush or write (depth 0, Direct) unprepared
+refused esp_proto.tests.session_replay.actual readPacket baseline: 101st-not-read: host effects require native execution
+refused esp_proto.tests.session_replay.actual readPacket baseline: declared-length-large: host effects require native execution
+refused esp_proto.tests.session_replay.actual readPacket baseline: declared-length-small: host effects require native execution
+refused esp_proto.tests.session_replay.actual readPacket baseline: hundredth-accepted: host effects require native execution
+refused esp_proto.tests.session_replay.actual readPacket baseline: minimum-signed: host effects require native execution
+refused esp_proto.tests.session_replay.actual readPacket baseline: mismatch-unsupported: host effects require native execution
+refused esp_proto.tests.session_replay.actual readPacket baseline: negative-value: host effects require native execution
+refused esp_proto.tests.session_replay.actual readPacket baseline: no-response: host effects require native execution
+refused esp_proto.tests.session_replay.actual readPacket baseline: null-op: host effects require native execution
+refused esp_proto.tests.session_replay.actual readPacket baseline: same-op-unsupported: host effects require native execution
+refused esp_proto.tests.session_replay.actual readPacket baseline: skip-short-dir-op: host effects require native execution
+refused esp_proto.tests.session_test.invalid request is rejected before transport side effects: host effects require native execution
+refused esp_proto.tests.session_test.session caps reads and propagates transport errors: host effects require native execution
+refused esp_proto.tests.session_test.session check_command uses packet status and preserves payload: host effects require native execution
+refused esp_proto.tests.session_test.session drains mismatched unsupported response: host effects require native execution
+refused esp_proto.tests.session_test.session fire and forget has no read: host effects require native execution
+refused esp_proto.tests.session_test.session flushes writes and accepts hundredth packet: host effects require native execution
+refused esp_proto.tests.session_test.session null op does not flush or write: host effects require native execution
+listed=0 picked=33 executed=15 passed=15 failed=0 skipped=0 refused=18

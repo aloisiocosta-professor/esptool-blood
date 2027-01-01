@@ -1,0 +1,26 @@
+namespace esp_proto.tests.session_replay
+
+pub layer Recorded(move wire: Vec<u8>, move lengths: Vec<u64>): esp_proto.session.Transport {
+    let reads: std.sync.Atomic<u64> = std.sync.Atomic.new(0u64)
+    let drains: std.sync.Atomic<u64> = std.sync.Atomic.new(0u64)
+    fn flush() -> () fails { esp_proto.session.TransportError } { assert false }
+    fn write(data: [u8]) -> () fails { esp_proto.session.TransportError } { assert false }
+    fn read(timeout: u64, mut out: [u8]) -> u64 fails { esp_proto.session.TransportError } {
+        if timeout == 124u64 {
+            out[0] = reads.load(.SeqCst).to_u8()
+            out[1] = drains.load(.SeqCst).to_u8()
+            return 2u64
+        }
+        assert timeout == 123u64
+        let i = reads.fetch_add(1u64, .SeqCst)
+        assert i < 100u64
+        if i >= lengths.len() { return 0u64 }
+        let n = lengths[i]
+        let offset = 0u64
+        for j in 0u64..i { offset += lengths[j] }
+        assert n <= out.len() && offset+n <= wire.len()
+        for j in 0u64..n { out[j] = wire[offset+j] }
+        n
+    }
+    fn drain() -> () fails { esp_proto.session.TransportError } { let _ = drains.fetch_add(1u64, .SeqCst) }
+}

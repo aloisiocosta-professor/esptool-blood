@@ -1,0 +1,6 @@
+PASS: unique run evidence retained for success and two failing exit codes
+PASS: failed Chrome output, server log, SHA and exit code persist
+PASS: transient profile cleanup retried, persistent cleanup fails and original failure preserved
+PASS: MD5 replay failure retains exact exit, baseline, phase log and candidate SHA
+PASS: packet baseline and divergence failures retain evidence and skip dependent phases
+PASS: failure at build, failure at strict gate, and success preserve separate current-run cases and status

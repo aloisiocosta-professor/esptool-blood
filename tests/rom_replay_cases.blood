@@ -1,0 +1,185 @@
+// generated from actual upstream SYNC/readReg; regenerate with tools/rom-replay-gen.mjs
+namespace esp_proto.tests.rom_replay
+
+test "original register baseline: zero" {
+    let expected: Vec<u8> = [0u8, 10u8, 4u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8]
+    let wire: Vec<u8> = [1u8, 10u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8]
+    let lengths: Vec<u64> = [10u64]
+    let tx = [0u8; 64]
+    let rx = [0u8; 64]
+    provide { Recorded(move expected, move wire, move lengths, 123u64, -1) } {
+        let r = esp_proto.rom.read_register(0u32, 123u64, mut tx, mut rx)?
+        assert r == 0
+        let count = esp_proto.session.Transport.read(18446744073709551615u64, mut rx)?
+        assert count == 2u64 && rx[0] == 2u8 && rx[1] == 1u8
+    }
+}
+
+test "original register baseline: esp32s3-magic-address" {
+    let expected: Vec<u8> = [0u8, 10u8, 4u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 16u8, 0u8, 64u8]
+    let wire: Vec<u8> = [1u8, 10u8, 2u8, 0u8, 9u8, 0u8, 0u8, 0u8, 0u8, 0u8]
+    let lengths: Vec<u64> = [10u64]
+    let tx = [0u8; 64]
+    let rx = [0u8; 64]
+    provide { Recorded(move expected, move wire, move lengths, 123u64, -1) } {
+        let r = esp_proto.rom.read_register(1073745920u32, 123u64, mut tx, mut rx)?
+        assert r == 9
+        let count = esp_proto.session.Transport.read(18446744073709551615u64, mut rx)?
+        assert count == 2u64 && rx[0] == 2u8 && rx[1] == 1u8
+    }
+}
+
+test "original register baseline: high-address" {
+    let expected: Vec<u8> = [0u8, 10u8, 4u8, 0u8, 0u8, 0u8, 0u8, 0u8, 255u8, 255u8, 255u8, 255u8]
+    let wire: Vec<u8> = [1u8, 10u8, 2u8, 0u8, 0u8, 0u8, 0u8, 128u8, 0u8, 0u8]
+    let lengths: Vec<u64> = [10u64]
+    let tx = [0u8; 64]
+    let rx = [0u8; 64]
+    provide { Recorded(move expected, move wire, move lengths, 456u64, -1) } {
+        let r = esp_proto.rom.read_register(4294967295u32, 456u64, mut tx, mut rx)?
+        assert r == -2147483648
+        let count = esp_proto.session.Transport.read(18446744073709551615u64, mut rx)?
+        assert count == 2u64 && rx[0] == 2u8 && rx[1] == 1u8
+    }
+}
+
+test "original register baseline: negative-value" {
+    let expected: Vec<u8> = [0u8, 10u8, 4u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 96u8]
+    let wire: Vec<u8> = [1u8, 10u8, 2u8, 0u8, 255u8, 255u8, 255u8, 255u8, 0u8, 0u8]
+    let lengths: Vec<u64> = [10u64]
+    let tx = [0u8; 64]
+    let rx = [0u8; 64]
+    provide { Recorded(move expected, move wire, move lengths, 3000u64, -1) } {
+        let r = esp_proto.rom.read_register(1610612736u32, 3000u64, mut tx, mut rx)?
+        assert r == -1
+        let count = esp_proto.session.Transport.read(18446744073709551615u64, mut rx)?
+        assert count == 2u64 && rx[0] == 2u8 && rx[1] == 1u8
+    }
+}
+
+test "original register baseline: timeout" {
+    let expected: Vec<u8> = [0u8, 10u8, 4u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 16u8, 0u8, 64u8]
+    let wire: Vec<u8> = [1u8, 10u8, 2u8, 0u8, 9u8, 0u8, 0u8, 0u8, 0u8, 0u8]
+    let lengths: Vec<u64> = [10u64]
+    let tx = [0u8; 64]
+    let rx = [0u8; 64]
+    provide { Recorded(move expected, move wire, move lengths, 321u64, 0) } {
+        let r = try esp_proto.rom.read_register(1073745920u32, 321u64, mut tx, mut rx)
+        assert r is .Err(e) && e is .Timeout
+        let count = esp_proto.session.Transport.read(18446744073709551615u64, mut rx)?
+        assert count == 2u64 && rx[0] == 2u8 && rx[1] == 1u8
+    }
+}
+
+test "original sync baseline: all-stub" {
+    let expected: Vec<u8> = [0u8, 8u8, 36u8, 0u8, 0u8, 0u8, 0u8, 0u8, 7u8, 7u8, 18u8, 32u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8]
+    let wire: Vec<u8> = [1u8, 8u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 1u8, 8u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 1u8, 0u8, 1u8, 8u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 2u8, 0u8, 1u8, 8u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 3u8, 0u8, 1u8, 8u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 4u8, 0u8, 1u8, 8u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 5u8, 0u8, 1u8, 8u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 6u8, 0u8, 1u8, 8u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 7u8, 0u8]
+    let lengths: Vec<u64> = [10u64, 10u64, 10u64, 10u64, 10u64, 10u64, 10u64, 10u64]
+    let tx = [0u8; 64]
+    let rx = [0u8; 64]
+    provide { Recorded(move expected, move wire, move lengths, 100u64, -1) } {
+        let r = esp_proto.rom.sync(mut tx, mut rx)?
+        assert r.reply.value == 0 && r.stub_detected == true
+        assert r.reply.payload_length == 2u64
+        assert rx[8] == 7u8
+        assert rx[9] == 0u8
+        let count = esp_proto.session.Transport.read(18446744073709551615u64, mut rx)?
+        assert count == 2u64 && rx[0] == 2u8 && rx[1] == 8u8
+    }
+}
+
+test "original sync baseline: rom" {
+    let expected: Vec<u8> = [0u8, 8u8, 36u8, 0u8, 0u8, 0u8, 0u8, 0u8, 7u8, 7u8, 18u8, 32u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8]
+    let wire: Vec<u8> = [1u8, 8u8, 2u8, 0u8, 1u8, 0u8, 0u8, 0u8, 0u8, 0u8, 1u8, 8u8, 2u8, 0u8, 1u8, 0u8, 0u8, 0u8, 1u8, 0u8, 1u8, 8u8, 2u8, 0u8, 1u8, 0u8, 0u8, 0u8, 2u8, 0u8, 1u8, 8u8, 2u8, 0u8, 1u8, 0u8, 0u8, 0u8, 3u8, 0u8, 1u8, 8u8, 2u8, 0u8, 1u8, 0u8, 0u8, 0u8, 4u8, 0u8, 1u8, 8u8, 2u8, 0u8, 1u8, 0u8, 0u8, 0u8, 5u8, 0u8, 1u8, 8u8, 2u8, 0u8, 1u8, 0u8, 0u8, 0u8, 6u8, 0u8, 1u8, 8u8, 2u8, 0u8, 1u8, 0u8, 0u8, 0u8, 7u8, 0u8]
+    let lengths: Vec<u64> = [10u64, 10u64, 10u64, 10u64, 10u64, 10u64, 10u64, 10u64]
+    let tx = [0u8; 64]
+    let rx = [0u8; 64]
+    provide { Recorded(move expected, move wire, move lengths, 100u64, -1) } {
+        let r = esp_proto.rom.sync(mut tx, mut rx)?
+        assert r.reply.value == 1 && r.stub_detected == false
+        assert r.reply.payload_length == 2u64
+        assert rx[8] == 7u8
+        assert rx[9] == 0u8
+        let count = esp_proto.session.Transport.read(18446744073709551615u64, mut rx)?
+        assert count == 2u64 && rx[0] == 2u8 && rx[1] == 8u8
+    }
+}
+
+test "original sync baseline: mixed-last" {
+    let expected: Vec<u8> = [0u8, 8u8, 36u8, 0u8, 0u8, 0u8, 0u8, 0u8, 7u8, 7u8, 18u8, 32u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8]
+    let wire: Vec<u8> = [1u8, 8u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 1u8, 8u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 1u8, 0u8, 1u8, 8u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 2u8, 0u8, 1u8, 8u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 3u8, 0u8, 1u8, 8u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 4u8, 0u8, 1u8, 8u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 5u8, 0u8, 1u8, 8u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 6u8, 0u8, 1u8, 8u8, 2u8, 0u8, 1u8, 0u8, 0u8, 0u8, 7u8, 0u8]
+    let lengths: Vec<u64> = [10u64, 10u64, 10u64, 10u64, 10u64, 10u64, 10u64, 10u64]
+    let tx = [0u8; 64]
+    let rx = [0u8; 64]
+    provide { Recorded(move expected, move wire, move lengths, 100u64, -1) } {
+        let r = esp_proto.rom.sync(mut tx, mut rx)?
+        assert r.reply.value == 1 && r.stub_detected == false
+        assert r.reply.payload_length == 2u64
+        assert rx[8] == 7u8
+        assert rx[9] == 0u8
+        let count = esp_proto.session.Transport.read(18446744073709551615u64, mut rx)?
+        assert count == 2u64 && rx[0] == 2u8 && rx[1] == 8u8
+    }
+}
+
+test "original sync baseline: mixed-first" {
+    let expected: Vec<u8> = [0u8, 8u8, 36u8, 0u8, 0u8, 0u8, 0u8, 0u8, 7u8, 7u8, 18u8, 32u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8]
+    let wire: Vec<u8> = [1u8, 8u8, 2u8, 0u8, 1u8, 0u8, 0u8, 0u8, 0u8, 0u8, 1u8, 8u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 1u8, 0u8, 1u8, 8u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 2u8, 0u8, 1u8, 8u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 3u8, 0u8, 1u8, 8u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 4u8, 0u8, 1u8, 8u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 5u8, 0u8, 1u8, 8u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 6u8, 0u8, 1u8, 8u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 7u8, 0u8]
+    let lengths: Vec<u64> = [10u64, 10u64, 10u64, 10u64, 10u64, 10u64, 10u64, 10u64]
+    let tx = [0u8; 64]
+    let rx = [0u8; 64]
+    provide { Recorded(move expected, move wire, move lengths, 100u64, -1) } {
+        let r = esp_proto.rom.sync(mut tx, mut rx)?
+        assert r.reply.value == 0 && r.stub_detected == false
+        assert r.reply.payload_length == 2u64
+        assert rx[8] == 7u8
+        assert rx[9] == 0u8
+        let count = esp_proto.session.Transport.read(18446744073709551615u64, mut rx)?
+        assert count == 2u64 && rx[0] == 2u8 && rx[1] == 8u8
+    }
+}
+
+test "original sync baseline: negative-final" {
+    let expected: Vec<u8> = [0u8, 8u8, 36u8, 0u8, 0u8, 0u8, 0u8, 0u8, 7u8, 7u8, 18u8, 32u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8]
+    let wire: Vec<u8> = [1u8, 8u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 1u8, 8u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 1u8, 0u8, 1u8, 8u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 2u8, 0u8, 1u8, 8u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 3u8, 0u8, 1u8, 8u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 4u8, 0u8, 1u8, 8u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 5u8, 0u8, 1u8, 8u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 6u8, 0u8, 1u8, 8u8, 2u8, 0u8, 255u8, 255u8, 255u8, 255u8, 7u8, 0u8]
+    let lengths: Vec<u64> = [10u64, 10u64, 10u64, 10u64, 10u64, 10u64, 10u64, 10u64]
+    let tx = [0u8; 64]
+    let rx = [0u8; 64]
+    provide { Recorded(move expected, move wire, move lengths, 100u64, -1) } {
+        let r = esp_proto.rom.sync(mut tx, mut rx)?
+        assert r.reply.value == -1 && r.stub_detected == false
+        assert r.reply.payload_length == 2u64
+        assert rx[8] == 7u8
+        assert rx[9] == 0u8
+        let count = esp_proto.session.Transport.read(18446744073709551615u64, mut rx)?
+        assert count == 2u64 && rx[0] == 2u8 && rx[1] == 8u8
+    }
+}
+
+test "original sync baseline: first-read-error" {
+    let expected: Vec<u8> = [0u8, 8u8, 36u8, 0u8, 0u8, 0u8, 0u8, 0u8, 7u8, 7u8, 18u8, 32u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8]
+    let wire: Vec<u8> = [1u8, 8u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 1u8, 8u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 1u8, 0u8, 1u8, 8u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 2u8, 0u8, 1u8, 8u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 3u8, 0u8, 1u8, 8u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 4u8, 0u8, 1u8, 8u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 5u8, 0u8, 1u8, 8u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 6u8, 0u8, 1u8, 8u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 7u8, 0u8]
+    let lengths: Vec<u64> = [10u64, 10u64, 10u64, 10u64, 10u64, 10u64, 10u64, 10u64]
+    let tx = [0u8; 64]
+    let rx = [0u8; 64]
+    provide { Recorded(move expected, move wire, move lengths, 100u64, 0) } {
+        let r = try esp_proto.rom.sync(mut tx, mut rx)
+        assert r is .Err(e) && e is .Timeout
+        let count = esp_proto.session.Transport.read(18446744073709551615u64, mut rx)?
+        assert count == 2u64 && rx[0] == 2u8 && rx[1] == 1u8
+    }
+}
+
+test "original sync baseline: last-read-error" {
+    let expected: Vec<u8> = [0u8, 8u8, 36u8, 0u8, 0u8, 0u8, 0u8, 0u8, 7u8, 7u8, 18u8, 32u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8, 85u8]
+    let wire: Vec<u8> = [1u8, 8u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 1u8, 8u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 1u8, 0u8, 1u8, 8u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 2u8, 0u8, 1u8, 8u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 3u8, 0u8, 1u8, 8u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 4u8, 0u8, 1u8, 8u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 5u8, 0u8, 1u8, 8u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 6u8, 0u8, 1u8, 8u8, 2u8, 0u8, 0u8, 0u8, 0u8, 0u8, 7u8, 0u8]
+    let lengths: Vec<u64> = [10u64, 10u64, 10u64, 10u64, 10u64, 10u64, 10u64, 10u64]
+    let tx = [0u8; 64]
+    let rx = [0u8; 64]
+    provide { Recorded(move expected, move wire, move lengths, 100u64, 7) } {
+        let r = try esp_proto.rom.sync(mut tx, mut rx)
+        assert r is .Err(e) && e is .Timeout
+        let count = esp_proto.session.Transport.read(18446744073709551615u64, mut rx)?
+        assert count == 2u64 && rx[0] == 2u8 && rx[1] == 8u8
+    }
+}
