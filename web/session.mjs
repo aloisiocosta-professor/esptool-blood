@@ -7,7 +7,8 @@ const activeTransports = new WeakSet();
 export class SessionError extends Error {
   constructor(code) { super('ROM session error '+code); this.name='SessionError'; this.code=code; }
 }
-export function createSession(core, transport) {
+export function createSession(core, transport, verifyGeneration=()=>{}) {
+  if(typeof verifyGeneration!=='function')throw new TypeError('expected generation guard');
   for (const key of ['flush','write','read','drain']) {
     if (typeof transport?.[key] !== 'function') throw new TypeError('missing transport operation '+key);
   }
@@ -20,10 +21,10 @@ export function createSession(core, transport) {
     if (statusLength !== undefined && (!Number.isSafeInteger(statusLength) || statusLength < 0)) throw new RangeError('invalid response length');
     {
       const request=op===-1||readOnly?EMPTY:core.packetEncode(op,data,checksum);
-      signal?.throwIfAborted();
+      signal?.throwIfAborted();verifyGeneration();
       let step=core.sessionStep(readOnly?6:0,op,wait,0,EMPTY), packet=EMPTY;
       for (;;) {
-        signal?.throwIfAborted();
+        signal?.throwIfAborted();verifyGeneration();
         if (step.error) throw new SessionError(step.error);
         if (step.action===5) {
           const bytes=packet.slice(8,8+step.payloadLength);
@@ -41,7 +42,7 @@ export function createSession(core, transport) {
           case 4: await transport.drain(signal); break;
           default: throw new Error('unknown Blood action');
         }
-        signal?.throwIfAborted();
+        signal?.throwIfAborted();verifyGeneration();
         if (!(packet instanceof Uint8Array)) throw new TypeError('invalid transport packet');
         step=core.sessionStep(step.action,op,wait,step.reads,packet);
       }

@@ -1,0 +1,23 @@
+Historical pre-commit command:
+blood test --engine vm esp_proto.tests.flash_progress_cases esp_proto.tests.flash_progress_test
+Observed tool output (exit 1):
+query-v2 test scope=reaching
+esp_proto.tests.flash_progress_cases.pako progress bound-1MiB (depth 0, Direct) vm
+  timeout cases=1: case timed out after 30000 ms
+  rerun: blood test 'esp_proto.tests.flash_progress_cases.pako progress bound-1MiB' --engine vm --timeout='esp_proto.tests.flash_progress_cases.pako progress bound-1MiB=60'
+listed=0 picked=10 executed=10 passed=9 failed=1 skipped=0 refused=0
+
+Historical pre-commit 60-second rerun:
+blood test --engine vm esp_proto.tests.flash_progress_cases esp_proto.tests.flash_progress_test --timeout='esp_proto.tests.flash_progress_cases.pako progress bound-1MiB=60'
+Observed tool output (exit 1):
+query-v2 test scope=reaching
+esp_proto.tests.flash_progress_cases.pako progress bound-1MiB (depth 0, Direct) vm
+  timeout cases=1: case timed out after 60000 ms
+  rerun: blood test 'esp_proto.tests.flash_progress_cases.pako progress bound-1MiB' --engine vm --timeout='esp_proto.tests.flash_progress_cases.pako progress bound-1MiB=120'
+listed=0 picked=10 executed=10 passed=9 failed=1 skipped=0 refused=0
+
+The VM 1MiB case is resource-blocked, not passed. The dedicated CI VM lane explicitly selects the remaining seven progress cases plus two guards, and native lane runs all nine plus 1MiB and native transport replay.
+
+Historical optimized scratch-reuse 120-second rerun (output retained separately in vm-120-observation.log):
+blood test --engine vm esp_proto.tests.flash_progress_cases esp_proto.tests.flash_progress_test --timeout='esp_proto.tests.flash_progress_cases.pako progress bound-1MiB=120'
+The original test still timed out at 120 seconds. Shared test-only decode_hex also expanded reaching selection to effectful native tests (refused, not executed). Shell tee wrapper did not propagate child status; rely on Blood's explicit failed=1 refused=8 summary, not wrapper exit. After splitting/inlining test-only fixture decoding, the dedicated VM replay selects exactly seven resource-bounded pure progress cases and two guards. Native boundary and full transport traces remain mandatory. No claim of VM validation at 1 MiB.

@@ -1,0 +1,12 @@
+query-v2 test scope=workspace
+refused request: [load] rejected unbound_name: esp_proto.flash_progress.preflight_abi (tests/flash_progress_abi_test.blood) at tests/flash_progress_abi_test.blood:7:11
+ --> tests/flash_progress_abi_test.blood:7:11
+  |
+7 |     let n=esp_proto.flash_progress.preflight_abi(prepared,stream,4u64,mut out)
+[load] rejected unbound_name: esp_proto.flash_progress.preflight_abi (tests/flash_progress_abi_test.blood) at tests/flash_progress_abi_test.blood:15:12
+  --> tests/flash_progress_abi_test.blood:15:12
+   |
+15 |     assert esp_proto.flash_progress.preflight_abi(prepared,stream,4u64,mut out[..19u64])==-10
+
+listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1
+exit=2

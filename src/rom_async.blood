@@ -74,7 +74,7 @@ pub fn step_abi(meta: [u8], payload: [u8], cache: [u8], mut out: [u8]) -> i32 {
     let timeout=read32(meta,17u64)
     for i in 0u64..96u64 { out[i]=0u8 }
     copy_cache(cache,mut out)
-    if kind<1u8 || kind>4u8 || stub>1u8 || use_cache>1u8 || err>0 || err< -11 { return -7 }
+    if kind<1u8 || kind>5u8 || stub>1u8 || use_cache>1u8 || err>0 || err< -11 { return -7 }
     if kind==2u8 && (timeout==0u32 || timeout>2147483647u32) { return -7 }
     if phase==0u8 {
         if count!=0u8 || stub!=0u8 || err!=0 || payload.len()!=0u64 { return -7 }
@@ -87,6 +87,7 @@ pub fn step_abi(meta: [u8], payload: [u8], cache: [u8], mut out: [u8]) -> i32 {
         }
         if kind==2u8 { return issue_register(3u8,address,timeout,mut out) }
         if kind==3u8 && use_cache==1u8 && cache.len()!=0u64 { return 4 }
+        if kind==5u8 { return issue_register(6u8,0x40001000u32,3000u32,mut out) }
         if kind==4u8 && cache.len()!=0u64 { return identity_from_info(cache,mut out) }
         return issue_security(4u8,20u8,mut out)
     }
@@ -112,7 +113,7 @@ pub fn step_abi(meta: [u8], payload: [u8], cache: [u8], mut out: [u8]) -> i32 {
         put32(mut out,9u64,value)
         return 4
     }
-    if kind==4u8 && phase==6u8 {
+    if kind>=4u8 && phase==6u8 {
         if err== -3 {
             if cache.len()!=0u64 { return identity_result(.Esp32S2,3u8,cache,mut out) }
             return issue_security(7u8,20u8,mut out)
@@ -125,7 +126,8 @@ pub fn step_abi(meta: [u8], payload: [u8], cache: [u8], mut out: [u8]) -> i32 {
         }
         return identity_result(chip,2u8,cache,mut out)
     }
-    if (phase!=4u8 && phase!=5u8) && (kind!=4u8 || (phase!=7u8 && phase!=8u8)) { return -7 }
+    if (phase!=4u8 && phase!=5u8) && (kind<4u8 || (phase!=7u8 && phase!=8u8)) { return -7 }
+    if kind==5u8 && (phase==4u8 || phase==5u8) {return -7}
     if err!=0 {
         if err!= -3 && phase==4u8 { return issue_security(5u8,12u8,mut out) }
         if err!= -3 && phase==7u8 { return issue_security(8u8,12u8,mut out) }

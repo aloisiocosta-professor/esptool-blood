@@ -1,0 +1,24 @@
+query-v2 test scope=workspace
+refused request: [load] rejected unbound_name: esp_proto.connect.step_abi is not bound; did you mean esp_proto.rom_async.step_abi or esp_proto.session.step_abi? (tests/connect_test.blood) at tests/connect_test.blood:7:12
+ --> tests/connect_test.blood:7:12
+  |
+7 |     assert esp_proto.connect.step_abi(m,mut o)==1
+[load] rejected unbound_name: esp_proto.connect.step_abi is not bound; did you mean esp_proto.rom_async.step_abi or esp_proto.session.step_abi? (tests/connect_test.blood) at tests/connect_test.blood:19:12
+  --> tests/connect_test.blood:19:12
+   |
+19 |     assert esp_proto.connect.step_abi(m,mut o)==-1
+[load] rejected unbound_name: esp_proto.connect.step_abi is not bound; did you mean esp_proto.rom_async.step_abi or esp_proto.session.step_abi? (tests/connect_test.blood) at tests/connect_test.blood:30:12
+  --> tests/connect_test.blood:30:12
+   |
+30 |     assert esp_proto.connect.step_abi(m,mut o)==2 && o[4]==1u8
+[load] rejected unbound_name: esp_proto.connect.step_abi is not bound; did you mean esp_proto.rom_async.step_abi or esp_proto.session.step_abi? (tests/connect_test.blood) at tests/connect_test.blood:38:12
+  --> tests/connect_test.blood:38:12
+   |
+38 |     assert esp_proto.connect.step_abi(m,mut o)==7
+[load] rejected unbound_name: esp_proto.connect.boot_abi (tests/connect_test.blood) at tests/connect_test.blood:53:12
+  --> tests/connect_test.blood:53:12
+   |
+53 |     assert esp_proto.connect.boot_abi(a,mut o)==1 && o[0]==4u8 && o[1]==0u8 && o[2]==48u8 && o[5]==51u8
+
+listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1
+exit=2

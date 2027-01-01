@@ -1,0 +1,19 @@
+namespace esp_proto.tests.flash_progress_abi_test
+
+test "progress ABI exports work bound and little endian prefix counts" {
+    let prepared=[0u8,1u8,2u8,255u8]
+    let stream=[120u8,218u8,99u8,96u8,100u8,250u8,15u8,0u8,1u8,10u8,1u8,3u8]
+    let out=[42u8;20]
+    let n=esp_proto.flash_progress.preflight_abi(prepared,stream,4u64,mut out)
+    assert n==3 && out[0]==39u8 && out[1]==0u8
+    assert out[8]==1u8 && out[9]==0u8 && out[12]==4u8 && out[16]==4u8
+}
+test "progress ABI rejects short output and malformed stream before mutation" {
+    let prepared=[0u8,1u8,2u8,255u8]
+    let stream=[120u8,218u8,99u8,96u8,100u8,250u8,15u8,0u8,1u8,10u8,1u8,3u8]
+    let out=[42u8;20]
+    assert esp_proto.flash_progress.preflight_abi(prepared,stream,4u64,mut out[..19u64])==-10
+    assert esp_proto.flash_progress.preflight_abi(prepared,stream[..11u64],4u64,mut out)==-4
+    assert esp_proto.flash_progress.preflight_abi(prepared,stream,0u64,mut out)==-1
+    for b in out {assert b==42u8}
+}

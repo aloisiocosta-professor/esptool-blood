@@ -1,0 +1,33 @@
+{
+  "artifact_sha256": {
+    "libprotocol.so": "7b128a85078e41ac6ee4a307f1dde4feda9209bd37f8210d7c4ddb6aaf89b181",
+    "protocol.wasm": "37756e2feb2c88a1354d0a4c9bc2db3d1740d75a23c42c2dc5e0dabc5349479f"
+  },
+  "candidate_commit": "2d289d31b84a45378f210e55119029c6aef41188",
+  "candidate_tree": "2431cbea599a513393f26044ffe623b783a7ca22",
+  "conclusion": "success",
+  "evidence_action_artifact": {
+    "digest": "sha256:cc701111cdf9f0779c4da482e05b745ffaad766ba13e20db19a626e8ff95572a",
+    "id": 18418223641
+  },
+  "job": 164685207462,
+  "members": 378,
+  "note": "Observed from exact GitHub job logs and artifact metadata; no release/hardware. Distinct CI native hash versus local; no native cross-environment reproducibility claim. This run predates downstream download job.",
+  "observed": [
+    "14 tests",
+    "fixed-input ZIP reproducible",
+    "ZIP integrity and reconstructed Git tree",
+    "packaged WASM/ESM consumer checksum, SLIP and packet smoke",
+    "packaged native ELF consumer checksum smoke",
+    "local download simulation"
+  ],
+  "package_action_artifact": {
+    "digest": "sha256:f3a76cc7ace4fb609cd9c1ee5daaef54e69b5ce22c99f419ead603e08f3f3de6",
+    "id": 18418850311
+  },
+  "run": 53181232755,
+  "signed": false,
+  "source_files": 375,
+  "zip_bytes": 1523902,
+  "zip_sha256": "ea4c6fda4e0368b929a4b3597452b85908bc4585c39c5f4de0946ae8f3efecda"
+}

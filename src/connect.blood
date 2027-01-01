@@ -1,0 +1,113 @@
+namespace esp_proto.connect
+
+// Pure connect control-step ABI. 18 input bytes: mode (default=0,usb=1,
+// no_reset=2,reject no_reset_no_sync=3), detect (0/1), attempts (1..64),
+// completed phase, outer (0-based), inner (0-based), recovery (0/1),
+// event (0 ok,1 typed protocol,2 arbitrary I/O,3 unknown chip,4 canceled,
+// 5 fatal/stale), USB VID/PID u32 LE (0xffffffff unknown), 2 reserved zero.
+// Output 8 bytes: action,outer,inner,recovery,reset kind (classic=0/usb=1),
+// delay u16 LE, identity strategy (ID-first=0/magic-only=1).
+// Actions 1 open,2 reset,3 peek,4 flush,5 sync,6 identify,7 disconnect,
+// 8 complete. Errors -1 invalid input, -2 exhausted, -3 event failed,
+// -4 canceled. All physical/host operations external; no hidden state.
+fn u32_at(m:[u8],at:u64)->u32 {
+    m[at].to_u32() | (m[at+1u64].to_u32()<<8u32) |
+    (m[at+2u64].to_u32()<<16u32) | (m[at+3u64].to_u32()<<24u32)
+}
+fn issue(action:u8,outer:u8,inner:u8,recovery:u8,mut out:[u8])->i32 {
+    out[0]=action;out[1]=outer;out[2]=inner;out[3]=recovery
+    out[7]=recovery
+    action.to_i32()
+}
+fn reset_or_peek(mode:u8,outer:u8,recovery:u8,vid:u32,pid:u32,mut out:[u8])->i32 {
+    if mode==2u8 { return issue(3u8,outer,0u8,recovery,mut out) }
+    if mode==1u8 || (vid==0x303au32 && pid==0x1001u32) {
+        out[4]=1u8
+    } else {
+        let delay=if (outer&1u8)==0u8 {50u32} else {550u32}
+        out[5]=(delay&255u32).to_u8();out[6]=(delay>>8u32).to_u8()
+    }
+    issue(2u8,outer,0u8,recovery,mut out)
+}
+fn retry(mode:u8,attempts:u8,outer:u8,inner:u8,recovery:u8,vid:u32,pid:u32,mut out:[u8])->i32 {
+    if inner<4u8 {return issue(4u8,outer,inner+1u8,recovery,mut out)}
+    if outer+1u8>=attempts {return -2}
+    reset_or_peek(mode,outer+1u8,recovery,vid,pid,mut out)
+}
+@export("esp_connect_step")
+pub fn step_abi(meta:[u8],mut out:[u8])->i32 {
+    if meta.len()!=18u64 || out.len()<8u64 {return -1}
+    for i in 0u64..8u64 {out[i]=0u8}
+    let mode=meta[0];let detect=meta[1];let attempts=meta[2];let phase=meta[3]
+    let outer=meta[4];let inner=meta[5];let recovery=meta[6];let event=meta[7]
+    let vid=u32_at(meta,8u64);let pid=u32_at(meta,12u64)
+    if mode>2u8 || detect>1u8 || attempts==0u8 || attempts>64u8 ||
+        phase>7u8 || outer>=attempts || inner>4u8 || recovery>1u8 ||
+        event>5u8 || meta[16]!=0u8 || meta[17]!=0u8 {return -1}
+    if detect==0u8 && recovery!=0u8 {return -1}
+    if phase==0u8 {
+        if outer!=0u8 || inner!=0u8 || recovery!=0u8 || event!=0u8 {return -1}
+        return issue(1u8,0u8,0u8,0u8,mut out)
+    }
+    if event==4u8 {return -4}
+    if event==5u8 {return -3}
+    if phase==1u8 {
+        if outer!=0u8 || inner!=0u8 {return -1}
+        if event!=0u8 {return -3}
+        return reset_or_peek(mode,outer,recovery,vid,pid,mut out)
+    }
+    if phase==2u8 || phase==3u8 {
+        if inner!=0u8 || (phase==2u8 && mode==2u8) {return -1}
+        if event!=0u8 {return -3}
+        return issue(phase+1u8,outer,inner,recovery,mut out)
+    }
+    if phase==4u8 || phase==5u8 {
+        if event==3u8 {return -3}
+        if event!=0u8 {return retry(mode,attempts,outer,inner,recovery,vid,pid,mut out)}
+        if phase==4u8 {return issue(5u8,outer,inner,recovery,mut out)}
+        if detect==1u8 {return issue(6u8,outer,inner,recovery,mut out)}
+        return issue(8u8,outer,inner,recovery,mut out)
+    }
+    if detect!=1u8 {return -1}
+    if phase==6u8 {
+        if event==0u8 {return issue(8u8,outer,inner,recovery,mut out)}
+        if event==1u8 && recovery==0u8 {return issue(7u8,outer,inner,recovery,mut out)}
+        return -3
+    }
+    if recovery!=0u8 {return -1}
+    if event!=0u8 {return -3}
+    issue(1u8,0u8,0u8,1u8,mut out)
+}
+
+fn hex(x:u8)->bool {
+    (x>=48u8 && x<=57u8) || (x>=65u8 && x<=70u8) || (x>=97u8 && x<=102u8)
+}
+fn at(data:[u8],offset:u64,needle:[u8])->bool {
+    if offset>data.len() || data.len()-offset<needle.len() {return false}
+    for i in 0u64..needle.len() {if data[offset+i]!=needle[i] {return false}}
+    true
+}
+// Return 0 no match,1 boot log match,2 waiting-for-download match,
+// -1 invalid buffer. Output byte0 copied token length, byte1 truncated flag,
+// byte2.. copied "0x..." ASCII, maximum 64. No physical interpretation.
+@export("esp_boot_diagnostic")
+pub fn boot_abi(data:[u8],mut out:[u8])->i32 {
+    if data.len()>262144u64 || out.len()<66u64 {return -1}
+    for i in 0u64..66u64 {out[i]=0u8}
+    let prefix=[98u8,111u8,111u8,116u8,58u8,48u8,120u8]
+    let waiting=[119u8,97u8,105u8,116u8,105u8,110u8,103u8,32u8,102u8,111u8,114u8,32u8,100u8,111u8,119u8,110u8,108u8,111u8,97u8,100u8]
+    for i in 0u64..data.len() {
+        if at(data,i,prefix) && i+7u64<data.len() && hex(data[i+7u64]) {
+            let end=i+7u64
+            while end<data.len() && hex(data[end]) {end=end+1u64}
+            let start=i+5u64
+            let total=end-start
+            let size=if total>64u64 {64u64} else {total}
+            out[0]=size.to_u8();out[1]=if total>size {1u8} else {0u8}
+            for j in 0u64..size {out[2u64+j]=data[start+j]}
+            for j in end..data.len() {if at(data,j,waiting) {return 2}}
+            return 1
+        }
+    }
+    0
+}

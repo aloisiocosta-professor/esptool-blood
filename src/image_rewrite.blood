@@ -1,0 +1,76 @@
+// Independent behavioral port of esptool-js src/esploader.ts _updateImageFlashParams.
+// Original copyright Espressif Systems and contributors, Apache-2.0.
+namespace esp_proto.image_rewrite
+
+@derive(Copy)
+pub struct Options {
+    pub family: u8,
+    pub address: u32,
+    pub boot_offset: u32,
+    /// Resolved flash mode byte (0..3), -1 keep.
+    pub mode: i32,
+    /// Resolved low frequency nibble (0..15), -1 keep.
+    pub frequency: i32,
+    /// Resolved high size nibble (0..240, multiple of 16), -1 keep.
+    pub size: i32,
+}
+@derive(Copy)
+pub enum Outcome { Changed, TooShort, NonBootloader, Keep, BadMagic, Unchanged }
+@derive(Copy)
+pub enum RewriteError { InputLimit, UnknownFamily, InvalidImage, DigestMismatch, InvalidParameters, ShortOutput }
+
+/// Pure pre-flash transformation; caller resolves chip maps and must separately
+/// validate device compatibility. Source never modified; output unchanged unless
+/// a complete valid image is copied with only header parameters and digest changed.
+/// Explicit failure for invalid image/digest rather than upstream warning+same bytes
+/// (do not silently continue to programming). No transport or hardware effects.
+pub fn rewrite(data: [u8], options: Options, mut out: [u8]) -> Outcome fails { RewriteError } {
+    if data.len()>33554432u64 { fail .InputLimit }
+    if options.family>1u8 { fail .UnknownFamily }
+    if data.len()<8u64 { return .TooShort }
+    if options.address!=options.boot_offset { return .NonBootloader }
+    if options.mode==-1 && options.frequency==-1 && options.size==-1 { return .Keep }
+    if data[0]!=0xe9u8 { return .BadMagic }
+    let info=esp_proto.binary_image.parse_image(data,options.family) catch {
+        esp_proto.binary_image.ImageError.InputLimit | esp_proto.binary_image.ImageError.UnknownFamily |
+        esp_proto.binary_image.ImageError.BadMagic | esp_proto.binary_image.ImageError.TruncatedHeader |
+        esp_proto.binary_image.ImageError.TruncatedExtendedHeader | esp_proto.binary_image.ImageError.InvalidDigestFlag |
+        esp_proto.binary_image.ImageError.SegmentCount | esp_proto.binary_image.ImageError.TruncatedSegmentHeader |
+        esp_proto.binary_image.ImageError.TruncatedSegment | esp_proto.binary_image.ImageError.SegmentAlignment |
+        esp_proto.binary_image.ImageError.AddressOverflow | esp_proto.binary_image.ImageError.TruncatedChecksum |
+        esp_proto.binary_image.ImageError.Checksum | esp_proto.binary_image.ImageError.TruncatedDigest => fail .InvalidImage
+    }
+    if info.digest_state==2u8 { fail .DigestMismatch }
+    if options.mode < -1 || options.mode > 3 || options.frequency < -1 || options.frequency > 15 ||
+        options.size < -1 || options.size > 240 || (options.size != -1 && options.size%16 != 0) { fail .InvalidParameters }
+    let mode=if options.mode==-1 {data[2]} else {options.mode.to_u8()}
+    let freq=if options.frequency==-1 {data[3]&15u8} else {options.frequency.to_u8()}
+    let size=if options.size==-1 {data[3]&240u8} else {options.size.to_u8()}
+    let combined=freq|size
+    if mode==data[2] && combined==data[3] { return .Unchanged }
+    if out.len()<data.len() { fail .ShortOutput }
+    // parse_image already proved digest follows checksum_end with sufficient input.
+    // Complete copy and all bounds checks performed before mutation.
+    for i in 0u64..data.len() { out[i]=data[i] }
+    out[2]=mode
+    out[3]=combined
+    if info.digest_state==1u8 {
+        let digest=std.crypto.sha256(out[..info.checksum_end])
+        for i in 0u64..32u64 { out[info.checksum_end+i]=digest[i] }
+    }
+    .Changed
+}
+/// Positive/zero status codes are outcomes, not byte count: 1 changed (output
+/// contains exactly input length), 2 too short, 3 nonbootloader, 4 keep,
+/// 5 bad magic, 0 unchanged. Nonchanged/error leaves destination untouched.
+@export("esp_image_rewrite")
+pub fn rewrite_abi(data: [u8], family: u8, address: u32, boot_offset: u32, mode: i32, frequency: i32, size: i32, mut out: [u8]) -> i32 {
+    let outcome=rewrite(data,Options {family:family,address:address,boot_offset:boot_offset,mode:mode,frequency:frequency,size:size},mut out) catch {
+        RewriteError.InputLimit=>return -1,RewriteError.UnknownFamily=>return -2,
+        RewriteError.InvalidImage=>return -3,RewriteError.DigestMismatch=>return -4,
+        RewriteError.InvalidParameters=>return -5,RewriteError.ShortOutput=>return -6,
+    }
+    match outcome {
+        .Changed=>1,.TooShort=>2,.NonBootloader=>3,.Keep=>4,.BadMagic=>5,.Unchanged=>0,
+    }
+}
