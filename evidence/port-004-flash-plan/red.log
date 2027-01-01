@@ -1,0 +1,28 @@
+query-v2 test scope=workspace
+refused request: [load] rejected unbound_name: esp_proto.flash_plan.begin is not bound; did you mean esp_proto.session.begin or std.url.begin or std.perf.Span.begin? (tests/flash_plan_test.blood) at tests/flash_plan_test.blood:5:16
+ --> tests/flash_plan_test.blood:5:16
+  |
+5 |     let plan = esp_proto.flash_plan.begin(17u64,0u64,4096u64,16u64,17u64,false,false,false,mut out)?
+[load] rejected unbound_name: esp_proto.flash_plan.begin is not bound; did you mean esp_proto.session.begin or std.url.begin or std.perf.Span.begin? (tests/flash_plan_test.blood) at tests/flash_plan_test.blood:11:14
+  --> tests/flash_plan_test.blood:11:14
+   |
+11 |     let plan=esp_proto.flash_plan.begin(17u64,9u64,4096u64,8u64,0u64,true,true,true,mut out)?
+[load] rejected unbound_name: esp_proto.flash_plan.begin is not bound; did you mean esp_proto.session.begin or std.url.begin or std.perf.Span.begin? (tests/flash_plan_test.blood) at tests/flash_plan_test.blood:16:17
+  --> tests/flash_plan_test.blood:16:17
+   |
+16 |     let bad=try esp_proto.flash_plan.begin(2u64,0u64,4294967295u64,16u64,2u64,false,false,false,mut out)
+[load] rejected unbound_name: esp_proto.flash_plan.prepare_block (tests/flash_plan_test.blood) at tests/flash_plan_test.blood:25:15
+  --> tests/flash_plan_test.blood:25:15
+   |
+25 |     let block=esp_proto.flash_plan.prepare_block(data,7u64,4u64,false,mut out)?
+[load] rejected unbound_name: esp_proto.flash_plan.finish is not bound; did you mean std.MmapTableBuilder.finish or std.compress.gzip.Decoder.finish or std.compress.zstd.Decoder.finish? (tests/flash_plan_test.blood) at tests/flash_plan_test.blood:33:12
+  --> tests/flash_plan_test.blood:33:12
+   |
+33 |     assert esp_proto.flash_plan.finish(false,mut out)?==4u64 && out[0]==1u8 && out[3]==0u8
+[load] rejected unbound_name: esp_proto.flash_plan.compress is not bound; did you mean std.compress.gzip.compress or std.compress.zstd.compress or std.simd.u32x16.compress? (tests/flash_plan_test.blood) at tests/flash_plan_test.blood:39:11
+  --> tests/flash_plan_test.blood:39:11
+   |
+39 |     let n=esp_proto.flash_plan.compress(input,mut output)?
+
+listed=0 picked=0 executed=0 passed=0 failed=0 skipped=0 refused=1
+exit=2
