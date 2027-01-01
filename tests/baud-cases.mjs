@@ -103,5 +103,20 @@ export async function runBaudCases(wasm,baseline,connectBaseline){
   equal(commands,[8,20,15,10],'actual SLIP opcode trace');equal(connection.effectiveBaud,460800,'actual Streams verified baud');
   await connection.disconnect();equal(closes,inPlace?1:2,'one close per open');count++;
  }
+ {const f=fake(base,core);f.t.baudRate=9600;const r=await capture(()=>changeBaudOnHost(core,planner,f.t,f.rom,f.context));assert(r.error instanceof StaleRomSessionError,'direct host initial mismatch');equal(f.events,[],'direct mismatch no I/O');count++;}
+ // Independent reviewer regressions: initial host speed is evidence, not a
+ // copied caller option; late disconnect cannot publish successful transition.
+ for(const mismatch of [false,true]){
+  let op,readIndex=0,closes=0,writes=[],facade;
+  const observed={...planner,step(meta){const result=planner.step(meta);if(!mismatch&&result.action===8)queueMicrotask(()=>{void facade.disconnect();});return result;}};
+  const connected=await capture(()=>connectRom(core,reset,async()=>({generation:0,baudRate:mismatch?9600:115200,
+   getInfo(){return {usbVendorId:0x10c4,usbProductId:0xea60};},async resetPlan(){this.generation++;},async peek(){return new Uint8Array();},async flush(){},async drain(){},
+   async write(bytes){op=bytes[1];writes.push(op);},async read(){if(readIndex<c.packets.length)return Uint8Array.from(c.packets[readIndex++]);return packet(op,0x12345678);},
+   async changeBaudrate(baud){this.generation++;this.baudRate=baud;return false;},async disconnect(){closes++;this.generation++;}
+  }),{mode:'no_reset',baudPlanner:observed,wait:async()=>{}}));
+  if(mismatch){if(connected.ok)await connected.ok.disconnect();assert(connected.error instanceof StaleRomSessionError,'mismatched initial host rate rejected');equal(writes,[],'no I/O for mismatched rate');equal(closes,1,'mismatched host retired');}
+  else{assert(connected.ok,'connect before race');facade=connected.ok;const r=await capture(()=>facade.changeBaud(460800));assert(r.error instanceof StaleRomSessionError,'closed facade must reject late verified result');equal(facade.effectiveBaud,null,'closed baud unknown');await facade.disconnect();equal(closes,1,'late close once');}
+  count++;
+ }
  return count;
 }

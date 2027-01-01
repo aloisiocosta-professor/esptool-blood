@@ -46,6 +46,7 @@ export async function changeBaudOnHost(core,planner,transport,rom,{
  if(!uint(requested)||!requested||!uint(current)||!current||!uint(romBaud)||!romBaud||
  ![true,false,null].includes(stub)||![true,false,null].includes(secure)||typeof verifyEpoch!=='function'||typeof adoptEpoch!=='function'||typeof retire!=='function'||typeof wait!=='function'||!serialOptions||typeof serialOptions!=='object'||Array.isArray(serialOptions))throw RangeError('invalid baud arguments');
  const check=()=>{signal?.throwIfAborted();verifyEpoch();};check();
+ if(transport.baudRate!==current)throw new StaleRomSessionError();
  const meta=new Uint8Array(24),m=new DataView(meta.buffer);meta[1]=tri(secure);meta[3]=tri(stub);
  m.setUint32(8,requested,true);m.setUint32(12,romBaud,true);m.setUint32(16,current,true);
  const info=transport.getInfo?.()??{};let profile=planner.profile(chipName,info.usbVendorId,info.usbProductId);
@@ -73,7 +74,7 @@ export async function changeBaudOnHost(core,planner,transport,rom,{
     throw problem??Error('invalid baud continuation '+action);
    }
    if(action===8||action===9||action===10){
-    if(!retired)check();
+    if(!retired){check();if(transport.baudRate!==v.getUint32(8,true))throw new StaleRomSessionError();}
     return Object.freeze({status:action===8?'verified':action===9?'skipped':'recovery-required',effectiveBaud:v.getUint32(8,true)||null,reason:reason||null,reopened:Boolean(o[6]),retired:Boolean(o[3]),cause:action===10||o[4]===13?problem:undefined});
    }
    meta[0]=action;meta[4]=o[1];meta[5]=0;

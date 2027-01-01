@@ -44,6 +44,7 @@ export async function connectRom(core,planner,openTransport,{
   }
   // Connection-wide epoch, never silently rebase on a new ROM transaction.
   function verifyGeneration(){if(generation()!==expectedGeneration)throw new StaleRomSessionError();}
+  function verifyHostBaud(expected){if(baudPlanner&&transport?.baudRate!==expected)throw new StaleRomSessionError();}
   try{
     for(;;){
       signal?.throwIfAborted();
@@ -55,42 +56,51 @@ export async function connectRom(core,planner,openTransport,{
       }
       if(action!==1)verifyGeneration();
       if(action===8){
+        verifyHostBaud(baudRate);
         // Ownership transfers to a guarded facade, never expose raw transport.
         const active=transport,loader=rom;
-        let closed=false,closing,busy=false,switching=false,effectiveBaud=baudRate;
+        let closed=false,closing,busy=false,switching=false,effectiveBaud=baudPlanner?baudRate:null;
         const requireOpen=()=>{if(closed)throw new Error('ROM connection closed');verifyGeneration();};
         const close=()=>{
           if(closing)return closing;
           closed=true;effectiveBaud=null;closing=Promise.resolve().then(()=>active.disconnect());return closing;
         };
-        async function operation(fn){
+        async function operation(fn,publish,finish){
           requireOpen();if(busy)throw new Error('ROM operation already active');busy=true;
-          try{return await fn();}finally{busy=false;}
+          try{const result=await fn();return publish?publish(result):result;}finally{finish?.();busy=false;}
         }
         return Object.freeze({
           identity:identity?Object.freeze({...identity}):null,
           stubDetected:syncResult.stubDetected,
-          get effectiveBaud(){if(closed||switching)return null;verifyGeneration();return effectiveBaud;},
+          get effectiveBaud(){if(closed||switching)return null;verifyGeneration();verifyHostBaud(effectiveBaud);return effectiveBaud;},
           readReg(address,timeout,abort){return operation(()=>loader.readReg(address,timeout,abort));},
           getSecurityInfo(useCache,abort){return operation(()=>loader.getSecurityInfo(useCache,abort));},
           identifyChip(abort){return operation(()=>loader.identifyChip(abort));},
           changeBaud(requested,{signal:abort,wait:settleWait}={}){
             return operation(async()=>{
-              if(!baudPlanner)throw new Error('baud planner unavailable');switching=true;
+              if(!baudPlanner)throw new Error('baud planner unavailable');switching=true;verifyHostBaud(effectiveBaud);
+              return changeBaudOnHost(core,baudPlanner,active,loader,{
+                requested,current:effectiveBaud,romBaud:baudRate,stub:syncResult.stubDetected,
+                secure:identity?.secureDownloadMode??null,chipName:identity?.name,serialOptions,
+                signal:abort,wait:settleWait??wait,verifyEpoch:verifyGeneration,
+                adoptEpoch(){if(generation()!==expectedGeneration+1)throw new StaleRomSessionError();expectedGeneration++;},retire:close
+              });
+            },result=>{
+              // Final outer publication gate: the helper can have returned a
+              // verified result immediately before a queued external close.
+              // Only its explicit, already-retired recovery outcome is valid
+              // on a closed facade. Never publish an optimistic baud instead.
               try{
-                const result=await changeBaudOnHost(core,baudPlanner,active,loader,{
-                  requested,current:effectiveBaud,romBaud:baudRate,stub:syncResult.stubDetected,
-                  secure:identity?.secureDownloadMode??null,chipName:identity?.name,serialOptions,
-                  signal:abort,wait:settleWait??wait,verifyEpoch:verifyGeneration,
-                  adoptEpoch(){if(generation()!==expectedGeneration+1)throw new StaleRomSessionError();expectedGeneration++;},retire:close
-                });
-                if(!closed){try{abort?.throwIfAborted();verifyGeneration();}catch(error){
-                  if(result.status==='verified'||error instanceof StaleRomSessionError){try{await close();}catch(cleanup){throw new AggregateError([error,cleanup],'baud transition and cleanup failed',{cause:error});}}
-                  throw error;
-                }effectiveBaud=result.effectiveBaud;}
-                return result;
-              }finally{switching=false;}
-            });
+                abort?.throwIfAborted();
+                if(closed){if(result.status==='recovery-required'&&result.retired)return result;throw new StaleRomSessionError();}
+                verifyGeneration();verifyHostBaud(result.effectiveBaud);effectiveBaud=result.effectiveBaud;return result;
+              }catch(error){
+                if(result.status==='verified'||error instanceof StaleRomSessionError){
+                  return close().then(()=>{throw error;},cleanup=>{throw new AggregateError([error,cleanup],'baud transition and cleanup failed',{cause:error});});
+                }
+                throw error;
+              }
+            },()=>{switching=false;});
           },
           disconnect:close
         });
@@ -104,7 +114,7 @@ export async function connectRom(core,planner,openTransport,{
             for(const name of ['flush','write','read','drain','peek','resetPlan','disconnect']){
               if(typeof transport?.[name]!=='function')throw new TypeError('missing connection capability '+name);
             }
-            expectedGeneration=generation();
+            expectedGeneration=generation();verifyHostBaud(baudRate);
             rom=createRomSession(core,transport,verifyGeneration);identity=undefined;syncResult=undefined;diagnostic=undefined;
             const info=transport.getInfo?.()??{};
             m.setUint32(8,normalizedId(info.usbVendorId),true);m.setUint32(12,normalizedId(info.usbProductId),true);

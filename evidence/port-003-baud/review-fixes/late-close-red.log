@@ -1,0 +1,12 @@
+file://<candidate>/tests/baud-cases.mjs:6
+const assert=(x,label)=>{if(!x)throw Error(label);};
+                                     ^
+
+Error: closed facade must reject late verified result
+    at assert (file://<candidate>/tests/baud-cases.mjs:6:38)
+    at runBaudCases (file://<candidate>/tests/baud-cases.mjs:117:124)
+    at async file://<candidate>/tests/baud.test.mjs:5:9
+
+Node.js v24.24.0
+
+exit=1
