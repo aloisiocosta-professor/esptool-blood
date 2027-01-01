@@ -61,6 +61,8 @@ jobs:
           (cd "$RUNNER_TEMP/upstream" && npm ci --ignore-scripts && npm run build)
       - name: Verify committed candidate evidence
         run: python3 tools/flash-progress-verify-provenance.py
+      - name: Verify compiled candidate evidence
+        run: python3 tools/flash-progress-verify-compiled-provenance.py
       - name: Reproduce compressed progress and native transfer differential replay
         run: bash tools/evidence-run.sh flash-progress bash tools/flash-progress-ci.sh "$RUNNER_TEMP/upstream"
       - name: Upload compressed progress evidence
