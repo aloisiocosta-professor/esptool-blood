@@ -182,6 +182,19 @@ class PackageTests(unittest.TestCase):
             with self.assertRaises(rp.PackageError):
                 verify(dat)
 
+    def test_smoke_runs_extracted_image_adapter(self):
+        from types import SimpleNamespace
+        with patch.object(rp,"extract_verified") as extract, patch.object(rp.ctypes,"CDLL") as lib, patch.object(rp.subprocess,"run") as run:
+            lib.return_value.esp_checksum.return_value=0xf4
+            run.return_value=SimpleNamespace(stdout="PASS\n")
+            rp.smoke_consumer(b"fixture",expected_sha256="0"*64,expected_commit=COMMIT,expected_tree=TREE)
+            extract.assert_called_once()
+            calls=run.call_args_list
+            self.assertEqual(len(calls),2)
+            self.assertEqual(calls[1].args[0],["node","./source/tools/package-image-smoke.mjs"])
+            self.assertEqual(calls[1].kwargs["cwd"],extract.call_args.args[1])
+            self.assertTrue(calls[1].kwargs["check"])
+
     def test_consumer_rejects_existing_destination(self):
         with tempfile.TemporaryDirectory() as root:
             p=Path(root)
