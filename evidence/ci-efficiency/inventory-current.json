@@ -785,13 +785,19 @@
           "id": "code-unit-only",
           "if": null,
           "needs": null,
-          "sha256": "49a982878bb1cdb9eb8498155ac6e4649222ed198188133be12f1acac36d42f2",
+          "sha256": "ea031f96b2f5999d34de5f961330de81a6984b2bf31884698749fb1de50bcb96",
           "steps": [
             {
               "id": null,
               "name": null,
               "sha256": "940a764523e2e0ede2a23c0b81d61e44c250757b100e2e18e2083c5aa3158c38",
               "type": "uses"
+            },
+            {
+              "id": null,
+              "name": "Validate pinned synthetic fixture",
+              "sha256": "25872676d76a5ff425d5e84ce72a8e9a8968215337292a27676ade4c263c8a1a",
+              "type": "run"
             },
             {
               "id": null,
@@ -808,7 +814,7 @@
             {
               "id": null,
               "name": "Native and WASM synthetic differential",
-              "sha256": "d72766aec9be3736fe6ddb00342a5c71eea80866978a1ec91be89c23b2bf2506",
+              "sha256": "cb535d5ca6c8041dfa240de976f6f0da8a7f9df2cd0a2125a93fc726f12dd234",
               "type": "run"
             }
           ]
@@ -816,7 +822,7 @@
       ],
       "name": "Generic code unit conversion evidence",
       "path": ".github/workflows/code-unit-alpha.yml",
-      "sha256": "b42fa92dfd01fe3177ada91357f8edd782b9fb536c783a645aee1996fc798b40",
+      "sha256": "49ec4d91fe552259782e278f3f96e56eecbee9f917396d0f7bbc15cfd46e2a05",
       "triggers": {
         "pull_request": {
           "branches": [
