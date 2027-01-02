@@ -1,0 +1,36 @@
+name: Offline checksum ZIP producer synthetic integration
+on:
+  push:
+    paths:
+      - 'tools/offline_release_build/**'
+      - '.github/workflows/offline-release-build.yml'
+  pull_request:
+    paths:
+      - 'tools/offline_release_build/**'
+      - '.github/workflows/offline-release-build.yml'
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Obtain immutable reviewed verifier without credentials
+        shell: bash
+        run: |
+          set -euo pipefail
+          verifier_dir="$(mktemp -d "$RUNNER_TEMP/offline-verifier.XXXXXX")"
+          verifier="$verifier_dir/verifier.py"
+          curl --disable --fail --silent --show-error --proto '=https' --tlsv1.2 --max-time 30 --output "$verifier" 'https://raw.githubusercontent.com/aloisiocosta-professor/esptool-blood/5eaed27e3c4827a0b1f06dcabb055a72cafe4110/tools/offline_release_verify/verifier.py'
+          test "$(git hash-object "$verifier")" = 'ca7104bcb62acfd3f4a835b3aeb4cb70e1e03251'
+          printf 'OFFLINE_RELEASE_VERIFIER=%s\n' "$verifier" >> "$GITHUB_ENV"
+      - name: Synthetic unit and controlled-directory integration tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f "$OFFLINE_RELEASE_VERIFIER"
+          python3 --version
+          python3 -B -m unittest discover -s tools/offline_release_build -v
