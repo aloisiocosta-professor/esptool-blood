@@ -1,0 +1,9 @@
+# Generic checksum link observation (OA08)
+
+This experiment qualifies whether observing native and WASM build processes preserves output bytes and identifies system linker executable candidates. It **does not** prove the final invocation, map inputs, archive member selection, runtime origin or redistribution rights. Existing license and release gates stay unchanged. The ordinary build uses the already-reviewed pinned checksum-only build script. Traced builds use the same three admitted blobs copied to fresh private directories, pinned compiler/driver, no wrapper, ordinary OS process observation only.
+
+The runner must already supply strace; no installation is attempted. The trace is restricted to execve, string length 1 (filenames remain complete per [strace manual](https://github.com/strace/strace/blob/master/doc/strace.1.in)), file size bounded, per-build timeout, only system tool resolved basename/digest printed; no full arguments, environment, raw trace or binary artifact uploaded. No raw trace is printed even on failure, and it is removed on shell exit. A missing successful linker process or digest mismatch blocks this diagnostic. Multiple observed linker identities can include probes, so cannot be treated as final-link proof.
+
+Parser contracts were executed locally in memory before any remote commit: RED with empty parser stub, 4 tests / 11 failures; GREEN with implementation, 4 tests pass. These are synthetic parser tests, not observed runtime evidence. Actual CI results are pending.
+
+The next experiment, if observations justify it, requires independently verified final linker identity/argument and exact map/extracted-member evidence using its own documented interface, with byte equality and licensing-origin classification. No guessed flag or forced wrapper is used here. OA08 remains blocked for distribution.
