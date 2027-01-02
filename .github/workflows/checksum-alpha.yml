@@ -1,7 +1,10 @@
 name: Offline checksum alpha evidence
 on:
   push:
-    branches: [alpha/checksum-tdd]
+    branches: [alpha/checksum-tdd, develop, main]
+    paths: ['alpha/checksum/**', '.github/workflows/checksum-alpha.yml']
+  pull_request:
+    branches: [develop, main]
     paths: ['alpha/checksum/**', '.github/workflows/checksum-alpha.yml']
 permissions:
   contents: read
@@ -11,9 +14,11 @@ jobs:
     timeout-minutes: 15
     env:
       BLOOD_NO_VERDICT_CACHE: '1'
+      EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ env.EXPECTED_SHA }}
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -29,11 +34,13 @@ jobs:
           echo "$RUNNER_TEMP/blood" >> "$GITHUB_PATH"
           echo "BLOOD_CC=$(command -v clang-19)" >> "$GITHUB_ENV"
           echo "BLOOD_WASM_LD=$(command -v wasm-ld-19)" >> "$GITHUB_ENV"
-      - name: Run offline-only tests (RED until checksum source exists)
+      - name: Run offline-only tests on exact SHA
         working-directory: alpha/checksum
         run: |
           set -eux
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
           git rev-parse HEAD
+          git rev-parse HEAD^{tree}
           blood --version
           blood test --engine native
           blood test --engine vm
