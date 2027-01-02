@@ -1,0 +1,213 @@
+{
+  "actual_artifact_bytes_verified": false,
+  "base": "0f5276cd13601edc40cf15514ce220922ce21388",
+  "checkout": "ea2ad84ed72279064648cfbe26a402c2e9f78c14",
+  "expected_jobs": 20,
+  "expected_workflows": 19,
+  "head": "3565e4b756445c684484b6de6f7f55ec3284f599",
+  "limitations": [
+    "Offline input is not authenticated, regardless of labels.",
+    "Job logs and artifact metadata are observed, not signed execution attestation.",
+    "Artifact bytes and digest-to-content not verified.",
+    "No path-filter omissions are classified as passing.",
+    "Step list and job success do not independently prove every command or artifact payload."
+  ],
+  "merge_authorized": false,
+  "missing_workflows": [
+    ".github/workflows/serial-recovery.yml"
+  ],
+  "nonpassing_observations": [],
+  "observations": {
+    ".github/workflows/baud.yml": [
+      {
+        "event": "push",
+        "run": 53213501877,
+        "successful_metadata": true
+      }
+    ],
+    ".github/workflows/binary-image.yml": [
+      {
+        "event": "push",
+        "run": 53213501952,
+        "successful_metadata": true
+      },
+      {
+        "event": "pull_request",
+        "run": 53213586030,
+        "successful_metadata": true
+      }
+    ],
+    ".github/workflows/chip-observation.yml": [
+      {
+        "event": "push",
+        "run": 53213501885,
+        "successful_metadata": true
+      },
+      {
+        "event": "pull_request",
+        "run": 53213586050,
+        "successful_metadata": true
+      }
+    ],
+    ".github/workflows/chip-profiles.yml": [
+      {
+        "event": "push",
+        "run": 53213501850,
+        "successful_metadata": true
+      },
+      {
+        "event": "pull_request",
+        "run": 53213586057,
+        "successful_metadata": true
+      }
+    ],
+    ".github/workflows/ci-inventory.yml": [
+      {
+        "event": "push",
+        "run": 53213501945,
+        "successful_metadata": true
+      },
+      {
+        "event": "pull_request",
+        "run": 53213586134,
+        "successful_metadata": true
+      }
+    ],
+    ".github/workflows/ci.yml": [
+      {
+        "event": "push",
+        "run": 53213502023,
+        "successful_metadata": true
+      },
+      {
+        "event": "pull_request",
+        "run": 53213586089,
+        "successful_metadata": true
+      }
+    ],
+    ".github/workflows/flash-multi.yml": [
+      {
+        "event": "push",
+        "run": 53213502000,
+        "successful_metadata": true
+      }
+    ],
+    ".github/workflows/flash-plan.yml": [
+      {
+        "event": "push",
+        "run": 53213501838,
+        "successful_metadata": true
+      }
+    ],
+    ".github/workflows/flash-progress.yml": [
+      {
+        "event": "push",
+        "run": 53213501810,
+        "successful_metadata": true
+      }
+    ],
+    ".github/workflows/flash-read.yml": [
+      {
+        "event": "push",
+        "run": 53213501928,
+        "successful_metadata": true
+      }
+    ],
+    ".github/workflows/flash-transfer.yml": [
+      {
+        "event": "push",
+        "run": 53213502022,
+        "successful_metadata": true
+      }
+    ],
+    ".github/workflows/image-host.yml": [
+      {
+        "event": "push",
+        "run": 53213501967,
+        "successful_metadata": true
+      },
+      {
+        "event": "pull_request",
+        "run": 53213586097,
+        "successful_metadata": true
+      }
+    ],
+    ".github/workflows/image-rewrite.yml": [
+      {
+        "event": "push",
+        "run": 53213501963,
+        "successful_metadata": true
+      },
+      {
+        "event": "pull_request",
+        "run": 53213586204,
+        "successful_metadata": true
+      }
+    ],
+    ".github/workflows/intelhex.yml": [
+      {
+        "event": "push",
+        "run": 53213501926,
+        "successful_metadata": true
+      },
+      {
+        "event": "pull_request",
+        "run": 53213586103,
+        "successful_metadata": true
+      }
+    ],
+    ".github/workflows/package-evidence.yml": [
+      {
+        "event": "push",
+        "run": 53213501913,
+        "successful_metadata": true
+      },
+      {
+        "event": "pull_request",
+        "run": 53213586054,
+        "successful_metadata": true
+      }
+    ],
+    ".github/workflows/serial-lifecycle.yml": [
+      {
+        "event": "push",
+        "run": 53213501846,
+        "successful_metadata": true
+      },
+      {
+        "event": "pull_request",
+        "run": 53213586193,
+        "successful_metadata": true
+      }
+    ],
+    ".github/workflows/stub-guard.yml": [
+      {
+        "event": "push",
+        "run": 53213501909,
+        "successful_metadata": true
+      },
+      {
+        "event": "pull_request",
+        "run": 53213586080,
+        "successful_metadata": true
+      }
+    ],
+    ".github/workflows/webusb.yml": [
+      {
+        "event": "push",
+        "run": 53213501911,
+        "successful_metadata": true
+      },
+      {
+        "event": "pull_request",
+        "run": 53213586059,
+        "successful_metadata": true
+      }
+    ]
+  },
+  "observed_jobs": 19,
+  "observed_workflows": 18,
+  "schema": 1,
+  "tree": "a96bf679f9b5313b0a9dcd65ba523a226dd4c341",
+  "trust": "offline-observation"
+}
