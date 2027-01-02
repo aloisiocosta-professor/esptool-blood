@@ -1,0 +1,12 @@
+namespace checksum_alpha.checksum
+
+/// Byte-wise XOR over an explicitly supplied signed 32-bit state.
+/// Offline-only subset of src/protocol.blood from develop blob 5b62c918250506b8f72adc860ea41a187f946f1b.
+pub fn checksum(data: [u8], state: i32) -> i32 {
+    let result = state
+    for byte in data { result = result ^ byte.to_i32() }
+    result
+}
+
+@export("esp_checksum")
+pub fn checksum_abi(data: [u8], state: i32) -> i32 { checksum(data, state) }

@@ -1,0 +1,4 @@
+Package {
+    name: "checksum_alpha"
+    ffi: Ffi { symbols: ["esp_checksum"] }
+}
