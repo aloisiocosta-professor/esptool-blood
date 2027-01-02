@@ -1,6 +1,6 @@
 # Offline checksum alpha — acceptance and architecture specification
 
-**Spec ID:** PORT-005.2-OFFLINE-ALPHA / **revision:** 1.0-draft / **target:** `v0.1.0-alpha.1` (proposed, not released)  
+**Spec ID:** PORT-005.2-OFFLINE-ALPHA / **revision:** 1.1-draft / **target:** `v0.1.0-alpha.1` (proposed, not released)  
 **Baseline:** `develop` commit `16033d5aa86738e79f19550e7d6dfa287bd4086f`; upstream [esptool-js 0.8.3](https://github.com/espressif/esptool-js/tree/a7d2f6ff48eafa1a51b13986d9ea4a975e565912).  
 **Trace:** [#28 release/distribution](https://github.com/aloisiocosta-professor/esptool-blood/issues/28), [#27 API parity](https://github.com/aloisiocosta-professor/esptool-blood/issues/27), [#29 eventual physical evidence](https://github.com/aloisiocosta-professor/esptool-blood/issues/29), [release gate decision](https://github.com/aloisiocosta-professor/esptool-blood/issues/28#issuecomment-8305378986).
 
@@ -39,7 +39,7 @@ flowchart LR
 
 ## 3. Distribution contract — schema 1
 
-Exactly six **flat, case-sensitive regular file names**, no directory, link, duplicate, extra file or alternate path:
+Exactly six **flat, case-sensitive regular file names**, each non-empty, no directory, link, duplicate, extra file or alternate path:
 
 | Member | Purpose | Maximum uncompressed size |
 |---|---|---:|
@@ -50,7 +50,9 @@ Exactly six **flat, case-sensitive regular file names**, no directory, link, dup
 | `checksum.wasm` | Isolated WASM checksum artifact | 32 MiB |
 | `libchecksum.so` | Isolated Linux x86-64 shared library | 32 MiB |
 
-Maximum complete ZIP download: 64 MiB. ZIP compression methods: stored or deflate only. These are conservative fail-closed policy ceilings, not measured artifact sizes or promises about output capacity. If a legitimate artifact exceeds a limit, revise the spec transparently; never silently disable a bound.
+Maximum complete ZIP download: 64 MiB; maximum sum of uncompressed member sizes: 64 MiB. All members must have positive byte counts. These are conservative fail-closed policy ceilings, not measured artifact sizes or promises about output capacity. If a legitimate artifact exceeds a limit, revise the spec transparently; never silently disable a bound.
+
+Canonical ZIP profile: ZIP_STORED only (no deflate), sorted ASCII names lexicographically, timestamp 1980-01-01 00:00:00, Unix creation system (3), regular Unix mode 0644, deterministic ZipInfo default versions and flags (no encryption), no ZIP64, no comments or extra fields, no prefix/suffix, no padding and no unknown metadata. Reconstruct the canonical entire archive from admitted member bytes and require byte-for-byte equality; checking only central-directory entries is insufficient. Canonicality applies to the ZIP container: manifest JSON formatting need not be canonical, but must meet strict schema and parsing requirements.
 
 Manifest schema 1 is a UTF-8 JSON object with exactly these fields:
 
@@ -67,7 +69,7 @@ Manifest schema 1 is a UTF-8 JSON object with exactly these fields:
 }
 ```
 
-The displayed angle-bracket placeholders are a schema illustration, not a valid manifest; `size` is a JSON integer, not a string. `files` must contain exactly the five non-manifest names once each. No self-hash entry for the manifest. The verifier checks actual ZIP bytes against a separately trusted outer SHA-256 and separately expected commit/tree, then validates schema, membership, exact sizes and every content digest. Reject malformed JSON (including duplicate object keys), invalid paths, modes, unsupported ZIP methods, identity or digest mismatch and policy limit violations; no extraction or execution on failure. Integrity is necessary but not sufficient: a structurally valid ZIP does not establish that its binary actually implements the documented API, contains no secrets, or has valid licensing.
+The displayed angle-bracket placeholders are a schema illustration, not a valid manifest; `size` is a positive JSON integer, not a string. Schema `1` identifies the manifest format, **not** SemVer release identity. Check the actual release version/tag against the expected final main SHA in OA-10/R4–R5. `files` must contain exactly the five non-manifest names once each. No self-hash entry for the manifest. The verifier checks actual ZIP bytes against a separately trusted outer SHA-256 and separately expected commit/tree, then validates schema, membership, exact sizes and every content digest. Reject malformed JSON (including duplicate object keys), invalid paths, modes, encryption, noncanonical archive bytes, identity or digest mismatch and policy limit violations; no extraction or execution on failure. Integrity is necessary but not sufficient: a structurally valid ZIP does not establish that its binary actually implements the documented API, contains no secrets, or has valid licensing.
 
 Record actual build-tool versions and binary hashes, source dependency closure, build commands and independent review in the external release evidence. The intentionally minimal manifest is not a signature, SBOM or source offer; verify obligations for every included dependency and make required notices/source available before publication.
 
@@ -80,11 +82,11 @@ Record actual build-tool versions and binary hashes, source dependency closure, 
 | OA-03 | Native and WASM agree with independent checksum oracle on synthetic small, empty, nonzero and boundary/invalid inputs according to frozen API contract | Per-case fixture IDs, lengths, expected/observed outputs or errors, deterministic fuzz seed, differential summary |
 | OA-04 | Reject ambiguous/invalid buffers or lengths according to the reviewed ABI; no silent wrap/uncaught crash | Negative cases and applicable sanitizer/guard logs; record any unsupported gate explicitly |
 | OA-05 | Artifacts compile via pinned toolchain, actual imports/exports and native linkage match the allowed scope; no device or broader protocol symbols/capabilities | Fresh build receipt, compiler/linker SHA-256/version, inspection outputs and independent source review |
-| OA-06 | Package has only six allowlisted files; rejected cases cover extra/duplicate members, traversal, links, wrong identity/version, digest/size mismatch, missing license/manifest, limits and unsupported compression | Verifier harness RED/GREEN and exact candidate test output |
+| OA-06 | Canonical archive has only six allowlisted positive-size files; rejected cases cover extra/duplicate members, traversal, links, invalid Unix mode, encryption, wrong identity/schema version, digest/size mismatch, missing license/manifest, aggregate and member limits, unsupported compression, prefix/suffix/padding, noncanonical order/timestamp/metadata | Verifier harness RED/GREEN and exact candidate test output |
 | OA-07 | Separate clean consumer verifies actual downloaded artifact against independently trusted identity and digest before isolated offline smoke | Actual transfer/build provenance, member and outer hashes, native/WASM smoke logs |
 | OA-08 | README accurately documents tested interface/platform, sample synthetic input and verified output; no hardware or API parity claim; licenses reviewed | Documentation consistency check against exact binaries/tests, NOTICE/license review |
 | OA-09 | Required CI and feature gates pass for candidate SHA, independent reviewer confirms only accepted scope/no outstanding findings, protected integration | Run IDs/conclusions, review identity and exact SHA, resolved threads, final main CI |
-| OA-10 | Tagged version actually downloadable by independent consumer; SHA-256/provenance and smoke result match final main commit; release notes describe limitations | GitHub Release asset ID, independently observed digest, commit/tree, verification receipt, status of publisher signature |
+| OA-10 | Expected SemVer release tag resolves to exact final main commit; tagged version actually downloadable by independent consumer; SHA-256/provenance and smoke result match final main commit; release notes describe limitations | GitHub Release asset ID, exact tag and ref SHA, independently observed digest, commit/tree, verification receipt, status of publisher signature |
 
 Statuses are `PASS`, `FAIL`, `BLOCKED`, or justified `N/A`; no absence or canceled CI is a PASS. Record actual test commands, seed, environment and result under the exact candidate. These are planned requirements, not executed tests. No "100% parity" inferred from any subset.
 
@@ -96,8 +98,8 @@ Statuses are `PASS`, `FAIL`, `BLOCKED`, or justified `N/A`; no absence or cancel
 | R1 | Blood developer / independent QA | RED/GREEN, oracle comparison, native/WASM runtime evidence and review of dependency closure |
 | R2 | DevSecOps / independent consumer | Strict allowlist, integrity and license review, artifact identity, independent clean build/consumer; prove the narrower package differs from existing broad ZIP |
 | R3 | Integration coordinator | Feature PRs into develop, exact protected develop→main PR, all required checks and independent review, postmerge CI |
-| R4 | Release manager | Tag final main SHA, prerelease notes/assets/manifest/checksums, truthful signature/provenance status |
-| R5 | QA / release management | Actual Release download and independent isolated smoke, evidence/links and correction procedure |
+| R4 | Release manager | Create expected SemVer tag at final main SHA and verify ref, prerelease notes/assets/manifest/checksums, truthful signature/provenance status |
+| R5 | QA / release management | Independently verify SemVer tag/ref and actual Release download, independent isolated smoke, evidence/links and correction procedure |
 
 No merge, tag or release if a required gate is missing, a review is outstanding, or composition does not meet this spec. The existing broad ZIP remains non-release evidence; do not ship it as the checksum alpha. Do not bypass retained reviews or change protection rules. Hardware work is separate under #29 and requires the appropriate specific authorization. This planned alpha cannot close #27 or the entire #28 epic.
 
@@ -115,11 +117,11 @@ No merge, tag or release if a required gate is missing, a review is outstanding,
 
 | Risk | Mitigation and observable signal |
 |---|---|
-| Broad ABI accidentally shipped | Enforce exact package member set plus binary/source scope review; any unmatched import/export/linkage blocks |
+| Broad ABI accidentally shipped | Enforce exact canonical package profile plus binary/source scope review; any unmatched import/export/linkage blocks |
 | Unsigned package mistaken for authenticated | Document provenance/unsigned status and independently trusted digest; no cryptographic publisher claim |
 | False parity or hardware inference | Scope labels on README/release notes/metrics; #27 and #29 stay open |
 | Test and release SHA mismatch | Record exact commit/tree, producer/consumer and final main SHA; any mismatch blocks |
-| Resource or archive abuse | Fixed input bounds, negative tests, no untrusted execution by verifier |
+| Resource or archive abuse | Fixed member and aggregate bounds, canonical archive comparison, negative tests, no untrusted execution by verifier |
 | Unreviewed licensing | Review dependency-level license/NOTICE obligations and source availability before release |
 
-**Review checklist:** scope and exclusions frozen; exact signatures and limits documented; import/export/dependency evidence attached; independent baseline and actual test results present; six-member manifest verified; documentation reflects actual runtime; logs/hashes and licensing retained; no review/protection bypass; no physical functionality or claim; candidate SHA identity unchanged. Sign off separately on spec, implementation, packaging, CI and published delivery. Any semantic change increments this spec revision and triggers re-review.
+**Review checklist:** scope and exclusions frozen; exact signatures and limits documented; import/export/dependency evidence attached; independent baseline and actual test results present; six-member canonical archive and manifest verified; documentation reflects actual runtime; logs/hashes and licensing retained; no review/protection bypass; no physical functionality or claim; candidate SHA identity unchanged. Sign off separately on spec, implementation, packaging, CI and published delivery. Any semantic change increments this spec revision and triggers re-review.
