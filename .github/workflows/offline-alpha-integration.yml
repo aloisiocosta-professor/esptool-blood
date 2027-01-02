@@ -1,0 +1,61 @@
+name: Offline generic checksum package qualification
+on:
+  pull_request:
+    branches: [develop]
+    paths:
+      - 'tools/offline_alpha_integration/**'
+      - '.github/workflows/offline-alpha-integration.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+jobs:
+  producer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    outputs:
+      receipt: ${{ steps.receipt.outputs.receipt }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ env.EXPECTED_SHA }}
+          persist-credentials: false
+      - name: Independent contract tests
+        run: python3 -B -m unittest discover -s tools/offline_alpha_integration -v
+      - name: Isolated generic checksum build
+        run: bash tools/offline_alpha_integration/build.sh
+      - name: Canonical six-member ZIP and digest-only receipt
+        id: receipt
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/generic-package"
+          python3 -B tools/offline_alpha_integration/qualify.py produce --directory "$RUNNER_TEMP/generic-bin" --archive "$RUNNER_TEMP/generic-package/checksum.zip" --receipt "$RUNNER_TEMP/generic-package/receipt.json" --commit "$EXPECTED_SHA" --tree "$(git rev-parse HEAD^{tree})"
+          sha256sum "$RUNNER_TEMP/generic-package/"*
+          printf 'receipt=%s\n' "$(cat "$RUNNER_TEMP/generic-package/receipt.json")" >> "$GITHUB_OUTPUT"
+  consumer:
+    needs: producer
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ env.EXPECTED_SHA }}
+          persist-credentials: false
+      - name: Independent exact rebuild
+        run: bash tools/offline_alpha_integration/build.sh
+      - name: Validate local rebuilt ZIP against independent digest-only receipt
+        env:
+          PRODUCER_RECEIPT: ${{ needs.producer.outputs.receipt }}
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/received"
+          printf '%s' "$PRODUCER_RECEIPT" > "$RUNNER_TEMP/received/receipt.json"
+          python3 -B tools/offline_alpha_integration/qualify.py produce --directory "$RUNNER_TEMP/generic-bin" --archive "$RUNNER_TEMP/received/checksum.zip" --receipt "$RUNNER_TEMP/received/local-receipt.json" --commit "$EXPECTED_SHA" --tree "$(git rev-parse HEAD^{tree})"
+          python3 -B tools/offline_alpha_integration/qualify.py consume --directory "$RUNNER_TEMP/generic-bin" --archive "$RUNNER_TEMP/received/checksum.zip" --receipt "$RUNNER_TEMP/received/receipt.json" --output "$RUNNER_TEMP/admitted" --commit "$EXPECTED_SHA" --tree "$(git rev-parse HEAD^{tree})"
+          sha256sum "$RUNNER_TEMP/received/checksum.zip" "$RUNNER_TEMP/admitted/"*
+      - name: Offline synthetic smoke in network namespace
+        run: |
+          set -euo pipefail
+          sudo -n unshare --net --setuid="$(id -u)" --setgid="$(id -g)" -- "$(command -v python3)" -B tools/offline_alpha_integration/consumer.py "$RUNNER_TEMP/admitted"
+          sudo -n unshare --net --setuid="$(id -u)" --setgid="$(id -g)" -- "$(command -v node)" tools/offline_alpha_integration/consumer.mjs "$RUNNER_TEMP/admitted"
