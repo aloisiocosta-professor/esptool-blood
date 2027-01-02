@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "kind": "immutable_observation_checkpoint",
-  "observedWindowUtc": "2027-01-02T01:22:12Z–01:24Z (aproximada; consultas sequenciais, não atômicas)",
+  "observedWindowUtc": "2027-01-02T01:28Z–01:29Z (aproximada; consultas sequenciais, não atômicas; integrações anteriores mantêm a consulta original)",
   "scope": "Estado observado de develop; não consulta ao vivo nem certificação de paridade, hardware, release ou promoção de gates. Não soma testes de diferentes escopos.",
   "repository": "https://github.com/aloisiocosta-professor/esptool-blood",
   "develop": {
-    "sha": "d4cd43b76d2cff93fa625b5b6b6b121a16eb77c3",
-    "tree": "f1f3eeb678fd868f28f1d766b5ac5942767da251"
+    "sha": "4916bdad2f8fac75dca7497db00ed1e074eaf7d7",
+    "tree": "06ee8cfdc8ed6cf4f748c29d6fe58d95de96d145"
   },
   "main": {
     "sha": "cecf213aa8223a2788ce4aef642cd0a35740494a",
@@ -2662,8 +2662,8 @@
           {
             "id": 53228912287,
             "name": "Experimental package evidence",
-            "status": "in_progress",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "success",
             "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53228912287"
           },
           {
@@ -2676,72 +2676,425 @@
           {
             "id": 53228912306,
             "name": "Binary image and Base64 evidence",
-            "status": "in_progress",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "success",
             "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53228912306"
           },
           {
             "id": 53228912316,
             "name": "Intel HEX evidence",
-            "status": "in_progress",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "success",
             "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53228912316"
           },
           {
             "id": 53228912317,
             "name": "Firmware image host adapter evidence",
-            "status": "in_progress",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "success",
             "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53228912317"
           },
           {
             "id": 53228912318,
             "name": "WebUSB evidence",
-            "status": "in_progress",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "success",
             "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53228912318"
           },
           {
             "id": 53228912332,
             "name": "Blood chip profile replay",
-            "status": "in_progress",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "success",
             "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53228912332"
           },
           {
             "id": 53228912345,
             "name": "Blood chip observation replay",
-            "status": "in_progress",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "success",
             "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53228912345"
           },
           {
             "id": 53228912351,
             "name": "Image header rewrite evidence",
-            "status": "in_progress",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "success",
             "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53228912351"
           },
           {
             "id": 53228912377,
             "name": "Blood protocol evidence",
-            "status": "in_progress",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "success",
             "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53228912377"
           },
           {
             "id": 53228912436,
             "name": "Blood stub guard replay",
-            "status": "in_progress",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "success",
             "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53228912436"
           },
           {
             "id": 53228912588,
             "name": "Serial lifecycle evidence",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53228912588"
+          },
+          {
+            "id": 53229070999,
+            "name": "Blood protocol evidence",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53229070999"
+          },
+          {
+            "id": 53229071000,
+            "name": "Intel HEX evidence",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53229071000"
+          },
+          {
+            "id": 53229071002,
+            "name": "Firmware image host adapter evidence",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53229071002"
+          },
+          {
+            "id": 53229071006,
+            "name": "CI inventory Stage A evidence",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53229071006"
+          },
+          {
+            "id": 53229071012,
+            "name": "Experimental package evidence",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53229071012"
+          },
+          {
+            "id": 53229071019,
+            "name": "Image header rewrite evidence",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53229071019"
+          },
+          {
+            "id": 53229071025,
+            "name": "Binary image and Base64 evidence",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53229071025"
+          },
+          {
+            "id": 53229071036,
+            "name": "Blood chip observation replay",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53229071036"
+          },
+          {
+            "id": 53229071050,
+            "name": "Blood chip profile replay",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53229071050"
+          },
+          {
+            "id": 53229071061,
+            "name": "Blood stub guard replay",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53229071061"
+          },
+          {
+            "id": 53229071062,
+            "name": "WebUSB evidence",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53229071062"
+          },
+          {
+            "id": 53229071102,
+            "name": "Serial lifecycle evidence",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53229071102"
+          }
+        ]
+      }
+    },
+    {
+      "pr": 61,
+      "url": "https://github.com/aloisiocosta-professor/esptool-blood/pull/61",
+      "title": "test(ci): verify scoped inventory artifact provenance offline (#55)",
+      "head": "a3940fa5890e9a79f9cc7be3f78220497616b018",
+      "merge": "4916bdad2f8fac75dca7497db00ed1e074eaf7d7",
+      "mergedAt": "2027-01-02T01:28:15Z",
+      "scope": "#55: Stage C, proveniência histórica de artefato vinculada ao SHA exato; não certificação integral nem promoção de gate",
+      "runObservations": {
+        "candidatePush": [
+          {
+            "id": 53229073349,
+            "name": "Blood protocol evidence",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53229073349"
+          },
+          {
+            "id": 53229073354,
+            "name": "Blood stub guard replay",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53229073354"
+          },
+          {
+            "id": 53229073357,
+            "name": "Firmware image host adapter evidence",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53229073357"
+          },
+          {
+            "id": 53229073386,
+            "name": "Intel HEX evidence",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53229073386"
+          },
+          {
+            "id": 53229073407,
+            "name": "Blood chip profile replay",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53229073407"
+          },
+          {
+            "id": 53229073408,
+            "name": "WebUSB evidence",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53229073408"
+          },
+          {
+            "id": 53229073426,
+            "name": "Experimental package evidence",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53229073426"
+          },
+          {
+            "id": 53229073446,
+            "name": "Blood chip observation replay",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53229073446"
+          },
+          {
+            "id": 53229073451,
+            "name": "CI inventory Stage A evidence",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53229073451"
+          },
+          {
+            "id": 53229073468,
+            "name": "Binary image and Base64 evidence",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53229073468"
+          },
+          {
+            "id": 53229073478,
+            "name": "Image header rewrite evidence",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53229073478"
+          },
+          {
+            "id": 53229073480,
+            "name": "Serial lifecycle evidence",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53229073480"
+          }
+        ],
+        "candidatePullRequest": [
+          {
+            "id": 53229116415,
+            "name": "Blood stub guard replay",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53229116415"
+          },
+          {
+            "id": 53229116423,
+            "name": "CI inventory Stage A evidence",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53229116423"
+          },
+          {
+            "id": 53229116427,
+            "name": "Experimental package evidence",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53229116427"
+          },
+          {
+            "id": 53229116433,
+            "name": "WebUSB evidence",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53229116433"
+          },
+          {
+            "id": 53229116437,
+            "name": "Blood protocol evidence",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53229116437"
+          },
+          {
+            "id": 53229116439,
+            "name": "Intel HEX evidence",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53229116439"
+          },
+          {
+            "id": 53229116447,
+            "name": "Serial lifecycle evidence",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53229116447"
+          },
+          {
+            "id": 53229116450,
+            "name": "Blood chip profile replay",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53229116450"
+          },
+          {
+            "id": 53229116474,
+            "name": "Image header rewrite evidence",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53229116474"
+          },
+          {
+            "id": 53229116486,
+            "name": "Binary image and Base64 evidence",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53229116486"
+          },
+          {
+            "id": 53229116499,
+            "name": "Blood chip observation replay",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53229116499"
+          },
+          {
+            "id": 53229116548,
+            "name": "Firmware image host adapter evidence",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53229116548"
+          }
+        ],
+        "developPush": [
+          {
+            "id": 53229544821,
+            "name": "CI inventory Stage A evidence",
             "status": "in_progress",
             "conclusion": null,
-            "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53228912588"
+            "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53229544821"
+          },
+          {
+            "id": 53229544837,
+            "name": "Blood chip profile replay",
+            "status": "in_progress",
+            "conclusion": null,
+            "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53229544837"
+          },
+          {
+            "id": 53229544839,
+            "name": "Binary image and Base64 evidence",
+            "status": "in_progress",
+            "conclusion": null,
+            "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53229544839"
+          },
+          {
+            "id": 53229544845,
+            "name": "Experimental package evidence",
+            "status": "in_progress",
+            "conclusion": null,
+            "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53229544845"
+          },
+          {
+            "id": 53229544848,
+            "name": "Firmware image host adapter evidence",
+            "status": "in_progress",
+            "conclusion": null,
+            "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53229544848"
+          },
+          {
+            "id": 53229544865,
+            "name": "Image header rewrite evidence",
+            "status": "in_progress",
+            "conclusion": null,
+            "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53229544865"
+          },
+          {
+            "id": 53229544868,
+            "name": "Blood stub guard replay",
+            "status": "in_progress",
+            "conclusion": null,
+            "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53229544868"
+          },
+          {
+            "id": 53229544876,
+            "name": "Blood protocol evidence",
+            "status": "in_progress",
+            "conclusion": null,
+            "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53229544876"
+          },
+          {
+            "id": 53229544883,
+            "name": "WebUSB evidence",
+            "status": "in_progress",
+            "conclusion": null,
+            "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53229544883"
+          },
+          {
+            "id": 53229544888,
+            "name": "Serial lifecycle evidence",
+            "status": "in_progress",
+            "conclusion": null,
+            "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53229544888"
+          },
+          {
+            "id": 53229544907,
+            "name": "Blood chip observation replay",
+            "status": "in_progress",
+            "conclusion": null,
+            "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53229544907"
+          },
+          {
+            "id": 53229544929,
+            "name": "Intel HEX evidence",
+            "status": "in_progress",
+            "conclusion": null,
+            "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53229544929"
           }
         ]
       }
@@ -2831,12 +3184,6 @@
       "state": "WIP native mock + continuation separately reviewed; not integrated, production async ABI and hosted CI not certified",
       "head": "c6e3a77b7033d3990893e4507d6efe95f9a878c8",
       "source": "https://github.com/aloisiocosta-professor/esptool-blood/issues/25#issuecomment-8293267284"
-    },
-    {
-      "issue": 55,
-      "state": "Stage C WIP separately reviewed; not on checkpoint develop; PR #61 integration in progress outside this checkpoint",
-      "head": "55e0ed99c7efb61b682e2ffc306a2c4ef21df329",
-      "source": "https://github.com/aloisiocosta-professor/esptool-blood/issues/55#issuecomment-8295404062"
     }
   ],
   "issues": [
@@ -3051,7 +3398,7 @@
       "state": "open",
       "url": "https://github.com/aloisiocosta-professor/esptool-blood/issues/55",
       "planningDependencies": [],
-      "nextSafeStep": "Stage C: aguardar integração/revisão no PR #61; separar metadados, artefato e gate."
+      "nextSafeStep": "Stage C integrado no #61; observar CI pós-merge; separar metadados, artefato e gate. Vinculação autenticada integral continua não comprovada."
     }
   ],
   "project": "https://github.com/users/aloisiocosta-professor/projects/14/views/1",
@@ -3059,5 +3406,197 @@
     "All run rows are connector observations for exact query SHA and event; snapshots may change; not all workflows trigger, missing rows are not success; no authenticated all-gate proof.",
     "Planning dependencies are adapted historical graph, not verified GitHub sub-issue relationship or live Project board.",
     "No physical interoperability or release certification. No numerical completion estimate."
-  ]
+  ],
+  "previousObservation": {
+    "windowUtc": "2027-01-02T01:22:12Z–01:24Z (aproximada; consultas sequenciais, não atômicas)",
+    "develop": {
+      "sha": "d4cd43b76d2cff93fa625b5b6b6b121a16eb77c3",
+      "tree": "f1f3eeb678fd868f28f1d766b5ac5942767da251"
+    },
+    "pr60": {
+      "candidatePush": [
+        {
+          "id": 53228450625,
+          "name": "Firmware image host adapter evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53228450625"
+        },
+        {
+          "id": 53228450628,
+          "name": "WebUSB evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53228450628"
+        },
+        {
+          "id": 53228450629,
+          "name": "CI inventory Stage A evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53228450629"
+        },
+        {
+          "id": 53228450635,
+          "name": "Blood stub guard replay",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53228450635"
+        },
+        {
+          "id": 53228450648,
+          "name": "Blood chip observation replay",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53228450648"
+        },
+        {
+          "id": 53228450651,
+          "name": "Intel HEX evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53228450651"
+        },
+        {
+          "id": 53228450658,
+          "name": "Blood protocol evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53228450658"
+        },
+        {
+          "id": 53228450668,
+          "name": "Image header rewrite evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53228450668"
+        },
+        {
+          "id": 53228450704,
+          "name": "Binary image and Base64 evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53228450704"
+        },
+        {
+          "id": 53228450708,
+          "name": "Serial lifecycle evidence",
+          "status": "in_progress",
+          "conclusion": null,
+          "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53228450708"
+        },
+        {
+          "id": 53228450711,
+          "name": "Blood chip profile replay",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53228450711"
+        },
+        {
+          "id": 53228450843,
+          "name": "Experimental package evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53228450843"
+        }
+      ],
+      "developPush": [
+        {
+          "id": 53228912287,
+          "name": "Experimental package evidence",
+          "status": "in_progress",
+          "conclusion": null,
+          "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53228912287"
+        },
+        {
+          "id": 53228912305,
+          "name": "CI inventory Stage A evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53228912305"
+        },
+        {
+          "id": 53228912306,
+          "name": "Binary image and Base64 evidence",
+          "status": "in_progress",
+          "conclusion": null,
+          "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53228912306"
+        },
+        {
+          "id": 53228912316,
+          "name": "Intel HEX evidence",
+          "status": "in_progress",
+          "conclusion": null,
+          "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53228912316"
+        },
+        {
+          "id": 53228912317,
+          "name": "Firmware image host adapter evidence",
+          "status": "in_progress",
+          "conclusion": null,
+          "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53228912317"
+        },
+        {
+          "id": 53228912318,
+          "name": "WebUSB evidence",
+          "status": "in_progress",
+          "conclusion": null,
+          "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53228912318"
+        },
+        {
+          "id": 53228912332,
+          "name": "Blood chip profile replay",
+          "status": "in_progress",
+          "conclusion": null,
+          "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53228912332"
+        },
+        {
+          "id": 53228912345,
+          "name": "Blood chip observation replay",
+          "status": "in_progress",
+          "conclusion": null,
+          "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53228912345"
+        },
+        {
+          "id": 53228912351,
+          "name": "Image header rewrite evidence",
+          "status": "in_progress",
+          "conclusion": null,
+          "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53228912351"
+        },
+        {
+          "id": 53228912377,
+          "name": "Blood protocol evidence",
+          "status": "in_progress",
+          "conclusion": null,
+          "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53228912377"
+        },
+        {
+          "id": 53228912436,
+          "name": "Blood stub guard replay",
+          "status": "in_progress",
+          "conclusion": null,
+          "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53228912436"
+        },
+        {
+          "id": 53228912588,
+          "name": "Serial lifecycle evidence",
+          "status": "in_progress",
+          "conclusion": null,
+          "url": "https://github.com/aloisiocosta-professor/esptool-blood/actions/runs/53228912588"
+        }
+      ]
+    },
+    "wip": "dcdea0f53e7cbc09bc66164702cfefa045a7f07e",
+    "note": "A consulta anterior registrou runs pendentes, preservados aqui; duplicatas posteriores não substituem histórico."
+  },
+  "governance": {
+    "stageC": {
+      "state": "integrated in #61; snapshot postmerge pending",
+      "historicalWip": "55e0ed99c7efb61b682e2ffc306a2c4ef21df329",
+      "independentReview": "https://github.com/aloisiocosta-professor/esptool-blood/issues/55#issuecomment-8295404062",
+      "integratedReview": "https://github.com/aloisiocosta-professor/esptool-blood/pull/61#issuecomment-8295701436",
+      "pr": 61
+    }
+  }
 }

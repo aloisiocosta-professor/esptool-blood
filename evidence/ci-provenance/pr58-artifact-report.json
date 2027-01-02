@@ -1,0 +1,194 @@
+{
+  "archive_sha256": "01f300bd37468e69d62c449cfdf925ad4df3fe08e41d1228380868192f98043e",
+  "archive_size": 13765,
+  "bytes_verified": true,
+  "checkout_tree_verified": true,
+  "limitations": [
+    "Scoped CI inventory artifact only; no signed execution attestation.",
+    "Historical reconciliation inside artifact remains offline-observation.",
+    "Logs are bytes/digest bound, not a standalone proof of all commands.",
+    "No approval or gate reduction from this probe."
+  ],
+  "members": [
+    {
+      "name": "checkout-proof.json",
+      "sha256": "e1723b3c68d6440cf1d91f6413fc7471213197357ee062dc50f2104060e21058",
+      "size": 250
+    },
+    {
+      "name": "fixture-tests.log",
+      "sha256": "0fd09178551352f5ed37ace67a697efc814e9662ccea2aa0aaca583912cd51c5",
+      "size": 2288
+    },
+    {
+      "name": "inventory-verification.json",
+      "sha256": "a3aa50d3644ea9971c1cbf0dacc40a90e623c9421b115ea2318b33e4c2bb6b1a",
+      "size": 77
+    },
+    {
+      "name": "inventory.json",
+      "sha256": "44df01809853cd30f85b9ef7a29d7f51025d6eeb3bcbf50daad4dc2a52467b77",
+      "size": 66008
+    },
+    {
+      "name": "reconcile-hashes.log",
+      "sha256": "bddd3895862da812a6dc1a993b78ded539385857a39f8aed568e34a2794cae41",
+      "size": 713
+    },
+    {
+      "name": "reconcile-report.json",
+      "sha256": "de160dde7795a7f58851ffc0b851057954389504a67fee81f7968d67bb61e168",
+      "size": 5120
+    },
+    {
+      "name": "reconcile-tests.log",
+      "sha256": "cfc1d85ac90770cf7a70021887bcb867297128d3ee39e652b674f8adbdc6f24d",
+      "size": 2161
+    }
+  ],
+  "merge_authorized": false,
+  "pr_path_observation": {
+    "branch": "develop",
+    "changed_file_count": 19,
+    "event": "pull_request",
+    "limitations": [
+      "Analytical positive-pattern subset; not GitHub trigger execution proof.",
+      "No absent workflow reported as passed.",
+      "Push before/after event diff not available; push expectation unclassified."
+    ],
+    "merge_authorized": false,
+    "schema": 1,
+    "workflows": [
+      {
+        "classification": "path-filter-consistent-absence",
+        "name": "Baud transition evidence",
+        "observed": false,
+        "path": ".github/workflows/baud.yml"
+      },
+      {
+        "classification": "observed-expected",
+        "name": "Binary image and Base64 evidence",
+        "observed": true,
+        "path": ".github/workflows/binary-image.yml"
+      },
+      {
+        "classification": "observed-expected",
+        "name": "Blood chip observation replay",
+        "observed": true,
+        "path": ".github/workflows/chip-observation.yml"
+      },
+      {
+        "classification": "observed-expected",
+        "name": "Blood chip profile replay",
+        "observed": true,
+        "path": ".github/workflows/chip-profiles.yml"
+      },
+      {
+        "classification": "observed-expected",
+        "name": "CI inventory Stage A evidence",
+        "observed": true,
+        "path": ".github/workflows/ci-inventory.yml"
+      },
+      {
+        "classification": "observed-expected",
+        "name": "Blood protocol evidence",
+        "observed": true,
+        "path": ".github/workflows/ci.yml"
+      },
+      {
+        "classification": "path-filter-consistent-absence",
+        "name": "Multi-file flash composition evidence",
+        "observed": false,
+        "path": ".github/workflows/flash-multi.yml"
+      },
+      {
+        "classification": "path-filter-consistent-absence",
+        "name": "Flash planning evidence",
+        "observed": false,
+        "path": ".github/workflows/flash-plan.yml"
+      },
+      {
+        "classification": "path-filter-consistent-absence",
+        "name": "Compressed progress evidence",
+        "observed": false,
+        "path": ".github/workflows/flash-progress.yml"
+      },
+      {
+        "classification": "path-filter-consistent-absence",
+        "name": "Flash read evidence",
+        "observed": false,
+        "path": ".github/workflows/flash-read.yml"
+      },
+      {
+        "classification": "path-filter-consistent-absence",
+        "name": "Flash transfer evidence",
+        "observed": false,
+        "path": ".github/workflows/flash-transfer.yml"
+      },
+      {
+        "classification": "observed-expected",
+        "name": "Firmware image host adapter evidence",
+        "observed": true,
+        "path": ".github/workflows/image-host.yml"
+      },
+      {
+        "classification": "observed-expected",
+        "name": "Image header rewrite evidence",
+        "observed": true,
+        "path": ".github/workflows/image-rewrite.yml"
+      },
+      {
+        "classification": "observed-expected",
+        "name": "Intel HEX evidence",
+        "observed": true,
+        "path": ".github/workflows/intelhex.yml"
+      },
+      {
+        "classification": "observed-expected",
+        "name": "Experimental package evidence",
+        "observed": true,
+        "path": ".github/workflows/package-evidence.yml"
+      },
+      {
+        "classification": "observed-expected",
+        "name": "Serial lifecycle evidence",
+        "observed": true,
+        "path": ".github/workflows/serial-lifecycle.yml"
+      },
+      {
+        "classification": "path-filter-consistent-absence",
+        "name": "Serial read recovery evidence",
+        "observed": false,
+        "path": ".github/workflows/serial-recovery.yml"
+      },
+      {
+        "classification": "observed-expected",
+        "name": "Blood stub guard replay",
+        "observed": true,
+        "path": ".github/workflows/stub-guard.yml"
+      },
+      {
+        "classification": "observed-expected",
+        "name": "WebUSB evidence",
+        "observed": true,
+        "path": ".github/workflows/webusb.yml"
+      }
+    ]
+  },
+  "pr_query_scope": {
+    "commit_sha": "88d41041b2ab573fdc72069a5a18c02005863351",
+    "event": "pull_request"
+  },
+  "pr_successful_metadata_count": 12,
+  "proof": {
+    "base": "e7170858da951307c2562dfbb22139ba87cc246d",
+    "checkout": "99c1769c73ab3d7be205d226f9f04e9f818c4573",
+    "event": "pull_request",
+    "head": "88d41041b2ab573fdc72069a5a18c02005863351",
+    "tree": "536e80b881da76b0d24ab4c97bd5fdb5cb77a659"
+  },
+  "push_expectation": "unclassified-before-diff-not-observed",
+  "push_metadata_count": 12,
+  "same_tree_as_head": true,
+  "schema": 1
+}

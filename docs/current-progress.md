@@ -1,6 +1,6 @@
 # Estado verificável — checkpoint de 02/01/2027
 
-**Develop observado:** `d4cd43b76d2cff93fa625b5b6b6b121a16eb77c3` (árvore `f1f3eeb678fd868f28f1d766b5ac5942767da251`). Janela aproximada 2027-01-02T01:22:12Z–01:24Z (aproximada; consultas sequenciais, não atômicas). Esta é uma fotografia histórica, não consulta ao vivo. O [JSON correspondente](current-progress.json) registra IDs de runs, conclusões, receipts, dependências propostas e limites. O [Projeto 14](https://github.com/users/aloisiocosta-professor/projects/14/views/1) continua fonte de acompanhamento, não consultada neste checkpoint. Veja também o [snapshot anterior](PORT-STATUS.md) e o [mapa histórico original](port-stage2-coverage.json), preservados.
+**Develop observado:** `4916bdad2f8fac75dca7497db00ed1e074eaf7d7` (árvore `06ee8cfdc8ed6cf4f748c29d6fe58d95de96d145`). Janela aproximada 2027-01-02T01:28Z–01:29Z (aproximada; consultas sequenciais, não atômicas; integrações anteriores mantêm a consulta original). Esta é uma fotografia histórica, não consulta ao vivo. O [JSON correspondente](current-progress.json) registra IDs de runs, conclusões, receipts, dependências propostas e limites. O [Projeto 14](https://github.com/users/aloisiocosta-professor/projects/14/views/1) continua fonte de acompanhamento, não consultada neste checkpoint. Veja também o [snapshot anterior](PORT-STATUS.md) e o [mapa histórico original](port-stage2-coverage.json), preservados.
 
 ## Integrações observadas
 
@@ -15,9 +15,10 @@
 | [#56](https://github.com/aloisiocosta-professor/esptool-blood/pull/56) | `e717085` | #55: Stage A, inventário e identidade de candidato; testes não são promoção de gate | 18/18 | 12/12 | 12/12 |
 | [#58](https://github.com/aloisiocosta-professor/esptool-blood/pull/58) | `c3926bb` | #55: Stage B, reconciliação de observações históricas; ausência não é sucesso | 12/12 | 12/12 | 12/12 |
 | [#59](https://github.com/aloisiocosta-professor/esptool-blood/pull/59) | `03f659c` | #28: consumidor de pacote sintético com adaptador de imagem (Linux/WASM); não release | 12/12 | 12/12 | 12/12 |
-| [#60](https://github.com/aloisiocosta-professor/esptool-blood/pull/60) | `d4cd43b` | #27: inventário histórico de contratos e casos do original, não implementação ou paridade | 11/12 | 12/12 | 1/12 |
+| [#60](https://github.com/aloisiocosta-professor/esptool-blood/pull/60) | `d4cd43b` | #27: inventário histórico de contratos e casos do original, não implementação ou paridade | 11/12 | 12/12 | 24/24 |
+| [#61](https://github.com/aloisiocosta-professor/esptool-blood/pull/61) | `4916bda` | #55: Stage C, proveniência histórica de artefato vinculada ao SHA exato; não certificação integral nem promoção de gate | 12/12 | 12/12 | 0/12 |
 
-Cada célula conta somente conclusões success entre runs retornados para o SHA/evento exato em consulta sequencial. Não significa que todos os gates possíveis foram executados; não se conta ausência como sucesso. No #60 há runs ainda em andamento nesta observação; não inferimos sua conclusão. Veja os IDs e estados individuais no JSON.
+Cada célula conta somente conclusões success entre runs retornados para o SHA/evento exato em consulta sequencial. Não significa que todos os gates possíveis foram executados; não se conta ausência como sucesso. No #60 a consulta pós-merge posterior retornou 24/24 sucessos (incluindo duplicatas; não 24 gates distintos); na consulta inicial pós-merge havia 1/12 sucesso, 11 em andamento, preservados em `previousObservation` no JSON. Push candidato #60 continua 11/12 no recorte consultado. O #61 tem 12/12 push e 12/12 PR candidato, porém 0/12 pós-merge concluídos com sucesso no instante da consulta: os 12 permaneciam em andamento, não falhas nem aprovações. Veja os IDs e estados individuais no JSON.
 
 ## Denominadores e evidência
 
@@ -32,9 +33,9 @@ Cada célula conta somente conclusões success entre runs retornados para o SHA/
 - [PR #57](https://github.com/aloisiocosta-professor/esptool-blood/pull/57), vinculado à [Issue #21](https://github.com/aloisiocosta-professor/esptool-blood/issues/21): aberto, não integrado; revisão interrompida preservada, sem nova tentativa.
 - [Issue #24](https://github.com/aloisiocosta-professor/esptool-blood/issues/24): retenção separada; revisão interrompida preservada, sem nova tentativa.
 - [Issue #25](https://github.com/aloisiocosta-professor/esptool-blood/issues/25#issuecomment-8293267284): WIP native mock + continuation separately reviewed; not integrated, production async ABI and hosted CI not certified. SHA `c6e3a77b7033d3990893e4507d6efe95f9a878c8`.
-- [Issue #55](https://github.com/aloisiocosta-professor/esptool-blood/issues/55#issuecomment-8295404062): Stage C WIP separately reviewed; not on checkpoint develop; PR #61 integration in progress outside this checkpoint. SHA `55e0ed99c7efb61b682e2ffc306a2c4ef21df329`.
+- [Issue #55 / PR #61](https://github.com/aloisiocosta-professor/esptool-blood/pull/61): Stage C integrado; CI pós-merge ainda em andamento. WIP histórico `55e0ed99c7efb61b682e2ffc306a2c4ef21df329`, [revisão independente do WIP](https://github.com/aloisiocosta-professor/esptool-blood/issues/55#issuecomment-8295404062) e [revisão do candidato](https://github.com/aloisiocosta-professor/esptool-blood/pull/61#issuecomment-8295701436).
 
-Stage A/B integrados (#56/#58), observacionais; Stage C não representa promoção automática de gates. Nenhuma alteração de política de proteção, workflow ou produção neste checkpoint. Não repetir revisão interrompida nem encaminhar tal revisão para contornar retenção.
+Stage A/B integrados (#56/#58), observacionais; Stage C integrado (#61) vincula provenance histórica, não representa promoção automática de gates. Nenhuma alteração de política de proteção, workflow ou produção neste checkpoint. Não repetir revisão interrompida nem encaminhar tal revisão para contornar retenção.
 
 ## Fila de atividades seguras e rastreáveis
 
@@ -61,6 +62,6 @@ Stage A/B integrados (#56/#58), observacionais; Stage C não representa promoç�
 | [#28](https://github.com/aloisiocosta-professor/esptool-blood/issues/28) [PORT-005.2] Empacotamento, distribuição e release verificável | #27 | Verificar metadados e provenance dos artefatos de teste; release continua aberta. |
 | [#29](https://github.com/aloisiocosta-professor/esptool-blood/issues/29) [PORT-005.3] Evidência de interoperabilidade física, separada de CI | #23, #24 | Nenhuma operação física neste checkpoint; requer plano e autorização específica. |
 | [#46](https://github.com/aloisiocosta-professor/esptool-blood/issues/46) [PORT-004.5a] Inflater zlib incremental auditado e progresso de flash em uma passagem | #20 | Documentar limitação de streaming existente; nenhuma implementação neste checkpoint. |
-| [#55](https://github.com/aloisiocosta-professor/esptool-blood/issues/55) [PORT-005.4] Medir e reduzir duplicação de CI sem perder gates de evidência | — | Stage C: aguardar integração/revisão no PR #61; separar metadados, artefato e gate. |
+| [#55](https://github.com/aloisiocosta-professor/esptool-blood/issues/55) [PORT-005.4] Medir e reduzir duplicação de CI sem perder gates de evidência | — | Stage C integrado no #61; observar CI pós-merge; separar metadados, artefato e gate. Vinculação autenticada integral continua não comprovada. |
 
 Preservar evidências antigas; após novas integrações publicar um novo checkpoint datado, sem alterar retrospectivamente os resultados anteriores.
