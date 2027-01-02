@@ -42,6 +42,12 @@ jobs:
           python -m unittest discover -s tests/ci_reconcile -v 2>&1 | tee "$output/reconcile-tests.log"
           python tools/ci-reconcile.py replay --observation evidence/ci-reconcile/pr56-connector-observation.json | tee "$output/reconcile-report.json"
           cmp "$output/reconcile-report.json" evidence/ci-reconcile/pr56-report.json
+      - name: Verify retained scoped artifact evidence offline
+        run: |
+          set -euo pipefail
+          output="$RUNNER_TEMP/ci-inventory"
+          sha256sum -c evidence/ci-provenance/manifest.sha256 | tee "$output/provenance-hashes.log"
+          python -m unittest discover -s tests/ci_provenance -v 2>&1 | tee "$output/provenance-tests.log"
       - uses: actions/setup-node@v4
         with:
           node-version: '24.24.0'

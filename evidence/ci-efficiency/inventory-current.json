@@ -366,7 +366,7 @@
           "id": "ci-inventory",
           "if": null,
           "needs": null,
-          "sha256": "6a1b9e41d67ccc55c5f3a6bb4e683765a967afdac50e6731df454956d90c9d2b",
+          "sha256": "345e2e138b5d7311c369aff18cb177067ecca7b6828d01bf7335c8f4acb0573d",
           "steps": [
             {
               "id": null,
@@ -400,6 +400,12 @@
             },
             {
               "id": null,
+              "name": "Verify retained scoped artifact evidence offline",
+              "sha256": "6afa1011eb084aed597cab82584df96c3c3a17679fb68e855f2a4c50e86a6c01",
+              "type": "run"
+            },
+            {
+              "id": null,
               "name": null,
               "sha256": "2cc09759b67dd3ec302489fb399199b528c76e60ae433f2852d4c7a8096109b6",
               "type": "uses"
@@ -421,7 +427,7 @@
       ],
       "name": "CI inventory Stage A evidence",
       "path": ".github/workflows/ci-inventory.yml",
-      "sha256": "8ce569b1e7643202280b4cc10774d54e8fec2629eb0a0cb728984218ba23bbec",
+      "sha256": "2605848a6ebc5e634b101c86825b11b35dbcf85b15d6a9e9c8debf65c4ef67d6",
       "triggers": {
         "pull_request": {
           "branches": [
