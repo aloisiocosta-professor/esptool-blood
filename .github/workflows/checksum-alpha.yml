@@ -47,3 +47,65 @@ jobs:
           sha256sum "$RUNNER_TEMP/checksum-alpha/"*
           nm -D --defined-only "$RUNNER_TEMP/checksum-alpha/libchecksum.so"
           node -e 'const fs=require("node:fs"), mod=new WebAssembly.Module(fs.readFileSync(process.argv[1])); console.log(JSON.stringify({imports:WebAssembly.Module.imports(mod),exports:WebAssembly.Module.exports(mod)})); if(WebAssembly.Module.imports(mod).length)process.exit(1);' "$RUNNER_TEMP/checksum-alpha/checksum.wasm"
+      - name: Audit exact exports and execute offline ABI consumers
+        run: |
+          set -eux
+          export ALPHA="$RUNNER_TEMP/checksum-alpha"
+          readelf -d "$ALPHA/libchecksum.so"
+          python3 - <<'PY'
+          import ctypes, pathlib, os, subprocess
+          p=pathlib.Path(os.environ["ALPHA"])
+          actual={line.split()[-1] for line in subprocess.check_output(["nm","-D","--defined-only",str(p/"libchecksum.so")], text=True).splitlines()}
+          expected={"blood_cdylib_last_trap","blood_last_trap_code","blood_last_trap_msg","blood_thread_enter","blood_thread_leave","esp_checksum"}
+          assert actual==expected, (actual,expected)
+          lib=ctypes.CDLL(str(p/"libchecksum.so"))
+          f=lib.esp_checksum
+          f.argtypes=[ctypes.POINTER(ctypes.c_uint8),ctypes.c_uint64,ctypes.c_int32]
+          f.restype=ctypes.c_int32
+          states=(0xef,-1,-2147483648,2147483647,0)
+          count=0
+          for length in (0,1,2,3,16,255,256,1024):
+              data=bytes((i*73+length*11)&255 for i in range(length))
+              a=(ctypes.c_uint8*max(1,length))(*data)
+              for state in states:
+                  oracle=state
+                  for byte in data: oracle ^= byte
+                  assert f(a,length,state)==oracle
+                  count+=1
+          print(f"PASS: {count} native signed XOR oracle cases")
+          PY
+          node --input-type=module <<'JS'
+          import assert from "node:assert/strict";
+          import {readFileSync} from "node:fs";
+          const mod=new WebAssembly.Module(readFileSync(process.env.ALPHA+"/checksum.wasm"));
+          assert.deepEqual(WebAssembly.Module.imports(mod),[]);
+          const actual=WebAssembly.Module.exports(mod).map(x=>x.name+":"+x.kind).sort();
+          const expected=["memory:memory","__wasm_call_ctors:function","blood_alloc:function","blood_free:function","__blood_last_trap_ptr:function","esp_checksum:function"].sort();
+          assert.deepEqual(actual,expected);
+          const {exports:e}=new WebAssembly.Instance(mod,{});
+          e.__wasm_call_ctors();
+          let count=0;
+          for(const length of [0,1,2,3,16,255,256,1024]){
+            const data=Uint8Array.from({length},(_,i)=>(i*73+length*11)&255);
+            const n=Math.max(1,length), ptr=e.blood_alloc(n,16)>>>0;
+            assert.notEqual(ptr,0);
+            try{
+              new Uint8Array(e.memory.buffer).set(data,ptr);
+              for(const state of [0xef,-1,-2147483648,2147483647,0]){
+                let oracle=state;
+                for(const byte of data) oracle^=byte;
+                assert.equal(e.esp_checksum(ptr,length,state),oracle);
+                count++;
+              }
+            } finally { e.blood_free(ptr,n); }
+          }
+          console.log("PASS: "+count+" actual WASM signed XOR oracle cases and exact imports/exports");
+          JS
+      - name: Upload scoped CI candidates (not a release)
+        uses: actions/upload-artifact@v4
+        with:
+          name: checksum-alpha-candidate
+          path: |
+            ${{ runner.temp }}/checksum-alpha/libchecksum.so
+            ${{ runner.temp }}/checksum-alpha/checksum.wasm
+          if-no-files-found: error
