@@ -29,7 +29,7 @@ Cada célula conta somente conclusões success entre runs retornados para o SHA/
 
 ## Retenções e governança
 
-- [PR #57 / Issue #24](https://github.com/aloisiocosta-professor/esptool-blood/pull/57): open, not merged; interrupted review retained; no re-review attempted. 
+- [PR #57 / Issue #24](https://github.com/aloisiocosta-professor/esptool-blood/pull/57): open, not merged; interrupted review retained; no re-review attempted.
 - [Issue #25](https://github.com/aloisiocosta-professor/esptool-blood/issues/25#issuecomment-8293267284): WIP native mock + continuation separately reviewed; not integrated, production async ABI and hosted CI not certified. SHA `c6e3a77b7033d3990893e4507d6efe95f9a878c8`.
 - [Issue #55](https://github.com/aloisiocosta-professor/esptool-blood/issues/55#issuecomment-8295404062): Stage C WIP separately reviewed; not on checkpoint develop; PR #61 integration in progress outside this checkpoint. SHA `55e0ed99c7efb61b682e2ffc306a2c4ef21df329`.
 
