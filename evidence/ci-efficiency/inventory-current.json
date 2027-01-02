@@ -366,7 +366,7 @@
           "id": "ci-inventory",
           "if": null,
           "needs": null,
-          "sha256": "f8ccfdae692729f59b1465929a700cb3c8137bbbe6bd36753384b8cdbeebc8f7",
+          "sha256": "c51510c85d2d834822ba7dfe0d1bbe5e2c0bffe64026ea12a80aef41ea265d6e",
           "steps": [
             {
               "id": null,
@@ -394,6 +394,12 @@
             },
             {
               "id": null,
+              "name": "Reconcile retained historical CI observation offline",
+              "sha256": "417f65c949ea58ceac46f6cca5ff7ae5c744e8369d25a6d919f72dcba25be580",
+              "type": "run"
+            },
+            {
+              "id": null,
               "name": "Upload Stage A evidence",
               "sha256": "0ff7a9f38fb75dc5580c93ecc15a98ab9ea86d590fcb46c8be586fe6f434ffc7",
               "type": "uses"
@@ -403,7 +409,7 @@
       ],
       "name": "CI inventory Stage A evidence",
       "path": ".github/workflows/ci-inventory.yml",
-      "sha256": "602ebaa8084a0255d0f7dc0ab099daae1251c9a147a5a0c9d1a8336fdcbfcaac",
+      "sha256": "faa5c0c32675635840b1ed950e2a8f668f12e39d44861f58d409d046e37de08f",
       "triggers": {
         "pull_request": {
           "branches": [

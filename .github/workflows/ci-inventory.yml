@@ -30,6 +30,18 @@ jobs:
           python tools/ci-inventory.py record | tee "$output/inventory.json"
           python tools/ci-inventory.py verify --expected evidence/ci-efficiency/inventory-current.json | tee "$output/inventory-verification.json"
           python -m unittest discover -s tests/ci_efficiency -v 2>&1 | tee "$output/fixture-tests.log"
+      - name: Reconcile retained historical CI observation offline
+        run: |
+          set -euo pipefail
+          output="$RUNNER_TEMP/ci-inventory"
+          mkdir -p "$output"
+          if ! git cat-file -e ea2ad84ed72279064648cfbe26a402c2e9f78c14^{commit}; then
+            git fetch --no-tags origin ea2ad84ed72279064648cfbe26a402c2e9f78c14
+          fi
+          sha256sum -c evidence/ci-reconcile/manifest.sha256 | tee "$output/reconcile-hashes.log"
+          python -m unittest discover -s tests/ci_reconcile -v 2>&1 | tee "$output/reconcile-tests.log"
+          python tools/ci-reconcile.py replay --observation evidence/ci-reconcile/pr56-connector-observation.json | tee "$output/reconcile-report.json"
+          cmp "$output/reconcile-report.json" evidence/ci-reconcile/pr56-report.json
       - name: Upload Stage A evidence
         if: always()
         uses: actions/upload-artifact@v4

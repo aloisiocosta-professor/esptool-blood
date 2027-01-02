@@ -30,3 +30,6 @@ O coletor recusa API truncada/paginação instável, identidades divergentes, du
 ## Testes
 
 RED original (módulo de reconciliação inexistente) exit 1. Um erro de harness de paginação (matcher confundia per_page com page) também foi preservado, corrigido sem enfraquecer testes. GREEN 21/21 testes de reconciliação e 22/22 regressões Stage A. Resultado real de replay esperado: 18/19 workflows e 19/20 jobs, um workflow ausente e `merge_authorized=false`. Logs de testes com caminho absoluto do checkout substituído por <checkout>; hashes referem-se às versões sanitizadas. Não foram executadas operações físicas.
+
+## CI da proposta de integração
+A etapa aditiva do workflow `.github/workflows/ci-inventory.yml` executa somente o replay histórico (sem acesso à API live autenticada), verifica hashes, executa os 21 testes e compara o relatório byte a byte. Busca o objeto Git público exato do merge histórico apenas se ausente; indisponibilidade do objeto bloqueia a etapa. Os testes carregam o inventário do SHA histórico, não o inventário atual, para futuras alterações de workflows não mudarem o denominador da evidência PR #56. A verificação Stage A dos workflows atuais permanece intacta, com inventário atual regenerado. Não altera gates obrigatórios, permissões, triggers ou ações/etapas anteriores; não autoriza merge.

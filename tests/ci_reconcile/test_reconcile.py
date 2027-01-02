@@ -9,7 +9,7 @@ spec = importlib.util.spec_from_file_location("reconcile", ROOT / "tools/ci-reco
 m = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(m)
 OBS = json.loads((ROOT / "evidence/ci-reconcile/pr56-connector-observation.json").read_text())
-INV = json.loads((ROOT / "evidence/ci-efficiency/inventory-current.json").read_text())
+INV = m.read_inventory(ROOT, OBS["head"])  # Pin the historical candidate, not changing future CI inventory.
 HEAD, BASE, CHECKOUT = OBS["head"], OBS["base"], OBS["checkout"]
 TREE = "a96bf679f9b5313b0a9dcd65ba523a226dd4c341"
 IDENTITY = {HEAD: {"tree": TREE, "parents": [BASE, "6442cac2819904b1762e22ffc65a584d157dfb82"]},
