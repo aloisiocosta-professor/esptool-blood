@@ -7,7 +7,8 @@ test "checksum known signed-state vector" {
 }
 
 test "checksum preserves zero-length state and continuation" {
-    let empty = [0u8; 0]
+    let zero = [0u8]
+    let empty = zero[..0u64]
     let a = [0xc0u8]
     let b = [0xdbu8]
     let whole = [0xc0u8, 0xdbu8]
