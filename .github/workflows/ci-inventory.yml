@@ -1,0 +1,39 @@
+name: CI inventory Stage A evidence
+on:
+  push:
+    branches: [develop, main, 'feature/**']
+  pull_request:
+    branches: [develop, main]
+permissions:
+  contents: read
+jobs:
+  ci-inventory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned YAML parser
+        run: python -m pip install --disable-pip-version-check PyYAML==6.0.3
+      - name: Verify inventory and local event checkout identity
+        run: |
+          set -euo pipefail
+          output="$RUNNER_TEMP/ci-inventory"
+          mkdir -p "$output"
+          python tools/ci-inventory.py github-proof --event "$GITHUB_EVENT_NAME" --checkout "$GITHUB_SHA" --event-file "$GITHUB_EVENT_PATH" | tee "$output/checkout-proof.json"
+          python tools/ci-inventory.py record | tee "$output/inventory.json"
+          python tools/ci-inventory.py verify --expected evidence/ci-efficiency/inventory-current.json | tee "$output/inventory-verification.json"
+          python -m unittest discover -s tests/ci_efficiency -v 2>&1 | tee "$output/fixture-tests.log"
+      - name: Upload Stage A evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-inventory-stage-a
+          path: ${{ runner.temp }}/ci-inventory/
+          if-no-files-found: warn

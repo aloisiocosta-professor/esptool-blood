@@ -1,0 +1,25 @@
+test_dirty_checkout (test_inventory.CheckoutTests.test_dirty_checkout) ... ok
+test_exact_pr_checkout (test_inventory.CheckoutTests.test_exact_pr_checkout) ... ok
+test_hidden_index_flags_rejected (test_inventory.CheckoutTests.test_hidden_index_flags_rejected) ... ok
+test_push (test_inventory.CheckoutTests.test_push) ... ok
+test_wrong_merge_parent_or_tree (test_inventory.CheckoutTests.test_wrong_merge_parent_or_tree) ... ok
+test_added_workflow_not_silent (test_inventory.InventoryTests.test_added_workflow_not_silent) ... ok
+test_changed_command_and_removed_job (test_inventory.InventoryTests.test_changed_command_and_removed_job) ... ok
+test_changed_trigger (test_inventory.InventoryTests.test_changed_trigger) ... ok
+test_complete_receipts (test_inventory.InventoryTests.test_complete_receipts) ... ok
+test_deterministic_and_on_key (test_inventory.InventoryTests.test_deterministic_and_on_key) ... ok
+test_duplicate_json_keys_rejected (test_inventory.InventoryTests.test_duplicate_json_keys_rejected) ... ok
+test_duplicate_or_unknown_receipt_not_green (test_inventory.InventoryTests.test_duplicate_or_unknown_receipt_not_green) ... ok
+test_duplicate_yaml_key (test_inventory.InventoryTests.test_duplicate_yaml_key) ... ok
+test_empty_or_inconsistent_inventory_not_green (test_inventory.InventoryTests.test_empty_or_inconsistent_inventory_not_green) ... ok
+test_invalid_proof_structure_even_if_receipts_agree (test_inventory.InventoryTests.test_invalid_proof_structure_even_if_receipts_agree) ... ok
+test_missing_consumer_not_green (test_inventory.InventoryTests.test_missing_consumer_not_green) ... ok
+test_missing_proof_field (test_inventory.InventoryTests.test_missing_proof_field) ... ok
+test_no_yaml_empty (test_inventory.InventoryTests.test_no_yaml_empty) ... ok
+test_removed_gate_file (test_inventory.InventoryTests.test_removed_gate_file) ... ok
+test_stale_tree_wrong_event_and_nonpass (test_inventory.InventoryTests.test_stale_tree_wrong_event_and_nonpass) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.199s
+
+OK
