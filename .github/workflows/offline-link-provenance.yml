@@ -1,0 +1,31 @@
+name: Offline generic checksum link observation
+on:
+  pull_request:
+    branches: [develop]
+    paths:
+      - 'tools/offline_link_provenance/**'
+      - '.github/workflows/offline-link-provenance.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+jobs:
+  observe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ env.EXPECTED_SHA }}
+          persist-credentials: false
+      - name: Bounded trace parser tests
+        run: python3 -B -m unittest discover -s tools/offline_link_provenance -v
+      - name: Ordinary isolated checksum build
+        run: |
+          set -euo pipefail
+          command -v strace >/dev/null || { echo 'BLOCKED: runner lacks strace; no new dependency installed'; exit 1; }
+          test "$(git hash-object tools/offline_alpha_integration/build.sh)" = 1f9d08997921a1ec02c0fdcf6a635b0a43a58cef
+          bash tools/offline_alpha_integration/build.sh
+      - name: Compare traced clean builds and report bounded process identities
+        run: bash tools/offline_link_provenance/observe.sh

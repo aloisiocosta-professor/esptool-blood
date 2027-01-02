@@ -1,7 +1,7 @@
 {
-  "job_count": 25,
+  "job_count": 26,
   "schema": 1,
-  "workflow_count": 23,
+  "workflow_count": 24,
   "workflows": [
     {
       "jobs": [
@@ -1663,6 +1663,58 @@
           "paths": [
             "tools/offline_alpha_integration/**",
             ".github/workflows/offline-alpha-integration.yml"
+          ]
+        },
+        "workflow_dispatch": ""
+      }
+    },
+    {
+      "jobs": [
+        {
+          "continue_on_error": null,
+          "id": "observe",
+          "if": null,
+          "needs": null,
+          "sha256": "d7e1180d32ce61129c78351007ea3257ccf50688faba71a4b581db4e1837091f",
+          "steps": [
+            {
+              "id": null,
+              "name": null,
+              "sha256": "940a764523e2e0ede2a23c0b81d61e44c250757b100e2e18e2083c5aa3158c38",
+              "type": "uses"
+            },
+            {
+              "id": null,
+              "name": "Bounded trace parser tests",
+              "sha256": "ccf09c554273976ab216acee1a0ab34220a0fd992ccbefeaeb335ce399711bc1",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Ordinary isolated checksum build",
+              "sha256": "96b56257efac7ad3a1a0281e0bbabe5500723e6aac0dc7d2b9142bf6fb8d0c98",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Compare traced clean builds and report bounded process identities",
+              "sha256": "49168dcbd4ea300c231e2a6e5b5d8efe53469e77e995b5314af47b451e919a8a",
+              "type": "run"
+            }
+          ]
+        }
+      ],
+      "name": "Offline generic checksum link observation",
+      "path": ".github/workflows/offline-link-provenance.yml",
+      "sha256": "167711c7901d28a0c991a0c96b9aa34f2bba14ba45a9d099bb29af2b17c460cb",
+      "triggers": {
+        "pull_request": {
+          "branches": [
+            "develop"
+          ],
+          "paths": [
+            "tools/offline_link_provenance/**",
+            ".github/workflows/offline-link-provenance.yml"
           ]
         },
         "workflow_dispatch": ""
