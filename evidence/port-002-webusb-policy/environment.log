@@ -1,0 +1,12 @@
+observed_utc=2027-01-01T22:28:42Z
+Linux (ephemeral hostname omitted) 6.18.64 #1 SMP Fri Nov 20 00:21:14 UTC 2026 x86_64 GNU/Linux
+blood 0.0.30 (#b47e811c, store vintage #0a10e4f8)
+Debian clang version 19.1.7 (3+b1)
+Debian LLD 19.1.7
+v24.24.0
+a7d2f6ff48eafa1a51b13986d9ea4a975e565912
+634709a5df3dcea0b6922ad6d48c426cfe92987f1457c4a13e678ab4915cf1ab  ../blood.tar.gz
+40aa10632fa7fbcbbbd40fef9c830db6f9e4e7b67546ec5d76a7f82db5a077d4  ../toolchain/blood
+9567836032394073da9f9273e90713a69216a37f5c93c6cc458decfe59b3e12b  evidence/port-002-webusb-policy/baseline.json
+e8431f31ac3f5aa096ebc9662eaabe95dc118500f0add59ab6cc2618c2ee0bab  tests/webusb_policy_replay.blood
+781b73384db35f3f743ce3ead668346b2784ec914d4893ec29f974ce148ce53a  src/webusb_policy.blood

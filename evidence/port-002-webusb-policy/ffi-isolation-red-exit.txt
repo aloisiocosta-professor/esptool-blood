@@ -1,0 +1,5 @@
+baseline=0
+generation=0
+full-native=2
+full-ubsan=2
+production-wasm=1

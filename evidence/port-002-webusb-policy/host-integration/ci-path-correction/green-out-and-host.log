@@ -1,0 +1,19 @@
+✔ real production Blood policy exports, no fallback (3.902761ms)
+✔ membership bypass rejected before claim on actual fake host (3.734007ms)
+PASS: 140 original WebUSB policy outcomes; 11 intentional hardenings; 21 host guards; actual Blood WASM, fake USB only
+✔ actual original fake traces, typed Blood policy and host guards (40.0646ms)
+✔ OUT oversized subclass cannot bypass actual bytes cap (0.860657ms)
+✔ OUT reentrant length getter is not invoked before transfer (0.336457ms)
+✔ OUT transfer uses owned snapshot across async mutation (0.367984ms)
+✔ OUT detached storage rejected before effects (0.292291ms)
+✔ OUT method getter close fences stale effect (0.319272ms)
+✔ OUT result getter close cannot publish stale success (0.53094ms)
+✔ OUT shared storage rejected before effects (Node) (0.464851ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 166.424093

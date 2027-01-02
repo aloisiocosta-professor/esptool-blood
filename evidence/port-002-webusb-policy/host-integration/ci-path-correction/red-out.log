@@ -1,0 +1,74 @@
+✖ OUT oversized subclass cannot bypass actual bytes cap (4.223124ms)
+✖ OUT reentrant length getter is not invoked before transfer (0.412562ms)
+✖ OUT transfer uses owned snapshot across async mutation (0.434745ms)
+✖ OUT detached storage rejected before effects (0.334024ms)
+✖ OUT method getter close fences stale effect (0.276406ms)
+✖ OUT result getter close cannot publish stale success (0.205139ms)
+✖ OUT shared storage rejected before effects (Node) (0.223817ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 0
+ℹ fail 7
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 78.179526
+
+✖ failing tests:
+
+test at tests/webusb-policy-host.test.mjs:20:54
+✖ OUT oversized subclass cannot bypass actual bytes cap (4.223124ms)
+  Error: oversized actual input must fail before transferOut
+      at check (file://<checkout>/tests/webusb-policy-host-cases.mjs:3:37)
+      at TestContext.<anonymous> (file://<checkout>/tests/webusb-policy-host-cases.mjs:202:74)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+
+test at tests/webusb-policy-host.test.mjs:20:54
+✖ OUT reentrant length getter is not invoked before transfer (0.412562ms)
+  Error: intrinsic snapshot must not invoke attacker getter or transfer after reentrant close
+      at check (file://<checkout>/tests/webusb-policy-host-cases.mjs:3:37)
+      at TestContext.<anonymous> (file://<checkout>/tests/webusb-policy-host-cases.mjs:212:9)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+
+test at tests/webusb-policy-host.test.mjs:20:54
+✖ OUT transfer uses owned snapshot across async mutation (0.434745ms)
+  Error: owned snapshot mutation isolation: [9,9,9] != [1,2,3]
+      at check (file://<checkout>/tests/webusb-policy-host-cases.mjs:3:37)
+      at equal (file://<checkout>/tests/webusb-policy-host-cases.mjs:4:26)
+      at TestContext.<anonymous> (file://<checkout>/tests/webusb-policy-host-cases.mjs:220:97)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+
+test at tests/webusb-policy-host.test.mjs:20:54
+✖ OUT detached storage rejected before effects (0.334024ms)
+  Error: detached storage must never reach transferOut
+      at check (file://<checkout>/tests/webusb-policy-host-cases.mjs:3:37)
+      at TestContext.<anonymous> (file://<checkout>/tests/webusb-policy-host-cases.mjs:226:59)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+
+test at tests/webusb-policy-host.test.mjs:20:54
+✖ OUT method getter close fences stale effect (0.276406ms)
+  Error: epoch must guard after method lookup, before actual call
+      at check (file://<checkout>/tests/webusb-policy-host-cases.mjs:3:37)
+      at TestContext.<anonymous> (file://<checkout>/tests/webusb-policy-host-cases.mjs:233:69)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+
+test at tests/webusb-policy-host.test.mjs:20:54
+✖ OUT result getter close cannot publish stale success (0.205139ms)
+  Error: post-effect status observation cannot publish success after close
+      at check (file://<checkout>/tests/webusb-policy-host-cases.mjs:3:37)
+      at TestContext.<anonymous> (file://<checkout>/tests/webusb-policy-host-cases.mjs:240:69)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+
+test at tests/webusb-policy-host.test.mjs:21:1
+✖ OUT shared storage rejected before effects (Node) (0.223817ms)
+  Error: shared storage must never reach transferOut
+      at check (file://<checkout>/tests/webusb-policy-host-cases.mjs:3:37)
+      at sharedOutBoundary (file://<checkout>/tests/webusb-policy-host-cases.mjs:248:89)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)

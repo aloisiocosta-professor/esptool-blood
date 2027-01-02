@@ -1,0 +1,2 @@
+ac46718a913465d987c2bf6cae47b7ff6f6c16180ac4e9a398f0d3a57bedbf08  protocol.wasm
+{"count":40,"requiredPolicy":["esp_webusb_admit_device","esp_webusb_descriptor_bound","esp_webusb_read_limit","esp_webusb_read_step","esp_webusb_request_vendor","esp_webusb_select_interface"]}

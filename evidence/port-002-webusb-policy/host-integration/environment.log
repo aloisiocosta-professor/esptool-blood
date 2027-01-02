@@ -1,0 +1,10 @@
+blood 0.0.30 (#b47e811c, store vintage #0a10e4f8)
+Debian clang version 19.1.7 (3+b1)
+v24.24.0
+a7d2f6ff48eafa1a51b13986d9ea4a975e565912
+634709a5df3dcea0b6922ad6d48c426cfe92987f1457c4a13e678ab4915cf1ab  ../blood.tar.gz
+40aa10632fa7fbcbbbd40fef9c830db6f9e4e7b67546ec5d76a7f82db5a077d4  ../toolchain/blood
+36807d6815d17088d02c9ebc079030c0b776d2faf2d3ea64e4f56ff75c7a26e3  package.blood
+f57812ce28a71262c0cfb22a04d74fbf5fbed89d54f07e5696419677ace3e05e  src/webusb_policy.blood
+8dc539b596f760881982ad4d9e4542f7fa20ccc51b9c71d9645a4270572eba3b  web/webusb.mjs
+9567836032394073da9f9273e90713a69216a37f5c93c6cc458decfe59b3e12b  evidence/port-002-webusb-policy/baseline.json

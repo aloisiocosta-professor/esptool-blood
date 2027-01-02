@@ -8,7 +8,7 @@ const key=(name,data)=>data===undefined?[name]:[name,data];
 const endpoints=[{type:'bulk',direction:'in',endpointNumber:2},{type:'interrupt',direction:'in',endpointNumber:1},{type:'bulk',direction:'out',endpointNumber:3}];
 function config(variant){
  return {configurationValue:1,interfaces:variant==='missing'?[]:[
-  {interfaceNumber:1,alternates:[{alternateSetting:0,interfaceClass:2,endpoints}]},
+  {interfaceNumber:1,alternate:{alternateSetting:0},alternates:[{alternateSetting:0,interfaceClass:2,endpoints}]},
   {interfaceNumber:4,alternate:{alternateSetting:0},alternates:[{alternateSetting:0,interfaceClass:255,endpoints:variant==='alternate'?[]:endpoints},...(variant==='alternate'?[{alternateSetting:1,interfaceClass:255,endpoints}]:[])]}
  ]};
 }

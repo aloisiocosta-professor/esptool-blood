@@ -1,0 +1,101 @@
+PASS original exact #42 baseline
+baseline record verified
+check record verified
+lint record verified
+native record verified
+vm record verified
+ubsan record verified
+wasm-build record verified
+webusb record verified
+lifecycle record verified
+serial record verified
+session record verified
+workflow record verified
+artifact-hash record verified
+chrome record verified
+PASS: 14 WebUSB candidate manifests verified
+PASS: 23 WebUSB checks; fake device, Blood WASM, no hardware
+✔ explicit port selection rejection never opens another port (2.960123ms)
+✔ split escape, queued frames, native Blood encoded output (6.352436ms)
+✔ timeout then new packet (11.285842ms)
+✔ invalid bytes do not retire WASM or consume future chunks (1.080109ms)
+✔ disconnect cancels pending read and releases lock exactly once (0.98181ms)
+✔ closing stream rejects pending read (1.291807ms)
+✔ concurrent read rejected; abort signal affects only that read (1.072266ms)
+✔ queue limit fails closed and releases read lock (0.899126ms)
+✔ frame limit rejects oversized payload even split across chunks (1.169583ms)
+✔ flush discards queued frames without consuming future serial input (2.343563ms)
+✔ drain discards repeats arriving before quiet interval; abort and disconnect reject (103.190011ms)
+✔ flush discards pending pump deliveries without an intervening tick (2.244693ms)
+✔ drain discards excess traffic without poisoning bounded receive queue (103.675195ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 308.048067
+PASS: sparse reset preflight
+PASS: disconnect during baud restore
+PASS: disconnect during RTS workaround
+PASS: queued DTR
+PASS: queued RTS
+PASS: queued combined
+PASS: queued baud capability
+PASS: queued reset
+PASS: reset abort while RTS pending
+PASS: 26 lifecycle and reset checks; fake port, Blood WASM, no hardware
+PASS: 27 async command checks; fake transport, Blood WASM, no hardware
+✔ BufferOverrunError releases old lock, signals gap, reads replacement (7.096077ms)
+✔ FramingError releases old lock, signals gap, reads replacement (4.810902ms)
+✔ BreakError releases old lock, signals gap, reads replacement (3.657664ms)
+✔ ParityError releases old lock, signals gap, reads replacement (4.646444ms)
+✔ fatal errors release lock and do not acquire replacement (0.250337ms)
+✔ clean EOF recovers only on a distinct stream (2.560289ms)
+✔ EOF with no replacement terminates without reacquiring same stream (0.17881ms)
+✔ recoverable error without replacement is terminal (0.090987ms)
+✔ stop cancels pending read exactly once and releases lock (0.169586ms)
+✔ stop during gap callback prevents any replacement acquisition (0.207413ms)
+✔ non-read callback errors are terminal even if named recoverable (0.230658ms)
+✔ 100 no-progress recoveries terminate, cannot spin forever (108.380483ms)
+✔ stop does not await a driver cancellation promise that never settles (0.413573ms)
+✔ empty chunks cannot spin indefinitely (107.56341ms)
+✔ non-byte input is terminal (0.244208ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 299.65073
+✔ raw pending read rejects discontinuity, replacement remains usable (5.236113ms)
+✔ idle queue cleared before replacement acquisition (7.38944ms)
+✔ fatal stream end invalidates generation and stale queue (6.747872ms)
+✔ gap during a pending write rejects before driver resolves, lock released only afterwards (2.392637ms)
+✔ gap while draining fails closed rather than silently completing (1.740314ms)
+✔ disconnect while reacquiring cancels replacement and does not add generation (0.377609ms)
+✔ default session generation guard rejects gap between awaited effects (0.290819ms)
+✔ session rejects gap after flush without replay (0.222075ms)
+✔ session rejects gap after write without replay (0.070466ms)
+✔ session rejects gap after read without replay (0.072129ms)
+✔ session rejects gap after drain without replay (0.063736ms)
+✔ explicit connection guard still runs and preserves its error (0.107222ms)
+✔ a transaction cannot catch a stream gap and issue a second command (0.334064ms)
+✔ reset plan stops remaining DTR/RTS effects after observed gap (3.373986ms)
+✔ standalone RTS skips DTR workaround after observed stream gap (2.741923ms)
+✔ reset wait gap prevents next signal dispatch (3.133674ms)
+✔ direct baud capability rejects observed stream gap and retires uncertain host (3.036799ms)
+✔ uncertain direct baud host stays retired even when cleanup fails (2.825219ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 381.104015
+PASS: 4 recovery host ROM checks; actual pinned fixtures, Blood WASM, fake port, no hardware
+PASS: 53 connect checks; actual original traces, fake port, Blood WASM, no hardware
+PASS: 44 async ROM checks; actual original traces, fake port, Blood WASM, no hardware

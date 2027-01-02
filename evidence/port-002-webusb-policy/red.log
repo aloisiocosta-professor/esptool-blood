@@ -1,0 +1,337 @@
+query-v2 test scope=workspace
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor endpoint-16 (depth 0, Direct) vm
+  fail cases=1: assertion_failed
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor endpoint-16' --engine vm
+  stack:
+  esp_proto:esp_proto.tests.webusb_policy_replay.WUSB policy descriptor endpoint-16
+    local0 = bytes(len=11)
+    local1 = {0 fields}
+    local2 = {1 fields}
+    local3 = {0 fields}
+    local4 = {1 fields}
+    local5 = {0 fields}
+    arg8 = bytes(len=11)
+  entry.report
+    idx = 0
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor endpoint-zero (depth 0, Direct) vm
+  fail cases=1: assertion_failed
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor endpoint-zero' --engine vm
+  stack:
+  esp_proto:esp_proto.tests.webusb_policy_replay.WUSB policy descriptor endpoint-zero
+    local0 = bytes(len=11)
+    local1 = {0 fields}
+    local2 = {1 fields}
+    local3 = {0 fields}
+    local4 = {1 fields}
+    local5 = {0 fields}
+    arg8 = bytes(len=11)
+  entry.report
+    idx = 0
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor first-complete-no-second (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy descriptor first-complete-no-second returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor first-complete-no-second' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor last-direction-wins (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy descriptor last-direction-wins returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor last-direction-wins' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor late-invalid (depth 0, Direct) vm
+  fail cases=1: assertion_failed
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor late-invalid' --engine vm
+  stack:
+  esp_proto:esp_proto.tests.webusb_policy_replay.WUSB policy descriptor late-invalid
+    local0 = bytes(len=22)
+    local1 = {0 fields}
+    local2 = {1 fields}
+    local3 = {0 fields}
+    local4 = {1 fields}
+    local5 = {0 fields}
+    arg8 = bytes(len=22)
+  entry.report
+    idx = 0
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor max-ids (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy descriptor max-ids returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor max-ids' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor nominal (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy descriptor nominal returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor nominal' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-0 (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-0 returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-0' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-1 (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-1 returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-1' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-10 (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-10 returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-10' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-101 (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-101 returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-101' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-102 (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-102 returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-102' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-104 (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-104 returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-104' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-106 (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-106 returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-106' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-108 (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-108 returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-108' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-109 (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-109 returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-109' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-111 (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-111 returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-111' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-112 (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-112 returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-112' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-113 (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-113 returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-113' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-116 (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-116 returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-116' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-117 (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-117 returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-117' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-118 (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-118 returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-118' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-120 (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-120 returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-120' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-122 (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-122 returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-122' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-124 (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-124 returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-124' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-126 (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-126 returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-126' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-13 (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-13 returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-13' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-14 (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-14 returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-14' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-16 (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-16 returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-16' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-17 (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-17 returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-17' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-21 (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-21 returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-21' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-22 (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-22 returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-22' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-23 (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-23 returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-23' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-24 (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-24 returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-24' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-32 (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-32 returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-32' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-34 (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-34 returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-34' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-38 (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-38 returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-38' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-39 (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-39 returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-39' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-40 (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-40 returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-40' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-42 (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-42 returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-42' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-44 (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-44 returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-44' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-45 (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-45 returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-45' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-47 (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-47 returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-47' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-48 (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-48 returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-48' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-49 (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-49 returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-49' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-5 (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-5 returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-5' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-50 (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-50 returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-50' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-51 (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-51 returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-51' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-59 (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-59 returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-59' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-6 (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-6 returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-6' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-63 (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-63 returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-63' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-65 (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-65 returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-65' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-67 (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-67 returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-67' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-68 (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-68 returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-68' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-69 (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-69 returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-69' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-7 (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-7 returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-7' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-73 (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-73 returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-73' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-74 (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-74 returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-74' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-76 (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-76 returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-76' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-78 (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-78 returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-78' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-79 (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-79 returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-79' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-80 (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-80 returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-80' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-82 (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-82 returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-82' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-84 (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-84 returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-84' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-85 (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-85 returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-85' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-86 (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-86 returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-86' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-87 (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-87 returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-87' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-88 (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-88 returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-88' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-89 (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-89 returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-89' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-9 (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-9 returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-9' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-90 (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-90 returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-90' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-91 (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-91 returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-91' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-92 (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-92 returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-92' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-93 (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-93 returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-93' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-95 (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-95 returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-95' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-98 (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-98 returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor seed-98' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy descriptor skip-nonvendor-and-partial (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy descriptor skip-nonvendor-and-partial returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy descriptor skip-nonvendor-and-partial' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy device 1234-7523 (depth 0, Direct) vm
+  fail cases=1: assertion_failed
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy device 1234-7523' --engine vm
+  stack:
+  esp_proto:esp_proto.tests.webusb_policy_replay.WUSB policy device 1234-7523
+    local0 = {0 fields}
+    local1 = {1 fields}
+    local2 = {0 fields}
+    local3 = {1 fields}
+    local4 = {0 fields}
+  entry.report
+    idx = 0
+esp_proto.tests.webusb_policy_replay.WUSB policy device 1a86-5523 (depth 0, Direct) vm
+  fail cases=1: assertion_failed
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy device 1a86-5523' --engine vm
+  stack:
+  esp_proto:esp_proto.tests.webusb_policy_replay.WUSB policy device 1a86-5523
+    local0 = {0 fields}
+    local1 = {1 fields}
+    local3 = {1 fields}
+  entry.report
+    idx = 0
+esp_proto.tests.webusb_policy_replay.WUSB policy device 1a86-55d3 (depth 0, Direct) vm
+  fail cases=1: assertion_failed
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy device 1a86-55d3' --engine vm
+  stack:
+  esp_proto:esp_proto.tests.webusb_policy_replay.WUSB policy device 1a86-55d3
+    local0 = {0 fields}
+    local1 = {1 fields}
+    local2 = {0 fields}
+    local3 = {1 fields}
+    local4 = {0 fields}
+  entry.report
+    idx = 0
+esp_proto.tests.webusb_policy_replay.WUSB policy device 1a86-7523 (depth 0, Direct) vm
+  fail cases=1: assertion_failed
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy device 1a86-7523' --engine vm
+  stack:
+  esp_proto:esp_proto.tests.webusb_policy_replay.WUSB policy device 1a86-7523
+    local0 = {0 fields}
+    local1 = {1 fields}
+    local3 = {1 fields}
+  entry.report
+    idx = 0
+esp_proto.tests.webusb_policy_replay.WUSB policy read 100-empty (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy read 100-empty returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy read 100-empty' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy read 100-stall (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy read 100-stall returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy read 100-stall' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy read 101-empty (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy read 101-empty returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy read 101-empty' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy read 101-mixed (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy read 101-mixed returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy read 101-mixed' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy read 101-stall (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy read 101-stall returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy read 101-stall' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy read babble (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy read babble returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy read babble' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy read oversize (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy read oversize returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy read oversize' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy read positive (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy read positive returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy read positive' --engine vm
+esp_proto.tests.webusb_policy_replay.WUSB policy read stall-empty-positive (depth 0, Direct) vm
+  fail cases=1: blood failure: test esp_proto.tests.webusb_policy_replay.WUSB policy read stall-empty-positive returned error esp_proto.webusb_policy.PolicyError (tag 1), propagated by '?' or 'fail'
+  rerun: blood test 'esp_proto.tests.webusb_policy_replay.WUSB policy read stall-empty-positive' --engine vm
+listed=0 picked=151 executed=151 passed=61 failed=90 skipped=0 refused=0

@@ -2198,7 +2198,7 @@
           "id": "webusb",
           "if": null,
           "needs": null,
-          "sha256": "75c26c3178c4e3b8e273376df90d2ce7d074e41a8ab1b188d19bcfae6f7b4719",
+          "sha256": "925bed24455c139287e04b91f353991690884eb0cc17f02cce001456c5f571da",
           "steps": [
             {
               "id": null,
@@ -2250,8 +2250,20 @@
             },
             {
               "id": null,
+              "name": "Actual original descriptor and read policy, Blood host integration",
+              "sha256": "bfdcebb7d6d04b99633312d656716051aa624516029f96e044598e7b37e6b74f",
+              "type": "run"
+            },
+            {
+              "id": null,
               "name": "Fake USB Device replay in Chrome",
               "sha256": "44ebbe5580336f92fa73ddae75a3377e7de2aa63c9271cd8ce565fb00cb55c93",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Blood WebUSB policy in Chrome (fake device)",
+              "sha256": "b84b85d547c37e593621289378ba06cd34615ecfba2a1d02ffb92827e143dce2",
               "type": "run"
             },
             {
@@ -2271,7 +2283,7 @@
       ],
       "name": "WebUSB evidence",
       "path": ".github/workflows/webusb.yml",
-      "sha256": "63da0e4c99d68a4b3348452d3bab97add5751b684a599b4246378c865fc4cc34",
+      "sha256": "e7b03b32b6cd33d08c0f7c3d3762b5287a0e548d4520d1e41ad661b764edf7ec",
       "triggers": {
         "pull_request": {
           "branches": [

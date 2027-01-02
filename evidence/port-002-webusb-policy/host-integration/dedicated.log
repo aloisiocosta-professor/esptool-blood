@@ -1,0 +1,20 @@
+9567836032394073da9f9273e90713a69216a37f5c93c6cc458decfe59b3e12b  <workspace>/policy-host-run/webusb-policy.PBuLskso/original-policy.json
+ac46718a913465d987c2bf6cae47b7ff6f6c16180ac4e9a398f0d3a57bedbf08  protocol.wasm
+ok listed=0 picked=163 executed=163 passed=163 failed=0 skipped=0 refused=0
+ok listed=0 picked=163 executed=163 passed=163 failed=0 skipped=0 refused=0
+ok: check
+ok: built wp_harness -> policy.wasm
+b9493a0a6108c51ffd793d9b48df7a8f10501b9c8526181734f9a9074c21065f  /tmp/tmp.y1iH3vdQcp/policy.wasm
+{"scope":"isolated test-only WASM ABI; production package not changed, no host integration/hardware","matched":140,"deliberate":11,"shortOutputCanaries":690,"additional":23,"fuzz":2048,"fuzzCanaries":2048,"fuzzSeed":"0x21cafe5d"}
+✔ real production Blood policy exports, no fallback (2.939161ms)
+✔ membership bypass rejected before claim on actual fake host (2.319536ms)
+PASS: 140 original WebUSB policy outcomes; 11 intentional hardenings; 21 host guards; actual Blood WASM, fake USB only
+✔ actual original fake traces, typed Blood policy and host guards (22.537434ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 108.821191

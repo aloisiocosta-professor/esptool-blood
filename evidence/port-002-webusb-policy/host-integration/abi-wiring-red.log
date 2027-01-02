@@ -1,0 +1,11 @@
+[check] rejected service_wiring: a `@c_fn` or `@export` function can be called from Blood only in its own package, and can't be a `fn(...)` value. One without `needs` can be called only in the body of a test, the program's `main` or a native library root, and in a callback there only if the function that takes it is `@inline` (esp_proto.webusb_policy.admit_device) at src/webusb_policy.blood:18:16 (expr 15)
+  --> src/webusb_policy.blood:18:16
+   |
+18 |     if vendor!=request_vendor() { fail .UnsupportedVendor }
+  hint: call a plain Blood helper instead. If the package is yours, move what the exported function does into one that both call, with `needs { ... }` for any services it uses
+[check] rejected service_wiring: a `@c_fn` or `@export` function can be called from Blood only in its own package, and can't be a `fn(...)` value. One without `needs` can be called only in the body of a test, the program's `main` or a native library root, and in a callback there only if the function that takes it is `@inline` (esp_proto.webusb_policy.read_step) at src/webusb_policy.blood:124:15 (expr 37)
+   --> src/webusb_policy.blood:124:15
+    |
+124 |     if length>read_limit() { fail .TransferSize }
+  hint: call a plain Blood helper instead. If the package is yours, move what the exported function does into one that both call, with `needs { ... }` for any services it uses
+error: 2 definition(s) refused

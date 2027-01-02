@@ -1,0 +1,69 @@
+namespace esp_proto.tests.webusb_policy_bounds
+
+test "WUSB policy selected alternate and current are explicit" {
+    // CDC first, split incomplete vendor alternatives, then complete alt 3.
+    let input=[1u8,0u8,0u8,2u8,2u8,0u8,0u8,2u8,0u8,1u8,3u8,
+               4u8,0u8,0u8,2u8,0u8,
+               4u8,1u8,0u8,255u8,1u8,0u8,0u8,2u8,
+               4u8,2u8,0u8,255u8,1u8,0u8,1u8,3u8,
+               4u8,3u8,0u8,255u8,2u8,0u8,0u8,2u8,0u8,1u8,3u8]
+    let target=esp_proto.webusb_policy.select_interface(input)?
+    assert target.interface_number==4u8 && target.alternate==3u8 && target.current_alternate==0u8
+    assert target.input==2u8 && target.output==3u8
+}
+test "WUSB policy normalized malformed headers endpoints and duplicates" {
+    let trunc=[4u8,0u8,0u8,255u8]
+    let missing=[4u8,0u8,0u8,255u8,1u8,0u8,0u8]
+    let kind=[4u8,0u8,0u8,255u8,1u8,2u8,0u8,2u8]
+    let direction=[4u8,0u8,0u8,255u8,1u8,0u8,2u8,2u8]
+    let duplicate=[4u8,0u8,0u8,255u8,2u8,0u8,0u8,2u8,1u8,0u8,2u8]
+    let count=[4u8,0u8,0u8,255u8,31u8]
+    let a=try esp_proto.webusb_policy.select_interface(trunc)
+    let b=try esp_proto.webusb_policy.select_interface(missing)
+    let c=try esp_proto.webusb_policy.select_interface(kind)
+    let d=try esp_proto.webusb_policy.select_interface(direction)
+    let e=try esp_proto.webusb_policy.select_interface(duplicate)
+    let f=try esp_proto.webusb_policy.select_interface(count)
+    assert a is .Err(ae) && ae is .MalformedDescriptor
+    assert b is .Err(be) && be is .MalformedDescriptor
+    assert c is .Err(ce) && ce is .MalformedDescriptor
+    assert d is .Err(de) && de is .MalformedDescriptor
+    assert e is .Err(ee) && ee is .MalformedDescriptor
+    assert f is .Err(fe) && fe is .DescriptorLimit
+}
+test "WUSB policy checked total descriptor and alternate limits" {
+    let too_large=[0u8;24321]
+    let excess=[0u8;1285]
+    for i in 0u64..256u64 { excess[i*5u64+1u64]=i.to_u8() }
+    excess[1280]=1u8
+    let a=try esp_proto.webusb_policy.select_interface(too_large)
+    let b=try esp_proto.webusb_policy.select_interface(excess)
+    assert a is .Err(ae) && ae is .DescriptorLimit
+    assert b is .Err(be) && be is .DescriptorLimit
+}
+test "WUSB policy typed IDs must fit u16" {
+    let a=try esp_proto.webusb_policy.admit_device(65536u32,0u32)
+    let b=try esp_proto.webusb_policy.admit_device(0x1a86u32,65536u32)
+    assert a is .Err(ae) && ae is .InvalidDeviceId
+    assert b is .Err(be) && be is .InvalidDeviceId
+}
+test "WUSB policy positive resets counter across both retry kinds" {
+    let stall=esp_proto.webusb_policy.read_step(98u32,1u8,0u32)?
+    assert stall.action==2u8 && stall.count==99u32
+    let empty=esp_proto.webusb_policy.read_step(stall.count,0u8,0u32)?
+    assert empty.action==1u8 && empty.count==100u32
+    let positive=esp_proto.webusb_policy.read_step(empty.count,0u8,64u32)?
+    assert positive.action==0u8 && positive.count==0u32
+    let next=esp_proto.webusb_policy.read_step(positive.count,1u8,0u32)?
+    assert next.action==2u8 && next.count==1u32
+    let bad=try esp_proto.webusb_policy.read_step(101u32,0u8,1u32)
+    assert bad is .Err(e) && e is .InvalidState
+}
+test "WUSB policy repeated alternate or contradictory current setting is malformed" {
+    let duplicate=[4u8,0u8,0u8,255u8,0u8,4u8,0u8,0u8,255u8,0u8]
+    let conflict=[4u8,0u8,0u8,255u8,0u8,4u8,1u8,1u8,255u8,0u8]
+    let a=try esp_proto.webusb_policy.select_interface(duplicate)
+    let b=try esp_proto.webusb_policy.select_interface(conflict)
+    assert a is .Err(ae) && ae is .MalformedDescriptor
+    assert b is .Err(be) && be is .MalformedDescriptor
+}

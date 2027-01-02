@@ -1,0 +1,15 @@
+baseline record verified
+check record verified
+lint record verified
+native record verified
+vm record verified
+ubsan record verified
+wasm-build record verified
+webusb record verified
+lifecycle record verified
+serial record verified
+session record verified
+workflow record verified
+artifact-hash record verified
+chrome record verified
+PASS: 14 WebUSB candidate manifests verified

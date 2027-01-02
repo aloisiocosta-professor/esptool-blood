@@ -1,0 +1,14 @@
+ok: built esp_proto -> protocol.wasm
+ac46718a913465d987c2bf6cae47b7ff6f6c16180ac4e9a398f0d3a57bedbf08  protocol.wasm
+[eval]:1
+const fs=require(\x27fs\x27);let w=new WebAssembly.Module(fs.readFileSync(\x27protocol.wasm\x27));console.log(WebAssembly.Module.exports(w).filter(x=>x.name.startsWith(\x27esp_\x27)).length)
+                 ^
+Expected unicode escape
+
+SyntaxError: Invalid or unexpected token
+    at makeContextifyScript (node:internal/vm:194:14)
+    at compileScript (node:internal/process/execution:388:10)
+    at evalTypeScript (node:internal/process/execution:260:22)
+    at node:internal/main/eval_string:71:3
+
+Node.js v24.24.0

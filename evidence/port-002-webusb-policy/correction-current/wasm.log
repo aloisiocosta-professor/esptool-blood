@@ -1,0 +1,4 @@
+ok: check
+ok: built wp_harness -> policy.wasm
+ae2a866b2a831944a3a5d3f33d30aa0ce859b0834e1f1ddf1dfdf39096c20b3a  /tmp/tmp.oSf0C0RVCW/policy.wasm
+{"scope":"isolated test-only WASM ABI; production package not changed, no host integration/hardware","matched":140,"deliberate":11,"shortOutputCanaries":690,"additional":23,"fuzz":2048,"fuzzCanaries":2048,"fuzzSeed":"0x21cafe5d"}
