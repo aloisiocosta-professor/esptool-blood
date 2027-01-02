@@ -1,0 +1,6 @@
+# Generic ESPError qualification
+Scope: only JavaScript constructor, name, message, prototype and derived class; no device, other errors, root package export, or Blood error translation claimed.
+
+Upstream pinned commit a7d2f6ff48eafa1a51b13986d9ea4a975e565912; exact file blob 8ae26a9ea070d9f2af1933c029b77058400c132f, Apache-2.0. The test oracle captures observed Node Error behavior including omitted, empty, Unicode, newline and NUL messages, and a synthetic subclass. The upstream class alone was extracted from the pinned source and stripped of TypeScript annotations via Node 24.24.0 stripTypeScriptTypes without other upstream classes. Running the same assertions against it in a memory module passed 2/2 (exit 0).
+
+RED: commit 33d1376291d90df9958d4e642f66f603051a7318, base tree lacking web/error.mjs (verified path lookup 404 and recursive tree). Retrieved exact test source and ran it in memory; missing relative import ERR_MODULE_NOT_FOUND, exit 1. This is missing host export evidence, not a behavioral failure from an existing implementation; local filesystem is read-only. GREEN candidate qualification is recorded separately after reading back committed bytes. To reproduce in a checkout: `node --test tests/esp-error-contract.test.mjs`. This boundary module does not claim full parity for the public package root or error mappings.
