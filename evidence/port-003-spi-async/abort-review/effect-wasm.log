@@ -1,0 +1,125 @@
+55f79588b67ac86d809925e808601623bfbc518f287f1ae67dd00b827724ff70  /workspace/scratch/43789acd8537/esptool-blood-work/spi-abort-correct/evidence/replay-current/spi-effect-wasm.B1jr0fNg/original.json
+5998c743636259f075af7370e85cbe6f498227ec4a9725e501bbab85c4f78723  /workspace/scratch/43789acd8537/esptool-blood-work/spi-abort-correct/evidence/replay-current/spi-effect-wasm.B1jr0fNg/extra.json
+952aa4d8f5fe1759c6914c8165ebaeef5d696926380e1b2677388856b4ebaa35  /workspace/scratch/43789acd8537/esptool-blood-work/spi-abort-correct/evidence/replay-current/spi-effect-wasm.B1jr0fNg/generated.blood.txt
+ok: built esp_proto -> spi-effect.wasm
+PASS 0 SPI original jedec-esp8266
+PASS 1 SPI original jedec-esp32
+PASS 2 SPI original jedec-esp32s2
+PASS 3 SPI original jedec-esp32s3
+PASS 4 SPI original jedec-esp32s31
+PASS 5 SPI original jedec-esp32c3
+PASS 6 SPI original jedec-esp32c2
+PASS 7 SPI original jedec-esp32c6
+PASS 8 SPI original jedec-esp32c61
+PASS 9 SPI original jedec-esp32c5
+PASS 10 SPI original jedec-esp32e22
+PASS 11 SPI original jedec-esp32h2
+PASS 12 SPI original jedec-esp32h21
+PASS 13 SPI original jedec-esp32p4
+PASS 14 SPI original jedec-esp32h4
+PASS 15 SPI original size-known
+PASS 16 SPI original size-alias
+PASS 17 SPI original size-unknown
+PASS 18 SPI original all-ones
+PASS 19 SPI original all-zero
+PASS 20 SPI original sfdp
+PASS 21 SPI original sfdp-zero-address
+PASS 22 SPI original read-too-many-bits
+PASS 23 SPI original write-length-preflight
+PASS 24 SPI original busy-timeout
+PASS 25 SPI original extra-sfdp-esp8266-0
+PASS 26 SPI original extra-sfdp-esp8266-16777215
+PASS 27 SPI original extra-sfdp-esp8266-1193046
+PASS 28 SPI original extra-sfdp-esp32-0
+PASS 29 SPI original extra-sfdp-esp32-16777215
+PASS 30 SPI original extra-sfdp-esp32-1193046
+PASS 31 SPI original extra-sfdp-esp32s2-0
+PASS 32 SPI original extra-sfdp-esp32s2-16777215
+PASS 33 SPI original extra-sfdp-esp32s2-1193046
+PASS 34 SPI original extra-sfdp-esp32s3-0
+PASS 35 SPI original extra-sfdp-esp32s3-16777215
+PASS 36 SPI original extra-sfdp-esp32s3-1193046
+PASS 37 SPI original extra-sfdp-esp32s31-0
+PASS 38 SPI original extra-sfdp-esp32s31-16777215
+PASS 39 SPI original extra-sfdp-esp32s31-1193046
+PASS 40 SPI original extra-sfdp-esp32c3-0
+PASS 41 SPI original extra-sfdp-esp32c3-16777215
+PASS 42 SPI original extra-sfdp-esp32c3-1193046
+PASS 43 SPI original extra-sfdp-esp32c2-0
+PASS 44 SPI original extra-sfdp-esp32c2-16777215
+PASS 45 SPI original extra-sfdp-esp32c2-1193046
+PASS 46 SPI original extra-sfdp-esp32c6-0
+PASS 47 SPI original extra-sfdp-esp32c6-16777215
+PASS 48 SPI original extra-sfdp-esp32c6-1193046
+PASS 49 SPI original extra-sfdp-esp32c61-0
+PASS 50 SPI original extra-sfdp-esp32c61-16777215
+PASS 51 SPI original extra-sfdp-esp32c61-1193046
+PASS 52 SPI original extra-sfdp-esp32c5-0
+PASS 53 SPI original extra-sfdp-esp32c5-16777215
+PASS 54 SPI original extra-sfdp-esp32c5-1193046
+PASS 55 SPI original extra-sfdp-esp32e22-0
+PASS 56 SPI original extra-sfdp-esp32e22-16777215
+PASS 57 SPI original extra-sfdp-esp32e22-1193046
+PASS 58 SPI original extra-sfdp-esp32h2-0
+PASS 59 SPI original extra-sfdp-esp32h2-16777215
+PASS 60 SPI original extra-sfdp-esp32h2-1193046
+PASS 61 SPI original extra-sfdp-esp32h21-0
+PASS 62 SPI original extra-sfdp-esp32h21-16777215
+PASS 63 SPI original extra-sfdp-esp32h21-1193046
+PASS 64 SPI original extra-sfdp-esp32p4-0
+PASS 65 SPI original extra-sfdp-esp32p4-16777215
+PASS 66 SPI original extra-sfdp-esp32p4-1193046
+PASS 67 SPI original extra-sfdp-esp32h4-0
+PASS 68 SPI original extra-sfdp-esp32h4-16777215
+PASS 69 SPI original extra-sfdp-esp32h4-1193046
+PASS 70 SPI mock fault event 0
+PASS 71 SPI mock fault event 1
+PASS 72 SPI mock fault event 2
+PASS 73 SPI mock fault event 3
+PASS 74 SPI mock fault event 4
+PASS 75 SPI mock fault event 5
+PASS 76 SPI mock fault event 6
+PASS 77 SPI mock fault event 7
+PASS 78 SPI mock fault event 8
+PASS 79 SPI mock fault event 9
+PASS 80 SPI mock fault event 10
+PASS 81 SPI mock fault event 11
+PASS 82 SPI mock fault event 12
+PASS 83 SPI pure original size code group 0
+PASS 84 SPI pure original size code group 1
+PASS 85 SPI pure original size code group 2
+PASS 86 SPI pure original size code group 3
+PASS 87 SPI pure original size code group 4
+PASS 88 SPI pure original size code group 5
+PASS 89 SPI pure original size code group 6
+PASS 90 SPI pure original size code group 7
+PASS 91 SPI pure original size code group 8
+PASS 92 SPI pure original size code group 9
+PASS 93 SPI pure original size code group 10
+PASS 94 SPI pure original size code group 11
+PASS 95 SPI pure original size code group 12
+PASS 96 SPI pure original size code group 13
+PASS 97 SPI pure original size code group 14
+PASS 98 SPI pure original size code group 15
+PASS 99 SPI preflight rejects unsafe/invalid request without any effects
+PASS 100 SPI pure plan explicit zero address and legacy/non-MSB profile
+PASS 101 SPI pure failure classification requires session recovery only after uncertain writes
+PASS 102 SPI actual pre-read disconnected mock, no writes and typed result
+EXPECTED TRAP 103 incorrect register write value
+EXPECTED TRAP 104 unconsumed expected register event
+{
+  "wasmCases": 103,
+  "repeatCases": 103,
+  "originalTraces": 70,
+  "originalEvents": 1024,
+  "originalWrites": 549,
+  "zeroAddressCorrections": 16,
+  "executedProjectedEvents": 1040,
+  "executedProjectedWrites": 565,
+  "failAtEventCases": 13,
+  "negativeControls": 2,
+  "sizeCodes": 256,
+  "wasmSha256": "9322883a5623ca8fda5ce43c8ec9be65578c96e895c753dff898e48f53dc71f4",
+  "scope": "actual compiled Blood mock register effects / no device or production export"
+}
+exit=0

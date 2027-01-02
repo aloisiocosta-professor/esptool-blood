@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "issue": 24,
+  "parent": "836266769b3baa1d57413ecb6752f98ada7dc0cd",
+  "upstream": "a7d2f6ff48eafa1a51b13986d9ea4a975e565912",
+  "timestamp": "2027-01-02T00:37:39.132789+00:00",
+  "red_exit": 1,
+  "green_exit": 0,
+  "native_exit": 0,
+  "effect_wasm_exit": 0,
+  "native": 605,
+  "ubsan": 605,
+  "vm": 18,
+  "scope": "Node test-only mock provider; no physical",
+  "wasm_sha256": "114fd5219a23b3c68e57c2878623b861b9dfcb1672bef6ffa9fb0ce568a5fcd4",
+  "files": {
+    "tools/spi-async-adapter.mjs": "287cb8e35360f576f32a32e9f0974e59ddaf19213120c3355764cccd21e02f6a",
+    "tools/spi-async-replay.mjs": "0d45c9ade283d335cb64980c5c53c3e8071b700c917a532859b90bf51b7a859d",
+    "evidence/port-003-spi-async/abort-review/README.md": "3c3126cb0ad0a1b4308123a5e811748e8e1d25b3bd2a668833544cdb056f79f2",
+    "evidence/port-003-spi-async/abort-review/effect-wasm.log": "c361b91d095f4a065f0030d2cff247f33e1a226e34979ce8b6d0a977430f459c",
+    "evidence/port-003-spi-async/abort-review/green.log": "bf305a26522f1c73dca7e4d0f194cb70cba1177ae7c9203b76ade80f83d33d23",
+    "evidence/port-003-spi-async/abort-review/native.log": "9c582d5ebea082e89428c1876c36b525bc67416a89d89a7755a79edb5a2a9ff6",
+    "evidence/port-003-spi-async/abort-review/red.log": "f4a53d7538817ebc87ae29d677ba9f8712647ba7eff46aeb0435b4905a1b20a8"
+  }
+}

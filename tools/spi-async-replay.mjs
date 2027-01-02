@@ -147,8 +147,81 @@ const pending=slow.run(args);await seen;args[0]=0;await assert.rejects(slow.run(
  await assert.rejects(session.run(proxy),e=>e.code===-7&&e.detail===1);
  assert.match(String(await reentrant),/transaction active/);assert.equal(effects,2);assert.equal(retired,0);
 }
+// AbortSignal's ordinary property is caller-controlled. Use the actual
+// compiled continuation to expose cancelled or stale fake register effects.
+{
+ const {trace,args}=fixture(sample);
+ async function probe(mode){
+  let generation=1,retired=0,getterCalls=0,effects=[];
+  const abort=new AbortController();
+  if(mode==='already-aborted')abort.abort();
+  Object.defineProperty(abort.signal,'aborted',{get(){
+   getterCalls++;
+   if(mode==='epoch-switch'&&getterCalls===5)generation++;
+   return false;
+  }});
+  const session=createSpiMockSession(core,{get generation(){return generation;},retire(){retired++;generation++;},async effect(kind,address,value){
+   effects.push({kind,address,value,generation});
+   const expected=trace[effects.length-1];
+   assert.equal(kind,expected.op==='readReg'?1:2);assert.equal(address,expected.address);
+   if(kind===2)assert.equal(value,expected.value);
+   return {error:0,value:kind===1?expected.value:0};
+  }});
+  let result,error;
+  try {result=await session.run(args,abort.signal);}catch(e){error=String(e);}
+  return {getterCalls,effectCount:effects.length,writes:effects.filter(x=>x.kind===2).length,staleEffects:effects.filter(x=>x.generation!==1),retired,result,error};
+ }
+ const aborted=await probe('already-aborted');
+ const switched=await probe('epoch-switch');
+ console.log(JSON.stringify({abortShadow:aborted,abortGetterEpochSwitch:switched}));
+ assert.equal(aborted.getterCalls,0);assert.equal(aborted.effectCount,0);assert.equal(aborted.retired,1);assert.match(aborted.error,/epoch changed or aborted/);
+ assert.equal(switched.getterCalls,0);assert.equal(switched.effectCount,trace.length);assert.equal(switched.staleEffects.length,0);assert.equal(switched.retired,0);assert.equal(switched.result.raw,sample.status>>>0);
+}
+// Invalid signal receivers, including proxy wrappers whose Node intrinsic
+// could otherwise read caller-controlled symbol properties, fail before I/O.
+{
+ const {args}=fixture(sample);let effects=0,retired=0,proxyTraps=0;
+ const session=createSpiMockSession(core,{generation:1,retire(){retired++;},async effect(){effects++;assert.fail('invalid signal effect');}});
+ const symbolAbort=new AbortController();symbolAbort.abort();
+ const cancelledSlot=Object.getOwnPropertySymbols(symbolAbort.signal).find(key=>key.description==='kAborted');
+ assert(cancelledSlot,'pinned Node AbortSignal intrinsic backing descriptor required');
+ let symbolGetterCalls=0;
+ Object.defineProperty(symbolAbort.signal,cancelledSlot,{get(){symbolGetterCalls++;return false;}});
+ const invalid=[{},null,Object.create(AbortSignal.prototype),new Proxy(new AbortController().signal,{get(target,key,receiver){proxyTraps++;return Reflect.get(target,key,receiver);}}),symbolAbort.signal];
+ for(const signal of invalid)await assert.rejects(session.run(args,signal),/invalid SPI AbortSignal/);
+ assert.equal(effects,0);assert.equal(retired,0);assert.equal(proxyTraps,0);assert.equal(symbolGetterCalls,0);
+}
+// Invalid symbol getter installed after the first awaited read retires the
+// wrapper without allowing the next register effect or executing the getter.
+{
+ const {trace,args}=fixture(sample);let effects=0,retired=0,getterCalls=0;
+ const abort=new AbortController();
+ const slot=Object.getOwnPropertySymbols(abort.signal).find(key=>key.description==='kAborted');
+ assert(slot);
+ const session=createSpiMockSession(core,{generation:1,retire(){retired++;},async effect(kind,address){
+  assert.equal(kind,1);assert.equal(address,trace[0].address);effects++;
+  Object.defineProperty(abort.signal,slot,{get(){getterCalls++;return false;}});
+  return {error:0,value:trace[0].value};
+ }});
+ await assert.rejects(session.run(args,abort.signal),/invalid SPI AbortSignal/);
+ assert.equal(effects,1);assert.equal(retired,1);assert.equal(getterCalls,0);
+}
+// A provider property lookup can itself change epoch synchronously. Recheck
+// after retrieving the method, before invoking the captured effect function.
+{
+ const {trace,args}=fixture(sample);let generation=1,retired=0,effects=0;
+ const provider={get generation(){return generation;},retire(){retired++;generation++;},get effect(){
+  if(effects===2)generation++;
+  return async(kind,address,value)=>{
+   const expected=trace[effects++];assert.equal(address,expected.address);
+   return {error:0,value:kind===1?expected.value:0};
+  };
+ }};
+ await assert.rejects(createSpiMockSession(core,provider).run(args),/epoch changed or aborted/);
+ assert.equal(effects,2);assert.equal(retired,1);
+}
 // Corrupt continuation fields must never produce a register effect.
 for(const state of [[1,1,0,0,0,0],[4,0,0,0,0,0],[8,0,0,0,0,0],[0,0,0,0,1,0],[1,0,1,0,0,0]]){
  assert.equal(core.step(fixture(sample).args,state,0,0).code,-5);
 }
-console.log(JSON.stringify({cases,events,faults,disconnects,zeroCorrections,sizeCases,epochStale:1,exclusiveAndSnapshot:1,customSliceRedirect:1,reentrantAccessor:1,denseCopyAndProxy:5,invalidStates:5,wasmSha256:createHash('sha256').update(bytes).digest('hex'),scope:'test-only compiled Blood async state and synthetic awaitable register provider'},null,2));
+console.log(JSON.stringify({cases,events,faults,disconnects,zeroCorrections,sizeCases,epochStale:1,exclusiveAndSnapshot:1,customSliceRedirect:1,reentrantAccessor:1,denseCopyAndProxy:5,abortShadow:2,invalidAbortSignals:5,lateInvalidSignal:1,preEffectEpoch:1,invalidStates:5,wasmSha256:createHash('sha256').update(bytes).digest('hex'),scope:'test-only compiled Blood async state and synthetic awaitable register provider'},null,2));

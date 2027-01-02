@@ -1,0 +1,22 @@
+ok: built esp_proto -> spi-async.wasm
+{"reentrantAccessorEffects":0,"retired":0,"outerError":"RangeError: invalid SPI ABI input","nestedError":"undefined"}
+{"abortShadow":{"getterCalls":28,"effectCount":13,"writes":7,"staleEffects":[],"retired":0,"result":{"raw":1458415,"size":"4MB"}},"abortGetterEpochSwitch":{"getterCalls":5,"effectCount":3,"writes":1,"staleEffects":[{"kind":2,"address":1610620968,"value":23,"generation":2}],"retired":1,"error":"Error: SPI epoch changed or aborted"}}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+28 !== 0
+
+    at file:///workspace/scratch/43789acd8537/esptool-blood-work/spi-abort-correct/tools/spi-async-replay.mjs:177:9 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 28,
+  expected: 0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0
+exit=1

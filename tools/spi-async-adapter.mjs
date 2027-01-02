@@ -1,6 +1,8 @@
 /** Harness-only async provider boundary. All register selection, sequencing
  *  poll bounds, typed recovery and size mapping are compiled Blood. No hardware
  *  binding. The caller supplies one exclusive provider epoch. */
+import {isProxy} from 'node:util/types';
+const abortedGetter=Object.getOwnPropertyDescriptor(AbortSignal.prototype,'aborted').get;
 export function createSpiMockSession(core,provider) {
  let retired=false,busy=false;
  const epoch=provider.generation;
@@ -27,7 +29,26 @@ export function createSpiMockSession(core,provider) {
     request[i]=value;
    }
    Object.freeze(request);
-   const verify=()=>{if(provider.generation!==epoch||signal?.aborted){retire();throw Error('SPI epoch changed or aborted');}};
+   // This test adapter runs on Node: the Node intrinsic reads symbol-backed
+   // state, so reject proxy receivers rather than letting traps spoof it.
+   // Only an omitted signal or a direct native AbortSignal is accepted.
+   const verify=()=>{
+    let aborted=false;
+    try {
+     if(signal!==undefined){
+      if(signal===null||typeof signal!=='object'||isProxy(signal)||Object.getPrototypeOf(signal)!==AbortSignal.prototype)throw TypeError('invalid receiver');
+      // Node's intrinsic accesses symbol properties. Do not allow a caller
+      // to replace their data descriptors with executable getters mid-flight.
+      for(const key of Object.getOwnPropertySymbols(signal)){
+       if(!Object.hasOwn(Object.getOwnPropertyDescriptor(signal,key),'value'))throw TypeError('invalid signal symbol');
+      }
+      aborted=Reflect.apply(abortedGetter,signal,[]);
+     }
+    }
+    catch(e){if(effectIssued)retire();throw TypeError('invalid SPI AbortSignal',{cause:e});}
+    // Check the epoch AFTER reading cancellation, before a fake effect.
+    if(aborted||provider.generation!==epoch){retire();throw Error('SPI epoch changed or aborted');}
+   };
    let state=[0,0,0,0,0,0],error=0,value=0;
    for(;;){
     verify();
@@ -42,8 +63,12 @@ export function createSpiMockSession(core,provider) {
     if(r.code!==1&&r.code!==2){retire();throw Error('invalid SPI effect');}
     state=r.state;
     let reply;
-    effectIssued=true;
-    try {reply=await provider.effect(r.code,r.address,r.value);}
+    try {
+     const effect=provider.effect,kind=r.code,address=r.address,data=r.value;
+     verify();
+     effectIssued=true;
+     reply=await Reflect.apply(effect,provider,[kind,address,data]);
+    }
     catch(e){retire();throw e;}
     verify();
     if(!reply||![0,1,2,3].includes(reply.error)||!Number.isInteger(reply.value)||reply.value<0||reply.value>0xffffffff){retire();throw Error('invalid SPI effect reply');}
