@@ -1,7 +1,7 @@
 {
-  "job_count": 24,
+  "job_count": 25,
   "schema": 1,
-  "workflow_count": 22,
+  "workflow_count": 23,
   "workflows": [
     {
       "jobs": [
@@ -774,6 +774,58 @@
             "develop",
             "main",
             "feature/**"
+          ]
+        }
+      }
+    },
+    {
+      "jobs": [
+        {
+          "continue_on_error": null,
+          "id": "code-unit-only",
+          "if": null,
+          "needs": null,
+          "sha256": "49a982878bb1cdb9eb8498155ac6e4649222ed198188133be12f1acac36d42f2",
+          "steps": [
+            {
+              "id": null,
+              "name": null,
+              "sha256": "940a764523e2e0ede2a23c0b81d61e44c250757b100e2e18e2083c5aa3158c38",
+              "type": "uses"
+            },
+            {
+              "id": null,
+              "name": "Install pinned Blood and LLVM",
+              "sha256": "58aa97f9607e6aef459f00ae655f2e514e81045a6c286f8ca4581bc8801dec0f",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Exact source and native VM tests",
+              "sha256": "b9bebafebb111c86d9956733762aac2560a3fe4b8a8147825b347a0cb64535da",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Native and WASM synthetic differential",
+              "sha256": "d72766aec9be3736fe6ddb00342a5c71eea80866978a1ec91be89c23b2bf2506",
+              "type": "run"
+            }
+          ]
+        }
+      ],
+      "name": "Generic code unit conversion evidence",
+      "path": ".github/workflows/code-unit-alpha.yml",
+      "sha256": "b42fa92dfd01fe3177ada91357f8edd782b9fb536c783a645aee1996fc798b40",
+      "triggers": {
+        "pull_request": {
+          "branches": [
+            "develop"
+          ],
+          "paths": [
+            "alpha/code-unit/**",
+            ".github/workflows/code-unit-alpha.yml",
+            "evidence/ci-efficiency/inventory-current.json"
           ]
         }
       }

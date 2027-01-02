@@ -1,0 +1,279 @@
+{
+  "schema": 1,
+  "upstream": "a7d2f6ff48eafa1a51b13986d9ea4a975e565912",
+  "path": "src/util.ts",
+  "lines": [
+    40,
+    46
+  ],
+  "blob": "8b63a6e0534db27ee8ce8f92c31ea957e681e5b5",
+  "execution": "V8 isolated tool runtime; source extracted from pinned GitHub file and only export and TypeScript string annotation removed; no unrelated code loaded",
+  "oracle": "each UTF-16 code unit masked with 255",
+  "cases": [
+    {
+      "id": 1,
+      "input": [],
+      "expected": [],
+      "observed": [],
+      "type": "[object Uint8Array]",
+      "pass": true
+    },
+    {
+      "id": 2,
+      "input": [
+        65
+      ],
+      "expected": [
+        65
+      ],
+      "observed": [
+        65
+      ],
+      "type": "[object Uint8Array]",
+      "pass": true
+    },
+    {
+      "id": 3,
+      "input": [
+        65,
+        66,
+        67
+      ],
+      "expected": [
+        65,
+        66,
+        67
+      ],
+      "observed": [
+        65,
+        66,
+        67
+      ],
+      "type": "[object Uint8Array]",
+      "pass": true
+    },
+    {
+      "id": 4,
+      "input": [
+        0
+      ],
+      "expected": [
+        0
+      ],
+      "observed": [
+        0
+      ],
+      "type": "[object Uint8Array]",
+      "pass": true
+    },
+    {
+      "id": 5,
+      "input": [
+        255
+      ],
+      "expected": [
+        255
+      ],
+      "observed": [
+        255
+      ],
+      "type": "[object Uint8Array]",
+      "pass": true
+    },
+    {
+      "id": 6,
+      "input": [
+        256
+      ],
+      "expected": [
+        0
+      ],
+      "observed": [
+        0
+      ],
+      "type": "[object Uint8Array]",
+      "pass": true
+    },
+    {
+      "id": 7,
+      "input": [
+        65535
+      ],
+      "expected": [
+        255
+      ],
+      "observed": [
+        255
+      ],
+      "type": "[object Uint8Array]",
+      "pass": true
+    },
+    {
+      "id": 8,
+      "input": [
+        233
+      ],
+      "expected": [
+        233
+      ],
+      "observed": [
+        233
+      ],
+      "type": "[object Uint8Array]",
+      "pass": true
+    },
+    {
+      "id": 9,
+      "input": [
+        8364
+      ],
+      "expected": [
+        172
+      ],
+      "observed": [
+        172
+      ],
+      "type": "[object Uint8Array]",
+      "pass": true
+    },
+    {
+      "id": 10,
+      "input": [
+        55357,
+        56832
+      ],
+      "expected": [
+        61,
+        0
+      ],
+      "observed": [
+        61,
+        0
+      ],
+      "type": "[object Uint8Array]",
+      "pass": true
+    },
+    {
+      "id": 11,
+      "input": [
+        55296
+      ],
+      "expected": [
+        0
+      ],
+      "observed": [
+        0
+      ],
+      "type": "[object Uint8Array]",
+      "pass": true
+    },
+    {
+      "id": 12,
+      "input": [
+        56320
+      ],
+      "expected": [
+        0
+      ],
+      "observed": [
+        0
+      ],
+      "type": "[object Uint8Array]",
+      "pass": true
+    },
+    {
+      "id": 13,
+      "input": [
+        101,
+        769
+      ],
+      "expected": [
+        101,
+        1
+      ],
+      "observed": [
+        101,
+        1
+      ],
+      "type": "[object Uint8Array]",
+      "pass": true
+    },
+    {
+      "id": 14,
+      "input": [
+        0,
+        128,
+        255,
+        256
+      ],
+      "expected": [
+        0,
+        128,
+        255,
+        0
+      ],
+      "observed": [
+        0,
+        128,
+        255,
+        0
+      ],
+      "type": "[object Uint8Array]",
+      "pass": true
+    },
+    {
+      "id": 15,
+      "input": [
+        13,
+        10
+      ],
+      "expected": [
+        13,
+        10
+      ],
+      "observed": [
+        13,
+        10
+      ],
+      "type": "[object Uint8Array]",
+      "pass": true
+    },
+    {
+      "id": 16,
+      "input": [
+        97,
+        0,
+        98
+      ],
+      "expected": [
+        97,
+        0,
+        98
+      ],
+      "observed": [
+        97,
+        0,
+        98
+      ],
+      "type": "[object Uint8Array]",
+      "pass": true
+    },
+    {
+      "id": 17,
+      "input": [
+        55348,
+        56606
+      ],
+      "expected": [
+        52,
+        30
+      ],
+      "observed": [
+        52,
+        30
+      ],
+      "type": "[object Uint8Array]",
+      "pass": true
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+namespace code_unit_alpha.tests.convert_test
+
+test "ASCII and truncation contract" {
+    assert code_unit_alpha.convert.low_byte(65) == 65
+    assert code_unit_alpha.convert.low_byte(255) == 255
+    assert code_unit_alpha.convert.low_byte(256) == 0
+    assert code_unit_alpha.convert.low_byte(65535) == 255
+}
+test "surrogate and unicode code units" {
+    assert code_unit_alpha.convert.low_byte(55357) == 61
+    assert code_unit_alpha.convert.low_byte(56832) == 0
+    assert code_unit_alpha.convert.low_byte(8364) == 172
+}
