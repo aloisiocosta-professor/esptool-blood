@@ -29,7 +29,8 @@ Cada célula conta somente conclusões success entre runs retornados para o SHA/
 
 ## Retenções e governança
 
-- [PR #57 / Issue #24](https://github.com/aloisiocosta-professor/esptool-blood/pull/57): open, not merged; interrupted review retained; no re-review attempted.
+- [PR #57](https://github.com/aloisiocosta-professor/esptool-blood/pull/57), vinculado à [Issue #21](https://github.com/aloisiocosta-professor/esptool-blood/issues/21): aberto, não integrado; revisão interrompida preservada, sem nova tentativa.
+- [Issue #24](https://github.com/aloisiocosta-professor/esptool-blood/issues/24): retenção separada; revisão interrompida preservada, sem nova tentativa.
 - [Issue #25](https://github.com/aloisiocosta-professor/esptool-blood/issues/25#issuecomment-8293267284): WIP native mock + continuation separately reviewed; not integrated, production async ABI and hosted CI not certified. SHA `c6e3a77b7033d3990893e4507d6efe95f9a878c8`.
 - [Issue #55](https://github.com/aloisiocosta-professor/esptool-blood/issues/55#issuecomment-8295404062): Stage C WIP separately reviewed; not on checkpoint develop; PR #61 integration in progress outside this checkpoint. SHA `55e0ed99c7efb61b682e2ffc306a2c4ef21df329`.
 
@@ -50,7 +51,7 @@ Stage A/B integrados (#56/#58), observacionais; Stage C não representa promoç�
 | [#18](https://github.com/aloisiocosta-professor/esptool-blood/issues/18) [PORT-004.1] Perfis e métodos dos 15 chips | — | Inventariar métodos não comprovados e limitações, preservando os snapshots. |
 | [#19](https://github.com/aloisiocosta-professor/esptool-blood/issues/19) [PORT-004.2] Formatos de imagem e Intel HEX | #18 | Rastrear casos faltantes de conformidade pública, sem novo código. |
 | [#20](https://github.com/aloisiocosta-professor/esptool-blood/issues/20) [PORT-004.3] Planejamento puro de flash e compressão | #18 | Inventário de lacunas já registradas; sem afirmar cobertura de streaming. |
-| [#21](https://github.com/aloisiocosta-professor/esptool-blood/issues/21) [PORT-002.2] Adaptador WebUSB WCH CH340/CH341 | #16 | Inventário do escopo de mocks e plataformas ainda sem confirmação. |
+| [#21](https://github.com/aloisiocosta-professor/esptool-blood/issues/21) [PORT-002.2] Adaptador WebUSB WCH CH340/CH341 | #16 | PR #57 retido: não repetir revisão interrompida nem contornar limite; preservar evidências anteriores. |
 | [#22](https://github.com/aloisiocosta-professor/esptool-blood/issues/22) [PORT-002.3] Observabilidade e API de transporte | #16 | Relacionar observabilidade e contratos públicos aos receipts. |
 | [#23](https://github.com/aloisiocosta-professor/esptool-blood/issues/23) [PORT-003.2] Conexão completa e ciclo de sessão | #16, #17, #18 | Rastrear limites e lacunas de conformidade, sem operação física. |
 | [#24](https://github.com/aloisiocosta-professor/esptool-blood/issues/24) [PORT-003.3] Leitura flash, ID SPI e verificação MD5 | #17, #18, #23, #25 | Retido: não repetir revisão interrompida nem contornar limite. |

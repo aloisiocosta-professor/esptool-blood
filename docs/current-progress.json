@@ -2817,9 +2817,14 @@
   "held": [
     {
       "pr": 57,
-      "issue": 24,
+      "issue": 21,
       "state": "open, not merged; interrupted review retained; no re-review attempted",
       "source": "https://github.com/aloisiocosta-professor/esptool-blood/pull/57"
+    },
+    {
+      "issue": 24,
+      "state": "separately held; interrupted review retained; no re-review attempted",
+      "source": "https://github.com/aloisiocosta-professor/esptool-blood/issues/24"
     },
     {
       "issue": 25,
@@ -2923,7 +2928,7 @@
       "planningDependencies": [
         16
       ],
-      "nextSafeStep": "Inventário do escopo de mocks e plataformas ainda sem confirmação."
+      "nextSafeStep": "PR #57 retido: não repetir revisão interrompida nem contornar limite; preservar evidências anteriores."
     },
     {
       "number": 22,
