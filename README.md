@@ -2,7 +2,11 @@
 
 Port experimental, público e independente do [esptool-js](https://github.com/espressif/esptool-js) para a linguagem Blood e WebAssembly. O objetivo é preservar o comportamento do original e deixar somente a integração com as APIs do navegador na camada host. **Não é um gravador de firmware utilizável ainda.**
 
-## Estado da portagem em develop — primeira fila integrada (snapshot de 01/01/2027)
+## Estado observado mais recente
+
+Consulte o [checkpoint datado de 02/01/2027](docs/current-progress.md) e seu [registro de evidências legível por agentes](docs/current-progress.json). Ele distingue integrações, runs observados, pendências, WIP e limitações; não é acompanhamento ao vivo, certificação de hardware ou release.
+
+## Estado histórico da primeira fila integrada (snapshot de 01/01/2027)
 
 A referência de código auditada é `ca1afe604b5210477d65f09e19bdd362df4b98cd`, não uma release. O projeto tem 34 símbolos FFI Blood distintos, 15 perfis de chips declarativos e oito famílias com observações de registradores estáveis (sete pendentes). A API pública integral do esptool-js — 22 exports de runtime, tipos e métodos — não está pronta. Nenhum hardware foi conectado aos testes; não use este código para gravar firmware real.
 
