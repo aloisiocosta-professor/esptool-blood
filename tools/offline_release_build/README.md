@@ -10,7 +10,7 @@ Explicit interface (one line; placeholders must be supplied from independently t
 python3 -B tools/offline_release_build/builder.py --commit COMMIT --tree TREE --output NEW_PATH.zip --readme README_PATH --readme-sha256 README_HASH --license LICENSE_PATH --license-sha256 LICENSE_HASH --notice NOTICE_PATH --notice-sha256 NOTICE_HASH --wasm WASM_PATH --wasm-sha256 WASM_HASH --native NATIVE_PATH --native-sha256 NATIVE_HASH
 ```
  
-Output is canonical ZIP_STORED with lexicographic paths, Unix regular 0644, fixed 1980-01-01 timestamp and no ZIP64/comment/extra. Limits align QR scope verifier: 64 MiB archive and aggregate, 32 MiB per artifact, 1 MiB per document and 64 KiB manifest. Manifest schema 1 excludes its own digest, records exact input hashes and lengths. Source files are not included beyond three supplied document inputs; no source tree sweep. Producer hash output authenticates neither the caller nor the publisher, and is not independent provenance. Separately verify archived content/exports, licensing, source identity and publisher trust with independent evidence; real release assets require independent approval/verification.
+Output is canonical ZIP_STORED with lexicographic paths, Unix regular 0644, fixed 1980-01-01 timestamp and no ZIP64/comment/extra. Limits align scope verifier: 64 MiB archive and aggregate, 32 MiB per artifact, 1 MiB per document and 64 KiB manifest. Manifest schema 1 excludes its own digest, records exact input hashes and lengths. Source files are not included beyond three supplied document inputs; no source tree sweep. Producer hash output authenticates neither the caller nor the publisher, and is not independent provenance. Separately verify archived content/exports, licensing, source identity and publisher trust with independent evidence; real release assets require independent approval/verification.
  
 ## TDD receipt
  
@@ -40,3 +40,9 @@ OK
 Cross-contract verifier exact 5eaed27 synthetic PASS, bytes 1291 sha256 86d68a6b298f7e5759900c49d645d0e482875c6c9117cd57c591c5b4f8b92fc4
 
 ```
+
+## Controlled-directory prerequisite
+
+Use exclusively caller-selected trusted CI workspace/temporary directories for all regular inputs and the exclusive output. Linux O_NOFOLLOW rejects a final-component input symlink, while regular-file checks and nonblocking open guard against accidental nonregular inputs. This is not a confinement mechanism, does not validate symlinked parent directories, and must not be used to access arbitrary/untrusted paths. The caller owns directory trust, explicit path selection and input rights. Hosted CI tests use only newly created synthetic regular files and a final-component link within a controlled temporary directory, no arbitrary/system paths or real binaries.
+
+Actual file integration: `python3 -B -m unittest discover -s tools/offline_release_build -v`. The dedicated workflow supplies the exact previously reviewed verifier from public immutable ref, checks its blob identity, and requires its integration test to run. Local environment was read-only, so these new filesystem tests were syntax checked but only hosted CI results establish execution evidence.
