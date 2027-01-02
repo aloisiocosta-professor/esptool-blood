@@ -1,7 +1,7 @@
 {
-  "job_count": 20,
+  "job_count": 21,
   "schema": 1,
-  "workflow_count": 19,
+  "workflow_count": 20,
   "workflows": [
     {
       "jobs": [
@@ -185,6 +185,87 @@
             "develop",
             "main",
             "feature/**"
+          ]
+        }
+      }
+    },
+    {
+      "jobs": [
+        {
+          "continue_on_error": null,
+          "id": "checksum-only",
+          "if": null,
+          "needs": null,
+          "sha256": "55d40af95e6810d945331b268c1cfe99d131bb8304fa460395a40deb10c7ac18",
+          "steps": [
+            {
+              "id": null,
+              "name": null,
+              "sha256": "d0ddb3d210752fb727e9c5e8eb59bfd5e46ef47e9ca8b24919d8a3e0dc5d1e9e",
+              "type": "uses"
+            },
+            {
+              "id": null,
+              "name": null,
+              "sha256": "4c60ec465e82bfb36bbceca14629de96015e40ca4d750899b386bc4594e7ffeb",
+              "type": "uses"
+            },
+            {
+              "id": null,
+              "name": "Install pinned Blood and LLVM",
+              "sha256": "83d47486667df4580061e21b5665bc2bf9f7f6aae215efe5764c446055478670",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Run offline-only tests on exact SHA",
+              "sha256": "4af62e09f5ede2a7bf9bb4f0e07591159ce6fbc29d7307f24a153c14ebb724d2",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Build isolated native and WebAssembly libraries",
+              "sha256": "87f19e924b50759c31f6cb3bc5b8490a80a65c2a527e03b98338060307ac7e2e",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Audit exact exports and execute offline ABI consumers",
+              "sha256": "3eca92c6797b67f2776c451864d2a17c5e1486b86ecd265392586449071d866c",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Upload scoped CI candidates (not a release)",
+              "sha256": "4de133839afc857824c177c0e0a79526a7a6b8cfae8bbf4df1a9f463bb9c86a2",
+              "type": "uses"
+            }
+          ]
+        }
+      ],
+      "name": "Offline checksum alpha evidence",
+      "path": ".github/workflows/checksum-alpha.yml",
+      "sha256": "06e01f40670543f4890bf7059b633edc504ae0abdee9723bc6b3a804ef35aee2",
+      "triggers": {
+        "pull_request": {
+          "branches": [
+            "develop",
+            "main"
+          ],
+          "paths": [
+            "alpha/checksum/**",
+            ".github/workflows/checksum-alpha.yml"
+          ]
+        },
+        "push": {
+          "branches": [
+            "alpha/checksum-tdd",
+            "develop",
+            "main"
+          ],
+          "paths": [
+            "alpha/checksum/**",
+            ".github/workflows/checksum-alpha.yml"
           ]
         }
       }

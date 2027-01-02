@@ -1,0 +1,18 @@
+namespace checksum_alpha.tests.checksum_test
+
+test "checksum known signed-state vector" {
+    let data = [0x01u8, 0x02u8, 0x03u8, 0xffu8]
+    assert checksum_alpha.checksum.checksum(data, 0xef) == 0x10
+    assert checksum_alpha.checksum.checksum(data, -1) == -256
+}
+
+test "checksum preserves zero-length state and continuation" {
+    let zero = [0u8]
+    let empty = zero[..0u64]
+    let a = [0xc0u8]
+    let b = [0xdbu8]
+    let whole = [0xc0u8, 0xdbu8]
+    assert checksum_alpha.checksum.checksum(empty, -1) == -1
+    assert checksum_alpha.checksum.checksum(whole, 0xef) == 244
+    assert checksum_alpha.checksum.checksum(b, checksum_alpha.checksum.checksum(a, 0xef)) == 244
+}
