@@ -24,5 +24,11 @@ class ReceiptContract(unittest.TestCase):
             with self.subTest(field=name), self.assertRaises(ValueError):
                 qualify.check_identity({k:v for k,v in self.receipt.items() if k!=name},self.commit,self.tree,self.sha,len(self.blob))
 
+    def test_bounded_receipt_parser(self):
+        for raw in (b"", b"[]" , b"{" + b" "*4096 + b"}", b'{"size":1,"size":2}', b'{"nested":{"x":1,"x":2}}', b"\xff"):
+            with self.subTest(raw=raw[:40]), self.assertRaises(ValueError):
+                qualify.parse_receipt(raw)
+        self.assertEqual(qualify.parse_receipt(b'{"size":1}'),{"size":1})
+
 if __name__=="__main__":
     unittest.main()

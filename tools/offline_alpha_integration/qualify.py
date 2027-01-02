@@ -34,10 +34,28 @@ def make_package(directory,commit,tree):
     inputs={name:path.read_bytes() for name,path in paths.items()}
     return build(inputs,{name:digest(value) for name,value in inputs.items()},commit,tree)
 
+MAX_RECEIPT=4096
+
+def parse_receipt(raw):
+    if type(raw) is not bytes or not 0<len(raw)<=MAX_RECEIPT:
+        raise ValueError("receipt size outside bounds")
+    def distinct(pairs):
+        result={}
+        for key,value in pairs:
+            if key in result:
+                raise ValueError("duplicate receipt field")
+            result[key]=value
+        return result
+    data=json.loads(raw.decode("utf-8"),object_pairs_hook=distinct)
+    if not isinstance(data,dict):
+        raise ValueError("receipt is not an object")
+    return data
+
 def consume(directory,receipt_path,archive_path,commit,tree,output):
     # Independently built canonical package defines the expected digest.
     expected=make_package(directory,commit,tree)
-    receipt=json.loads(receipt_path.read_text())
+    with receipt_path.open("rb") as stream:
+        receipt=parse_receipt(stream.read(MAX_RECEIPT+1))
     check_identity(receipt,commit,tree,digest(expected),len(expected))
     with archive_path.open("rb") as stream:
         actual=stream.read(MAX_ARCHIVE+1)
@@ -49,7 +67,7 @@ def consume(directory,receipt_path,archive_path,commit,tree,output):
         for name in ("checksum.wasm","libchecksum.so"):
             with (output/name).open("xb") as f:
                 f.write(z.read(name))
-    print("PASS independent package identity, exact rebuild, canonical envelope; admitted binaries only")
+    print("PASS independent producer receipt and locally rebuilt canonical envelope; admitted binaries only")
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
