@@ -17,6 +17,18 @@ class TraceContract(unittest.TestCase):
             with self.subTest(raw=raw), self.assertRaises(ValueError):
                 parse_trace(raw, "native")
 
+    def test_reject_truncated_final_and_incomplete_after_good(self):
+        good = b'123 execve("/usr/bin/ld.lld-19", [], 0x0) = 0\n'
+        for raw in (good[:-1], good + b'124 execve("/usr/bin/ld.lld-19", []) <unfinished ...>\n',
+                    good + b'124 execve("/usr/bin/ld.lld-19", [], 0x0) =\n'):
+            with self.subTest(size=len(raw)), self.assertRaises(ValueError):
+                parse_trace(raw, "native")
+
+    def test_complete_failed_candidate_is_not_evidence(self):
+        good = b'123 execve("/usr/bin/ld", [], 0x0) = 0\n'
+        failed = b'123 execve("/usr/bin/ld.lld-19", [], 0x0) = -1 ENOENT (No such file or directory)\n'
+        self.assertEqual(parse_trace(good + failed, "native"), ["/usr/bin/ld"])
+
     def test_invalid_limits_and_paths(self):
         for raw in (b"x" * (MAX_BYTES + 1), b"x" * (MAX_LINE + 1), b"\xff",
                     b'1 execve("/tmp/../usr/bin/ld", [], 0x0) = 0\n',

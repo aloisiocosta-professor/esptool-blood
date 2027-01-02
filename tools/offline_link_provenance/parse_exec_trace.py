@@ -12,14 +12,16 @@ ELF_LINKERS = frozenset(("ld", "ld.bfd", "ld.gold", "ld.lld", "ld.lld-19", "x86_
 WASM_LINKERS = frozenset(("wasm-ld", "wasm-ld-19"))
 # Only complete successful execve records. Refuse ambiguous escaping or relative executable paths.
 EXEC = re.compile(r'^(?:\d+\s+|\[pid\s+\d+\]\s+)?execve\("([^"\\]+)",.*\)\s+=\s+0\s*$')
+PREFIX = re.compile(r'^(?:\d+\s+|\[pid\s+\d+\]\s+)?execve\("([^"\\]+)"')
+FAIL = re.compile(r'^(?:\d+\s+|\[pid\s+\d+\]\s+)?execve\("([^"\\]+)",.*\)\s+=\s+-1\s+[A-Z0-9_]+(?:\s+\([^\r\n]*\))?\s*$')
 PATH = re.compile(r"^/[A-Za-z0-9_./+-]+$")
 
 
 def parse_trace(data, target):
     if target not in ("native", "wasm"):
         raise ValueError("target")
-    if len(data) > MAX_BYTES:
-        raise ValueError("trace bytes")
+    if len(data) > MAX_BYTES or not data.endswith(b"\n"):
+        raise ValueError("trace bytes/final LF")
     text = data.decode("ascii", errors="strict")
     allowed = ELF_LINKERS if target == "native" else WASM_LINKERS
     paths = set()
@@ -27,12 +29,15 @@ def parse_trace(data, target):
     for line in text.splitlines():
         if len(line) > MAX_LINE:
             raise ValueError("trace line")
+        prefix = PREFIX.match(line)
+        if not prefix or os.path.basename(prefix.group(1)) not in allowed:
+            continue
         match = EXEC.fullmatch(line)
         if not match:
-            continue
+            if FAIL.fullmatch(line):
+                continue
+            raise ValueError("incomplete or ambiguous linker exec record")
         p = match.group(1)
-        if os.path.basename(p) not in allowed:
-            continue
         matches += 1
         if matches > MAX_MATCHES or not PATH.fullmatch(p) or ".." in p.split("/"):
             raise ValueError("trace path/count")
