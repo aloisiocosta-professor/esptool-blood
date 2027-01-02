@@ -1,0 +1,49 @@
+name: Offline checksum alpha evidence
+on:
+  push:
+    branches: [alpha/checksum-tdd]
+    paths: ['alpha/checksum/**', '.github/workflows/checksum-alpha.yml']
+permissions:
+  contents: read
+jobs:
+  checksum-only:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      BLOOD_NO_VERDICT_CACHE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install pinned Blood and LLVM
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang-19 lld-19 libclang-rt-19-dev
+          mkdir -p "$RUNNER_TEMP/blood"
+          curl --fail --location --retry 3 -o "$RUNNER_TEMP/blood.tar.gz" https://github.com/anomalyco/blood/releases/download/v0.0.30/blood-0.0.30-linux-x86_64.tar.gz
+          echo "634709a5df3dcea0b6922ad6d48c426cfe92987f1457c4a13e678ab4915cf1ab  $RUNNER_TEMP/blood.tar.gz" | sha256sum -c
+          tar -xzf "$RUNNER_TEMP/blood.tar.gz" -C "$RUNNER_TEMP/blood"
+          echo "$RUNNER_TEMP/blood" >> "$GITHUB_PATH"
+          echo "BLOOD_CC=$(command -v clang-19)" >> "$GITHUB_ENV"
+          echo "BLOOD_WASM_LD=$(command -v wasm-ld-19)" >> "$GITHUB_ENV"
+      - name: Run offline-only tests (RED until checksum source exists)
+        working-directory: alpha/checksum
+        run: |
+          set -eux
+          git rev-parse HEAD
+          blood --version
+          blood test --engine native
+          blood test --engine vm
+      - name: Build isolated native and WebAssembly libraries
+        working-directory: alpha/checksum
+        run: |
+          set -eux
+          mkdir "$RUNNER_TEMP/checksum-alpha"
+          blood build --emit cdylib -o "$RUNNER_TEMP/checksum-alpha/libchecksum.so"
+          blood build --target wasm32-unknown-unknown --emit cdylib -o "$RUNNER_TEMP/checksum-alpha/checksum.wasm"
+          sha256sum "$RUNNER_TEMP/checksum-alpha/"*
+          nm -D --defined-only "$RUNNER_TEMP/checksum-alpha/libchecksum.so"
+          node -e 'const fs=require("node:fs"), mod=new WebAssembly.Module(fs.readFileSync(process.argv[1])); console.log(JSON.stringify({imports:WebAssembly.Module.imports(mod),exports:WebAssembly.Module.exports(mod)})); if(WebAssembly.Module.imports(mod).length)process.exit(1);' "$RUNNER_TEMP/checksum-alpha/checksum.wasm"
