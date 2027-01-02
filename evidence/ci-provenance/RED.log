@@ -1,0 +1,24 @@
+E
+======================================================================
+ERROR: test_probe (unittest.loader._FailedTest.test_probe)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_probe
+Traceback (most recent call last):
+  File "<python-stdlib>/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python-stdlib>/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "<isolated-checkout>/tests/ci_provenance/test_probe.py", line 4, in <module>
+    p = importlib.util.module_from_spec(spec); spec.loader.exec_module(p)
+                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 1132, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1190, in get_data
+FileNotFoundError: [Errno 2] No such file or directory: '<isolated-checkout>/tools/ci-artifact-probe.py'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

@@ -1,0 +1,249 @@
+{
+  "schema": 1,
+  "source": "Authorized GitHub connector observation; run endpoint query scope recorded, normalized run list does not include raw event/head fields.",
+  "repo": "aloisiocosta-professor/esptool-blood",
+  "artifact_metadata": {
+    "id": 18436095355,
+    "size_in_bytes": 13765,
+    "digest": "sha256:01f300bd37468e69d62c449cfdf925ad4df3fe08e41d1228380868192f98043e",
+    "expired": false,
+    "workflow_run": {
+      "id": 53224409585,
+      "head_sha": "88d41041b2ab573fdc72069a5a18c02005863351"
+    }
+  },
+  "expected_proof": {
+    "base": "e7170858da951307c2562dfbb22139ba87cc246d",
+    "checkout": "99c1769c73ab3d7be205d226f9f04e9f818c4573",
+    "event": "pull_request",
+    "head": "88d41041b2ab573fdc72069a5a18c02005863351",
+    "tree": "536e80b881da76b0d24ab4c97bd5fdb5cb77a659"
+  },
+  "base_branch": "develop",
+  "changed_files": [
+    ".github/workflows/ci-inventory.yml",
+    "evidence/ci-efficiency/inventory-current.json",
+    "evidence/ci-reconcile/GREEN.exit",
+    "evidence/ci-reconcile/GREEN.log",
+    "evidence/ci-reconcile/README.md",
+    "evidence/ci-reconcile/RED.exit",
+    "evidence/ci-reconcile/RED.log",
+    "evidence/ci-reconcile/harness-pagination-test-failure.exit",
+    "evidence/ci-reconcile/harness-pagination-test-failure.log",
+    "evidence/ci-reconcile/live-cli-blocked.exit",
+    "evidence/ci-reconcile/live-cli-blocked.log",
+    "evidence/ci-reconcile/manifest.sha256",
+    "evidence/ci-reconcile/pr56-connector-observation.json",
+    "evidence/ci-reconcile/pr56-git-identity.txt",
+    "evidence/ci-reconcile/pr56-report.json",
+    "evidence/ci-reconcile/stage-a-regression.exit",
+    "evidence/ci-reconcile/stage-a-regression.log",
+    "tests/ci_reconcile/test_reconcile.py",
+    "tools/ci-reconcile.py"
+  ],
+  "pr_query": {
+    "commit_sha": "88d41041b2ab573fdc72069a5a18c02005863351",
+    "event": "pull_request"
+  },
+  "push_query": {
+    "commit_sha": "88d41041b2ab573fdc72069a5a18c02005863351",
+    "event": "push"
+  },
+  "pr_runs": [
+    {
+      "id": 53224409556,
+      "name": "Image header rewrite evidence",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 53224409518,
+      "name": "Experimental package evidence",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 53224409532,
+      "name": "Serial lifecycle evidence",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 53224409663,
+      "name": "Blood chip profile replay",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 53224409537,
+      "name": "Intel HEX evidence",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 53224409549,
+      "name": "Blood chip observation replay",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 53224409582,
+      "name": "Blood protocol evidence",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 53224409585,
+      "name": "CI inventory Stage A evidence",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 53224409592,
+      "name": "WebUSB evidence",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 53224409499,
+      "name": "Firmware image host adapter evidence",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 53224409555,
+      "name": "Blood stub guard replay",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 53224409574,
+      "name": "Binary image and Base64 evidence",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "push_runs": [
+    {
+      "id": 53224355101,
+      "name": "Blood protocol evidence",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 53224355181,
+      "name": "CI inventory Stage A evidence",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 53224355188,
+      "name": "Firmware image host adapter evidence",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 53224355138,
+      "name": "Blood stub guard replay",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 53224355160,
+      "name": "Image header rewrite evidence",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 53224355230,
+      "name": "Blood chip profile replay",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 53224355201,
+      "name": "WebUSB evidence",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 53224355080,
+      "name": "Intel HEX evidence",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 53224355095,
+      "name": "Binary image and Base64 evidence",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 53224355145,
+      "name": "Serial lifecycle evidence",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 53224355139,
+      "name": "Blood chip observation replay",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 53224355221,
+      "name": "Experimental package evidence",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "inventory_job": [
+    {
+      "id": 164822457888,
+      "name": "ci-inventory",
+      "conclusion": "success",
+      "steps": [
+        [
+          "Set up job",
+          "success"
+        ],
+        [
+          "Run actions/checkout@v4",
+          "success"
+        ],
+        [
+          "Run actions/setup-python@v5",
+          "success"
+        ],
+        [
+          "Install pinned YAML parser",
+          "success"
+        ],
+        [
+          "Verify inventory and local event checkout identity",
+          "success"
+        ],
+        [
+          "Reconcile retained historical CI observation offline",
+          "success"
+        ],
+        [
+          "Upload Stage A evidence",
+          "success"
+        ],
+        [
+          "Post Run actions/setup-python@v5",
+          "success"
+        ],
+        [
+          "Post Run actions/checkout@v4",
+          "success"
+        ],
+        [
+          "Complete job",
+          "success"
+        ]
+      ]
+    }
+  ]
+}
