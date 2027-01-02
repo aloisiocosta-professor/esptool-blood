@@ -1,7 +1,7 @@
 {
-  "job_count": 21,
+  "job_count": 22,
   "schema": 1,
-  "workflow_count": 20,
+  "workflow_count": 21,
   "workflows": [
     {
       "jobs": [
@@ -1527,6 +1527,54 @@
             "develop",
             "main",
             "feature/**"
+          ]
+        }
+      }
+    },
+    {
+      "jobs": [
+        {
+          "continue_on_error": null,
+          "id": "synthetic",
+          "if": null,
+          "needs": null,
+          "sha256": "227a99a56d0b67bd8462ae6f94407f1f2f685c3029545f8ce37edc3792e5b9e3",
+          "steps": [
+            {
+              "id": null,
+              "name": null,
+              "sha256": "50a0cbca205aa54768fb640777e52f13be63dc2538420c19f23f0783d46957c7",
+              "type": "uses"
+            },
+            {
+              "id": null,
+              "name": "Obtain immutable reviewed verifier without credentials",
+              "sha256": "e2fcde3d029c113a222c7036ee87d895eb9edc6e984c5b4d3b8d521b332959d0",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Synthetic unit and controlled-directory integration tests",
+              "sha256": "a8a713ad06542c454f902304e46b278e09a6d7a7fc91754cca95b6320d9b4f7b",
+              "type": "run"
+            }
+          ]
+        }
+      ],
+      "name": "Offline checksum ZIP producer synthetic integration",
+      "path": ".github/workflows/offline-release-build.yml",
+      "sha256": "7d7bdc677cd419ca01a193d350ec4712bcadff2f72f72c6a743142e83d2d8046",
+      "triggers": {
+        "pull_request": {
+          "paths": [
+            "tools/offline_release_build/**",
+            ".github/workflows/offline-release-build.yml"
+          ]
+        },
+        "push": {
+          "paths": [
+            "tools/offline_release_build/**",
+            ".github/workflows/offline-release-build.yml"
           ]
         }
       }
