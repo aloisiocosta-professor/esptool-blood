@@ -1,0 +1,6 @@
+namespace code_unit_alpha.convert
+
+/// RED placeholder, deliberately incorrect for nonzero low byte.
+/// Synthetic UTF-16 code units only; valid range 0..65535.
+@export("low_byte")
+pub fn low_byte(unit: i32) -> i32 { 0 }
