@@ -17,6 +17,9 @@ jobs:
         with:
           ref: ${{ env.EXPECTED_SHA }}
           persist-credentials: false
+      - name: Validate pinned synthetic fixture
+        working-directory: alpha/code-unit
+        run: python3 -B -m unittest discover -p 'test_baseline.py' -v
       - name: Install pinned Blood and LLVM
         run: |
           set -eux
@@ -44,16 +47,23 @@ jobs:
           set -eux
           blood build --emit cdylib -o "$RUNNER_TEMP/libcodeunit.so"
           blood build --target wasm32-unknown-unknown --emit cdylib -o "$RUNNER_TEMP/codeunit.wasm"
-          python3 - <<'PY'
+          python3 -B - <<'PY'
           import ctypes, os, json
+          from pathlib import Path
+          from validate_baseline import load_baseline
+          cases=load_baseline("baseline.json")
           f=ctypes.CDLL(os.path.join(os.environ["RUNNER_TEMP"],"libcodeunit.so")).low_byte
           f.argtypes=[ctypes.c_int32];f.restype=ctypes.c_int32
           for n in range(65536):
-              assert f(n)==(n & 255), n
-          cases=json.load(open("baseline.json"))["cases"]
+              if f(n)!=(n & 255):
+                  raise AssertionError(n)
           for c in cases:
-              assert [f(n) for n in c["input"]]==c["observed"],c["id"]
-          print("PASS 65536 native code units; 17 upstream vectors")
+              if [f(n) for n in c["input"]]!=c["observed"]:
+                  raise AssertionError(c["id"])
+          # The WASM process consumes the same validated vectors, not a second raw parse.
+          with (Path(os.environ["RUNNER_TEMP"])/"validated-codeunit-cases.json").open("x", encoding="utf-8") as stream:
+              json.dump(cases, stream)
+          print(f"PASS 65536 native code units; {len(cases)} upstream vectors")
           PY
           node - <<'JS'
           const fs=require("node:fs");
@@ -61,7 +71,8 @@ jobs:
           if(WebAssembly.Module.imports(mod).length) throw Error("unexpected imports");
           const f=new WebAssembly.Instance(mod).exports.low_byte;
           for(let n=0;n<65536;n++) if(f(n)!==(n&255)) throw Error("code unit "+n);
-          for(const c of JSON.parse(fs.readFileSync("baseline.json")).cases)
+          const cases=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+"/validated-codeunit-cases.json","utf8"));
+          for(const c of cases)
              if(JSON.stringify(c.input.map(f))!==JSON.stringify(c.observed)) throw Error("vector "+c.id);
-          console.log("PASS 65536 WASM code units; 17 upstream vectors");
+          console.log(`PASS 65536 WASM code units; ${cases.length} upstream vectors`);
           JS
