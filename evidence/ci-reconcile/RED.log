@@ -10,12 +10,12 @@ Traceback (most recent call last):
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 339, in _get_module_from_name
     __import__(name)
-  File "/workspace/scratch/43789acd8537/esptool-blood-work/ci-reconcile/tests/ci_reconcile/test_reconcile.py", line 10, in <module>
+  File "<checkout>/tests/ci_reconcile/test_reconcile.py", line 10, in <module>
     spec.loader.exec_module(m)
   File "<frozen importlib._bootstrap_external>", line 995, in exec_module
   File "<frozen importlib._bootstrap_external>", line 1132, in get_code
   File "<frozen importlib._bootstrap_external>", line 1190, in get_data
-FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/43789acd8537/esptool-blood-work/ci-reconcile/tools/ci-reconcile.py'
+FileNotFoundError: [Errno 2] No such file or directory: '<checkout>/tools/ci-reconcile.py'
 
 
 ----------------------------------------------------------------------

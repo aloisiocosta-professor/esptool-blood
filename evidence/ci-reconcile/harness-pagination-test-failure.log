@@ -1,0 +1,44 @@
+test_live_api_projection_fixture (test_reconcile.CollectorTests.test_live_api_projection_fixture) ... ok
+test_paginated_count_change_fails (test_reconcile.CollectorTests.test_paginated_count_change_fails) ... FAIL
+test_paginated_truncation_fails (test_reconcile.CollectorTests.test_paginated_truncation_fails) ... FAIL
+test_wrong_raw_api_attempt (test_reconcile.CollectorTests.test_wrong_raw_api_attempt) ... ok
+test_wrong_raw_api_run_event (test_reconcile.CollectorTests.test_wrong_raw_api_run_event) ... ok
+test_wrong_raw_workflow_path (test_reconcile.CollectorTests.test_wrong_raw_workflow_path) ... ok
+test_duplicate_event (test_reconcile.ReconciliationTests.test_duplicate_event) ... ok
+test_duplicate_json (test_reconcile.ReconciliationTests.test_duplicate_json) ... ok
+test_duplicate_run (test_reconcile.ReconciliationTests.test_duplicate_run) ... ok
+test_failing_run_not_counted (test_reconcile.ReconciliationTests.test_failing_run_not_counted) ... ok
+test_fake_assertion_no_trust_elevation (test_reconcile.ReconciliationTests.test_fake_assertion_no_trust_elevation) ... ok
+test_log_parse_bound_and_no_secrets (test_reconcile.ReconciliationTests.test_log_parse_bound_and_no_secrets) ... ok
+test_mismatched_job_run (test_reconcile.ReconciliationTests.test_mismatched_job_run) ... ok
+test_mismatched_tree (test_reconcile.ReconciliationTests.test_mismatched_tree) ... ok
+test_missing_artifacts_not_passed (test_reconcile.ReconciliationTests.test_missing_artifacts_not_passed) ... ok
+test_real_observation_stays_incomplete (test_reconcile.ReconciliationTests.test_real_observation_stays_incomplete) ... ok
+test_wrong_artifact_identity (test_reconcile.ReconciliationTests.test_wrong_artifact_identity) ... ok
+test_wrong_checkout (test_reconcile.ReconciliationTests.test_wrong_checkout) ... ok
+test_wrong_parent_order (test_reconcile.ReconciliationTests.test_wrong_parent_order) ... ok
+test_wrong_pr_identity (test_reconcile.ReconciliationTests.test_wrong_pr_identity) ... ok
+test_wrong_repository (test_reconcile.ReconciliationTests.test_wrong_repository) ... ok
+
+======================================================================
+FAIL: test_paginated_count_change_fails (test_reconcile.CollectorTests.test_paginated_count_change_fails)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>/tests/ci_reconcile/test_reconcile.py", line 163, in test_paginated_count_change_fails
+    with self.assertRaises(m.ReconciliationError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ReconciliationError not raised
+
+======================================================================
+FAIL: test_paginated_truncation_fails (test_reconcile.CollectorTests.test_paginated_truncation_fails)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>/tests/ci_reconcile/test_reconcile.py", line 156, in test_paginated_truncation_fails
+    with self.assertRaises(m.ReconciliationError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ReconciliationError not raised
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.023s
+
+FAILED (failures=2)
