@@ -1,0 +1,26 @@
+query-v2 test scope=reaching sanitizer=asan
+esp_proto.tests.baud_test.baud packet and transition progression only verifies after probe (depth 0, Direct) native
+  fail cases=1: ==1473==LeakSanitizer has encountered a fatal error.
+==1473==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==1473==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.baud_test.baud packet and transition progression only verifies after probe' --engine native --asan
+esp_proto.tests.baud_test.bounded two probes and explicit retirement after uncertain mutation (depth 0, Direct) native
+  fail cases=1: ==1474==LeakSanitizer has encountered a fatal error.
+==1474==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==1474==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.baud_test.bounded two probes and explicit retirement after uncertain mutation' --engine native --asan
+esp_proto.tests.baud_test.profile chooses identified USB and pinned probe (depth 0, Direct) native
+  fail cases=1: ==1471==LeakSanitizer has encountered a fatal error.
+==1471==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==1471==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.baud_test.profile chooses identified USB and pinned probe' --engine native --asan
+esp_proto.tests.baud_test.secure and unknown skip, USB probe only with safe eligibility (depth 0, Direct) native
+  fail cases=1: ==1472==LeakSanitizer has encountered a fatal error.
+==1472==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==1472==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+  rerun: blood test 'esp_proto.tests.baud_test.secure and unknown skip, USB probe only with safe eligibility' --engine native --asan
+listed=0 picked=4 executed=4 passed=0 failed=4 skipped=0 refused=0

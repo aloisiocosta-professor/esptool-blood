@@ -1,0 +1,11 @@
+file://<candidate-checkout>/tests/image-host-cases.mjs:2
+const eq=(a,b,msg)=>{if(JSON.stringify(a)!==JSON.stringify(b))throw Error(msg+': expected '+JSON.stringify(b)+' got '+JSON.stringify(a));};
+                                                                    ^
+
+Error: must reject before entering core: expected null got -1
+    at eq (file://<candidate-checkout>/tests/image-host-cases.mjs:2:69)
+    at runImageCases (file://<candidate-checkout>/tests/image-host-cases.mjs:65:58)
+    at async file://<candidate-checkout>/tests/image-host.test.mjs:10:9
+
+Node.js v24.24.0
+exit_status=1

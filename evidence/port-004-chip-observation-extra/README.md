@@ -12,3 +12,5 @@ Actual pinned compiled esptool-js 0.8.3 ROM object methods (including inherited 
 
 ## Exact committed candidate rerun
 Clean fresh clone of a68d21486fd42b6c748001d6badf2d0bd01afd13, tree 202afec95ea9c89498b85fb6f707211893db64da. Seven per-command manifests, exact upstream, tool versions, clean state, statuses and digests. Additional-family replay 4,192/4,101 each native/WASM, prior-family replay 1,771/1,708 each with all original outcomes retained, seven and six unit tests respectively. Full native/UBSan 149/149, pure VM 96/96. Both binary hashes retained. Local ASan not run; mandatory existing protocol CI. Workflow validation confirms old and new observation commands are retained. Verify: python3 tools/verify-chip-observation-extra-provenance.py.
+
+After remaining-family slice, current first-family total 1,764 (seven formerly unsupported guards replaced by real source fixtures), original 1,746 results and 1,708 short checks unchanged. This five-family oracle retains 4,192/4,101 and historical manifests.

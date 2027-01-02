@@ -1,0 +1,101 @@
+namespace esp_proto.baud
+
+fn put32(mut o:[u8],at:u64,v:u32) {
+    for i in 0u64..4u64 {o[at+i]=((v>>(i.to_u32()*8u32))&255u32).to_u8()}
+}
+fn get32(m:[u8],at:u64)->u32 {
+    m[at].to_u32() | (m[at+1u64].to_u32()<<8u32) | (m[at+2u64].to_u32()<<16u32) | (m[at+3u64].to_u32()<<24u32)
+}
+/// Eligibility 0 unknown, 1 UART/JTAG, 2 OTG, 3 S2 register observation
+/// required. Output tri + UART_DATE/fallback address + USB observation addr.
+/// P4 revision-dependent and ambiguous OTG-capable fallbacks intentionally
+/// unavailable in this slice. No register access in this function.
+@export("esp_baud_profile")
+pub fn profile_abi(index:i32,vid:u32,pid:u32,observed:i32,value:u32,mut o:[u8])->i32 {
+    if o.len()<9u64 || observed<0 || observed>1 || (vid>65535u32&&vid!=0xffffffffu32) || (pid>65535u32&&pid!=0xffffffffu32) {return -1}
+    for i in 0u64..9u64 {o[i]=0u8}
+    let chip=esp_proto.chip_profile.chip_at(index)
+    if chip is .Unknown {return 0}
+    let date=match esp_proto.chip_profile.field(chip,14u32) { .Some(v)=>if v==0u32 {0x40001000u32}else{v},.None=>0x40001000u32 }
+    put32(mut o,1u64,date)
+    let image=match esp_proto.chip_profile.field(chip,0u32) {.Some(v)=>v,.None=>0xffffffffu32}
+    let mode=0u8
+    if vid==0x303au32 && pid!=0xffffffffu32 && pid==image {mode=2u8}
+    else if (vid==0x303au32 && pid==0x1001u32) || (vid!=0xffffffffu32 && vid!=0x303au32) {mode=1u8}
+    else if chip is .Esp32S2 {
+        put32(mut o,5u64,0x3ffffd14u32)
+        mode=if observed==0 {3u8}else if (value&255u32)==2u32 {2u8}else{1u8}
+    } else {
+        mode=match esp_proto.chip_profile.field(chip,16u32) {.Some(v)=>if v==0u32 {1u8}else{0u8},.None=>0u8}
+    }
+    o[0]=mode;mode.to_i32()
+}
+fn action(n:u8,mut o:[u8])->i32 {o[0]=n;n.to_i32()}
+fn retire(reason:u8,mut o:[u8])->i32 {o[2]=1u8;o[4]=reason;action(7u8,mut o)}
+fn skip(reason:u8,current:u32,mut o:[u8])->i32 {o[4]=reason;put32(mut o,8u64,current);action(9u8,mut o)}
+fn command(requested:u32,rom:u32,stub:u8,mut o:[u8])->i32 {
+    o[2]=1u8;o[5]=15u8;put32(mut o,12u64,3000u32);put32(mut o,20u64,requested)
+    put32(mut o,24u64,if stub==2u8 {rom}else{0u32});action(1u8,mut o)
+}
+fn probe(addr:u32,idx:u8,mut o:[u8])->i32 {
+    o[1]=idx;o[5]=10u8;put32(mut o,12u64,500u32);put32(mut o,16u64,addr);action(5u8,mut o)
+}
+/// Input 24: completed action, secure tri (unknown/false/true), USB mode,
+/// stub tri, probe index, event (0 ok/1 fail/2 abort/3 stale), reopened, retire
+/// reason, requested/ROM/current/probeAddr u32 LE. Output 28: action, probe,
+/// invalidate, retired, reason, opcode, reopened, reserved; effective baud
+/// (0 unknown), timeout, address, 8-byte payload. Actions 1 change,2 wait,
+/// 3 host,4 drain,5 probe,6 flush,7 retire,8 verified,9 skipped,
+/// 10 recovery required,11 S2 OTG probe. Never return effective requested
+/// before actual probe success. No stub recovery/physical effects.
+@export("esp_baud_step")
+pub fn step_abi(m:[u8],mut o:[u8])->i32 {
+    if m.len()!=24u64 || o.len()<28u64 {return -1}
+    let phase=m[0];let secure=m[1];let usb=m[2];let stub=m[3];let idx=m[4];let event=m[5];let reopened=m[6];let cause=m[7]
+    let requested=get32(m,8u64);let rom=get32(m,12u64);let current=get32(m,16u64);let addr=get32(m,20u64)
+    if phase>11u8 || (phase>=8u8&&phase!=11u8) || secure>2u8 || usb>3u8 || stub>2u8 || idx>1u8 || event>3u8 || reopened>1u8 || cause>12u8 || requested==0u32 || rom==0u32 || current==0u32 {return -1}
+    for i in 0u64..28u64 {o[i]=0u8}
+    o[1]=idx;o[6]=reopened
+    if phase==0u8 || phase==11u8 {
+        if event==2u8 {return -4}
+        if event==3u8 {return -5}
+        if phase==11u8 && event==1u8 {return skip(13u8,current,mut o)}
+        if phase==0u8 && event!=0u8 {return -1}
+        if secure==2u8 {return skip(1u8,current,mut o)}
+        if secure==0u8 || stub==0u8 || usb==0u8 || addr==0u32 {return skip(3u8,current,mut o)}
+        if usb==2u8 {return skip(2u8,current,mut o)}
+        if requested==current {return skip(4u8,current,mut o)}
+        if usb==3u8 {
+            if phase==11u8 {return -1}
+            o[5]=10u8;put32(mut o,12u64,3000u32);put32(mut o,16u64,0x3ffffd14u32);return action(11u8,mut o)
+        }
+        return command(requested,rom,stub,mut o)
+    }
+    // Inputs outside a legal mutation path must fail before additional effects.
+    if secure!=1u8 || usb!=1u8 || stub==0u8 || addr==0u32 || requested==current {return -1}
+    if phase==7u8 {
+        if cause<5u8 {return -1}
+        o[2]=1u8;o[3]=1u8;o[4]=cause
+        if event!=0u8 {return -3}
+        if cause==11u8 {return -4}
+        if cause==12u8 {return -5}
+        return action(10u8,mut o)
+    }
+    if cause!=0u8 {return -1}
+    if event==2u8 {return retire(11u8,mut o)}
+    if event==3u8 {return retire(12u8,mut o)}
+    if phase==1u8 {if event!=0u8 {return retire(5u8,mut o)};put32(mut o,12u64,50u32);return action(2u8,mut o)}
+    if phase==2u8 {if event!=0u8 {return retire(6u8,mut o)};return action(3u8,mut o)}
+    if phase==3u8 {if event!=0u8 {return retire(7u8,mut o)};return action(4u8,mut o)}
+    if phase==4u8 {if event!=0u8 {return retire(8u8,mut o)};return probe(addr,0u8,mut o)}
+    if phase==5u8 {
+        if event!=0u8 {return action(6u8,mut o)}
+        put32(mut o,8u64,requested);return action(8u8,mut o)
+    }
+    if phase==6u8 {
+        if event!=0u8 {return retire(10u8,mut o)}
+        if idx==0u8 {return probe(addr,1u8,mut o)}
+        return retire(9u8,mut o)
+    }
+    -1
+}

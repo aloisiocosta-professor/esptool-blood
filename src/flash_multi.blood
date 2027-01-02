@@ -1,0 +1,132 @@
+namespace esp_proto.flash_multi
+
+/// Resolved input only: caller supplies chip capacity, erase size and header maps.
+/// Experimental bounded composition. No concrete device provider is supplied.
+@derive(Copy)
+pub struct File {
+    pub start:u64, pub length:u64, pub address:u32, pub erase_size:u64,
+    pub stream_start:u64, pub stream_length:u64,
+}
+@derive(Copy)
+pub struct Options {
+    pub capacity:u64, pub block_size:u64, pub stub:bool, pub compressed:bool,
+    pub extended:bool, pub erase_all:bool, pub verify:bool,
+    pub family:u8, pub boot_offset:u32, pub mode:i32, pub frequency:i32, pub size:i32,
+}
+@derive(Copy)
+pub struct Prepared {
+    pub index:u64, pub start:u64, pub length:u64, pub address:u32, pub extent:u64,
+    pub erase_size:u64, pub stream_start:u64, pub stream_length:u64,
+}
+@derive(Copy)
+pub enum HostError { Failed, Unsupported }
+/// Modeled boundaries: erase and readback require independent providers, absent here.
+pub service MultiHost {
+    fn erase()->() fails {HostError}
+    fn read_md5(address:u32,length:u32,mut result:[u8])->u64 fails {HostError}
+    fn progress(index:u64,written:u64,total:u64)->()
+    fn sleep(ms:u64)->()
+}
+@derive(Copy)
+pub enum MultiError {
+    InputLimit, InvalidOptions, InputRange, Range, Overlap, ShortScratch,
+    Image(esp_proto.image_rewrite.RewriteError), Plan(esp_proto.flash_plan.FlashError),
+    Progress(esp_proto.flash_progress.ProgressError), Transfer(esp_proto.flash_transfer.TransferError),
+    Compressed(esp_proto.flash_progress.CompressedError), Provider(HostError), Verification,
+}
+@derive(Copy)
+pub struct Summary {pub files:u64,pub written:u64,pub verified:u64,pub skipped:u64}
+fn in_range(start:u64,length:u64,capacity:u64)->bool {start<=capacity && length<=capacity-start}
+fn max(a:u64,b:u64)->u64 {if a>b {a}else{b}}
+
+/// Scratch may be changed during preflight, never source. No effect may occur
+/// before every descriptor, header, prepared range and compressed stream passes.
+/// Total prepared <=4MiB, <=16 files, each <=1MiB, aggregate prefix work <=128MiB
+/// including the second check by transfer_compressed; actual CPU time not implied.
+pub fn prepare(files:[File],raw:[u8],streams:[u8],opts:Options,mut prepared:[u8])->Vec<Prepared> fails {MultiError} {
+    if files.len()>16u64 || raw.len()>4194304u64 || streams.len()>8388608u64 {fail .InputLimit}
+    if opts.capacity==0u64 || opts.capacity>4294967296u64 || opts.block_size==0u64 || opts.block_size>65519u64 || opts.family>1u8 || opts.mode < -1 || opts.mode > 3 || opts.frequency < -1 || opts.frequency>15 || opts.size < -1 || opts.size>240 || (opts.size!=-1 && opts.size%16!=0) {fail .InvalidOptions}
+    let result:Vec<Prepared>=[]
+    let dest=0u64
+    let work=0u64
+    for i in 0u64..files.len(){
+        let f=files[i]
+        if !in_range(f.start,f.length,raw.len()) || !in_range(f.stream_start,f.stream_length,streams.len()) {fail .InputRange}
+        if f.length==0u64 {
+            if f.stream_length!=0u64 {fail .InputRange}
+            continue
+        }
+        if f.length>1048576u64 {fail .InputLimit}
+        let length=(f.length+3u64)/4u64*4u64
+        // All pinned chip getEraseSize methods return the prepared size.
+        // No validated pre-erased policy is implemented: short erase is invalid.
+        if !opts.compressed && f.erase_size<length {fail .Range}
+        if !in_range(dest,length,4194304u64) {fail .InputLimit}
+        if !in_range(dest,length,prepared.len()) {fail .ShortScratch}
+        let rounded=(length+opts.block_size-1u64)/opts.block_size*opts.block_size
+        // Conservatively include rounded transfer range, even compressed stub,
+        // plus caller-specified erase extent. Physical sectors are not proven.
+        let extent=max(rounded,if opts.compressed {length}else{f.erase_size})
+        if !in_range(f.address.to_u64(),extent,opts.capacity) {fail .Range}
+        for j in 0u64..result.len(){
+            let prior=result[j]
+            if f.address.to_u64()<prior.address.to_u64()+prior.extent && prior.address.to_u64()<f.address.to_u64()+extent {fail .Overlap}
+        }
+        let begin_scratch=[0u8;20]
+        let _=esp_proto.flash_plan.begin(length,f.stream_length,f.address.to_u64(),opts.block_size,if opts.compressed{0u64}else{f.erase_size},esp_proto.flash_plan.BeginMode{stub:opts.stub,compressed:opts.compressed,extended:opts.extended},mut begin_scratch) catch {e=>fail .Plan(e)}
+        let image=raw[f.start..f.start+f.length]
+        let outcome=esp_proto.image_rewrite.rewrite(image,esp_proto.image_rewrite.Options {family:opts.family,address:f.address,boot_offset:opts.boot_offset,mode:opts.mode,frequency:opts.frequency,size:opts.size},mut prepared[dest..dest+f.length]) catch {e=>fail .Image(e)}
+        if !(outcome is .Changed){for j in 0u64..f.length{prepared[dest+j]=image[j]}}
+        for j in f.length..length {prepared[dest+j]=255u8}
+        if opts.compressed {
+            let bound=esp_proto.flash_progress.validate_bound(length,f.stream_length,opts.block_size) catch {e=>fail .Progress(e)}
+            if bound.work>(134217728u64-work)/2u64 {fail .Progress(esp_proto.flash_progress.ProgressError.WorkLimit)}
+            work+=2u64*bound.work
+            let _=esp_proto.flash_progress.preflight(prepared[dest..dest+length],streams[f.stream_start..f.stream_start+f.stream_length],opts.block_size) catch {e=>fail .Progress(e)}
+        } else if f.stream_length!=0u64 {fail .InputRange}
+        result.push(Prepared {index:i,start:dest,length:length,address:f.address,extent:extent,erase_size:f.erase_size,stream_start:f.stream_start,stream_length:f.stream_length})
+        dest+=length
+    }
+    move result
+}
+pub layer IndexedHost(move index:u64): esp_proto.flash_transfer.FlashHost needs {MultiHost} {
+    fn sleep(ms:u64)->(){MultiHost.sleep(ms)}
+    fn progress(written:u64,total:u64)->(){MultiHost.progress(index,written,total)}
+}
+/// Explicit readback policy: verify=false means skipped, not verified. Required
+/// provider failures propagate; mismatch stops later writes. No live readback.
+fn verify_record(data:[u8],address:u32,stub:bool)->() needs {MultiHost} fails {MultiError} {
+    let expected=esp_proto.digest.md5(data)
+    let result=[0u8;32]
+    let n=MultiHost.read_md5(address,data.len().to_u32(),mut result) catch {e=>fail .Provider(e)}
+    if n!=(if stub{16u64}else{32u64}) {fail .Verification}
+    let actual_hex=[0u8;32]
+    let expected_hex=[0u8;32]
+    let _=esp_proto.flash_read.md5_normalize(result[..n],mut actual_hex) catch {_=>fail .Verification}
+    let _=esp_proto.flash_read.md5_normalize(expected,mut expected_hex) catch {_=>fail .Verification}
+    let difference=0u8
+    for i in 0u64..32u64 {difference=difference|(actual_hex[i]^expected_hex[i])}
+    if difference!=0u8 {fail .Verification}
+}
+pub fn transfer(files:[File],raw:[u8],streams:[u8],opts:Options,mut prepared:[u8],mut payload:[u8],mut tx:[u8],mut rx:[u8])->Summary needs {esp_proto.session.Transport,MultiHost} fails {MultiError} {
+    let entries=prepare(files,raw,streams,opts,mut prepared)?
+    let need=max(20u64,opts.block_size+16u64)
+    if payload.len()<need || tx.len()<need+8u64 || rx.len()<10u64 {fail .ShortScratch}
+    if opts.stub && opts.erase_all {MultiHost.erase() catch {e=>fail .Provider(e)}}
+    let written=0u64
+    let verified=0u64
+    for i in 0u64..entries.len(){
+        let r=entries[i]
+        let data=prepared[r.start..r.start+r.length]
+        provide {IndexedHost(r.index)} {
+            let summary=if opts.compressed {
+                esp_proto.flash_progress.transfer_compressed(data,streams[r.stream_start..r.stream_start+r.stream_length],r.address.to_u64(),opts.block_size,esp_proto.flash_plan.BeginMode {stub:opts.stub,compressed:true,extended:opts.extended},mut payload,mut tx,mut rx) catch {e=>fail .Compressed(e)}
+            }else{
+                esp_proto.flash_transfer.transfer_prepared(data,r.address.to_u64(),opts.block_size,r.erase_size,opts.stub,mut payload,mut tx,mut rx) catch {e=>fail .Transfer(e)}
+            }
+            written+=summary.written
+        }
+        if opts.verify {verify_record(data,r.address,opts.stub)?;verified+=1u64}
+    }
+    Summary {files:entries.len(),written:written,verified:verified,skipped:entries.len()-verified}
+}

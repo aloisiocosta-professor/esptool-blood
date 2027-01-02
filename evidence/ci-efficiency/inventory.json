@@ -1,0 +1,1788 @@
+{
+  "job_count": 18,
+  "schema": 1,
+  "workflow_count": 17,
+  "workflows": [
+    {
+      "jobs": [
+        {
+          "continue_on_error": null,
+          "id": "binary-image",
+          "if": null,
+          "needs": null,
+          "sha256": "a87bab83807633be486fdaa168e3e0de6c2a21ea892b04d06681b586897a3aa9",
+          "steps": [
+            {
+              "id": null,
+              "name": null,
+              "sha256": "dd0465395fff2eaf34fe466af3f46904442331f18fbcb4d67ae136cd3ae05d18",
+              "type": "uses"
+            },
+            {
+              "id": null,
+              "name": null,
+              "sha256": "4c60ec465e82bfb36bbceca14629de96015e40ca4d750899b386bc4594e7ffeb",
+              "type": "uses"
+            },
+            {
+              "id": null,
+              "name": "Install pinned Blood compiler and LLVM",
+              "sha256": "a805f2e5ab22e3382f9d5432ad03836cb205c4988b59c519eb6972f8df88a4f6",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Verify and build original",
+              "sha256": "3089e74096e355735dae605b085f48e269623ed3318fb38414e51b6666ba34a5",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Verify retained binary image candidate provenance",
+              "sha256": "c9897db1022967058d99b58c21b49a53f6ecacc987b31c87949996d3e879cfd5",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Binary image and Base64 native and WASM differential replay",
+              "sha256": "3de48db54a22ae9fb2012499f08708b7c24134c0e36477b9f60b7567b41983b5",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Binary image AddressSanitizer",
+              "sha256": "8abeb510becb443c0261c9541430b9f84bba1d6b01bc805c18ae2d1d615fa992",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Binary image UndefinedBehaviorSanitizer",
+              "sha256": "e573a25f1135efb60f5310da31825dc4d849deb643a6e132f568bb37cb938872",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": null,
+              "sha256": "2a3bcb00cbf72394d14e29db94221f01209cdea1ba64d1379b118a67662a7ef7",
+              "type": "uses"
+            }
+          ]
+        }
+      ],
+      "name": "Binary image and Base64 evidence",
+      "path": ".github/workflows/binary-image.yml",
+      "sha256": "1b0bb9839c3779c84afee8b7f3e0081994665d2062801184d42fe7d05ebb241e",
+      "triggers": {
+        "pull_request": {
+          "branches": [
+            "develop",
+            "main"
+          ]
+        },
+        "push": {
+          "branches": [
+            "develop",
+            "main",
+            "feature/**"
+          ]
+        }
+      }
+    },
+    {
+      "jobs": [
+        {
+          "continue_on_error": null,
+          "id": "chip-observation",
+          "if": null,
+          "needs": null,
+          "sha256": "240336edfd0710942b74fc407d8ecddfe61c2ac9c6cab0d6ba0900c00c46ff08",
+          "steps": [
+            {
+              "id": null,
+              "name": null,
+              "sha256": "dd0465395fff2eaf34fe466af3f46904442331f18fbcb4d67ae136cd3ae05d18",
+              "type": "uses"
+            },
+            {
+              "id": null,
+              "name": null,
+              "sha256": "4c60ec465e82bfb36bbceca14629de96015e40ca4d750899b386bc4594e7ffeb",
+              "type": "uses"
+            },
+            {
+              "id": null,
+              "name": "Install pinned Blood compiler and LLVM",
+              "sha256": "a11f1a40fef8b652623be7edaf847d4a221d5f8a9f12619025c42e4cdea236a3",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Fetch and build exact esptool-js 0.8.3",
+              "sha256": "f4e76d8461d2655b9cb8947a1c9055a70ab296e5b6c5fb6744aba8815444d2c8",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Verify retained exact observation candidate evidence",
+              "sha256": "e6c444d5b633735dfde60d36b562f1377402c996ec04f6ee11e8c366e4dfa0b1",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Reproduce snapshot outcomes and run native/VM/WASM observation gates",
+              "sha256": "ff727042b29c76507851372fc0c848acd0adb08ae6143cea644e79ae814235a4",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Verify retained five-family exact candidate evidence",
+              "sha256": "8ae99820a4da93a9db428ef3b34d458a3a85519cb3cbeb3ace71da4d5d7c4269",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Reproduce five additional family observations",
+              "sha256": "7457662f5419fe7926908ceecef3803ee9e385be122016944649b2b5492216cc",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Verify retained seven-family exact candidate evidence",
+              "sha256": "b708bf13486c63fea9c1a0321972fbc977824c218cdfb2e879041ec8439bd382",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Reproduce seven remaining family observations",
+              "sha256": "9cf76ae99491fb5d888027c05e1fafab6f8466673621e825da31d65fc6797396",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Upload replay evidence",
+              "sha256": "3e3dfd8a08404b03014adf2851c2c18f1e58270bfe24bb17160f7c6ddbe6ce51",
+              "type": "uses"
+            }
+          ]
+        }
+      ],
+      "name": "Blood chip observation replay",
+      "path": ".github/workflows/chip-observation.yml",
+      "sha256": "15f5d99f722faeb471c29b22b5a4a5c682067e908cb2def983f4bb46396201d8",
+      "triggers": {
+        "pull_request": {
+          "branches": [
+            "develop",
+            "main"
+          ]
+        },
+        "push": {
+          "branches": [
+            "develop",
+            "main",
+            "feature/**"
+          ]
+        }
+      }
+    },
+    {
+      "jobs": [
+        {
+          "continue_on_error": null,
+          "id": "chip-profiles",
+          "if": null,
+          "needs": null,
+          "sha256": "faca78bf3e115b7eea62e6778e7c5bbc398a22fc76e4c8410104f7dfefd48fcb",
+          "steps": [
+            {
+              "id": null,
+              "name": null,
+              "sha256": "dd0465395fff2eaf34fe466af3f46904442331f18fbcb4d67ae136cd3ae05d18",
+              "type": "uses"
+            },
+            {
+              "id": null,
+              "name": null,
+              "sha256": "4c60ec465e82bfb36bbceca14629de96015e40ca4d750899b386bc4594e7ffeb",
+              "type": "uses"
+            },
+            {
+              "id": null,
+              "name": "Install pinned Blood compiler and LLVM",
+              "sha256": "a11f1a40fef8b652623be7edaf847d4a221d5f8a9f12619025c42e4cdea236a3",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Fetch and build exact esptool-js 0.8.3",
+              "sha256": "f4e76d8461d2655b9cb8947a1c9055a70ab296e5b6c5fb6744aba8815444d2c8",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Verify retained exact candidate evidence",
+              "sha256": "b57591309f80fdc3092a388e58c62506f0cb0abfdab9211cd50a34180e43d378",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Reproduce declarations and run native/VM/WASM profile gates",
+              "sha256": "988608747cfe255a9542b2d4ca0928836209b5f37a36409c38208320cdc366cf",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Upload replay evidence",
+              "sha256": "3ae1f90c5ac1f5bda4f45dbae3b0f3e68b151625358877a7d9623a6a71eb00bd",
+              "type": "uses"
+            }
+          ]
+        }
+      ],
+      "name": "Blood chip profile replay",
+      "path": ".github/workflows/chip-profiles.yml",
+      "sha256": "65a5bbb28291d3d9bac7554d4d80256aafb008410fc35bb8ab634504495debe2",
+      "triggers": {
+        "pull_request": {
+          "branches": [
+            "develop",
+            "main"
+          ]
+        },
+        "push": {
+          "branches": [
+            "develop",
+            "main",
+            "feature/**"
+          ]
+        }
+      }
+    },
+    {
+      "jobs": [
+        {
+          "continue_on_error": null,
+          "id": "protocol",
+          "if": null,
+          "needs": null,
+          "sha256": "b21f3f8b891f522519991f3af314fd661bf8d88413fa2f92f0da3276dfb16ff1",
+          "steps": [
+            {
+              "id": null,
+              "name": null,
+              "sha256": "dd0465395fff2eaf34fe466af3f46904442331f18fbcb4d67ae136cd3ae05d18",
+              "type": "uses"
+            },
+            {
+              "id": null,
+              "name": null,
+              "sha256": "4c60ec465e82bfb36bbceca14629de96015e40ca4d750899b386bc4594e7ffeb",
+              "type": "uses"
+            },
+            {
+              "id": null,
+              "name": "Install pinned compiler and LLVM",
+              "sha256": "67ca79371bdf9d13fcb9a6ee453005dfd478bcaeb0721ff9dd358f8367d3f568",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Verify exact upstream and BloodPort",
+              "sha256": "b08001bb1896566187ddb99377ab8cd793847f611e884d371288128a08ffc903",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Verify retained session provenance",
+              "sha256": "76af4792e92d4750f6463a13b8c51950f7061073f7d5883948fde9a328d6b9e2",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Verify retained ROM provenance",
+              "sha256": "7ba97b6cf75cd1f0a7e52232a74c902c845d0fee24ff9e121e815cefff46bad6",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Verify retained security provenance",
+              "sha256": "40dfb6becc224db1d1cb6dfa0197640210c36fbd4e70ffc7d3485af19747b2d0",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Verify retained identity provenance",
+              "sha256": "d4bf0b2a99a07e8c2c2775a0a69bd36c1e630163ad364835875405eafd70d8c8",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Verify retained async provenance",
+              "sha256": "5451d65a4528b1952d0695a08f9d167900f6c25226163b102b3956ce6722d560",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Verify retained async review corrections",
+              "sha256": "d24ba32aec5c8eef277089c070a4ba695867d18302eadfeefa1e71b8c3ed62af",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Verify retained async ROM orchestration provenance",
+              "sha256": "de6d23ac5280b518f59e1afdd520e57e0a8333d61f3635589abade4071b56d8e",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Verify retained connect orchestration provenance",
+              "sha256": "70b9eaee0215982dce343b6b9dc3152df71d02927458271e1b1945e5aee3ebd9",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Typecheck, lint and unit tests",
+              "sha256": "e07cd713fb2f5cb3bc8e8ba9e295ab729dea7d0f112bba924bae1aa4bdcac893",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Build native and WASM",
+              "sha256": "14bb797089b522d877f4903023236fc2b904729ff5ddd1929b53b186beed8da4",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Differential tests against actual upstream",
+              "sha256": "d41115a72ca6e5163d221b551a22bd2e440bfd5131fe6811c7584f742d11798f",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Record and verify SLIP decoder baseline",
+              "sha256": "81133475eaff9fd42a56ef1668ec621a780e6dbf0f5dcb977332ec0109f73578",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Fake Web Serial transport tests",
+              "sha256": "f9713d565ebd6dfe676f63e36c8ee45ad32bfc411c9847a35a990e20ee44a3ec",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Execution evidence retention regression tests",
+              "sha256": "8bff1613c304d61370ee1e3b74fee20751038016959f2b6d68cf6d6297d6c020",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Browser smoke test (fake port only)",
+              "sha256": "f36778dff2645b8c4a1da25c8353e0ecb9d12d5e46414635d827637d091c03fa",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "MD5 native and WASM compatibility",
+              "sha256": "97b1468b9e0fcac36ccff85b5a9d443400d7dfe12de9ee38b86779991b1ed416",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Packet codec native and WASM compatibility",
+              "sha256": "1c43b85ef4f8c6ee8c93c8231b21661a457f1e2e285ec9a2451ed76b35b93988",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Native ROM session dependency and baseline replay",
+              "sha256": "694acaba866cf81ea955153249bb5890b0788236e02bfd9a312e69b92fada60b",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Native ROM SYNC and register read replay",
+              "sha256": "f3b999408f44e07bdc4a0c10a5d3aaf74dbdd2bfe28618b8b977768e423e8b08",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Security info and chip identification data replay",
+              "sha256": "a97c918ec3e34db35e5c09e9505ad11711cc0a71d3d5a12686ab9bc1ba4913b8",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Native chip identity and cache replay",
+              "sha256": "3944c992423a930e1f23164285401ffe3d8a78884fc1289279f624037529c8b1",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Async command state machine WASM replay",
+              "sha256": "1043814ba6380e97518e0cc9dd2ec87689f4a18bd662542c8b1013f192bb4a7e",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Async command state machine Chrome replay",
+              "sha256": "dd0ba4ddaef1497ac15ae5f0ac6525549321aeb5d1bd2aa8570e8066ce07f576",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Async ROM SYNC, register, security, identity and cache replay",
+              "sha256": "da2289b1de977c99bf9bcb9c77e9466004730793adfd5a9a09c97f46804889a4",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Async ROM orchestration in Chrome",
+              "sha256": "a19f748757ce85cf5ac01963464d83a66f68d09fab4df22588ce42a2ddfc2477",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "ROM connection retry and same-port recovery replay",
+              "sha256": "c8ede805b245431e6a48f3d54b34a1af44c3e1394242b9ef022eb1705a3e2044",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "ROM connection and recovery in Chrome",
+              "sha256": "12b242c0aebef1481e401c037dbe5035b025fe22d83314db153c532663ece806",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Replay evidence retention regression tests",
+              "sha256": "208edf47e94232f5a3fa23206b9d097a8e1b53e051748dc2d43630a36119428a",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "BloodPort record, replay, fuzz, strict gate",
+              "sha256": "91e215cf6442bafd3d92d23cb15e33b6ca53e6e6382484688284be09469bcce9",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "AddressSanitizer",
+              "sha256": "2362343739d651bd2f25d77db9c9fd289934c65913e443feff8b2171a779eee9",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "UndefinedBehaviorSanitizer",
+              "sha256": "8915f0dc70007d998086de29a51eeb4ed3fec01c0d49899bde47f3891cbec0ef",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": null,
+              "sha256": "6b6d1843b7b159c449d49dfbd6afed81b7db40734e7b1b04e3304c7668e8fe28",
+              "type": "uses"
+            },
+            {
+              "id": null,
+              "name": "Upload replay evidence even on failure",
+              "sha256": "e3e0bbff945ba29ab17c75293cdf22857ab761ca5437fe0bdd1bf4fe1c410599",
+              "type": "uses"
+            }
+          ]
+        }
+      ],
+      "name": "Blood protocol evidence",
+      "path": ".github/workflows/ci.yml",
+      "sha256": "2a3ce871ea6c5902f25a24231c8ecec7d5dca31d7d0e2995940d4b9944e57dff",
+      "triggers": {
+        "pull_request": {
+          "branches": [
+            "develop",
+            "main"
+          ]
+        },
+        "push": {
+          "branches": [
+            "develop",
+            "main",
+            "feature/**"
+          ]
+        }
+      }
+    },
+    {
+      "jobs": [
+        {
+          "continue_on_error": null,
+          "id": "flash-multi",
+          "if": null,
+          "needs": null,
+          "sha256": "efd78f05342b3e88944020c3d47d873280e58af11ad2d2efa08291128cb54210",
+          "steps": [
+            {
+              "id": null,
+              "name": null,
+              "sha256": "dd0465395fff2eaf34fe466af3f46904442331f18fbcb4d67ae136cd3ae05d18",
+              "type": "uses"
+            },
+            {
+              "id": null,
+              "name": null,
+              "sha256": "4c60ec465e82bfb36bbceca14629de96015e40ca4d750899b386bc4594e7ffeb",
+              "type": "uses"
+            },
+            {
+              "id": null,
+              "name": "Install pinned Blood and LLVM",
+              "sha256": "83d47486667df4580061e21b5665bc2bf9f7f6aae215efe5764c446055478670",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Build exact upstream",
+              "sha256": "6e0412a5703adbf5f87ed9b63dd0d25464f57234984577f94a6c425ec4529a4b",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Verify retained source candidate provenance",
+              "sha256": "7ff1915dec5fd6fc9ee6de81c56edecf459e49a7d596edf34c660aa0ce00555b",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Verify retained erase coverage review provenance",
+              "sha256": "fbc4634f3e275493f46852bb462079b989dc49207dec93f904b13708789ad141",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Reproduce native multi-file composition differential replay",
+              "sha256": "1a8f3ca870eb78a70301bfb55abd7624e66c3ef7071baaf76ad432de4aa382d5",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Execute compiled Blood multi-file composition WASM with synthetic effects",
+              "sha256": "cbf50edab905388ceafbee5af19edbb82efa9304e132324be69af616e67d1554",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Upload multi-file composition evidence",
+              "sha256": "79cea55032d7b47f245d8d10c8cbfbb8837cee0716772041bd19860ae163d88f",
+              "type": "uses"
+            }
+          ]
+        }
+      ],
+      "name": "Multi-file flash composition evidence",
+      "path": ".github/workflows/flash-multi.yml",
+      "sha256": "ecf82ba7f74ca537ecb8f5dbd1ea7d08e76bd4d6a44f93f5565b7c0d6dcb174a",
+      "triggers": {
+        "pull_request": {
+          "branches": [
+            "develop",
+            "main"
+          ],
+          "paths": [
+            "src/flash_transfer.blood",
+            "src/flash_multi.blood",
+            "src/flash_progress.blood",
+            "src/image_rewrite.blood",
+            "src/flash_read.blood",
+            "src/flash_plan.blood",
+            "src/session.blood",
+            "src/packet.blood",
+            "package.blood",
+            "tests/flash_multi_cases.blood",
+            "tests/flash_multi_replay.blood",
+            "tests/flash_multi_test.blood",
+            "tests/flash_transfer_replay.blood",
+            "tools/flash-multi-*",
+            "evidence/port-004-multi-file/**",
+            "evidence/port-004-binary/baseline.json",
+            ".github/workflows/flash-multi.yml"
+          ]
+        },
+        "push": {
+          "branches": [
+            "develop",
+            "main",
+            "feature/**"
+          ],
+          "paths": [
+            "src/flash_transfer.blood",
+            "src/flash_multi.blood",
+            "src/flash_progress.blood",
+            "src/image_rewrite.blood",
+            "src/flash_read.blood",
+            "src/flash_plan.blood",
+            "src/session.blood",
+            "src/packet.blood",
+            "package.blood",
+            "tests/flash_multi_cases.blood",
+            "tests/flash_multi_replay.blood",
+            "tests/flash_multi_test.blood",
+            "tests/flash_transfer_replay.blood",
+            "tools/flash-multi-*",
+            "evidence/port-004-multi-file/**",
+            "evidence/port-004-binary/baseline.json",
+            ".github/workflows/flash-multi.yml"
+          ]
+        }
+      }
+    },
+    {
+      "jobs": [
+        {
+          "continue_on_error": null,
+          "id": "flash-plan",
+          "if": null,
+          "needs": null,
+          "sha256": "ed2a29abf7ad265b0ef4f647a9cbd6f7bebd1bd6b5a6199a75a077a9963fb2ec",
+          "steps": [
+            {
+              "id": null,
+              "name": null,
+              "sha256": "dd0465395fff2eaf34fe466af3f46904442331f18fbcb4d67ae136cd3ae05d18",
+              "type": "uses"
+            },
+            {
+              "id": null,
+              "name": null,
+              "sha256": "4c60ec465e82bfb36bbceca14629de96015e40ca4d750899b386bc4594e7ffeb",
+              "type": "uses"
+            },
+            {
+              "id": null,
+              "name": "Install pinned Blood and LLVM",
+              "sha256": "83d47486667df4580061e21b5665bc2bf9f7f6aae215efe5764c446055478670",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Build exact upstream",
+              "sha256": "6e0412a5703adbf5f87ed9b63dd0d25464f57234984577f94a6c425ec4529a4b",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Verify committed candidate evidence",
+              "sha256": "dbb190314cd1b83507b6cef7d06f737bd83da3178d138eb514bee350de30494e",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Reproduce flash planning differential checks",
+              "sha256": "27daf581e81480d51dded87d490e47a5eb5b79bc5a3a9ae3ee6fc92500d606b4",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Upload flash planning evidence",
+              "sha256": "6c6b81d44ead4cfc9b1f3d2df70318c164e56154648e00e5ceae23162a6f8414",
+              "type": "uses"
+            }
+          ]
+        }
+      ],
+      "name": "Flash planning evidence",
+      "path": ".github/workflows/flash-plan.yml",
+      "sha256": "e6bc6b33b7c8bb6521d8bc1513971353da987a8e09bdd8fab552aa73b61aa645",
+      "triggers": {
+        "pull_request": {
+          "branches": [
+            "develop",
+            "main"
+          ],
+          "paths": [
+            "src/flash_plan.blood",
+            "package.blood",
+            "tests/flash_plan_test.blood",
+            "tools/flash-plan-*",
+            "evidence/port-004-flash-plan/**",
+            ".github/workflows/flash-plan.yml"
+          ]
+        },
+        "push": {
+          "branches": [
+            "develop",
+            "main",
+            "feature/**"
+          ],
+          "paths": [
+            "src/flash_plan.blood",
+            "package.blood",
+            "tests/flash_plan_test.blood",
+            "tools/flash-plan-*",
+            "evidence/port-004-flash-plan/**",
+            ".github/workflows/flash-plan.yml"
+          ]
+        }
+      }
+    },
+    {
+      "jobs": [
+        {
+          "continue_on_error": null,
+          "id": "flash-progress",
+          "if": null,
+          "needs": null,
+          "sha256": "4a003e1216b7501b969a684736fe94a1069f6169d456b4a6fe5d9ae7ba70b2d0",
+          "steps": [
+            {
+              "id": null,
+              "name": null,
+              "sha256": "dd0465395fff2eaf34fe466af3f46904442331f18fbcb4d67ae136cd3ae05d18",
+              "type": "uses"
+            },
+            {
+              "id": null,
+              "name": null,
+              "sha256": "4c60ec465e82bfb36bbceca14629de96015e40ca4d750899b386bc4594e7ffeb",
+              "type": "uses"
+            },
+            {
+              "id": null,
+              "name": "Install pinned Blood and LLVM",
+              "sha256": "83d47486667df4580061e21b5665bc2bf9f7f6aae215efe5764c446055478670",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Build exact upstream",
+              "sha256": "6e0412a5703adbf5f87ed9b63dd0d25464f57234984577f94a6c425ec4529a4b",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Verify committed candidate evidence",
+              "sha256": "9d9ceddc49794645796fbc881a5c29fd90ff1c0624eeed1075f309513146defc",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Verify compiled candidate evidence",
+              "sha256": "501dff7b78c26198630da645b0c159e518a0a7f625f9591e2c467c760a17d4a4",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Reproduce compressed progress and native transfer differential replay",
+              "sha256": "f31ad068418a818f8458e9e4eaabcf715e2f767005d437cae4ccc7c431dfb31d",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Upload compressed progress evidence",
+              "sha256": "f194ac53263bd84e9b6f3661d7fb8a6ee4277a8d9790770eb3697ee54acc26e4",
+              "type": "uses"
+            }
+          ]
+        }
+      ],
+      "name": "Compressed progress evidence",
+      "path": ".github/workflows/flash-progress.yml",
+      "sha256": "93decf7cde57c1cc317d25eb4c2f5bebfc5480aec7bacd31c6ee0cf6124cd0e4",
+      "triggers": {
+        "pull_request": {
+          "branches": [
+            "develop",
+            "main",
+            "feature/flash-transfer-native"
+          ],
+          "paths": [
+            "src/flash_progress.blood",
+            "src/flash_transfer.blood",
+            "src/flash_plan.blood",
+            "src/session.blood",
+            "src/packet.blood",
+            "package.blood",
+            "tests/flash_progress*.blood",
+            "tests/flash_transfer_replay.blood",
+            "tools/flash-progress-*",
+            "evidence/port-004-compressed-progress/**",
+            ".github/workflows/flash-progress.yml"
+          ]
+        },
+        "push": {
+          "branches": [
+            "develop",
+            "main",
+            "feature/**"
+          ],
+          "paths": [
+            "src/flash_progress.blood",
+            "src/flash_transfer.blood",
+            "src/flash_plan.blood",
+            "src/session.blood",
+            "src/packet.blood",
+            "package.blood",
+            "tests/flash_progress*.blood",
+            "tests/flash_transfer_replay.blood",
+            "tools/flash-progress-*",
+            "evidence/port-004-compressed-progress/**",
+            ".github/workflows/flash-progress.yml"
+          ]
+        }
+      }
+    },
+    {
+      "jobs": [
+        {
+          "continue_on_error": null,
+          "id": "flash-read",
+          "if": null,
+          "needs": null,
+          "sha256": "6329492411c755edf2045401cc57466c90355bb83cbb516c5a031aa61a8d1701",
+          "steps": [
+            {
+              "id": null,
+              "name": null,
+              "sha256": "dd0465395fff2eaf34fe466af3f46904442331f18fbcb4d67ae136cd3ae05d18",
+              "type": "uses"
+            },
+            {
+              "id": null,
+              "name": null,
+              "sha256": "4c60ec465e82bfb36bbceca14629de96015e40ca4d750899b386bc4594e7ffeb",
+              "type": "uses"
+            },
+            {
+              "id": null,
+              "name": "Install pinned Blood and LLVM",
+              "sha256": "83d47486667df4580061e21b5665bc2bf9f7f6aae215efe5764c446055478670",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Build exact upstream",
+              "sha256": "6e0412a5703adbf5f87ed9b63dd0d25464f57234984577f94a6c425ec4529a4b",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Verify committed candidate evidence",
+              "sha256": "ba3aeaa02e58bf0da7a0ff68011bb2875e07085f52afc318c3ebf313db185f70",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Reproduce pure flash-read differential checks",
+              "sha256": "b74ad42aaebb8a4c58f8077c4866b74ba0c2eec2c55a0df4259da90705bde20b",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Upload flash read evidence",
+              "sha256": "d960e7cc9e1afc7d92f0c6868811deb7e303fd256a6d8349458239fd76c8b9ff",
+              "type": "uses"
+            }
+          ]
+        }
+      ],
+      "name": "Flash read evidence",
+      "path": ".github/workflows/flash-read.yml",
+      "sha256": "f2b092ebe0dd9f2b5c856227b285690a218461afa801feb5f89eca1d33416dc9",
+      "triggers": {
+        "pull_request": {
+          "branches": [
+            "develop",
+            "main"
+          ],
+          "paths": [
+            "src/flash_read.blood",
+            "package.blood",
+            "tests/flash_read_test.blood",
+            "tools/flash-read-*",
+            "evidence/port-003-flash-read/**",
+            ".github/workflows/flash-read.yml"
+          ]
+        },
+        "push": {
+          "branches": [
+            "develop",
+            "main",
+            "feature/**"
+          ],
+          "paths": [
+            "src/flash_read.blood",
+            "package.blood",
+            "tests/flash_read_test.blood",
+            "tools/flash-read-*",
+            "evidence/port-003-flash-read/**",
+            ".github/workflows/flash-read.yml"
+          ]
+        }
+      }
+    },
+    {
+      "jobs": [
+        {
+          "continue_on_error": null,
+          "id": "flash-transfer",
+          "if": null,
+          "needs": null,
+          "sha256": "43c7d65682d7561d5a554356678ebdcf7b95467c6d371d8413c7133b9755f37c",
+          "steps": [
+            {
+              "id": null,
+              "name": null,
+              "sha256": "dd0465395fff2eaf34fe466af3f46904442331f18fbcb4d67ae136cd3ae05d18",
+              "type": "uses"
+            },
+            {
+              "id": null,
+              "name": null,
+              "sha256": "4c60ec465e82bfb36bbceca14629de96015e40ca4d750899b386bc4594e7ffeb",
+              "type": "uses"
+            },
+            {
+              "id": null,
+              "name": "Install pinned Blood and LLVM",
+              "sha256": "83d47486667df4580061e21b5665bc2bf9f7f6aae215efe5764c446055478670",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Build exact upstream",
+              "sha256": "6e0412a5703adbf5f87ed9b63dd0d25464f57234984577f94a6c425ec4529a4b",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Verify committed candidate evidence",
+              "sha256": "6cf33aa51b8646addcff3c2e048ad186c7111f352cab871e9f707bd2b4ef7adf",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Reproduce native flash transfer differential replay",
+              "sha256": "db787e4ba29c76ca24aedec13d5fe064b5f92f24bc6f4906e10f6c733b3b833d",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Upload flash transfer evidence",
+              "sha256": "18269ceae4af0eb05616df86390a9413d48c7b449327ff8771ca53f01ee94702",
+              "type": "uses"
+            }
+          ]
+        }
+      ],
+      "name": "Flash transfer evidence",
+      "path": ".github/workflows/flash-transfer.yml",
+      "sha256": "7e1d74304aade8f02332f3c937152dbf0c664ae733b30f13115bf8c46bbf2ccb",
+      "triggers": {
+        "pull_request": {
+          "branches": [
+            "develop",
+            "main"
+          ],
+          "paths": [
+            "src/flash_transfer.blood",
+            "src/flash_plan.blood",
+            "src/session.blood",
+            "src/packet.blood",
+            "package.blood",
+            "tests/flash_transfer_cases.blood",
+            "tests/flash_transfer_replay.blood",
+            "tools/flash-transfer-*",
+            "evidence/port-004-flash-transfer/**",
+            ".github/workflows/flash-transfer.yml"
+          ]
+        },
+        "push": {
+          "branches": [
+            "develop",
+            "main",
+            "feature/**"
+          ],
+          "paths": [
+            "src/flash_transfer.blood",
+            "src/flash_plan.blood",
+            "src/session.blood",
+            "src/packet.blood",
+            "package.blood",
+            "tests/flash_transfer_cases.blood",
+            "tests/flash_transfer_replay.blood",
+            "tools/flash-transfer-*",
+            "evidence/port-004-flash-transfer/**",
+            ".github/workflows/flash-transfer.yml"
+          ]
+        }
+      }
+    },
+    {
+      "jobs": [
+        {
+          "continue_on_error": null,
+          "id": "image-host",
+          "if": null,
+          "needs": null,
+          "sha256": "1c94aea2fa51cc0545da25def2d5071f447c6955987d4235e0a1d930266fed41",
+          "steps": [
+            {
+              "id": null,
+              "name": null,
+              "sha256": "dd0465395fff2eaf34fe466af3f46904442331f18fbcb4d67ae136cd3ae05d18",
+              "type": "uses"
+            },
+            {
+              "id": null,
+              "name": null,
+              "sha256": "4c60ec465e82bfb36bbceca14629de96015e40ca4d750899b386bc4594e7ffeb",
+              "type": "uses"
+            },
+            {
+              "id": null,
+              "name": "Install pinned Blood compiler and LLVM",
+              "sha256": "a805f2e5ab22e3382f9d5432ad03836cb205c4988b59c519eb6972f8df88a4f6",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Verify and build original",
+              "sha256": "3089e74096e355735dae605b085f48e269623ed3318fb38414e51b6666ba34a5",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Verify historical exact candidate records",
+              "sha256": "479cf5d6b223ee6175d05e55db1f8907d7dd58680bf23dc2b5bd2cd1ae62229a",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Re-record original and run Node adapter replay",
+              "sha256": "a04e7e64d1a3902342ef4cff7da6e3c5ed824720bfa970131f6effd22b47f608",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Chrome real browser adapter and atob oracle",
+              "sha256": "638cea02ecb3bf12628bed5b53babd48f3e83a8796ad577413b6993f45b5846b",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": null,
+              "sha256": "e981e6fd0ea791017ac13707b666b37b4686fdc250c8236eaf5efa35a9bf8f17",
+              "type": "uses"
+            }
+          ]
+        }
+      ],
+      "name": "Firmware image host adapter evidence",
+      "path": ".github/workflows/image-host.yml",
+      "sha256": "79672d61c5803de21db7f9a5b21ecf2d241aa582e3c902119495ced3d9c13fbf",
+      "triggers": {
+        "pull_request": {
+          "branches": [
+            "develop",
+            "main"
+          ]
+        },
+        "push": {
+          "branches": [
+            "develop",
+            "main",
+            "feature/**"
+          ]
+        }
+      }
+    },
+    {
+      "jobs": [
+        {
+          "continue_on_error": null,
+          "id": "image-rewrite",
+          "if": null,
+          "needs": null,
+          "sha256": "34d90b68daeb8a152051b777945075e38588b488d9d555a1f75a18dff4a2dc0e",
+          "steps": [
+            {
+              "id": null,
+              "name": null,
+              "sha256": "dd0465395fff2eaf34fe466af3f46904442331f18fbcb4d67ae136cd3ae05d18",
+              "type": "uses"
+            },
+            {
+              "id": null,
+              "name": null,
+              "sha256": "4c60ec465e82bfb36bbceca14629de96015e40ca4d750899b386bc4594e7ffeb",
+              "type": "uses"
+            },
+            {
+              "id": null,
+              "name": "Install pinned Blood compiler and LLVM",
+              "sha256": "a805f2e5ab22e3382f9d5432ad03836cb205c4988b59c519eb6972f8df88a4f6",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Verify and build original",
+              "sha256": "3089e74096e355735dae605b085f48e269623ed3318fb38414e51b6666ba34a5",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Verify retained image rewrite candidate provenance",
+              "sha256": "ed908fbbb698481f82d2e1f9cf76842b6064ee07600efdc9ad1829aa29eecad9",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Image rewrite native and WASM differential replay",
+              "sha256": "8168204a1fdf1076950b35dac73ca933169b103a7aaa40ffb74e5a54cf0ff5e0",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Image rewrite AddressSanitizer",
+              "sha256": "60affbad7a38b08bbbd46df378161241bdb7a00a2e2097c37ffaa7f366a1a964",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Image rewrite UndefinedBehaviorSanitizer",
+              "sha256": "a55a2c9c3cedf67bc21292612987823c5674696eda917786be198298c92e3f12",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": null,
+              "sha256": "591a9fc33752f539f3c0402822d2236ab1491667644c8ddaf72678134fb4c227",
+              "type": "uses"
+            }
+          ]
+        }
+      ],
+      "name": "Image header rewrite evidence",
+      "path": ".github/workflows/image-rewrite.yml",
+      "sha256": "a6608cf5471baf8549395e9bab2e2b81ef8296707e05030b046c3505ae4627fc",
+      "triggers": {
+        "pull_request": {
+          "branches": [
+            "develop",
+            "main"
+          ]
+        },
+        "push": {
+          "branches": [
+            "develop",
+            "main",
+            "feature/**"
+          ]
+        }
+      }
+    },
+    {
+      "jobs": [
+        {
+          "continue_on_error": null,
+          "id": "intelhex",
+          "if": null,
+          "needs": null,
+          "sha256": "e3774dfa884a566457106510609c68ff107f5ea0628f5cf298953517a28a0703",
+          "steps": [
+            {
+              "id": null,
+              "name": null,
+              "sha256": "dd0465395fff2eaf34fe466af3f46904442331f18fbcb4d67ae136cd3ae05d18",
+              "type": "uses"
+            },
+            {
+              "id": null,
+              "name": null,
+              "sha256": "4c60ec465e82bfb36bbceca14629de96015e40ca4d750899b386bc4594e7ffeb",
+              "type": "uses"
+            },
+            {
+              "id": null,
+              "name": "Install pinned Blood compiler and LLVM",
+              "sha256": "a805f2e5ab22e3382f9d5432ad03836cb205c4988b59c519eb6972f8df88a4f6",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Verify and build original",
+              "sha256": "3089e74096e355735dae605b085f48e269623ed3318fb38414e51b6666ba34a5",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Verify retained Intel HEX candidate provenance",
+              "sha256": "b0539f9de0f788fe2d0096f297be20b4a784e519c42d5937898543f5c800662f",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Native and WASM Intel HEX differential replay",
+              "sha256": "0e330538825b9c6da2c6130ec3b69b4c1604ce7bfe2739721fa1b092b1afd147",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Intel HEX AddressSanitizer",
+              "sha256": "889f2024a3ca82b76702f6f2aa972ef358564d50bdd31ffed60560ba161ceae1",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Intel HEX UndefinedBehaviorSanitizer",
+              "sha256": "7208891546c2e8e1400daa3e910fd4418a20f65b32a9e08d593f8efc9681b22a",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": null,
+              "sha256": "73ae865af501c037e070622935235269c3ea9f8d948884d1019a2d6bc74839ce",
+              "type": "uses"
+            }
+          ]
+        }
+      ],
+      "name": "Intel HEX evidence",
+      "path": ".github/workflows/intelhex.yml",
+      "sha256": "a0cb14fff30b87f708557da3601fa211598538a3105e917ccc0d695e26c2a160",
+      "triggers": {
+        "pull_request": {
+          "branches": [
+            "develop",
+            "main"
+          ]
+        },
+        "push": {
+          "branches": [
+            "develop",
+            "main",
+            "feature/**"
+          ]
+        }
+      }
+    },
+    {
+      "jobs": [
+        {
+          "continue_on_error": null,
+          "id": "download-consumer",
+          "if": null,
+          "needs": "package-evidence",
+          "sha256": "4b9f8f80c2e6718365ca560e1dcf5c9787df2bc1361dd0ba6c01d4ada96243c9",
+          "steps": [
+            {
+              "id": null,
+              "name": null,
+              "sha256": "ac81f0a97d20bde2e112f8429faa7bfaa57e58f047464f102a1dc4c162e0eb9e",
+              "type": "uses"
+            },
+            {
+              "id": null,
+              "name": null,
+              "sha256": "4c60ec465e82bfb36bbceca14629de96015e40ca4d750899b386bc4594e7ffeb",
+              "type": "uses"
+            },
+            {
+              "id": null,
+              "name": null,
+              "sha256": "b6c29695b7e45db15f6b7967d68a5aa191704a4154b13c921045969e218c4ccb",
+              "type": "uses"
+            },
+            {
+              "id": null,
+              "name": "Verify downloaded candidate identity, then run consumer smoke",
+              "sha256": "1707fcaeca0e6e4a5db54ac3997d0005245139bab1a5ef3c70b2a22737d169b9",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Retain consumer evidence even on failure",
+              "sha256": "935f717004af46482826a6416d67ee1185d716e10d67d5d6113a1cf193cf8148",
+              "type": "uses"
+            }
+          ]
+        },
+        {
+          "continue_on_error": null,
+          "id": "package-evidence",
+          "if": null,
+          "needs": null,
+          "sha256": "4b85cbcbc6b619bf5500f560412b6ff9d929091f34194fbec1a5df810289a113",
+          "steps": [
+            {
+              "id": null,
+              "name": null,
+              "sha256": "ac81f0a97d20bde2e112f8429faa7bfaa57e58f047464f102a1dc4c162e0eb9e",
+              "type": "uses"
+            },
+            {
+              "id": null,
+              "name": null,
+              "sha256": "4c60ec465e82bfb36bbceca14629de96015e40ca4d750899b386bc4594e7ffeb",
+              "type": "uses"
+            },
+            {
+              "id": null,
+              "name": "Install pinned Blood and LLVM",
+              "sha256": "83d47486667df4580061e21b5665bc2bf9f7f6aae215efe5764c446055478670",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Verify retained package provenance",
+              "sha256": "b2ba8c9312f3e72ee5c9634cc22008cb466089e913f6a19052a042f2aa856330",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Verify retained parser review corrections",
+              "sha256": "3acd3ba9bfd79d971a13202c4e9639da13e8d48b5fe8c03878b4194deee6e324",
+              "type": "run"
+            },
+            {
+              "id": "package",
+              "name": "Build and consume exact candidate package",
+              "sha256": "52f8587018ff10af082ca1720b5cf25827762faacda5567f7e32938dcbe6a661",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Upload verified experimental candidate only",
+              "sha256": "9a9db8bfd684e32da2ab83f519e578f3cb482bca45e1983fcf91e11720810a8f",
+              "type": "uses"
+            },
+            {
+              "id": null,
+              "name": "Retain evidence even on failure",
+              "sha256": "9126023915fc2044913a8f9c1402a0f781112043abf2330a238a2604cf30869b",
+              "type": "uses"
+            }
+          ]
+        }
+      ],
+      "name": "Experimental package evidence",
+      "path": ".github/workflows/package-evidence.yml",
+      "sha256": "120c66a5c6074e52e56c74eb237bbd05b3355e666f2eda4c95a039bbc9c4a438",
+      "triggers": {
+        "pull_request": {
+          "branches": [
+            "develop",
+            "main"
+          ]
+        },
+        "push": {
+          "branches": [
+            "develop",
+            "main",
+            "feature/**"
+          ]
+        }
+      }
+    },
+    {
+      "jobs": [
+        {
+          "continue_on_error": null,
+          "id": "serial-lifecycle",
+          "if": null,
+          "needs": null,
+          "sha256": "1c52bdcabfb3b6f305d7abedeef0df864a62d3723fed8cc255545fcd4178cfdd",
+          "steps": [
+            {
+              "id": null,
+              "name": null,
+              "sha256": "dd0465395fff2eaf34fe466af3f46904442331f18fbcb4d67ae136cd3ae05d18",
+              "type": "uses"
+            },
+            {
+              "id": null,
+              "name": null,
+              "sha256": "4c60ec465e82bfb36bbceca14629de96015e40ca4d750899b386bc4594e7ffeb",
+              "type": "uses"
+            },
+            {
+              "id": null,
+              "name": "Install pinned Blood and LLVM",
+              "sha256": "5c74a8b77b6ee8f86d33f974cfa8afbffcc98f883579721b34c05879d3500cb1",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Pin and build actual upstream",
+              "sha256": "a62c42f6ab5d867e89bef5459d7c9e3f2cfe6949f17851771bccbd0cc0c0c477",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Re-record baseline and verify exact traces",
+              "sha256": "855424d5e2e63ea6be79b58d1945bb793b352094a94c5501a7665fff34bd303d",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Verify retained lifecycle candidate evidence",
+              "sha256": "57464db81b172086fe6f902e7287a2d152fe65c34528798e0ca02bba9caf0f91",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Verify retained lifecycle review corrections",
+              "sha256": "dabe099bb1272d5eb1a4d5273fd98b83a97316ec5be802ffb8575a24c3ae6fec",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Verify retained lifecycle dispatch corrections",
+              "sha256": "9f1548cbb967454f29e20e671e8e8de24ac6240fd901348436582f236265a88f",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Pure Blood unit tests and compile",
+              "sha256": "1e340e2d87ecad4cb3545d286a2d808e1ea6ddfde294000d40e510e20c7201ea",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Fake port lifecycle and reset replay in Node",
+              "sha256": "0ce041a58df90e3c06e285dcd16e5860dd446b6fa209a39742571fb41dd610c8",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Fake port lifecycle and reset replay in Chrome",
+              "sha256": "c31f1551e992f287428274586184bd5e24269cf404cdc9fb11888acb57568390",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Existing asynchronous session regressions",
+              "sha256": "0e35833a903a9e3ed00cae324f180886d2524019570118bd3b8d72e73d87e431",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Upload replay evidence even on failure",
+              "sha256": "a17f511cba4b896120c51ecfb8b38bc5810f26a9b8dc23d023bda4daa26a0d4b",
+              "type": "uses"
+            }
+          ]
+        }
+      ],
+      "name": "Serial lifecycle evidence",
+      "path": ".github/workflows/serial-lifecycle.yml",
+      "sha256": "d8e3ca4b8376d4525114c7186e38a6aa9f98a3495ca9996ce04aae593292adbe",
+      "triggers": {
+        "pull_request": {
+          "branches": [
+            "develop",
+            "main"
+          ]
+        },
+        "push": {
+          "branches": [
+            "develop",
+            "main",
+            "feature/**"
+          ]
+        }
+      }
+    },
+    {
+      "jobs": [
+        {
+          "continue_on_error": null,
+          "id": "read-recovery",
+          "if": null,
+          "needs": null,
+          "sha256": "8e7c5c093c345d0949899965fb0758b81ee9b6f2d5fd80735f9766ad0eefcca9",
+          "steps": [
+            {
+              "id": null,
+              "name": null,
+              "sha256": "dd0465395fff2eaf34fe466af3f46904442331f18fbcb4d67ae136cd3ae05d18",
+              "type": "uses"
+            },
+            {
+              "id": null,
+              "name": null,
+              "sha256": "4c60ec465e82bfb36bbceca14629de96015e40ca4d750899b386bc4594e7ffeb",
+              "type": "uses"
+            },
+            {
+              "id": null,
+              "name": "Install pinned Blood and LLVM",
+              "sha256": "5c74a8b77b6ee8f86d33f974cfa8afbffcc98f883579721b34c05879d3500cb1",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Pin and build actual upstream",
+              "sha256": "a62c42f6ab5d867e89bef5459d7c9e3f2cfe6949f17851771bccbd0cc0c0c477",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Exact upstream traces",
+              "sha256": "6198c1fa116848dd2a8f7639043e6291d5fd0551fb13c562f14e1046fee64535",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Isolated fake stream tests",
+              "sha256": "315974d6111e46edef753807bdab304f4ff29a6272296b8d792efa0ebd21d0df",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Host integration RED regressions",
+              "sha256": "e666dd1103e2cdedcbcd7d4c255cf789a7a5d014c2528b3dfcd12d74e9b7182a",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Compile Blood WASM",
+              "sha256": "c232d0f9b961aab14eaa442795ba42358d5bf9a5a6b07cafbef8e5f05ffb0a52",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Actual pinned fixture ROM replay (Node)",
+              "sha256": "93d0e3a80618a59df887382062b9dcfa98fa35cd366f55ea5a8b668a3c8fcdf6",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Actual pinned fixture ROM replay (Chrome)",
+              "sha256": "3844d91ca585363fb1fc2ad1f7938f2d32de01fcc04b834e8e7a5b4cf17ee6af",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Previous serial and connection regression suites",
+              "sha256": "c796974906f43de1bf8d3f0de6972c1d3d69a0b9c789a09097f5a440cb430f91",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": null,
+              "sha256": "981839533fce0f6ed6bbb9482d489387aeea8c584d481ad128920443dbc30e5c",
+              "type": "uses"
+            }
+          ]
+        }
+      ],
+      "name": "Serial read recovery evidence",
+      "path": ".github/workflows/serial-recovery.yml",
+      "sha256": "d9ee48c7a1ca4e8888ffa002cd9fedacdb377e68ea8585384ee29c6ca0a3b9d4",
+      "triggers": {
+        "pull_request": {
+          "branches": [
+            "main",
+            "develop"
+          ],
+          "paths": [
+            "web/read-stream-recovery.mjs",
+            "web/serial.mjs",
+            "web/session.mjs",
+            "evidence/port-002-serial-recovery-host/**",
+            "tests/serial-recovery*",
+            "tools/serial-recovery-baseline.mjs",
+            "evidence/port-002-serial-recovery/**",
+            ".github/workflows/serial-recovery.yml"
+          ]
+        },
+        "push": {
+          "branches": [
+            "main",
+            "develop",
+            "feature/**"
+          ],
+          "paths": [
+            "web/read-stream-recovery.mjs",
+            "web/serial.mjs",
+            "web/session.mjs",
+            "evidence/port-002-serial-recovery-host/**",
+            "tests/serial-recovery*",
+            "tools/serial-recovery-baseline.mjs",
+            "evidence/port-002-serial-recovery/**",
+            ".github/workflows/serial-recovery.yml"
+          ]
+        }
+      }
+    },
+    {
+      "jobs": [
+        {
+          "continue_on_error": null,
+          "id": "stub-guard",
+          "if": null,
+          "needs": null,
+          "sha256": "d793f4afe3e60c610d93162962504236fa660a6ec296331e09c6017cb0e6f33d",
+          "steps": [
+            {
+              "id": null,
+              "name": null,
+              "sha256": "dd0465395fff2eaf34fe466af3f46904442331f18fbcb4d67ae136cd3ae05d18",
+              "type": "uses"
+            },
+            {
+              "id": null,
+              "name": null,
+              "sha256": "4c60ec465e82bfb36bbceca14629de96015e40ca4d750899b386bc4594e7ffeb",
+              "type": "uses"
+            },
+            {
+              "id": null,
+              "name": "Install pinned Blood compiler and LLVM",
+              "sha256": "a11f1a40fef8b652623be7edaf847d4a221d5f8a9f12619025c42e4cdea236a3",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Fetch and build exact esptool-js 0.8.3",
+              "sha256": "f4e76d8461d2655b9cb8947a1c9055a70ab296e5b6c5fb6744aba8815444d2c8",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Verify retained exact candidate evidence",
+              "sha256": "70a8900cde1684e68ad5f2204d278ecc648c55f42af34f18b2c7ea8ce9db6a4d",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Reproduce actual RAM overlap replay and run native/VM/WASM guard gates",
+              "sha256": "1070f724bc122051d8bc1160f079d1412eddc133be710db4435a552f20201790",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Upload replay evidence",
+              "sha256": "85ddf08a74d7205750ccac3d1158d87564fb3bd3f21d0ea2b589c7197e47ade6",
+              "type": "uses"
+            }
+          ]
+        }
+      ],
+      "name": "Blood stub guard replay",
+      "path": ".github/workflows/stub-guard.yml",
+      "sha256": "5a9b3d9c6a0aa579bb21436e3b5746e32c6de216261d301bf004ad11683e2a9c",
+      "triggers": {
+        "pull_request": {
+          "branches": [
+            "develop",
+            "main"
+          ]
+        },
+        "push": {
+          "branches": [
+            "develop",
+            "main",
+            "feature/**"
+          ]
+        }
+      }
+    },
+    {
+      "jobs": [
+        {
+          "continue_on_error": null,
+          "id": "webusb",
+          "if": null,
+          "needs": null,
+          "sha256": "75c26c3178c4e3b8e273376df90d2ce7d074e41a8ab1b188d19bcfae6f7b4719",
+          "steps": [
+            {
+              "id": null,
+              "name": null,
+              "sha256": "dd0465395fff2eaf34fe466af3f46904442331f18fbcb4d67ae136cd3ae05d18",
+              "type": "uses"
+            },
+            {
+              "id": null,
+              "name": null,
+              "sha256": "4c60ec465e82bfb36bbceca14629de96015e40ca4d750899b386bc4594e7ffeb",
+              "type": "uses"
+            },
+            {
+              "id": null,
+              "name": "Install pinned Blood and LLVM",
+              "sha256": "5c74a8b77b6ee8f86d33f974cfa8afbffcc98f883579721b34c05879d3500cb1",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Pin and build actual upstream",
+              "sha256": "a62c42f6ab5d867e89bef5459d7c9e3f2cfe6949f17851771bccbd0cc0c0c477",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Record actual upstream fake-device traces",
+              "sha256": "4f4b3b938e90562712c04a566bd2f4ea879594260ba8dcba0327999d6b388e41",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Verify retained WebUSB candidate evidence",
+              "sha256": "2285eb46493b73c446828b2b33e28f581b09f43eaf83c9833ea9363c72195f4d",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Pure Blood control planner tests and compile",
+              "sha256": "09d5ff4d4d12b5166da3193a2eaf048731e89b03a1bb4cea0bb3a1b7a429af33",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Fake USB Device replay in Node",
+              "sha256": "8250956d9e8403c8489a417b838c500e452985a03f6b69754c6532e80ebfa099",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Fake USB Device replay in Chrome",
+              "sha256": "44ebbe5580336f92fa73ddae75a3377e7de2aa63c9271cd8ce565fb00cb55c93",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Prior Serial lifecycle and session regressions",
+              "sha256": "1cea76e4c8f1539d1c2a0b6aaa4bd6001cff3c405c28c625f9a6dd537556b73d",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Upload evidence even on failure",
+              "sha256": "dcbbed2ebdda25151a576e296bf3c139a660be1339073761277e9f1111d023e9",
+              "type": "uses"
+            }
+          ]
+        }
+      ],
+      "name": "WebUSB evidence",
+      "path": ".github/workflows/webusb.yml",
+      "sha256": "63da0e4c99d68a4b3348452d3bab97add5751b684a599b4246378c865fc4cc34",
+      "triggers": {
+        "pull_request": {
+          "branches": [
+            "develop",
+            "main"
+          ]
+        },
+        "push": {
+          "branches": [
+            "develop",
+            "main",
+            "feature/**"
+          ]
+        }
+      }
+    }
+  ]
+}

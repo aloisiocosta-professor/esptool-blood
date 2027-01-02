@@ -1,0 +1,24 @@
+PASS 0 actual multi-file header-rewrite-md5
+PASS 1 actual multi-file rom-order-empty
+PASS 2 actual multi-file stub-order-erase
+PASS 3 actual multi-file stub-compressed
+PASS 4 actual multi-file size-exceeds
+PASS 5 actual multi-file size-padding-crosses
+PASS 6 actual multi-file overlap
+PASS 7 actual multi-file detect-ok
+PASS 8 actual multi-file md5-match
+PASS 9 actual multi-file md5-mismatch
+PASS 10 actual multi-file md5-provider-fails
+PASS 11 actual multi-file rom-erase-ignored
+PASS 12 actual multi-file erase-fails
+PASS 13 actual multi-file second-begin-fails
+PASS 14 all files pad in order and skip empties retaining indexes
+PASS 15 reject overlap padded crossing and late invalid file before effects
+PASS 16 all late preflight failures precede modeled erase and transport
+PASS 17 seed 6502 varied raw lengths and offsets preserve input order, exact padding and immutable raw bytes
+PASS 18 erase coverage includes padded image, not just raw length
+{
+  "cases": 19,
+  "wasmSha256": "24c6bd9276ede1e0c24f0ee8b2c389300601d0c97f5838e4d25b593f4af08486",
+  "scope": "compiled Blood composition with fake effects; not device or production FFI"
+}

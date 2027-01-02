@@ -1,0 +1,1571 @@
+{
+  "upstream": "a7d2f6ff48eafa1a51b13986d9ea4a975e565912",
+  "scope": "actual upstream changeBaud/usesUsbOtg/isResponsive over fake packet I/O; recovery connect/postConnect/runStub boundaries mocked; sleep intervals from pinned source, not measured; no physical device",
+  "cases": [
+    {
+      "chip": "esp32",
+      "requested": 460800,
+      "rom": 115200,
+      "stub": false,
+      "secure": true,
+      "vid": 4292,
+      "pid": 60000,
+      "reopened": false,
+      "id": "secure",
+      "probeAddr": 1610612856,
+      "hasPost": false,
+      "events": [],
+      "result": {
+        "error": null,
+        "targetBaud": 460800,
+        "stub": false,
+        "cacheCleared": false
+      }
+    },
+    {
+      "chip": "esp32s2",
+      "requested": 460800,
+      "rom": 115200,
+      "stub": false,
+      "secure": false,
+      "vid": 12346,
+      "pid": 2,
+      "reopened": false,
+      "id": "direct-usb-otg",
+      "probeAddr": 1610612856,
+      "hasPost": true,
+      "events": [
+        {
+          "op": "vid"
+        },
+        {
+          "op": "pid"
+        }
+      ],
+      "result": {
+        "error": null,
+        "targetBaud": 115200,
+        "stub": false,
+        "cacheCleared": false
+      }
+    },
+    {
+      "chip": "esp32s2",
+      "requested": 460800,
+      "rom": 115200,
+      "stub": false,
+      "secure": false,
+      "vid": 12346,
+      "pid": 39321,
+      "reopened": false,
+      "id": "s2-custom-usb-otg",
+      "otgValue": 2,
+      "probeAddr": 1610612856,
+      "hasPost": true,
+      "events": [
+        {
+          "op": "vid"
+        },
+        {
+          "op": "pid"
+        },
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            10,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            20,
+            253,
+            255,
+            63
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000
+        }
+      ],
+      "result": {
+        "error": null,
+        "targetBaud": 115200,
+        "stub": false,
+        "cacheCleared": false
+      }
+    },
+    {
+      "chip": "esp32s2",
+      "requested": 460800,
+      "rom": 115200,
+      "stub": false,
+      "secure": false,
+      "vid": 12346,
+      "pid": 39321,
+      "reopened": false,
+      "id": "s2-custom-uart",
+      "otgValue": 1,
+      "probeAddr": 1610612856,
+      "hasPost": true,
+      "events": [
+        {
+          "op": "vid"
+        },
+        {
+          "op": "pid"
+        },
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            10,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            20,
+            253,
+            255,
+            63
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000
+        },
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            15,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000
+        },
+        {
+          "op": "host",
+          "baud": 460800,
+          "options": {
+            "bufferSize": 4096
+          }
+        },
+        {
+          "op": "drain"
+        },
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            10,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            120,
+            0,
+            0,
+            96
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 500
+        }
+      ],
+      "result": {
+        "error": null,
+        "targetBaud": 460800,
+        "stub": false,
+        "cacheCleared": true
+      }
+    },
+    {
+      "chip": "esp32s3",
+      "requested": 460800,
+      "rom": 115200,
+      "stub": false,
+      "secure": false,
+      "vid": 12346,
+      "pid": 4097,
+      "reopened": false,
+      "id": "usb-jtag",
+      "probeAddr": 1610612864,
+      "hasPost": true,
+      "events": [
+        {
+          "op": "vid"
+        },
+        {
+          "op": "pid"
+        },
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            15,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000
+        },
+        {
+          "op": "host",
+          "baud": 460800,
+          "options": {
+            "bufferSize": 4096
+          }
+        },
+        {
+          "op": "drain"
+        },
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            10,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            128,
+            0,
+            0,
+            96
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 500
+        }
+      ],
+      "result": {
+        "error": null,
+        "targetBaud": 460800,
+        "stub": false,
+        "cacheCleared": true
+      }
+    },
+    {
+      "chip": "esp32",
+      "requested": 460800,
+      "rom": 115200,
+      "stub": false,
+      "secure": false,
+      "vid": 4292,
+      "pid": 60000,
+      "reopened": false,
+      "id": "uart-rom",
+      "probeAddr": 1610612856,
+      "hasPost": false,
+      "events": [
+        {
+          "op": "vid"
+        },
+        {
+          "op": "pid"
+        },
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            15,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000
+        },
+        {
+          "op": "host",
+          "baud": 460800,
+          "options": {
+            "bufferSize": 4096
+          }
+        },
+        {
+          "op": "drain"
+        },
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            10,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            120,
+            0,
+            0,
+            96
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 500
+        }
+      ],
+      "result": {
+        "error": null,
+        "targetBaud": 460800,
+        "stub": false,
+        "cacheCleared": true
+      }
+    },
+    {
+      "chip": "esp32",
+      "requested": 460800,
+      "rom": 115200,
+      "stub": true,
+      "secure": false,
+      "vid": 4292,
+      "pid": 60000,
+      "reopened": false,
+      "id": "uart-stub",
+      "probeAddr": 1610612856,
+      "hasPost": false,
+      "events": [
+        {
+          "op": "vid"
+        },
+        {
+          "op": "pid"
+        },
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            15,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            7,
+            0,
+            0,
+            194,
+            1,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000
+        },
+        {
+          "op": "host",
+          "baud": 460800,
+          "options": {
+            "bufferSize": 4096
+          }
+        },
+        {
+          "op": "drain"
+        },
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            10,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            120,
+            0,
+            0,
+            96
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 500
+        }
+      ],
+      "result": {
+        "error": null,
+        "targetBaud": 460800,
+        "stub": true,
+        "cacheCleared": true
+      }
+    },
+    {
+      "chip": "esp32p4",
+      "requested": 460800,
+      "rom": 115200,
+      "stub": false,
+      "secure": false,
+      "vid": 4292,
+      "pid": 60000,
+      "reopened": false,
+      "id": "p4-uart-date",
+      "probeAddr": 1343004812,
+      "hasPost": true,
+      "events": [
+        {
+          "op": "vid"
+        },
+        {
+          "op": "pid"
+        },
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            15,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000
+        },
+        {
+          "op": "host",
+          "baud": 460800,
+          "options": {
+            "bufferSize": 4096
+          }
+        },
+        {
+          "op": "drain"
+        },
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            10,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            140,
+            160,
+            12,
+            80
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 500
+        }
+      ],
+      "result": {
+        "error": null,
+        "targetBaud": 460800,
+        "stub": false,
+        "cacheCleared": true
+      }
+    },
+    {
+      "chip": "esp32s31",
+      "requested": 460800,
+      "rom": 115200,
+      "stub": false,
+      "secure": false,
+      "vid": 4292,
+      "pid": 60000,
+      "reopened": false,
+      "id": "s31-uart-date",
+      "probeAddr": 540582028,
+      "hasPost": true,
+      "events": [
+        {
+          "op": "vid"
+        },
+        {
+          "op": "pid"
+        },
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            15,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000
+        },
+        {
+          "op": "host",
+          "baud": 460800,
+          "options": {
+            "bufferSize": 4096
+          }
+        },
+        {
+          "op": "drain"
+        },
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            10,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            140,
+            160,
+            56,
+            32
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 500
+        }
+      ],
+      "result": {
+        "error": null,
+        "targetBaud": 460800,
+        "stub": false,
+        "cacheCleared": true
+      }
+    },
+    {
+      "chip": "esp8266",
+      "requested": 460800,
+      "rom": 115200,
+      "stub": false,
+      "secure": false,
+      "vid": 4292,
+      "pid": 60000,
+      "reopened": false,
+      "id": "esp8266-magic",
+      "probeAddr": 1073745920,
+      "hasPost": false,
+      "events": [
+        {
+          "op": "vid"
+        },
+        {
+          "op": "pid"
+        },
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            15,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000
+        },
+        {
+          "op": "host",
+          "baud": 460800,
+          "options": {
+            "bufferSize": 4096
+          }
+        },
+        {
+          "op": "drain"
+        },
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            10,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            16,
+            0,
+            64
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 500
+        }
+      ],
+      "result": {
+        "error": null,
+        "targetBaud": 460800,
+        "stub": false,
+        "cacheCleared": true
+      }
+    },
+    {
+      "chip": "esp32",
+      "requested": 460800,
+      "rom": 115200,
+      "stub": false,
+      "secure": false,
+      "vid": 4292,
+      "pid": 60000,
+      "reopened": false,
+      "id": "probe-retry",
+      "probeFailures": 1,
+      "probeAddr": 1610612856,
+      "hasPost": false,
+      "events": [
+        {
+          "op": "vid"
+        },
+        {
+          "op": "pid"
+        },
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            15,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000
+        },
+        {
+          "op": "host",
+          "baud": 460800,
+          "options": {
+            "bufferSize": 4096
+          }
+        },
+        {
+          "op": "drain"
+        },
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            10,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            120,
+            0,
+            0,
+            96
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 500
+        },
+        {
+          "op": "flush"
+        },
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            10,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            120,
+            0,
+            0,
+            96
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 500
+        }
+      ],
+      "result": {
+        "error": null,
+        "targetBaud": 460800,
+        "stub": false,
+        "cacheCleared": true
+      }
+    },
+    {
+      "chip": "esp32",
+      "requested": 460800,
+      "rom": 115200,
+      "stub": true,
+      "secure": false,
+      "vid": 4292,
+      "pid": 60000,
+      "reopened": false,
+      "id": "host-error",
+      "hostError": true,
+      "probeAddr": 1610612856,
+      "hasPost": false,
+      "events": [
+        {
+          "op": "vid"
+        },
+        {
+          "op": "pid"
+        },
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            15,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            7,
+            0,
+            0,
+            194,
+            1,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000
+        },
+        {
+          "op": "host",
+          "baud": 460800,
+          "options": {
+            "bufferSize": 4096
+          }
+        },
+        {
+          "op": "disconnect"
+        },
+        {
+          "op": "connect",
+          "args": [
+            "default_reset",
+            7,
+            false
+          ]
+        },
+        {
+          "op": "runStub"
+        }
+      ],
+      "result": {
+        "error": null,
+        "targetBaud": 115200,
+        "stub": true,
+        "cacheCleared": true
+      }
+    },
+    {
+      "chip": "esp32",
+      "requested": 460800,
+      "rom": 115200,
+      "stub": true,
+      "secure": false,
+      "vid": 4292,
+      "pid": 60000,
+      "reopened": false,
+      "id": "probe-fail-inplace",
+      "probeFailures": 2,
+      "probeAddr": 1610612856,
+      "hasPost": false,
+      "events": [
+        {
+          "op": "vid"
+        },
+        {
+          "op": "pid"
+        },
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            15,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            7,
+            0,
+            0,
+            194,
+            1,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000
+        },
+        {
+          "op": "host",
+          "baud": 460800,
+          "options": {
+            "bufferSize": 4096
+          }
+        },
+        {
+          "op": "drain"
+        },
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            10,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            120,
+            0,
+            0,
+            96
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 500
+        },
+        {
+          "op": "flush"
+        },
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            10,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            120,
+            0,
+            0,
+            96
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 500
+        },
+        {
+          "op": "flush"
+        },
+        {
+          "op": "disconnect"
+        },
+        {
+          "op": "connect",
+          "args": [
+            "default_reset",
+            7,
+            false
+          ]
+        },
+        {
+          "op": "runStub"
+        }
+      ],
+      "result": {
+        "error": null,
+        "targetBaud": 115200,
+        "stub": true,
+        "cacheCleared": true
+      }
+    },
+    {
+      "chip": "esp32",
+      "requested": 460800,
+      "rom": 115200,
+      "stub": true,
+      "secure": false,
+      "vid": 4292,
+      "pid": 60000,
+      "reopened": true,
+      "id": "probe-fail-reopen",
+      "probeFailures": 2,
+      "probeAddr": 1610612856,
+      "hasPost": false,
+      "events": [
+        {
+          "op": "vid"
+        },
+        {
+          "op": "pid"
+        },
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            15,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            7,
+            0,
+            0,
+            194,
+            1,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000
+        },
+        {
+          "op": "host",
+          "baud": 460800,
+          "options": {
+            "bufferSize": 4096
+          }
+        },
+        {
+          "op": "drain"
+        },
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            10,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            120,
+            0,
+            0,
+            96
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 500
+        },
+        {
+          "op": "flush"
+        },
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            10,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            120,
+            0,
+            0,
+            96
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 500
+        },
+        {
+          "op": "flush"
+        },
+        {
+          "op": "disconnect"
+        },
+        {
+          "op": "connect",
+          "args": [
+            "default_reset",
+            7,
+            false
+          ]
+        },
+        {
+          "op": "runStub"
+        }
+      ],
+      "result": {
+        "error": null,
+        "targetBaud": 115200,
+        "stub": true,
+        "cacheCleared": true
+      }
+    },
+    {
+      "chip": "esp32",
+      "requested": 460800,
+      "rom": 115200,
+      "stub": false,
+      "secure": false,
+      "vid": 4292,
+      "pid": 60000,
+      "reopened": false,
+      "id": "command-error",
+      "commandError": true,
+      "probeAddr": 1610612856,
+      "hasPost": false,
+      "events": [
+        {
+          "op": "vid"
+        },
+        {
+          "op": "pid"
+        },
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            15,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000
+        }
+      ],
+      "result": {
+        "error": {
+          "name": "Error",
+          "message": "command ACK lost"
+        },
+        "targetBaud": 460800,
+        "stub": false,
+        "cacheCleared": false
+      }
+    },
+    {
+      "chip": "esp32",
+      "requested": 460800,
+      "rom": 115200,
+      "stub": false,
+      "secure": false,
+      "vid": 4292,
+      "pid": 60000,
+      "reopened": false,
+      "id": "drain-error",
+      "drainError": true,
+      "probeAddr": 1610612856,
+      "hasPost": false,
+      "events": [
+        {
+          "op": "vid"
+        },
+        {
+          "op": "pid"
+        },
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            15,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000
+        },
+        {
+          "op": "host",
+          "baud": 460800,
+          "options": {
+            "bufferSize": 4096
+          }
+        },
+        {
+          "op": "drain"
+        }
+      ],
+      "result": {
+        "error": {
+          "name": "Error",
+          "message": "drain failure"
+        },
+        "targetBaud": 460800,
+        "stub": false,
+        "cacheCleared": true
+      }
+    },
+    {
+      "chip": "esp32",
+      "requested": 460800,
+      "rom": 115200,
+      "stub": false,
+      "secure": false,
+      "vid": 4292,
+      "pid": 60000,
+      "reopened": false,
+      "id": "recovery-connect-error",
+      "hostError": true,
+      "recoveryError": true,
+      "probeAddr": 1610612856,
+      "hasPost": false,
+      "events": [
+        {
+          "op": "vid"
+        },
+        {
+          "op": "pid"
+        },
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            15,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000
+        },
+        {
+          "op": "host",
+          "baud": 460800,
+          "options": {
+            "bufferSize": 4096
+          }
+        },
+        {
+          "op": "disconnect"
+        },
+        {
+          "op": "connect",
+          "args": [
+            "default_reset",
+            7,
+            false
+          ]
+        }
+      ],
+      "result": {
+        "error": {
+          "name": "Error",
+          "message": "recovery failed"
+        },
+        "targetBaud": 115200,
+        "stub": false,
+        "cacheCleared": true
+      }
+    },
+    {
+      "chip": "esp32",
+      "requested": 460800,
+      "rom": 115200,
+      "stub": false,
+      "secure": false,
+      "vid": 4292,
+      "pid": 60000,
+      "reopened": false,
+      "id": "probe-flush-error",
+      "probeFailures": 1,
+      "flushError": true,
+      "probeAddr": 1610612856,
+      "hasPost": false,
+      "events": [
+        {
+          "op": "vid"
+        },
+        {
+          "op": "pid"
+        },
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            15,
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000
+        },
+        {
+          "op": "host",
+          "baud": 460800,
+          "options": {
+            "bufferSize": 4096
+          }
+        },
+        {
+          "op": "drain"
+        },
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            10,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            120,
+            0,
+            0,
+            96
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 500
+        },
+        {
+          "op": "flush"
+        }
+      ],
+      "result": {
+        "error": {
+          "name": "Error",
+          "message": "flush failure"
+        },
+        "targetBaud": 460800,
+        "stub": false,
+        "cacheCleared": true
+      }
+    },
+    {
+      "chip": "esp32s2",
+      "requested": 460800,
+      "rom": 115200,
+      "stub": false,
+      "secure": false,
+      "vid": null,
+      "pid": null,
+      "reopened": false,
+      "id": "s2-missing-usb-ids",
+      "missingIds": true,
+      "otgValue": 2,
+      "probeAddr": 1610612856,
+      "hasPost": true,
+      "events": [
+        {
+          "op": "vid"
+        },
+        {
+          "op": "pid"
+        },
+        {
+          "op": "flush"
+        },
+        {
+          "op": "write",
+          "bytes": [
+            0,
+            10,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            20,
+            253,
+            255,
+            63
+          ]
+        },
+        {
+          "op": "read",
+          "timeout": 3000
+        }
+      ],
+      "result": {
+        "error": null,
+        "targetBaud": 115200,
+        "stub": false,
+        "cacheCleared": false
+      }
+    }
+  ]
+}

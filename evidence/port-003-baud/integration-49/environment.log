@@ -1,0 +1,12 @@
+Pinned inputs and actual tool versions:
+blood 0.0.30 (#b47e811c, store vintage #0a10e4f8)
+Debian clang version 19.1.7 (3+b1)
+v24.24.0
+a7d2f6ff48eafa1a51b13986d9ea4a975e565912
+634709a5df3dcea0b6922ad6d48c426cfe92987f1457c4a13e678ab4915cf1ab  ../blood.tar.gz
+40aa10632fa7fbcbbbd40fef9c830db6f9e4e7b67546ec5d76a7f82db5a077d4  ../toolchain/blood
+5a43ed4d3b34385979076b6e6563ab767f9c55c1310f2d78dcb9ec8cd497d3c6  src/baud.blood
+8019b59237001fd2363f4964209ee70002817fb196cc6a01efdc551d26430ffc  web/baud.mjs
+18a69c4945ac7cb8f7d69bf2b58ce2a8d39976f8d642b42104ccd05b348c13f7  web/connect.mjs
+75f8fcd3c3e199c03c6c5049aee83c58c15e0b81322d65772fcfde395ec5bb41  package.blood
+c491eca578f8d09fd244de3ade8fbc1c78bf63acb9875410cf69c20151ca127e  evidence/port-003-baud/baseline.json
