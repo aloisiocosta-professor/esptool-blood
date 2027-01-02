@@ -53,22 +53,35 @@ def verify(stream, expected_sha256, expected_commit, expected_tree):
                     "archive member allowlist mismatch or duplicate")
             require(sum(i.file_size for i in infos) <= MAX_ARCHIVE, "expanded size outside bounds")
             observed = {}
+            members = {}
             for entry in infos:
                 name = entry.filename
                 require(entry.orig_filename == name, "ambiguous member name")
                 require(not entry.is_dir() and entry.create_system == 3 and
                         stat.S_ISREG(entry.external_attr >> 16), "member is not regular Unix file")
                 require(not entry.flag_bits & 1, "encrypted member")
-                require(entry.compress_type in (zipfile.ZIP_STORED,zipfile.ZIP_DEFLATED),
+                require(entry.compress_type == zipfile.ZIP_STORED,
                         "unsupported compression")
                 require(0 < entry.file_size <= LIMITS[name], "member size outside bounds")
                 with z.open(entry) as part:
                     data = part.read(LIMITS[name]+1)
                     require(len(data) == entry.file_size, "member size mismatch")
                     require(not part.read(1), "unexpected additional member bytes")
+                members[name] = data
                 observed[name] = (len(data), digest(data))
                 if name == "manifest.json":
                     manifest = json.loads(data.decode("utf-8"), object_pairs_hook=strict_object)
+            # Reconstruct a single canonical envelope from the admitted bytes.
+            # This also rejects hidden prefix/suffix, padding, extras/comments,
+            # differing local headers, alternate attributes/flags and ZIP64.
+            canonical = io.BytesIO()
+            with zipfile.ZipFile(canonical,"w",compression=zipfile.ZIP_STORED,allowZip64=False) as output:
+                for name in sorted(members):
+                    info = zipfile.ZipInfo(name,date_time=(1980,1,1,0,0,0))
+                    info.create_system = 3
+                    info.external_attr = (stat.S_IFREG|0o644)<<16
+                    output.writestr(info,members[name])
+            require(canonical.getbuffer() == archive, "noncanonical ZIP envelope")
             require(isinstance(manifest,dict) and set(manifest)=={"schema","commit","tree","files"},
                     "manifest schema mismatch")
             require(type(manifest["schema"]) is int and manifest["schema"]==1, "unsupported schema")
