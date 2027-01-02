@@ -42,6 +42,25 @@ jobs:
           python -m unittest discover -s tests/ci_reconcile -v 2>&1 | tee "$output/reconcile-tests.log"
           python tools/ci-reconcile.py replay --observation evidence/ci-reconcile/pr56-connector-observation.json | tee "$output/reconcile-report.json"
           cmp "$output/reconcile-report.json" evidence/ci-reconcile/pr56-report.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.24.0'
+      - name: Verify pinned public contract inventory and historical mapping
+        run: |
+          set -euo pipefail
+          output="$RUNNER_TEMP/ci-inventory"
+          upstream="$RUNNER_TEMP/api-inventory-upstream"
+          mkdir -p "$output"
+          git init "$upstream"
+          git -C "$upstream" remote add origin https://github.com/espressif/esptool-js.git
+          git -C "$upstream" fetch --no-tags --depth=1 origin a7d2f6ff48eafa1a51b13986d9ea4a975e565912
+          git -C "$upstream" checkout --detach FETCH_HEAD
+          (cd "$upstream" && npm ci --ignore-scripts --no-audit --no-fund) 2>&1 | tee "$output/api-parser-install.log"
+          node --version | tee "$output/api-node-version.txt"
+          sha256sum -c evidence/port-005-api-inventory/manifest.sha256 | tee "$output/api-inventory-hashes.log"
+          node tools/public-api-inventory.mjs "$upstream" | tee "$output/public-api-inventory.json"
+          cmp "$output/public-api-inventory.json" docs/public-api-inventory.json
+          API_UPSTREAM="$upstream" node --test tests/api_inventory/inventory.test.mjs 2>&1 | tee "$output/api-inventory-tests.log"
       - name: Upload Stage A evidence
         if: always()
         uses: actions/upload-artifact@v4

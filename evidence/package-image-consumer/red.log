@@ -1,0 +1,18 @@
+......./opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/zipfile/__init__.py:1650: UserWarning: Duplicate name: 'source/README.md'
+  return self._open_to_write(zinfo, force_zip64=force_zip64)
+....F.....
+======================================================================
+FAIL: test_smoke_runs_extracted_image_adapter (__main__.PackageTests.test_smoke_runs_extracted_image_adapter)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/43789acd8537/esptool-blood-work/package-consumer-28/tests/release_package_test.py", line 193, in test_smoke_runs_extracted_image_adapter
+    self.assertEqual(len(calls),2)
+AssertionError: 1 != 2
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.024s
+
+FAILED (failures=1)
+PASS
+PASS: packaged native ELF consumer checksum smoke; no hardware
+exit=1
