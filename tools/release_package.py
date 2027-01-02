@@ -457,6 +457,10 @@ console.log('PASS: packaged WASM/ESM consumer checksum, SLIP and packet smoke; n
 """
         result=subprocess.run(["node","--input-type=module","-e",js],cwd=dest,timeout=30,check=True,text=True,capture_output=True)
         print(result.stdout.rstrip())
+        # Run the synthetic image test from the verified extracted source tree.
+        # Both producer and Actions download-consumer invoke this same smoke action.
+        image_result=subprocess.run(["node","./source/tools/package-image-smoke.mjs"],cwd=dest,timeout=30,check=True,text=True,capture_output=True)
+        print(image_result.stdout.rstrip())
         print("PASS: packaged native ELF consumer checksum smoke; no hardware")
 
 
