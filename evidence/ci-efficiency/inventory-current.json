@@ -1,7 +1,7 @@
 {
-  "job_count": 22,
+  "job_count": 24,
   "schema": 1,
-  "workflow_count": 21,
+  "workflow_count": 22,
   "workflows": [
     {
       "jobs": [
@@ -1529,6 +1529,91 @@
             "feature/**"
           ]
         }
+      }
+    },
+    {
+      "jobs": [
+        {
+          "continue_on_error": null,
+          "id": "consumer",
+          "if": null,
+          "needs": "producer",
+          "sha256": "923fea1ee2c1ec98fdd3adf47f5696dea34e2ef05ec82192e8504a0032d1bf8c",
+          "steps": [
+            {
+              "id": null,
+              "name": null,
+              "sha256": "940a764523e2e0ede2a23c0b81d61e44c250757b100e2e18e2083c5aa3158c38",
+              "type": "uses"
+            },
+            {
+              "id": null,
+              "name": "Independent exact rebuild",
+              "sha256": "57c28fd01e7c87aac2f29975640d10c3bbd44c7c1d9eb35c0ee113ff3a230fa8",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Validate local rebuilt ZIP against independent digest-only receipt",
+              "sha256": "f22429184fc82b350add218d959bc8889a6f02a64b34ce325711ff196406850e",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Offline synthetic smoke in network namespace",
+              "sha256": "a57c79febe2df2160925004e6190fe9fe88c86ddfbff4056f4dee0dc5c2fd10e",
+              "type": "run"
+            }
+          ]
+        },
+        {
+          "continue_on_error": null,
+          "id": "producer",
+          "if": null,
+          "needs": null,
+          "sha256": "4a63f8fae72424aa8837948ac124e666a60f2221d34bac96e35dabec0fb12cc8",
+          "steps": [
+            {
+              "id": null,
+              "name": null,
+              "sha256": "940a764523e2e0ede2a23c0b81d61e44c250757b100e2e18e2083c5aa3158c38",
+              "type": "uses"
+            },
+            {
+              "id": null,
+              "name": "Independent contract tests",
+              "sha256": "68b82672abb07f919efc90da22c3fbd952ba878bf998c145126f59a078dbfaa7",
+              "type": "run"
+            },
+            {
+              "id": null,
+              "name": "Isolated generic checksum build",
+              "sha256": "8b59c03a35738ccdba9c65807940a37621bae8f1a18606454a7d30426ff2ee65",
+              "type": "run"
+            },
+            {
+              "id": "receipt",
+              "name": "Canonical six-member ZIP and digest-only receipt",
+              "sha256": "ca151cf70fac55928102bb0c05c2b75e15f76aee13e9194159533f97aa620e97",
+              "type": "run"
+            }
+          ]
+        }
+      ],
+      "name": "Offline generic checksum package qualification",
+      "path": ".github/workflows/offline-alpha-integration.yml",
+      "sha256": "1b1a48d74df7ebb69e0715517d70567ebff9dabcfc08c95e1964e494f5098865",
+      "triggers": {
+        "pull_request": {
+          "branches": [
+            "develop"
+          ],
+          "paths": [
+            "tools/offline_alpha_integration/**",
+            ".github/workflows/offline-alpha-integration.yml"
+          ]
+        },
+        "workflow_dispatch": ""
       }
     },
     {
