@@ -1,0 +1,14 @@
+✔ pinned upstream lists exactly 22 runtime exports, 19 type-only exports and 42 tests in 9 files (554.010653ms)
+✔ deterministic original Git blob metadata and checked snapshot are byte-identical (818.996838ms)
+✔ missing, unknown or false completed runtime mappings fail closed (564.005845ms)
+✔ missing, unknown or falsely passed upstream case mappings fail closed (836.171214ms)
+✔ unknown or mutable evidence paths cannot be treated as recorded provenance (553.731786ms)
+✔ strict snapshot leaves full runtime and type compatibility unproved (323.179403ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3731.665909

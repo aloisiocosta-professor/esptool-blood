@@ -1,0 +1,3434 @@
+{
+  "schema": 1,
+  "scope": "Documentation-only public contract inventory. Partial denotes related historical evidence, not certified equivalence or a new execution.",
+  "upstream": "a7d2f6ff48eafa1a51b13986d9ea4a975e565912",
+  "version": "0.8.3",
+  "parser": "typescript@5.3.3",
+  "entrypoint": {
+    "path": "src/index.ts",
+    "sha256": "838b06eca699f93f5be31fdf84bbb788f44f1447897444ae9373a134c823929e"
+  },
+  "candidate": "c3926bb08ce32783a4bd297c31a239fa7f9523b5",
+  "candidateTree": "536e80b881da76b0d24ab4c97bd5fdb5cb77a659",
+  "historicalOriginalTestLog": {
+    "path": "evidence/upstream-tests.log",
+    "source": "c3926bb08ce32783a4bd297c31a239fa7f9523b5",
+    "sha256": "1738403811ef868151921632db6778f3a059d17f66d4fda3d392b5b70e404607",
+    "tests": 42,
+    "passed": 42,
+    "failed": 0,
+    "scope": "Historical run of original only; not rerun by this inventory"
+  },
+  "runtime": [
+    {
+      "name": "ClassicReset",
+      "declared": "ClassicReset",
+      "declaration": {
+        "path": "src/reset.ts",
+        "sha256": "c96394dc4ceedb91c8713c4deaa1aa9317c65da7d1d60642f925043fab43f5cd",
+        "kind": "ClassDeclaration",
+        "line": 72,
+        "members": [
+          {
+            "name": "resetDelay",
+            "kind": "PropertyDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 73
+          },
+          {
+            "name": "transport",
+            "kind": "PropertyDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 74
+          },
+          {
+            "name": "constructor",
+            "kind": "Constructor",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 2,
+            "line": 76
+          },
+          {
+            "name": "reset",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 0,
+            "line": 81
+          }
+        ],
+        "overloads": 1
+      },
+      "status": "partial",
+      "boundary": "host class shell; Blood reset planning",
+      "relatedEvidence": [
+        {
+          "path": "evidence/port-002-lifecycle/README.md",
+          "source": "c3926bb08ce32783a4bd297c31a239fa7f9523b5",
+          "sha256": "c29dd6677d96a4ffa827414f6b8df2d0e1441cb476648c6c48c12744e2f5c221"
+        },
+        {
+          "path": "tests/reset_plan_test.blood",
+          "source": "c3926bb08ce32783a4bd297c31a239fa7f9523b5",
+          "sha256": "d78b472e5f4ec25ada667a03e9cbd87c10f6f2c59da4dc49a77b9b9ae7642785"
+        }
+      ],
+      "remaining": "Exact public class construction, properties, defaults, return and error contract."
+    },
+    {
+      "name": "CustomReset",
+      "declared": "CustomReset",
+      "declaration": {
+        "path": "src/reset.ts",
+        "sha256": "c96394dc4ceedb91c8713c4deaa1aa9317c65da7d1d60642f925043fab43f5cd",
+        "kind": "ClassDeclaration",
+        "line": 235,
+        "members": [
+          {
+            "name": "constructor",
+            "kind": "Constructor",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 2,
+            "line": 236
+          },
+          {
+            "name": "reset",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 0,
+            "line": 240
+          }
+        ],
+        "overloads": 1
+      },
+      "status": "partial",
+      "boundary": "host class shell; Blood reset planning",
+      "relatedEvidence": [
+        {
+          "path": "evidence/port-002-lifecycle/README.md",
+          "source": "c3926bb08ce32783a4bd297c31a239fa7f9523b5",
+          "sha256": "c29dd6677d96a4ffa827414f6b8df2d0e1441cb476648c6c48c12744e2f5c221"
+        },
+        {
+          "path": "tests/reset_plan_test.blood",
+          "source": "c3926bb08ce32783a4bd297c31a239fa7f9523b5",
+          "sha256": "d78b472e5f4ec25ada667a03e9cbd87c10f6f2c59da4dc49a77b9b9ae7642785"
+        }
+      ],
+      "remaining": "Exact public class and validation grammar compatibility."
+    },
+    {
+      "name": "ESPError",
+      "declared": "ESPError",
+      "declaration": {
+        "path": "src/types/error.ts",
+        "sha256": "3296787344db11b282b7ef141019087445b00ea5e3ddde0b0f1d55b36a136e41",
+        "kind": "ClassDeclaration",
+        "line": 4,
+        "members": [
+          {
+            "name": "constructor",
+            "kind": "Constructor",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 1,
+            "line": 5
+          }
+        ],
+        "overloads": 1
+      },
+      "status": "partial",
+      "boundary": "host public error wrapper; Blood typed errors",
+      "relatedEvidence": [
+        {
+          "path": "docs/port-stage2-coverage.json",
+          "source": "c3926bb08ce32783a4bd297c31a239fa7f9523b5",
+          "sha256": "64b31a0653a264643a2863e0af54ef848e965d2b57089533692d2f6b2331ad1a"
+        }
+      ],
+      "remaining": "Public constructor, prototype, inheritance and observable messages."
+    },
+    {
+      "name": "ESPLoader",
+      "declared": "ESPLoader",
+      "declaration": {
+        "path": "src/esploader.ts",
+        "sha256": "49f336d66b924f978864b7a9bdf906b554dae32c62f3fc00ef299a3a23771b10",
+        "kind": "ClassDeclaration",
+        "line": 110,
+        "members": [
+          {
+            "name": "ESP_RAM_BLOCK",
+            "kind": "PropertyDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 111
+          },
+          {
+            "name": "ESP_FLASH_BEGIN",
+            "kind": "PropertyDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 112
+          },
+          {
+            "name": "ESP_FLASH_DATA",
+            "kind": "PropertyDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 113
+          },
+          {
+            "name": "ESP_FLASH_END",
+            "kind": "PropertyDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 114
+          },
+          {
+            "name": "ESP_MEM_BEGIN",
+            "kind": "PropertyDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 115
+          },
+          {
+            "name": "ESP_MEM_END",
+            "kind": "PropertyDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 116
+          },
+          {
+            "name": "ESP_MEM_DATA",
+            "kind": "PropertyDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 117
+          },
+          {
+            "name": "ESP_WRITE_REG",
+            "kind": "PropertyDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 118
+          },
+          {
+            "name": "ESP_READ_REG",
+            "kind": "PropertyDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 119
+          },
+          {
+            "name": "ESP_SPI_ATTACH",
+            "kind": "PropertyDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 121
+          },
+          {
+            "name": "ESP_CHANGE_BAUDRATE",
+            "kind": "PropertyDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 122
+          },
+          {
+            "name": "ESP_FLASH_DEFL_BEGIN",
+            "kind": "PropertyDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 123
+          },
+          {
+            "name": "ESP_FLASH_DEFL_DATA",
+            "kind": "PropertyDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 124
+          },
+          {
+            "name": "ESP_FLASH_DEFL_END",
+            "kind": "PropertyDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 125
+          },
+          {
+            "name": "ESP_SPI_FLASH_MD5",
+            "kind": "PropertyDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 126
+          },
+          {
+            "name": "ESP_GET_SECURITY_INFO",
+            "kind": "PropertyDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 128
+          },
+          {
+            "name": "ESP_ERASE_FLASH",
+            "kind": "PropertyDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 131
+          },
+          {
+            "name": "ESP_ERASE_REGION",
+            "kind": "PropertyDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 132
+          },
+          {
+            "name": "ESP_READ_FLASH",
+            "kind": "PropertyDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 133
+          },
+          {
+            "name": "ESP_RUN_USER_CODE",
+            "kind": "PropertyDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 134
+          },
+          {
+            "name": "ESP_IMAGE_MAGIC",
+            "kind": "PropertyDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 136
+          },
+          {
+            "name": "ESP_CHECKSUM_MAGIC",
+            "kind": "PropertyDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 137
+          },
+          {
+            "name": "ROM_INVALID_RECV_MSG",
+            "kind": "PropertyDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 140
+          },
+          {
+            "name": "DEFAULT_TIMEOUT",
+            "kind": "PropertyDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 142
+          },
+          {
+            "name": "ERASE_REGION_TIMEOUT_PER_MB",
+            "kind": "PropertyDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 143
+          },
+          {
+            "name": "ERASE_WRITE_TIMEOUT_PER_MB",
+            "kind": "PropertyDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 144
+          },
+          {
+            "name": "MD5_TIMEOUT_PER_MB",
+            "kind": "PropertyDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 145
+          },
+          {
+            "name": "CHIP_ERASE_TIMEOUT",
+            "kind": "PropertyDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 146
+          },
+          {
+            "name": "FLASH_READ_TIMEOUT",
+            "kind": "PropertyDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 147
+          },
+          {
+            "name": "MAX_TIMEOUT",
+            "kind": "PropertyDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 148
+          },
+          {
+            "name": "WRITE_BLOCK_ATTEMPTS",
+            "kind": "PropertyDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 150
+          },
+          {
+            "name": "WRITE_BLOCK_RETRY_DELAY_MS",
+            "kind": "PropertyDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 151
+          },
+          {
+            "name": "SPI_ADDR_REG_MSB",
+            "kind": "PropertyDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 153
+          },
+          {
+            "name": "CHIP_DETECT_MAGIC_REG_ADDR",
+            "kind": "PropertyDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 155
+          },
+          {
+            "name": "DETECTED_FLASH_SIZES",
+            "kind": "PropertyDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 157
+          },
+          {
+            "name": "chip",
+            "kind": "PropertyDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 183
+          },
+          {
+            "name": "IS_STUB",
+            "kind": "PropertyDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 184
+          },
+          {
+            "name": "FLASH_WRITE_SIZE",
+            "kind": "PropertyDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 185
+          },
+          {
+            "name": "secureDownloadMode",
+            "kind": "PropertyDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 186
+          },
+          {
+            "name": "transport",
+            "kind": "PropertyDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 189
+          },
+          {
+            "name": "constructor",
+            "kind": "Constructor",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 1,
+            "line": 206
+          },
+          {
+            "name": "write",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 2,
+            "line": 261
+          },
+          {
+            "name": "error",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 2,
+            "line": 279
+          },
+          {
+            "name": "info",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 2,
+            "line": 288
+          },
+          {
+            "name": "debug",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 2,
+            "line": 297
+          },
+          {
+            "name": "_shortToBytearray",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 1,
+            "line": 308
+          },
+          {
+            "name": "_intToByteArray",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 1,
+            "line": 317
+          },
+          {
+            "name": "_byteArrayToInt",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 4,
+            "line": 329
+          },
+          {
+            "name": "_appendArray",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 2,
+            "line": 339
+          },
+          {
+            "name": "readPacket",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 2,
+            "line": 352
+          },
+          {
+            "name": "command",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 5,
+            "line": 389
+          },
+          {
+            "name": "readReg",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 2,
+            "line": 441
+          },
+          {
+            "name": "writeReg",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 5,
+            "line": 457
+          },
+          {
+            "name": "sync",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 0,
+            "line": 476
+          },
+          {
+            "name": "_connectAttempt",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 2,
+            "line": 512
+          },
+          {
+            "name": "usesUsbJtagSerial",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 0,
+            "line": 570
+          },
+          {
+            "name": "detectedRunningStub",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 0,
+            "line": 582
+          },
+          {
+            "name": "usesUsbOtg",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 0,
+            "line": 591
+          },
+          {
+            "name": "constructResetSequence",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 1,
+            "line": 655
+          },
+          {
+            "name": "connect",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 3,
+            "line": 714
+          },
+          {
+            "name": "getSecurityInfo",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 1,
+            "line": 836
+          },
+          {
+            "name": "getChipId",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 0,
+            "line": 884
+          },
+          {
+            "name": "detectChip",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 2,
+            "line": 898
+          },
+          {
+            "name": "checkCommand",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 6,
+            "line": 917
+          },
+          {
+            "name": "memBegin",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 4,
+            "line": 959
+          },
+          {
+            "name": "checksum",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 2,
+            "line": 999
+          },
+          {
+            "name": "memBlock",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 2,
+            "line": 1011
+          },
+          {
+            "name": "memFinish",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 1,
+            "line": 1024
+          },
+          {
+            "name": "flashSpiAttach",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 1,
+            "line": 1034
+          },
+          {
+            "name": "timeoutPerMb",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 2,
+            "line": 1045
+          },
+          {
+            "name": "flashBegin",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 2,
+            "line": 1060
+          },
+          {
+            "name": "flashDeflBegin",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 3,
+            "line": 1096
+          },
+          {
+            "name": "flashBlock",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 3,
+            "line": 1148
+          },
+          {
+            "name": "flashDeflBlock",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 3,
+            "line": 1183
+          },
+          {
+            "name": "flashFinish",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 2,
+            "line": 1223
+          },
+          {
+            "name": "flashDeflFinish",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 2,
+            "line": 1236
+          },
+          {
+            "name": "runSpiflashCommand",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 6,
+            "line": 1261
+          },
+          {
+            "name": "readFlashId",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 0,
+            "line": 1401
+          },
+          {
+            "name": "eraseFlash",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 0,
+            "line": 1411
+          },
+          {
+            "name": "toHex",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 1,
+            "line": 1434
+          },
+          {
+            "name": "flashMd5sum",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 2,
+            "line": 1445
+          },
+          {
+            "name": "readFlash",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 3,
+            "line": 1487
+          },
+          {
+            "name": "runStub",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 0,
+            "line": 1562
+          },
+          {
+            "name": "changeBaud",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 0,
+            "line": 1643
+          },
+          {
+            "name": "main",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 1,
+            "line": 1705
+          },
+          {
+            "name": "flashSizeBytes",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 1,
+            "line": 1761
+          },
+          {
+            "name": "parseFlashSizeArg",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 1,
+            "line": 1778
+          },
+          {
+            "name": "_updateImageFlashParams",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 5,
+            "line": 1797
+          },
+          {
+            "name": "writeFlash",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 1,
+            "line": 1936
+          },
+          {
+            "name": "flashId",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 0,
+            "line": 2136
+          },
+          {
+            "name": "detectFlashSize",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 0,
+            "line": 2149
+          },
+          {
+            "name": "softReset",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 1,
+            "line": 2166
+          },
+          {
+            "name": "after",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 3,
+            "line": 2196
+          }
+        ],
+        "overloads": 1
+      },
+      "status": "partial",
+      "boundary": "host public facade; Blood domain policy",
+      "relatedEvidence": [
+        {
+          "path": "docs/port-stage2-coverage.json",
+          "source": "c3926bb08ce32783a4bd297c31a239fa7f9523b5",
+          "sha256": "64b31a0653a264643a2863e0af54ef848e965d2b57089533692d2f6b2331ad1a"
+        },
+        {
+          "path": "evidence/port-003-baud/README.md",
+          "source": "c3926bb08ce32783a4bd297c31a239fa7f9523b5",
+          "sha256": "fc4df9b3c4c14a47e0324d59ff17eb9b20d0c72bcc97aabe7b194cdd2bf235cd"
+        },
+        {
+          "path": "evidence/port-004-multi-file/README.md",
+          "source": "c3926bb08ce32783a4bd297c31a239fa7f9523b5",
+          "sha256": "3c547c6af7f564ba893f76837ef975e93fc8d5a3ef7722d77a7ebb7755d1a4f2"
+        },
+        {
+          "path": "evidence/port-004-image-host/README.md",
+          "source": "c3926bb08ce32783a4bd297c31a239fa7f9523b5",
+          "sha256": "c9642c261353143e9192ab3a4cf4914ccf293c3547de1151d735be61c680bc35"
+        }
+      ],
+      "remaining": "Full public class, all option/default and error contracts; no complete browser facade evidence."
+    },
+    {
+      "name": "ESPRESSIF_VID",
+      "declared": "ESPRESSIF_VID",
+      "declaration": {
+        "path": "src/esploader.ts",
+        "sha256": "49f336d66b924f978864b7a9bdf906b554dae32c62f3fc00ef299a3a23771b10",
+        "kind": "VariableDeclaration",
+        "line": 36,
+        "members": [],
+        "overloads": 1
+      },
+      "status": "partial",
+      "boundary": "public constant export",
+      "relatedEvidence": [
+        {
+          "path": "docs/port-stage2-coverage.json",
+          "source": "c3926bb08ce32783a4bd297c31a239fa7f9523b5",
+          "sha256": "64b31a0653a264643a2863e0af54ef848e965d2b57089533692d2f6b2331ad1a"
+        }
+      ],
+      "remaining": "Exact named public export and value contract."
+    },
+    {
+      "name": "HardReset",
+      "declared": "HardReset",
+      "declaration": {
+        "path": "src/reset.ts",
+        "sha256": "c96394dc4ceedb91c8713c4deaa1aa9317c65da7d1d60642f925043fab43f5cd",
+        "kind": "ClassDeclaration",
+        "line": 145,
+        "members": [
+          {
+            "name": "constructor",
+            "kind": "Constructor",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 2,
+            "line": 146
+          },
+          {
+            "name": "reset",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 0,
+            "line": 150
+          }
+        ],
+        "overloads": 1
+      },
+      "status": "partial",
+      "boundary": "host class shell; Blood reset planning",
+      "relatedEvidence": [
+        {
+          "path": "evidence/port-002-lifecycle/README.md",
+          "source": "c3926bb08ce32783a4bd297c31a239fa7f9523b5",
+          "sha256": "c29dd6677d96a4ffa827414f6b8df2d0e1441cb476648c6c48c12744e2f5c221"
+        },
+        {
+          "path": "tests/reset_plan_test.blood",
+          "source": "c3926bb08ce32783a4bd297c31a239fa7f9523b5",
+          "sha256": "d78b472e5f4ec25ada667a03e9cbd87c10f6f2c59da4dc49a77b9b9ae7642785"
+        }
+      ],
+      "remaining": "Exact public class, defaults and loader composition contract."
+    },
+    {
+      "name": "MissingChipIdError",
+      "declared": "MissingChipIdError",
+      "declaration": {
+        "path": "src/types/error.ts",
+        "sha256": "3296787344db11b282b7ef141019087445b00ea5e3ddde0b0f1d55b36a136e41",
+        "kind": "ClassDeclaration",
+        "line": 47,
+        "members": [
+          {
+            "name": "constructor",
+            "kind": "Constructor",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 1,
+            "line": 48
+          }
+        ],
+        "overloads": 1
+      },
+      "status": "partial",
+      "boundary": "host public error wrapper; Blood typed errors",
+      "relatedEvidence": [
+        {
+          "path": "docs/port-stage2-coverage.json",
+          "source": "c3926bb08ce32783a4bd297c31a239fa7f9523b5",
+          "sha256": "64b31a0653a264643a2863e0af54ef848e965d2b57089533692d2f6b2331ad1a"
+        }
+      ],
+      "remaining": "Exact public error constructor, class and message contract."
+    },
+    {
+      "name": "ROM",
+      "declared": "ROM",
+      "declaration": {
+        "path": "src/targets/rom.ts",
+        "sha256": "b8753f280ae6e36ce532ccc93a6786b16bd7a0f0f751352e46232f024517d0b3",
+        "kind": "ClassDeclaration",
+        "line": 11,
+        "members": [
+          {
+            "name": "readEfuse",
+            "kind": "MethodDeclaration",
+            "visibility": "protected",
+            "optional": true,
+            "static": false,
+            "parameterCount": 2,
+            "line": 18
+          },
+          {
+            "name": "getPkgVersion",
+            "kind": "MethodDeclaration",
+            "visibility": "protected",
+            "optional": true,
+            "static": false,
+            "parameterCount": 1,
+            "line": 25
+          },
+          {
+            "name": "getChipRevision",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": true,
+            "static": false,
+            "parameterCount": 1,
+            "line": 32
+          },
+          {
+            "name": "getChipDescription",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 1,
+            "line": 39
+          },
+          {
+            "name": "getChipFeatures",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 1,
+            "line": 45
+          },
+          {
+            "name": "getCrystalFreq",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 1,
+            "line": 51
+          },
+          {
+            "name": "_d2h",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 1,
+            "line": 58
+          },
+          {
+            "name": "readMac",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 1,
+            "line": 65
+          },
+          {
+            "name": "postConnect",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": true,
+            "static": false,
+            "parameterCount": 1,
+            "line": 71
+          },
+          {
+            "name": "usesUsbOtg",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": true,
+            "static": false,
+            "parameterCount": 1,
+            "line": 76
+          },
+          {
+            "name": "usingUsbOtg",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": true,
+            "static": false,
+            "parameterCount": 1,
+            "line": 81
+          },
+          {
+            "name": "usesUsbJtagSerial",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": true,
+            "static": false,
+            "parameterCount": 1,
+            "line": 86
+          },
+          {
+            "name": "getEraseSize",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 2,
+            "line": 94
+          },
+          {
+            "name": "FLASH_SIZES",
+            "kind": "PropertyDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 98
+          },
+          {
+            "name": "FLASH_FREQUENCY",
+            "kind": "PropertyDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 109
+          },
+          {
+            "name": "BOOTLOADER_FLASH_OFFSET",
+            "kind": "PropertyDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 116
+          },
+          {
+            "name": "CHIP_NAME",
+            "kind": "PropertyDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 117
+          },
+          {
+            "name": "FLASH_WRITE_SIZE",
+            "kind": "PropertyDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 121
+          },
+          {
+            "name": "IMAGE_CHIP_ID",
+            "kind": "PropertyDeclaration",
+            "visibility": "public",
+            "optional": true,
+            "static": false,
+            "parameterCount": null,
+            "line": 122
+          },
+          {
+            "name": "USES_MAGIC_VALUE",
+            "kind": "PropertyDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 127
+          },
+          {
+            "name": "SPI_ADDR_REG_MSB",
+            "kind": "PropertyDeclaration",
+            "visibility": "public",
+            "optional": true,
+            "static": false,
+            "parameterCount": null,
+            "line": 128
+          },
+          {
+            "name": "USB_RAM_BLOCK",
+            "kind": "PropertyDeclaration",
+            "visibility": "public",
+            "optional": true,
+            "static": false,
+            "parameterCount": null,
+            "line": 129
+          },
+          {
+            "name": "USB_OTG_SUPPORTED",
+            "kind": "PropertyDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 134
+          },
+          {
+            "name": "watchdogReset",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": true,
+            "static": false,
+            "parameterCount": 1,
+            "line": 140
+          },
+          {
+            "name": "SPI_MOSI_DLEN_OFFS",
+            "kind": "PropertyDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 142
+          },
+          {
+            "name": "SPI_MISO_DLEN_OFFS",
+            "kind": "PropertyDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 144
+          },
+          {
+            "name": "SPI_REG_BASE",
+            "kind": "PropertyDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 145
+          },
+          {
+            "name": "SPI_USR_OFFS",
+            "kind": "PropertyDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 146
+          },
+          {
+            "name": "SPI_USR1_OFFS",
+            "kind": "PropertyDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 147
+          },
+          {
+            "name": "SPI_USR2_OFFS",
+            "kind": "PropertyDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 148
+          },
+          {
+            "name": "SPI_W0_OFFS",
+            "kind": "PropertyDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 149
+          },
+          {
+            "name": "UART_CLKDIV_MASK",
+            "kind": "PropertyDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 150
+          },
+          {
+            "name": "UART_CLKDIV_REG",
+            "kind": "PropertyDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 151
+          },
+          {
+            "name": "UART_DATE_REG_ADDR",
+            "kind": "PropertyDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 152
+          },
+          {
+            "name": "MEMORY_MAP",
+            "kind": "PropertyDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 154
+          }
+        ],
+        "overloads": 1
+      },
+      "status": "partial",
+      "boundary": "host public class; Blood profile data and observation",
+      "relatedEvidence": [
+        {
+          "path": "evidence/port-004-chip-observation-remaining/README.md",
+          "source": "c3926bb08ce32783a4bd297c31a239fa7f9523b5",
+          "sha256": "421e3e68dee5cd150a7af801594703836fc5943076fd4f81aa67fc16b2016201"
+        },
+        {
+          "path": "docs/CHIP-PROFILES.md",
+          "source": "c3926bb08ce32783a4bd297c31a239fa7f9523b5",
+          "sha256": "7260095a0e588d77ab869dbace57790f93fae002f96bafe56a5fff23819929c3"
+        }
+      ],
+      "remaining": "Public base class and method contracts; synthetic profile observations are not device proof."
+    },
+    {
+      "name": "SECURITY_INFO_FLAG_MAP",
+      "declared": "SECURITY_INFO_FLAG_MAP",
+      "declaration": {
+        "path": "src/types/securityInfo.ts",
+        "sha256": "ff24889adb1c436b5dcb93548cba4321879cf9629b2e0b3a6b1fadb413d8e5a7",
+        "kind": "VariableDeclaration",
+        "line": 2,
+        "members": [],
+        "overloads": 1
+      },
+      "status": "partial",
+      "boundary": "public constant export; Blood parsing",
+      "relatedEvidence": [
+        {
+          "path": "evidence/port-003-security/README.md",
+          "source": "c3926bb08ce32783a4bd297c31a239fa7f9523b5",
+          "sha256": "0b4b3abbdaa4113b94e2ccb57629f09e0cacd321b24f3ad2cf6393a40afae065"
+        },
+        {
+          "path": "docs/port-stage2-coverage.json",
+          "source": "c3926bb08ce32783a4bd297c31a239fa7f9523b5",
+          "sha256": "64b31a0653a264643a2863e0af54ef848e965d2b57089533692d2f6b2331ad1a"
+        }
+      ],
+      "remaining": "Exact public export and typed object shape."
+    },
+    {
+      "name": "TimeoutError",
+      "declared": "TimeoutError",
+      "declaration": {
+        "path": "src/types/error.ts",
+        "sha256": "3296787344db11b282b7ef141019087445b00ea5e3ddde0b0f1d55b36a136e41",
+        "kind": "ClassDeclaration",
+        "line": 15,
+        "members": [],
+        "overloads": 1
+      },
+      "status": "partial",
+      "boundary": "host public error wrapper; Blood typed errors",
+      "relatedEvidence": [
+        {
+          "path": "evidence/port-002-lifecycle/README.md",
+          "source": "c3926bb08ce32783a4bd297c31a239fa7f9523b5",
+          "sha256": "c29dd6677d96a4ffa827414f6b8df2d0e1441cb476648c6c48c12744e2f5c221"
+        },
+        {
+          "path": "docs/port-stage2-coverage.json",
+          "source": "c3926bb08ce32783a4bd297c31a239fa7f9523b5",
+          "sha256": "64b31a0653a264643a2863e0af54ef848e965d2b57089533692d2f6b2331ad1a"
+        }
+      ],
+      "remaining": "Exact public class, inheritance and observable error."
+    },
+    {
+      "name": "Transport",
+      "declared": "Transport",
+      "declaration": {
+        "path": "src/webserial.ts",
+        "sha256": "94f3a329923dc47966e6683fc12b9fd60a4d8781e548f0401b1d31db04799617",
+        "kind": "ClassDeclaration",
+        "line": 109,
+        "members": [
+          {
+            "name": "slipReaderEnabled",
+            "kind": "PropertyDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 110
+          },
+          {
+            "name": "baudrate",
+            "kind": "PropertyDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 111
+          },
+          {
+            "name": "constructor",
+            "kind": "Constructor",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 3,
+            "line": 125
+          },
+          {
+            "name": "setDeviceLostCallback",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 1,
+            "line": 133
+          },
+          {
+            "name": "updateDevice",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 1,
+            "line": 141
+          },
+          {
+            "name": "getInfo",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 0,
+            "line": 150
+          },
+          {
+            "name": "getVid",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 0,
+            "line": 161
+          },
+          {
+            "name": "getPid",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 0,
+            "line": 169
+          },
+          {
+            "name": "trace",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 1,
+            "line": 177
+          },
+          {
+            "name": "returnTrace",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 0,
+            "line": 185
+          },
+          {
+            "name": "hexify",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 1,
+            "line": 194
+          },
+          {
+            "name": "hexConvert",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 2,
+            "line": 201
+          },
+          {
+            "name": "slipWriter",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 1,
+            "line": 227
+          },
+          {
+            "name": "write",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 1,
+            "line": 247
+          },
+          {
+            "name": "appendArray",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 2,
+            "line": 295
+          },
+          {
+            "name": "readLoop",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 0,
+            "line": 308
+          },
+          {
+            "name": "flushInput",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 0,
+            "line": 391
+          },
+          {
+            "name": "drainInput",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 2,
+            "line": 402
+          },
+          {
+            "name": "flushOutput",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 0,
+            "line": 421
+          },
+          {
+            "name": "inWaiting",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 0,
+            "line": 438
+          },
+          {
+            "name": "peek",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 0,
+            "line": 443
+          },
+          {
+            "name": "read",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 1,
+            "line": 476
+          },
+          {
+            "name": "rawRead",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 2,
+            "line": 578
+          },
+          {
+            "name": "_DTR_state",
+            "kind": "PropertyDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 611
+          },
+          {
+            "name": "_RTS_state",
+            "kind": "PropertyDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 613
+          },
+          {
+            "name": "setRTS",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 1,
+            "line": 619
+          },
+          {
+            "name": "setDTR",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 1,
+            "line": 634
+          },
+          {
+            "name": "setSignals",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 3,
+            "line": 646
+          },
+          {
+            "name": "connect",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 2,
+            "line": 663
+          },
+          {
+            "name": "changeBaudrate",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 3,
+            "line": 685
+          },
+          {
+            "name": "waitForUnlock",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 1,
+            "line": 717
+          },
+          {
+            "name": "disconnect",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 0,
+            "line": 731
+          }
+        ],
+        "overloads": 1
+      },
+      "status": "partial",
+      "boundary": "browser permission, streams and timers; Blood protocol",
+      "relatedEvidence": [
+        {
+          "path": "evidence/port-002-lifecycle/README.md",
+          "source": "c3926bb08ce32783a4bd297c31a239fa7f9523b5",
+          "sha256": "c29dd6677d96a4ffa827414f6b8df2d0e1441cb476648c6c48c12744e2f5c221"
+        },
+        {
+          "path": "evidence/port-002-serial-recovery-host/README.md",
+          "source": "c3926bb08ce32783a4bd297c31a239fa7f9523b5",
+          "sha256": "57a5c57e4198439208a1bd3f0bfb474054ddcbacccd8ae85fd2780254c9f8f01"
+        }
+      ],
+      "remaining": "Public Transport facade, method/default/error and cancellation contracts."
+    },
+    {
+      "name": "USB_JTAG_SERIAL_PID",
+      "declared": "USB_JTAG_SERIAL_PID",
+      "declaration": {
+        "path": "src/esploader.ts",
+        "sha256": "49f336d66b924f978864b7a9bdf906b554dae32c62f3fc00ef299a3a23771b10",
+        "kind": "VariableDeclaration",
+        "line": 39,
+        "members": [],
+        "overloads": 1
+      },
+      "status": "partial",
+      "boundary": "public constant export",
+      "relatedEvidence": [
+        {
+          "path": "docs/port-stage2-coverage.json",
+          "source": "c3926bb08ce32783a4bd297c31a239fa7f9523b5",
+          "sha256": "64b31a0653a264643a2863e0af54ef848e965d2b57089533692d2f6b2331ad1a"
+        }
+      ],
+      "remaining": "Exact named public export and value contract."
+    },
+    {
+      "name": "UnexpectedChipIdError",
+      "declared": "UnexpectedChipIdError",
+      "declaration": {
+        "path": "src/types/error.ts",
+        "sha256": "3296787344db11b282b7ef141019087445b00ea5e3ddde0b0f1d55b36a136e41",
+        "kind": "ClassDeclaration",
+        "line": 29,
+        "members": [
+          {
+            "name": "constructor",
+            "kind": "Constructor",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 1,
+            "line": 30
+          }
+        ],
+        "overloads": 1
+      },
+      "status": "partial",
+      "boundary": "host public error wrapper; Blood typed errors",
+      "relatedEvidence": [
+        {
+          "path": "docs/port-stage2-coverage.json",
+          "source": "c3926bb08ce32783a4bd297c31a239fa7f9523b5",
+          "sha256": "64b31a0653a264643a2863e0af54ef848e965d2b57089533692d2f6b2331ad1a"
+        }
+      ],
+      "remaining": "Exact public constructor, class and messages."
+    },
+    {
+      "name": "UnexpectedChipMagicError",
+      "declared": "UnexpectedChipMagicError",
+      "declaration": {
+        "path": "src/types/error.ts",
+        "sha256": "3296787344db11b282b7ef141019087445b00ea5e3ddde0b0f1d55b36a136e41",
+        "kind": "ClassDeclaration",
+        "line": 38,
+        "members": [
+          {
+            "name": "constructor",
+            "kind": "Constructor",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 1,
+            "line": 39
+          }
+        ],
+        "overloads": 1
+      },
+      "status": "partial",
+      "boundary": "host public error wrapper; Blood typed errors",
+      "relatedEvidence": [
+        {
+          "path": "docs/port-stage2-coverage.json",
+          "source": "c3926bb08ce32783a4bd297c31a239fa7f9523b5",
+          "sha256": "64b31a0653a264643a2863e0af54ef848e965d2b57089533692d2f6b2331ad1a"
+        }
+      ],
+      "remaining": "Exact public constructor, class and messages."
+    },
+    {
+      "name": "UnsupportedCommandError",
+      "declared": "UnsupportedCommandError",
+      "declaration": {
+        "path": "src/types/error.ts",
+        "sha256": "3296787344db11b282b7ef141019087445b00ea5e3ddde0b0f1d55b36a136e41",
+        "kind": "ClassDeclaration",
+        "line": 20,
+        "members": [
+          {
+            "name": "constructor",
+            "kind": "Constructor",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 1,
+            "line": 21
+          }
+        ],
+        "overloads": 1
+      },
+      "status": "partial",
+      "boundary": "host public error wrapper; Blood typed errors",
+      "relatedEvidence": [
+        {
+          "path": "docs/port-stage2-coverage.json",
+          "source": "c3926bb08ce32783a4bd297c31a239fa7f9523b5",
+          "sha256": "64b31a0653a264643a2863e0af54ef848e965d2b57089533692d2f6b2331ad1a"
+        }
+      ],
+      "remaining": "Exact public constructor, inheritance and error categories."
+    },
+    {
+      "name": "UsbJtagSerialReset",
+      "declared": "UsbJtagSerialReset",
+      "declaration": {
+        "path": "src/reset.ts",
+        "sha256": "c96394dc4ceedb91c8713c4deaa1aa9317c65da7d1d60642f925043fab43f5cd",
+        "kind": "ClassDeclaration",
+        "line": 104,
+        "members": [
+          {
+            "name": "transport",
+            "kind": "PropertyDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 105
+          },
+          {
+            "name": "constructor",
+            "kind": "Constructor",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 1,
+            "line": 107
+          },
+          {
+            "name": "reset",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 0,
+            "line": 111
+          }
+        ],
+        "overloads": 1
+      },
+      "status": "partial",
+      "boundary": "host class shell; Blood reset planning",
+      "relatedEvidence": [
+        {
+          "path": "evidence/port-002-lifecycle/README.md",
+          "source": "c3926bb08ce32783a4bd297c31a239fa7f9523b5",
+          "sha256": "c29dd6677d96a4ffa827414f6b8df2d0e1441cb476648c6c48c12744e2f5c221"
+        },
+        {
+          "path": "tests/reset_plan_test.blood",
+          "source": "c3926bb08ce32783a4bd297c31a239fa7f9523b5",
+          "sha256": "d78b472e5f4ec25ada667a03e9cbd87c10f6f2c59da4dc49a77b9b9ae7642785"
+        }
+      ],
+      "remaining": "Exact public class and lifecycle contract."
+    },
+    {
+      "name": "WebUSBSerialPort",
+      "declared": "WebUSBSerialPort",
+      "declaration": {
+        "path": "src/webusb.ts",
+        "sha256": "7206b9f5ec1aee7a314ee79fced7dfcc29e01c3836416fe1b7f56942d55d8e3e",
+        "kind": "ClassDeclaration",
+        "line": 30,
+        "members": [
+          {
+            "name": "readable",
+            "kind": "PropertyDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 31
+          },
+          {
+            "name": "writable",
+            "kind": "PropertyDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 32
+          },
+          {
+            "name": "constructor",
+            "kind": "Constructor",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 1,
+            "line": 46
+          },
+          {
+            "name": "requestPort",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": true,
+            "parameterCount": 0,
+            "line": 52
+          },
+          {
+            "name": "getInfo",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 0,
+            "line": 69
+          },
+          {
+            "name": "open",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 1,
+            "line": 80
+          },
+          {
+            "name": "setBaudRate",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 1,
+            "line": 114
+          },
+          {
+            "name": "setSignals",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 1,
+            "line": 139
+          },
+          {
+            "name": "close",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 0,
+            "line": 153
+          },
+          {
+            "name": "asSerialPort",
+            "kind": "MethodDeclaration",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 0,
+            "line": 176
+          }
+        ],
+        "overloads": 1
+      },
+      "status": "partial",
+      "boundary": "browser permission and USB I/O; Blood policy",
+      "relatedEvidence": [
+        {
+          "path": "evidence/port-002-webusb/README.md",
+          "source": "c3926bb08ce32783a4bd297c31a239fa7f9523b5",
+          "sha256": "b78c7c4eda04913c398c5a3e518edae1219c01042d305ade708dcfb61fbb3216"
+        }
+      ],
+      "remaining": "Integrated historical subset only; exact full public facade and physical support not proved. Open candidates excluded."
+    },
+    {
+      "name": "bstrToUi8",
+      "declared": "bstrToUi8",
+      "declaration": {
+        "path": "src/util.ts",
+        "sha256": "9c238b6d5a6c86e10028329645c6bf49fcbbe8244a16ccccda703061b91f43d8",
+        "kind": "FunctionDeclaration",
+        "line": 40,
+        "members": [],
+        "overloads": 1
+      },
+      "status": "pending",
+      "boundary": "public conversion helper",
+      "relatedEvidence": [],
+      "remaining": "Public conversion input/output and error contract, original versus candidate replay."
+    },
+    {
+      "name": "decodeBase64Data",
+      "declared": "decodeBase64Data",
+      "declaration": {
+        "path": "src/stubFlasher.ts",
+        "sha256": "d8e023443141a6d8aea94dc7ccf3a69b021a26dc76a26e647d7dd549058af50d",
+        "kind": "FunctionDeclaration",
+        "line": 95,
+        "members": [],
+        "overloads": 1
+      },
+      "status": "partial",
+      "boundary": "public wrapper; Blood decoding",
+      "relatedEvidence": [
+        {
+          "path": "evidence/port-004-binary/README.md",
+          "source": "c3926bb08ce32783a4bd297c31a239fa7f9523b5",
+          "sha256": "aa2a505b1225a99ebe4a7bc24030f4c9eab8029d2dfaf2ea7dbbf50d27f453e6"
+        },
+        {
+          "path": "evidence/port-004-image-host/README.md",
+          "source": "c3926bb08ce32783a4bd297c31a239fa7f9523b5",
+          "sha256": "c9642c261353143e9192ab3a4cf4914ccf293c3547de1151d735be61c680bc35"
+        }
+      ],
+      "remaining": "Exact public function names, return shape and errors; declared browser/Node differences."
+    },
+    {
+      "name": "getStubJsonByChipName",
+      "declared": "getStubJsonByChipName",
+      "declaration": {
+        "path": "src/stubFlasher.ts",
+        "sha256": "d8e023443141a6d8aea94dc7ccf3a69b021a26dc76a26e647d7dd549058af50d",
+        "kind": "FunctionDeclaration",
+        "line": 20,
+        "members": [],
+        "overloads": 1
+      },
+      "status": "partial",
+      "boundary": "public wrapper; Blood admission and metadata policy",
+      "relatedEvidence": [
+        {
+          "path": "evidence/port-004-stub-validation/README.md",
+          "source": "c3926bb08ce32783a4bd297c31a239fa7f9523b5",
+          "sha256": "67bc4bd528f694591795140e1b9e858a4c1f72066bc36d64e51a4527265bfd11"
+        },
+        {
+          "path": "docs/port-stage2-coverage.json",
+          "source": "c3926bb08ce32783a4bd297c31a239fa7f9523b5",
+          "sha256": "64b31a0653a264643a2863e0af54ef848e965d2b57089533692d2f6b2331ad1a"
+        }
+      ],
+      "remaining": "Exact public data return and error contract; open candidates and payload execution excluded."
+    },
+    {
+      "name": "parseIntelHex",
+      "declared": "parseIntelHex",
+      "declaration": {
+        "path": "src/image/intelHex.ts",
+        "sha256": "868928c16bd3c6d677420603c47a61c793c9c96cbcd70d48fdd3ddd953d9984d",
+        "kind": "FunctionDeclaration",
+        "line": 169,
+        "members": [],
+        "overloads": 1
+      },
+      "status": "partial",
+      "boundary": "public wrapper; Blood parsing",
+      "relatedEvidence": [
+        {
+          "path": "evidence/port-004-intelhex/README.md",
+          "source": "c3926bb08ce32783a4bd297c31a239fa7f9523b5",
+          "sha256": "fa86134299848624335ae0c1e4142c18acace656b47a8b52295141dff92cfa91"
+        },
+        {
+          "path": "evidence/port-004-image-host/README.md",
+          "source": "c3926bb08ce32783a4bd297c31a239fa7f9523b5",
+          "sha256": "c9642c261353143e9192ab3a4cf4914ccf293c3547de1151d735be61c680bc35"
+        }
+      ],
+      "remaining": "Exact public export, return shape, error and boundary equivalence."
+    },
+    {
+      "name": "validateCustomResetStringSequence",
+      "declared": "validateCustomResetStringSequence",
+      "declaration": {
+        "path": "src/reset.ts",
+        "sha256": "c96394dc4ceedb91c8713c4deaa1aa9317c65da7d1d60642f925043fab43f5cd",
+        "kind": "FunctionDeclaration",
+        "line": 189,
+        "members": [],
+        "overloads": 1
+      },
+      "status": "partial",
+      "boundary": "public wrapper; Blood validation",
+      "relatedEvidence": [
+        {
+          "path": "evidence/port-002-lifecycle/README.md",
+          "source": "c3926bb08ce32783a4bd297c31a239fa7f9523b5",
+          "sha256": "c29dd6677d96a4ffa827414f6b8df2d0e1441cb476648c6c48c12744e2f5c221"
+        },
+        {
+          "path": "tests/reset_plan_test.blood",
+          "source": "c3926bb08ce32783a4bd297c31a239fa7f9523b5",
+          "sha256": "d78b472e5f4ec25ada667a03e9cbd87c10f6f2c59da4dc49a77b9b9ae7642785"
+        }
+      ],
+      "remaining": "Exact public name, input grammar and error behavior."
+    }
+  ],
+  "types": [
+    {
+      "name": "After",
+      "declared": "After",
+      "declaration": {
+        "path": "src/types/resetModes.ts",
+        "sha256": "2a3b203bc482c882b57279f182d83ab23e215e0e4e8391509ee0f82002f02269",
+        "kind": "TypeAliasDeclaration",
+        "line": 9,
+        "members": [],
+        "overloads": 1
+      },
+      "status": "pending",
+      "remaining": "Exact candidate public TypeScript declaration compatibility is not established in this snapshot."
+    },
+    {
+      "name": "BaudRateConfigurablePort",
+      "declared": "BaudRateConfigurablePort",
+      "declaration": {
+        "path": "src/webserial.ts",
+        "sha256": "94f3a329923dc47966e6683fc12b9fd60a4d8781e548f0401b1d31db04799617",
+        "kind": "InterfaceDeclaration",
+        "line": 61,
+        "members": [
+          {
+            "name": "setBaudRate",
+            "kind": "PropertySignature",
+            "visibility": "public",
+            "optional": true,
+            "static": false,
+            "parameterCount": null,
+            "line": 62
+          }
+        ],
+        "overloads": 1
+      },
+      "status": "pending",
+      "remaining": "Exact candidate public TypeScript declaration compatibility is not established in this snapshot."
+    },
+    {
+      "name": "Before",
+      "declared": "Before",
+      "declaration": {
+        "path": "src/types/resetModes.ts",
+        "sha256": "2a3b203bc482c882b57279f182d83ab23e215e0e4e8391509ee0f82002f02269",
+        "kind": "TypeAliasDeclaration",
+        "line": 4,
+        "members": [],
+        "overloads": 1
+      },
+      "status": "pending",
+      "remaining": "Exact candidate public TypeScript declaration compatibility is not established in this snapshot."
+    },
+    {
+      "name": "FlashFreqValues",
+      "declared": "FlashFreqValues",
+      "declaration": {
+        "path": "src/types/arguments.ts",
+        "sha256": "47cfaa0b2f905678ce1b824e9771f52cd260117fa515788ea5b455c50c56d93d",
+        "kind": "TypeAliasDeclaration",
+        "line": 19,
+        "members": [],
+        "overloads": 1
+      },
+      "status": "pending",
+      "remaining": "Exact candidate public TypeScript declaration compatibility is not established in this snapshot."
+    },
+    {
+      "name": "FlashModeValues",
+      "declared": "FlashModeValues",
+      "declaration": {
+        "path": "src/types/arguments.ts",
+        "sha256": "47cfaa0b2f905678ce1b824e9771f52cd260117fa515788ea5b455c50c56d93d",
+        "kind": "TypeAliasDeclaration",
+        "line": 17,
+        "members": [],
+        "overloads": 1
+      },
+      "status": "pending",
+      "remaining": "Exact candidate public TypeScript declaration compatibility is not established in this snapshot."
+    },
+    {
+      "name": "FlashOptions",
+      "declared": "FlashOptions",
+      "declaration": {
+        "path": "src/types/flashOptions.ts",
+        "sha256": "a2ee4f18b3707a8369f9374d9a0430f1cce9bfd37c48d157c0a1b489db8738a0",
+        "kind": "InterfaceDeclaration",
+        "line": 7,
+        "members": [
+          {
+            "name": "fileArray",
+            "kind": "PropertySignature",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 12
+          },
+          {
+            "name": "flashMode",
+            "kind": "PropertySignature",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 18
+          },
+          {
+            "name": "flashFreq",
+            "kind": "PropertySignature",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 24
+          },
+          {
+            "name": "flashSize",
+            "kind": "PropertySignature",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 30
+          },
+          {
+            "name": "eraseAll",
+            "kind": "PropertySignature",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 36
+          },
+          {
+            "name": "compress",
+            "kind": "PropertySignature",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 42
+          },
+          {
+            "name": "reportProgress",
+            "kind": "PropertySignature",
+            "visibility": "public",
+            "optional": true,
+            "static": false,
+            "parameterCount": null,
+            "line": 51
+          },
+          {
+            "name": "calculateMD5Hash",
+            "kind": "PropertySignature",
+            "visibility": "public",
+            "optional": true,
+            "static": false,
+            "parameterCount": null,
+            "line": 60
+          }
+        ],
+        "overloads": 1
+      },
+      "status": "pending",
+      "remaining": "Exact candidate public TypeScript declaration compatibility is not established in this snapshot."
+    },
+    {
+      "name": "FlashReadCallback",
+      "declared": "FlashReadCallback",
+      "declaration": {
+        "path": "src/esploader.ts",
+        "sha256": "49f336d66b924f978864b7a9bdf906b554dae32c62f3fc00ef299a3a23771b10",
+        "kind": "TypeAliasDeclaration",
+        "line": 33,
+        "members": [],
+        "overloads": 1
+      },
+      "status": "pending",
+      "remaining": "Exact candidate public TypeScript declaration compatibility is not established in this snapshot."
+    },
+    {
+      "name": "FlashSizeValues",
+      "declared": "FlashSizeValues",
+      "declaration": {
+        "path": "src/types/arguments.ts",
+        "sha256": "47cfaa0b2f905678ce1b824e9771f52cd260117fa515788ea5b455c50c56d93d",
+        "kind": "TypeAliasDeclaration",
+        "line": 1,
+        "members": [],
+        "overloads": 1
+      },
+      "status": "pending",
+      "remaining": "Exact candidate public TypeScript declaration compatibility is not established in this snapshot."
+    },
+    {
+      "name": "IEspLoaderTerminal",
+      "declared": "IEspLoaderTerminal",
+      "declaration": {
+        "path": "src/types/loaderTerminal.ts",
+        "sha256": "671fca6a07405ccbd24bdd21a57fdb691d1414417023e429c37a0e0025608b02",
+        "kind": "InterfaceDeclaration",
+        "line": 7,
+        "members": [
+          {
+            "name": "clean",
+            "kind": "PropertySignature",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 11
+          },
+          {
+            "name": "writeLine",
+            "kind": "PropertySignature",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 16
+          },
+          {
+            "name": "write",
+            "kind": "PropertySignature",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 21
+          }
+        ],
+        "overloads": 1
+      },
+      "status": "pending",
+      "remaining": "Exact candidate public TypeScript declaration compatibility is not established in this snapshot."
+    },
+    {
+      "name": "IntelHexSegment",
+      "declared": "IntelHexSegment",
+      "declaration": {
+        "path": "src/image/intelHex.ts",
+        "sha256": "868928c16bd3c6d677420603c47a61c793c9c96cbcd70d48fdd3ddd953d9984d",
+        "kind": "InterfaceDeclaration",
+        "line": 11,
+        "members": [
+          {
+            "name": "address",
+            "kind": "PropertySignature",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 16
+          },
+          {
+            "name": "data",
+            "kind": "PropertySignature",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 23
+          }
+        ],
+        "overloads": 1
+      },
+      "status": "pending",
+      "remaining": "Exact candidate public TypeScript declaration compatibility is not established in this snapshot."
+    },
+    {
+      "name": "LoaderOptions",
+      "declared": "LoaderOptions",
+      "declaration": {
+        "path": "src/types/loaderOptions.ts",
+        "sha256": "d7deb653f0adb1dd778e7ff484df912587c02ea07f9de53cc172867a570a75bf",
+        "kind": "InterfaceDeclaration",
+        "line": 11,
+        "members": [
+          {
+            "name": "transport",
+            "kind": "PropertySignature",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 16
+          },
+          {
+            "name": "port",
+            "kind": "PropertySignature",
+            "visibility": "public",
+            "optional": true,
+            "static": false,
+            "parameterCount": null,
+            "line": 22
+          },
+          {
+            "name": "serialOptions",
+            "kind": "PropertySignature",
+            "visibility": "public",
+            "optional": true,
+            "static": false,
+            "parameterCount": null,
+            "line": 28
+          },
+          {
+            "name": "baudrate",
+            "kind": "PropertySignature",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 34
+          },
+          {
+            "name": "romBaudrate",
+            "kind": "PropertySignature",
+            "visibility": "public",
+            "optional": true,
+            "static": false,
+            "parameterCount": null,
+            "line": 42
+          },
+          {
+            "name": "terminal",
+            "kind": "PropertySignature",
+            "visibility": "public",
+            "optional": true,
+            "static": false,
+            "parameterCount": null,
+            "line": 48
+          },
+          {
+            "name": "debugLogging",
+            "kind": "PropertySignature",
+            "visibility": "public",
+            "optional": true,
+            "static": false,
+            "parameterCount": null,
+            "line": 54
+          },
+          {
+            "name": "resetConstructors",
+            "kind": "PropertySignature",
+            "visibility": "public",
+            "optional": true,
+            "static": false,
+            "parameterCount": null,
+            "line": 60
+          },
+          {
+            "name": "enableTracing",
+            "kind": "PropertySignature",
+            "visibility": "public",
+            "optional": true,
+            "static": false,
+            "parameterCount": null,
+            "line": 65
+          }
+        ],
+        "overloads": 1
+      },
+      "status": "pending",
+      "remaining": "Exact candidate public TypeScript declaration compatibility is not established in this snapshot."
+    },
+    {
+      "name": "MemoryMapEntry",
+      "declared": "MemoryMapEntry",
+      "declaration": {
+        "path": "src/targets/rom.ts",
+        "sha256": "b8753f280ae6e36ce532ccc93a6786b16bd7a0f0f751352e46232f024517d0b3",
+        "kind": "TypeAliasDeclaration",
+        "line": 6,
+        "members": [],
+        "overloads": 1
+      },
+      "status": "pending",
+      "remaining": "Exact candidate public TypeScript declaration compatibility is not established in this snapshot."
+    },
+    {
+      "name": "ParsedSecurityFlags",
+      "declared": "ParsedSecurityFlags",
+      "declaration": {
+        "path": "src/types/securityInfo.ts",
+        "sha256": "ff24889adb1c436b5dcb93548cba4321879cf9629b2e0b3a6b1fadb413d8e5a7",
+        "kind": "TypeAliasDeclaration",
+        "line": 21,
+        "members": [],
+        "overloads": 1
+      },
+      "status": "pending",
+      "remaining": "Exact candidate public TypeScript declaration compatibility is not established in this snapshot."
+    },
+    {
+      "name": "ResetConstructors",
+      "declared": "ResetConstructors",
+      "declaration": {
+        "path": "src/reset.ts",
+        "sha256": "c96394dc4ceedb91c8713c4deaa1aa9317c65da7d1d60642f925043fab43f5cd",
+        "kind": "InterfaceDeclaration",
+        "line": 7,
+        "members": [
+          {
+            "name": "classicReset",
+            "kind": "PropertySignature",
+            "visibility": "public",
+            "optional": true,
+            "static": false,
+            "parameterCount": null,
+            "line": 13
+          },
+          {
+            "name": "usbJTAGSerialReset",
+            "kind": "PropertySignature",
+            "visibility": "public",
+            "optional": true,
+            "static": false,
+            "parameterCount": null,
+            "line": 19
+          },
+          {
+            "name": "hardReset",
+            "kind": "PropertySignature",
+            "visibility": "public",
+            "optional": true,
+            "static": false,
+            "parameterCount": null,
+            "line": 26
+          },
+          {
+            "name": "customReset",
+            "kind": "PropertySignature",
+            "visibility": "public",
+            "optional": true,
+            "static": false,
+            "parameterCount": null,
+            "line": 33
+          }
+        ],
+        "overloads": 1
+      },
+      "status": "pending",
+      "remaining": "Exact candidate public TypeScript declaration compatibility is not established in this snapshot."
+    },
+    {
+      "name": "ResetStrategy",
+      "declared": "ResetStrategy",
+      "declaration": {
+        "path": "src/reset.ts",
+        "sha256": "c96394dc4ceedb91c8713c4deaa1aa9317c65da7d1d60642f925043fab43f5cd",
+        "kind": "InterfaceDeclaration",
+        "line": 49,
+        "members": [
+          {
+            "name": "transport",
+            "kind": "PropertySignature",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 50
+          },
+          {
+            "name": "reset",
+            "kind": "MethodSignature",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": 0,
+            "line": 52
+          }
+        ],
+        "overloads": 1
+      },
+      "status": "pending",
+      "remaining": "Exact candidate public TypeScript declaration compatibility is not established in this snapshot."
+    },
+    {
+      "name": "SecurityInfo",
+      "declared": "SecurityInfo",
+      "declaration": {
+        "path": "src/types/securityInfo.ts",
+        "sha256": "ff24889adb1c436b5dcb93548cba4321879cf9629b2e0b3a6b1fadb413d8e5a7",
+        "kind": "InterfaceDeclaration",
+        "line": 27,
+        "members": [
+          {
+            "name": "flags",
+            "kind": "PropertySignature",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 28
+          },
+          {
+            "name": "flashCryptCnt",
+            "kind": "PropertySignature",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 29
+          },
+          {
+            "name": "keyPurposes",
+            "kind": "PropertySignature",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 30
+          },
+          {
+            "name": "chipId",
+            "kind": "PropertySignature",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 31
+          },
+          {
+            "name": "apiVersion",
+            "kind": "PropertySignature",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 32
+          },
+          {
+            "name": "parsedFlags",
+            "kind": "PropertySignature",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 33
+          }
+        ],
+        "overloads": 1
+      },
+      "status": "pending",
+      "remaining": "Exact candidate public TypeScript declaration compatibility is not established in this snapshot."
+    },
+    {
+      "name": "SecurityInfoFlagName",
+      "declared": "SecurityInfoFlagName",
+      "declaration": {
+        "path": "src/types/securityInfo.ts",
+        "sha256": "ff24889adb1c436b5dcb93548cba4321879cf9629b2e0b3a6b1fadb413d8e5a7",
+        "kind": "TypeAliasDeclaration",
+        "line": 19,
+        "members": [],
+        "overloads": 1
+      },
+      "status": "pending",
+      "remaining": "Exact candidate public TypeScript declaration compatibility is not established in this snapshot."
+    },
+    {
+      "name": "SerialOptions",
+      "declared": "SerialOptions",
+      "declaration": {
+        "path": "src/webserial.ts",
+        "sha256": "94f3a329923dc47966e6683fc12b9fd60a4d8781e548f0401b1d31db04799617",
+        "kind": "InterfaceDeclaration",
+        "line": 16,
+        "members": [
+          {
+            "name": "baudRate",
+            "kind": "PropertySignature",
+            "visibility": "public",
+            "optional": true,
+            "static": false,
+            "parameterCount": null,
+            "line": 21
+          },
+          {
+            "name": "dataBits",
+            "kind": "PropertySignature",
+            "visibility": "public",
+            "optional": true,
+            "static": false,
+            "parameterCount": null,
+            "line": 27
+          },
+          {
+            "name": "stopBits",
+            "kind": "PropertySignature",
+            "visibility": "public",
+            "optional": true,
+            "static": false,
+            "parameterCount": null,
+            "line": 33
+          },
+          {
+            "name": "parity",
+            "kind": "PropertySignature",
+            "visibility": "public",
+            "optional": true,
+            "static": false,
+            "parameterCount": null,
+            "line": 39
+          },
+          {
+            "name": "bufferSize",
+            "kind": "PropertySignature",
+            "visibility": "public",
+            "optional": true,
+            "static": false,
+            "parameterCount": null,
+            "line": 46
+          },
+          {
+            "name": "flowControl",
+            "kind": "PropertySignature",
+            "visibility": "public",
+            "optional": true,
+            "static": false,
+            "parameterCount": null,
+            "line": 52
+          }
+        ],
+        "overloads": 1
+      },
+      "status": "pending",
+      "remaining": "Exact candidate public TypeScript declaration compatibility is not established in this snapshot."
+    },
+    {
+      "name": "Stub",
+      "declared": "Stub",
+      "declaration": {
+        "path": "src/stubFlasher.ts",
+        "sha256": "d8e023443141a6d8aea94dc7ccf3a69b021a26dc76a26e647d7dd549058af50d",
+        "kind": "InterfaceDeclaration",
+        "line": 3,
+        "members": [
+          {
+            "name": "bss_start",
+            "kind": "PropertySignature",
+            "visibility": "public",
+            "optional": true,
+            "static": false,
+            "parameterCount": null,
+            "line": 4
+          },
+          {
+            "name": "data",
+            "kind": "PropertySignature",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 5
+          },
+          {
+            "name": "decodedData",
+            "kind": "PropertySignature",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 6
+          },
+          {
+            "name": "data_start",
+            "kind": "PropertySignature",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 7
+          },
+          {
+            "name": "entry",
+            "kind": "PropertySignature",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 8
+          },
+          {
+            "name": "text",
+            "kind": "PropertySignature",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 9
+          },
+          {
+            "name": "decodedText",
+            "kind": "PropertySignature",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 10
+          },
+          {
+            "name": "text_start",
+            "kind": "PropertySignature",
+            "visibility": "public",
+            "optional": false,
+            "static": false,
+            "parameterCount": null,
+            "line": 11
+          }
+        ],
+        "overloads": 1
+      },
+      "status": "pending",
+      "remaining": "Exact candidate public TypeScript declaration compatibility is not established in this snapshot."
+    }
+  ],
+  "testFiles": [
+    {
+      "path": "test/change-baud.test.js",
+      "sha256": "471a054c6e256f32f6f33544c2028df798185334b463918334001a4a21144acd",
+      "cases": [
+        {
+          "title": "changeBaud reconnect runs chip.postConnect before reloading the stub",
+          "line": 32,
+          "status": "pending",
+          "evidenceScope": "no mapped individual candidate evidence"
+        },
+        {
+          "title": "changeBaud reconnect works for chips without postConnect",
+          "line": 41,
+          "status": "pending",
+          "evidenceScope": "no mapped individual candidate evidence"
+        },
+        {
+          "title": "changeBaud probes the UART date register",
+          "line": 85,
+          "status": "partial",
+          "evidenceScope": "related test-family evidence only; individual equivalence not certified"
+        },
+        {
+          "title": "changeBaud on USB-OTG keeps 115200 and does not reopen the port",
+          "line": 96,
+          "status": "partial",
+          "evidenceScope": "related test-family evidence only; individual equivalence not certified"
+        },
+        {
+          "title": "changeBaud probes the magic register when the UART date address is 0",
+          "line": 116,
+          "status": "partial",
+          "evidenceScope": "related test-family evidence only; individual equivalence not certified"
+        },
+        {
+          "title": "changeBaud does not probe when the host baud change throws",
+          "line": 124,
+          "status": "partial",
+          "evidenceScope": "related test-family evidence only; individual equivalence not certified"
+        }
+      ],
+      "relatedEvidence": [
+        {
+          "path": "evidence/port-003-baud/README.md",
+          "source": "c3926bb08ce32783a4bd297c31a239fa7f9523b5",
+          "sha256": "fc4df9b3c4c14a47e0324d59ff17eb9b20d0c72bcc97aabe7b194cdd2bf235cd"
+        },
+        {
+          "path": "tests/baud.test.mjs",
+          "source": "c3926bb08ce32783a4bd297c31a239fa7f9523b5",
+          "sha256": "3a97cdb3f1df86070177dd41869fbac8d30fb2f6c283d838ead2657ffda9bffe"
+        }
+      ],
+      "remaining": "Candidate baud subset is not the original ESPLoader facade; stub reload/postConnect equivalence not certified."
+    },
+    {
+      "path": "test/esm-load.test.js",
+      "sha256": "03a1e072a390fb60a2124e3d95806f41fa14b4de21ead03a053f7c4c88f40260",
+      "cases": [
+        {
+          "title": "compiled lib loads as native ESM",
+          "line": 17,
+          "status": "partial",
+          "evidenceScope": "related test-family evidence only; individual equivalence not certified"
+        },
+        {
+          "title": "package.json declares ESM",
+          "line": 25,
+          "status": "pending",
+          "evidenceScope": "no mapped individual candidate evidence"
+        },
+        {
+          "title": "relative specifiers in lib use .js extensions",
+          "line": 29,
+          "status": "pending",
+          "evidenceScope": "no mapped individual candidate evidence"
+        },
+        {
+          "title": "stub JSON imports use import attributes",
+          "line": 48,
+          "status": "pending",
+          "evidenceScope": "no mapped individual candidate evidence"
+        }
+      ],
+      "relatedEvidence": [
+        {
+          "path": "evidence/port-005-package/README.md",
+          "source": "c3926bb08ce32783a4bd297c31a239fa7f9523b5",
+          "sha256": "3186582860fe559df5f135b27cf5e4ce41ee0b4da764240cb0e51eb42df6acee"
+        },
+        {
+          "path": "tests/release_package_test.py",
+          "source": "c3926bb08ce32783a4bd297c31a239fa7f9523b5",
+          "sha256": "4ed901a10577f519cbee68657ca9063541307397090e2966551801c7c146148e"
+        }
+      ],
+      "remaining": "Experimental package consumer is not pinned original package layout or public ESM/types compatibility."
+    },
+    {
+      "path": "test/hard-reset.test.js",
+      "sha256": "487e5826b0e38d06ec7198179851374e463b58e71dc6236242128eb7b72e09e5",
+      "cases": [
+        {
+          "title": "HardReset pulses RTS: EN low, then released",
+          "line": 20,
+          "status": "partial",
+          "evidenceScope": "related test-family evidence only; individual equivalence not certified"
+        },
+        {
+          "title": "HardReset pulses RTS for USB-OTG too",
+          "line": 28,
+          "status": "partial",
+          "evidenceScope": "related test-family evidence only; individual equivalence not certified"
+        },
+        {
+          "title": "HardReset after ClassicReset holds EN low with IO0 high, then releases both",
+          "line": 55,
+          "status": "partial",
+          "evidenceScope": "related test-family evidence only; individual equivalence not certified"
+        },
+        {
+          "title": "HardReset deasserts DTR even if DTR was left true",
+          "line": 68,
+          "status": "partial",
+          "evidenceScope": "related test-family evidence only; individual equivalence not certified"
+        }
+      ],
+      "relatedEvidence": [
+        {
+          "path": "evidence/port-002-lifecycle/README.md",
+          "source": "c3926bb08ce32783a4bd297c31a239fa7f9523b5",
+          "sha256": "c29dd6677d96a4ffa827414f6b8df2d0e1441cb476648c6c48c12744e2f5c221"
+        },
+        {
+          "path": "tests/reset_plan_test.blood",
+          "source": "c3926bb08ce32783a4bd297c31a239fa7f9523b5",
+          "sha256": "d78b472e5f4ec25ada667a03e9cbd87c10f6f2c59da4dc49a77b9b9ae7642785"
+        }
+      ],
+      "remaining": "Exact original public reset classes absent; host simulated slices are related tests, not certified equivalents."
+    },
+    {
+      "path": "test/intel-hex.test.js",
+      "sha256": "c61dc3ceec5ce323df6fa285cdeaf6f2fb512bbb7b88f607910eebc7929ab3fc",
+      "cases": [
+        {
+          "title": "splits Intel HEX on a gap at a sector boundary",
+          "line": 29,
+          "status": "partial",
+          "evidenceScope": "related test-family evidence only; individual equivalence not certified"
+        },
+        {
+          "title": "applies extended linear address records above 64 KiB",
+          "line": 49,
+          "status": "partial",
+          "evidenceScope": "related test-family evidence only; individual equivalence not certified"
+        },
+        {
+          "title": "applies extended segment address records",
+          "line": 57,
+          "status": "partial",
+          "evidenceScope": "related test-family evidence only; individual equivalence not certified"
+        },
+        {
+          "title": "rejects a record with a bad checksum",
+          "line": 65,
+          "status": "partial",
+          "evidenceScope": "related test-family evidence only; individual equivalence not certified"
+        },
+        {
+          "title": "accepts records written out of address order",
+          "line": 73,
+          "status": "partial",
+          "evidenceScope": "related test-family evidence only; individual equivalence not certified"
+        },
+        {
+          "title": "rejects regions that share a 4 KiB sector",
+          "line": 83,
+          "status": "partial",
+          "evidenceScope": "related test-family evidence only; individual equivalence not certified"
+        }
+      ],
+      "relatedEvidence": [
+        {
+          "path": "evidence/port-004-intelhex/README.md",
+          "source": "c3926bb08ce32783a4bd297c31a239fa7f9523b5",
+          "sha256": "fa86134299848624335ae0c1e4142c18acace656b47a8b52295141dff92cfa91"
+        },
+        {
+          "path": "evidence/port-004-image-host/README.md",
+          "source": "c3926bb08ce32783a4bd297c31a239fa7f9523b5",
+          "sha256": "c9642c261353143e9192ab3a4cf4914ccf293c3547de1151d735be61c680bc35"
+        }
+      ],
+      "remaining": "Exact original public return types and errors must be replayed through compatible public facade."
+    },
+    {
+      "path": "test/md5.test.js",
+      "sha256": "08045dd260c99dba7e8003b03992522dc771d319245c40c795d0767315012307",
+      "cases": [
+        {
+          "title": "md5 matches RFC 1321 vectors",
+          "line": 14,
+          "status": "partial",
+          "evidenceScope": "related test-family evidence only; individual equivalence not certified"
+        },
+        {
+          "title": "md5 hashes raw bytes across multiple blocks",
+          "line": 21,
+          "status": "partial",
+          "evidenceScope": "related test-family evidence only; individual equivalence not certified"
+        }
+      ],
+      "relatedEvidence": [
+        {
+          "path": "docs/MD5.md",
+          "source": "c3926bb08ce32783a4bd297c31a239fa7f9523b5",
+          "sha256": "0301c8d3f787afadc19c7fea37c9fef84c1041053808de3bc6453b130a6eea78"
+        },
+        {
+          "path": "tests/digest_test.blood",
+          "source": "c3926bb08ce32783a4bd297c31a239fa7f9523b5",
+          "sha256": "8893a664e3df66d1cfdaacfd5e82e7d9b90dc952f7b766bad9dc01b81970428c"
+        }
+      ],
+      "remaining": "Related digest vectors and native/WASM slices are not certification of original test execution on candidate public package."
+    },
+    {
+      "path": "test/reopen-baud.test.js",
+      "sha256": "c7cdbc70f22cbc0ce9b6f116fdb8baa20e8b0189dd2640b5e292f42f7ba28280",
+      "cases": [
+        {
+          "title": "reopen after classic reset restores RTS, then DTR, as separate transfers",
+          "line": 60,
+          "status": "partial",
+          "evidenceScope": "related test-family evidence only; individual equivalence not certified"
+        },
+        {
+          "title": "USB-OTG reopen leaves RTS and DTR alone",
+          "line": 73,
+          "status": "partial",
+          "evidenceScope": "related test-family evidence only; individual equivalence not certified"
+        },
+        {
+          "title": "reopen with hardware flow control does not touch RTS or DTR",
+          "line": 86,
+          "status": "partial",
+          "evidenceScope": "related test-family evidence only; individual equivalence not certified"
+        },
+        {
+          "title": "in-place setBaudRate does not reopen the port or touch the lines",
+          "line": 99,
+          "status": "partial",
+          "evidenceScope": "related test-family evidence only; individual equivalence not certified"
+        }
+      ],
+      "relatedEvidence": [
+        {
+          "path": "evidence/port-002-lifecycle/README.md",
+          "source": "c3926bb08ce32783a4bd297c31a239fa7f9523b5",
+          "sha256": "c29dd6677d96a4ffa827414f6b8df2d0e1441cb476648c6c48c12744e2f5c221"
+        },
+        {
+          "path": "tests/serial-lifecycle.test.mjs",
+          "source": "c3926bb08ce32783a4bd297c31a239fa7f9523b5",
+          "sha256": "2de2f5f65786380a2e0a934583649c279b11095b60d0625cf1c0e90cb1850c90"
+        }
+      ],
+      "remaining": "Original public Transport API adaptation and exact case-level equivalence pending."
+    },
+    {
+      "path": "test/update-image-flash-params.test.js",
+      "sha256": "587cf5cb9096e89227e9f058f1803e1511f5fd18ee6110f0529cf0beded99f96",
+      "cases": [
+        {
+          "title": "_updateImageFlashParams updates header and SHA-256 on ESP32 and ESP32-S3, preserving trailing bytes and subarray byteOffset",
+          "line": 58,
+          "status": "partial",
+          "evidenceScope": "related test-family evidence only; individual equivalence not certified"
+        },
+        {
+          "title": "_updateImageFlashParams handles 16-byte alignment boundaries around checksum",
+          "line": 90,
+          "status": "partial",
+          "evidenceScope": "related test-family evidence only; individual equivalence not certified"
+        },
+        {
+          "title": "_updateImageFlashParams skips SHA-256 when append_digest is 0, params match, or address is not bootloader",
+          "line": 119,
+          "status": "partial",
+          "evidenceScope": "related test-family evidence only; individual equivalence not certified"
+        },
+        {
+          "title": "_updateImageFlashParams warns and leaves invalid images untouched",
+          "line": 138,
+          "status": "partial",
+          "evidenceScope": "related test-family evidence only; individual equivalence not certified"
+        },
+        {
+          "title": "_updateImageFlashParams updates ESP8266 V1 header and warns on bad checksum",
+          "line": 165,
+          "status": "partial",
+          "evidenceScope": "related test-family evidence only; individual equivalence not certified"
+        },
+        {
+          "title": "writeFlash runs _updateImageFlashParams before 4-byte padding and aborts on invalid flashFreq before erase",
+          "line": 191,
+          "status": "partial",
+          "evidenceScope": "related test-family evidence only; individual equivalence not certified"
+        },
+        {
+          "title": "loadFirmwareImage rejects short buffers with ESPError and _updateImageFlashParams rethrows non-ESPError",
+          "line": 227,
+          "status": "partial",
+          "evidenceScope": "related test-family evidence only; individual equivalence not certified"
+        }
+      ],
+      "relatedEvidence": [
+        {
+          "path": "evidence/port-004-rewrite/README.md",
+          "source": "c3926bb08ce32783a4bd297c31a239fa7f9523b5",
+          "sha256": "1929a13bb46d9aeae80b3fb4404a63f33bb2e6ec288bfbfdaf2180ab8dc3a289"
+        },
+        {
+          "path": "evidence/port-004-image-host/README.md",
+          "source": "c3926bb08ce32783a4bd297c31a239fa7f9523b5",
+          "sha256": "c9642c261353143e9192ab3a4cf4914ccf293c3547de1151d735be61c680bc35"
+        },
+        {
+          "path": "evidence/port-004-multi-file/README.md",
+          "source": "c3926bb08ce32783a4bd297c31a239fa7f9523b5",
+          "sha256": "3c547c6af7f564ba893f76837ef975e93fc8d5a3ef7722d77a7ebb7755d1a4f2"
+        }
+      ],
+      "remaining": "Intentional hardening differences, original facade error contracts and complete image-preparation/flash composition unresolved."
+    },
+    {
+      "path": "test/webserial-read.test.js",
+      "sha256": "713e009876481ef43b9b63f7a0a43801db921c54721cff9502c4b1888ec742a8",
+      "cases": [
+        {
+          "title": "serial data wakes a pending read without a timer tick",
+          "line": 35,
+          "status": "partial",
+          "evidenceScope": "related test-family evidence only; individual equivalence not certified"
+        },
+        {
+          "title": "a silent read times out and the next read can receive data",
+          "line": 46,
+          "status": "partial",
+          "evidenceScope": "related test-family evidence only; individual equivalence not certified"
+        },
+        {
+          "title": "disconnect rejects a pending read without a timer tick",
+          "line": 56,
+          "status": "partial",
+          "evidenceScope": "related test-family evidence only; individual equivalence not certified"
+        },
+        {
+          "title": "closing the readable stream rejects a pending read without a timer tick",
+          "line": 64,
+          "status": "partial",
+          "evidenceScope": "related test-family evidence only; individual equivalence not certified"
+        },
+        {
+          "title": "drainInput notices new bytes without a quiet-timer tick",
+          "line": 73,
+          "status": "partial",
+          "evidenceScope": "related test-family evidence only; individual equivalence not certified"
+        },
+        {
+          "title": "waitForUnlock resolves when the read loop releases the lock",
+          "line": 84,
+          "status": "partial",
+          "evidenceScope": "related test-family evidence only; individual equivalence not certified"
+        }
+      ],
+      "relatedEvidence": [
+        {
+          "path": "evidence/port-002-lifecycle/README.md",
+          "source": "c3926bb08ce32783a4bd297c31a239fa7f9523b5",
+          "sha256": "c29dd6677d96a4ffa827414f6b8df2d0e1441cb476648c6c48c12744e2f5c221"
+        },
+        {
+          "path": "evidence/port-002-serial-recovery-host/README.md",
+          "source": "c3926bb08ce32783a4bd297c31a239fa7f9523b5",
+          "sha256": "57a5c57e4198439208a1bd3f0bfb474054ddcbacccd8ae85fd2780254c9f8f01"
+        }
+      ],
+      "remaining": "Related fake-stream host checks only; exact public Transport contract and case-level certification pending."
+    },
+    {
+      "path": "test/write-flash-progress.test.js",
+      "sha256": "a72c699c800153d0761f64e103b6933fd09f402a108dd0cdc9cced6976c67ff1",
+      "cases": [
+        {
+          "title": "writeFlash reports uncompressed prepared-image bytes when compression is enabled",
+          "line": 64,
+          "status": "partial",
+          "evidenceScope": "related test-family evidence only; individual equivalence not certified"
+        },
+        {
+          "title": "writeFlash reports uncompressed prepared-image bytes when compression is disabled",
+          "line": 81,
+          "status": "partial",
+          "evidenceScope": "related test-family evidence only; individual equivalence not certified"
+        },
+        {
+          "title": "writeFlash progress total uses the 4-byte padded image length",
+          "line": 94,
+          "status": "partial",
+          "evidenceScope": "related test-family evidence only; individual equivalence not certified"
+        }
+      ],
+      "relatedEvidence": [
+        {
+          "path": "evidence/port-004-compressed-progress/README.md",
+          "source": "c3926bb08ce32783a4bd297c31a239fa7f9523b5",
+          "sha256": "a16d7d272eb00cc27aa9ed7fc7f3ff0ef47da12432ab04580a772d251e6154f2"
+        },
+        {
+          "path": "evidence/port-004-multi-file/README.md",
+          "source": "c3926bb08ce32783a4bd297c31a239fa7f9523b5",
+          "sha256": "3c547c6af7f564ba893f76837ef975e93fc8d5a3ef7722d77a7ebb7755d1a4f2"
+        }
+      ],
+      "remaining": "Related simulated prepared-byte progress, not original public writeFlash end-to-end browser behavior."
+    }
+  ],
+  "summary": {
+    "runtimeExports": 22,
+    "typeOnlyExports": 19,
+    "originalTestFiles": 9,
+    "originalTestCases": 42,
+    "partialRuntimeContracts": 21,
+    "pendingRuntimeContracts": 1,
+    "partialOriginalCases": 37,
+    "pendingOriginalCases": 5,
+    "declaredMemberOccurrences": 235,
+    "completeRuntimeContracts": 0,
+    "completeTypeContracts": 0,
+    "completeOriginalCaseEquivalents": 0,
+    "physical": "not tested",
+    "releaseReady": false
+  },
+  "limitations": [
+    "Direct named entrypoint exports; public/protected declared member names and counts only, not signatures, inherited methods, defaults or full type equivalence.",
+    "Related evidence references are content hashes on a historical integrated candidate, not new executions. Open or blocked branches excluded.",
+    "No aggregate percentage or full parity claim; do not use as merge or release authorization."
+  ]
+}

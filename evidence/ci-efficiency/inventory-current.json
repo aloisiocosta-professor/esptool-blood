@@ -366,7 +366,7 @@
           "id": "ci-inventory",
           "if": null,
           "needs": null,
-          "sha256": "c51510c85d2d834822ba7dfe0d1bbe5e2c0bffe64026ea12a80aef41ea265d6e",
+          "sha256": "6a1b9e41d67ccc55c5f3a6bb4e683765a967afdac50e6731df454956d90c9d2b",
           "steps": [
             {
               "id": null,
@@ -400,6 +400,18 @@
             },
             {
               "id": null,
+              "name": null,
+              "sha256": "2cc09759b67dd3ec302489fb399199b528c76e60ae433f2852d4c7a8096109b6",
+              "type": "uses"
+            },
+            {
+              "id": null,
+              "name": "Verify pinned public contract inventory and historical mapping",
+              "sha256": "a91ea6b21760bfa6957882a46c5795edade27ea6533e152c11f256e4762d46a4",
+              "type": "run"
+            },
+            {
+              "id": null,
               "name": "Upload Stage A evidence",
               "sha256": "0ff7a9f38fb75dc5580c93ecc15a98ab9ea86d590fcb46c8be586fe6f434ffc7",
               "type": "uses"
@@ -409,7 +421,7 @@
       ],
       "name": "CI inventory Stage A evidence",
       "path": ".github/workflows/ci-inventory.yml",
-      "sha256": "faa5c0c32675635840b1ed950e2a8f668f12e39d44861f58d409d046e37de08f",
+      "sha256": "8ce569b1e7643202280b4cc10774d54e8fec2629eb0a0cb728984218ba23bbec",
       "triggers": {
         "pull_request": {
           "branches": [
